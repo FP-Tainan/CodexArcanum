@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "thaumcraft:block/calefactor",
+    "model": {
+      "type": "thaumcraft:calefactor"
+    }
+  }
+}

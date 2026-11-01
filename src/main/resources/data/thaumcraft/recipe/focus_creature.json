@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " P ",
+    " FT",
+    " W "
+  ],
+  "key": {
+    "P": "minecraft:porkchop",
+    "F": "thaumcraft:focus_standard",
+    "T": "minecraft:feather",
+    "W": "minecraft:white_wool"
+  },
+  "result": { "id": "thaumcraft:focus_creature", "count": 1 }
+}

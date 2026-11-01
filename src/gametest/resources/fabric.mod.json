@@ -14,6 +14,7 @@
       "net.thaumcraft.test.ArcanaAffinityGameTest",
       "net.thaumcraft.test.ArcanaAreaShapesGameTest",
       "net.thaumcraft.test.ArcanaBindingGameTest",
+      "net.thaumcraft.test.ArcanaCalefactorGameTest",
       "net.thaumcraft.test.ArcanaChainBeamRuneGameTest",
       "net.thaumcraft.test.ArcanaChoiceGameTest",
       "net.thaumcraft.test.ArcanaContingencyGameTest",
@@ -447,7 +448,8 @@
       "net.thaumcraft.test.client.OccultaBrewRainClientTest",
       "net.thaumcraft.test.client.ArcanaMaterialsClientTest",
       "net.thaumcraft.test.client.ArcanaPowerClientTest",
-      "net.thaumcraft.test.client.ArcanaSourcesClientTest"
+      "net.thaumcraft.test.client.ArcanaSourcesClientTest",
+      "net.thaumcraft.test.client.ArcanaCalefactorClientTest"
     ],
     "main": [
       "net.thaumcraft.test.addon.TestAddon"

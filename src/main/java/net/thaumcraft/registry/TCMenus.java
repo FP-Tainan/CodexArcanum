@@ -119,6 +119,12 @@ public final class TCMenus {
             new net.fabricmc.fabric.api.menu.v1.ExtendedMenuType<>(net.thaumcraft.inventory.ArcaneSpaMenu::new,
                     net.minecraft.core.BlockPos.STREAM_CODEC));
 
+    /** As casas do Calefator. */
+    public static final MenuType<net.thaumcraft.arcana.machine.CalefactorMenu> CALEFACTOR =
+            Registry.register(BuiltInRegistries.MENU, Thaumcraft.id("calefactor"),
+                    new MenuType<>(net.thaumcraft.arcana.machine.CalefactorMenu::new,
+                            FeatureFlags.VANILLA_SET));
+
     /** A casa do combustível do Obelisco. */
     public static final MenuType<net.thaumcraft.arcana.machine.ObeliskMenu> OBELISK =
             Registry.register(BuiltInRegistries.MENU, Thaumcraft.id("obelisk"),

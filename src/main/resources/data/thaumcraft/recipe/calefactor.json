@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "L L",
+    "SRS",
+    "SVS"
+  ],
+  "key": {
+    "L": "minecraft:lapis_lazuli",
+    "S": "minecraft:stone",
+    "R": "minecraft:redstone",
+    "V": "thaumcraft:vinteum_dust"
+  },
+  "result": { "id": "thaumcraft:calefactor", "count": 1 }
+}

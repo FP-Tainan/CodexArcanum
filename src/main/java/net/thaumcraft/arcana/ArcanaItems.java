@@ -61,6 +61,35 @@ public final class ArcanaItems {
             new net.minecraft.world.item.BlockItem(ArcanaBlocks.OCCULUS, properties));
 
     /**
+     * Os <b>Focos</b>: as lentes que mudam o que uma máquina faz.
+     *
+     * <p>Três de <b>grau</b> — Menor (1), Foco (1) e Maior (2) —, dois de <b>máquina</b> — de Mana e de
+     * Carga — e três de <b>mira</b> — de Monstro, de Criatura e de Item.
+     *
+     * <p><b>Faltam dois, e é por dependência:</b> o <b>Foco de Gente</b> pede uma Essência, que vem com o
+     * Refinador, e o <b>Foco de Flicker</b> pede os Flickers. Entram com eles.
+     */
+    public static final java.util.Map<String, Item> FOCI = new java.util.LinkedHashMap<>();
+
+    private static void registerFoci() {
+        foco("focus_lesser", 1, null);
+        foco("focus_standard", 1, null);
+        foco("focus_greater", 2, null);
+        foco("focus_mana", 0, null);
+        foco("focus_charge", 0, null);
+        // os de mira: o original filtra por classe de bicho, e a classe de 2014 vira uma pergunta
+        foco("focus_monster", 0, quem -> quem instanceof net.minecraft.world.entity.monster.Enemy);
+        foco("focus_creature", 0, quem -> quem instanceof net.minecraft.world.entity.PathfinderMob);
+        foco("focus_item", 0, quem -> quem instanceof net.minecraft.world.entity.item.ItemEntity);
+    }
+
+    private static void foco(String nome, int grau,
+                             java.util.function.Predicate<net.minecraft.world.entity.Entity> mira) {
+        FOCI.put(nome, register(nome, properties ->
+                new net.thaumcraft.arcana.machine.FocusItem(properties.stacksTo(1), grau, mira)));
+    }
+
+    /**
      * A <b>Chave de Cristal</b>: a única maneira de desenhar a rede de Etherium.
      *
      * <p>Toca-se na fonte e depois na máquina. Não empilha, porque leva um lugar guardado dentro.
@@ -109,6 +138,8 @@ public final class ArcanaItems {
                 ArcanaBlocks.CERUBLOSSOM, properties.useBlockDescriptionPrefix()));
         register("desert_nova", properties -> new net.minecraft.world.item.BlockItem(
                 ArcanaBlocks.DESERT_NOVA, properties.useBlockDescriptionPrefix()));
+        register("calefactor", properties -> new net.minecraft.world.item.BlockItem(
+                ArcanaBlocks.CALEFACTOR, properties.useBlockDescriptionPrefix()));
         register("black_aurem", properties -> new net.minecraft.world.item.BlockItem(
                 ArcanaBlocks.BLACK_AUREM, properties.useBlockDescriptionPrefix()));
         register("celestial_prism", properties -> new net.minecraft.world.item.BlockItem(
@@ -214,6 +245,7 @@ public final class ArcanaItems {
         registerBound();
         registerParts();
         registerMaterials();
+        registerFoci();
 
         CreativeModeTab tab = CreativeModeTab.builder(CreativeModeTab.Row.TOP, 0)
                 .title(Component.translatable("itemGroup.thaumcraft.arcana"))

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "P",
+    "F",
+    "P"
+  ],
+  "key": { "P": "thaumcraft:vinteum_dust", "F": "thaumcraft:focus_standard" },
+  "result": { "id": "thaumcraft:focus_mana", "count": 1 }
+}

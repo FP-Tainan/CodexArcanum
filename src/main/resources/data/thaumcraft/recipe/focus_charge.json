@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "CFC"
+  ],
+  "key": { "C": "minecraft:glass", "F": "thaumcraft:focus_standard" },
+  "result": { "id": "thaumcraft:focus_charge", "count": 1 }
+}

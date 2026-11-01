@@ -808,6 +808,9 @@ public class ThaumcraftClient implements ClientModInitializer {
         net.minecraft.client.gui.screens.MenuScreens.register(
                 net.thaumcraft.registry.TCMenus.OBELISK,
                 net.thaumcraft.arcana.client.ObeliskScreen::new);
+        net.minecraft.client.gui.screens.MenuScreens.register(
+                net.thaumcraft.registry.TCMenus.CALEFACTOR,
+                net.thaumcraft.arcana.client.CalefactorScreen::new);
         // a maquinaria do Ars Arcana: o Obelisco e o conduto desenham-se à mão, que os modelos deles não são caixas
         net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry.register(
                 net.thaumcraft.arcana.ArcanaBlocks.OBELISK_ENTITY,
@@ -821,6 +824,9 @@ public class ThaumcraftClient implements ClientModInitializer {
         net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry.register(
                 net.thaumcraft.arcana.ArcanaBlocks.CELESTIAL_PRISM_ENTITY,
                 net.thaumcraft.client.render.CelestialPrismRenderer::new);
+        net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry.register(
+                net.thaumcraft.arcana.ArcanaBlocks.CALEFACTOR_ENTITY,
+                net.thaumcraft.client.render.CalefactorRenderer::new);
         net.minecraft.client.gui.screens.MenuScreens.register(net.thaumcraft.registry.TCMenus.DISTILLERY,
                 net.thaumcraft.occulta.client.DistilleryScreen::new);
         net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry.register(
@@ -1299,6 +1305,7 @@ net.minecraft.client.renderer.special.SpecialModelRenderers.ID_MAPPER.put(
         SpecialModelRenderers.ID_MAPPER.put(Thaumcraft.id("essence_conduit"), net.thaumcraft.client.render.EssenceConduitItemRenderer.Unbaked.CODEC);
         SpecialModelRenderers.ID_MAPPER.put(Thaumcraft.id("black_aurem"), net.thaumcraft.client.render.BlackAuremItemRenderer.Unbaked.CODEC);
         SpecialModelRenderers.ID_MAPPER.put(Thaumcraft.id("celestial_prism"), net.thaumcraft.client.render.CelestialPrismItemRenderer.Unbaked.CODEC);
+        SpecialModelRenderers.ID_MAPPER.put(Thaumcraft.id("calefactor"), net.thaumcraft.client.render.CalefactorItemRenderer.Unbaked.CODEC);
         SpecialModelRenderers.ID_MAPPER.put(Thaumcraft.id("statue_of_worship"),
                 net.thaumcraft.occulta.client.StatueOfWorshipItemRenderer.Unbaked.CODEC);
         SpecialModelRenderers.ID_MAPPER.put(Thaumcraft.id("tube_valve"), net.thaumcraft.client.render.TubeValveItemRenderer.Unbaked.CODEC);

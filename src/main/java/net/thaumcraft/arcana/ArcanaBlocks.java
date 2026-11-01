@@ -158,6 +158,18 @@ public final class ArcanaBlocks {
             Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Thaumcraft.id("obelisk"),
                     new BlockEntityType<>(net.thaumcraft.arcana.machine.ObeliskBlockEntity::new, Set.of(OBELISK)));
 
+    /** O <b>Calefator</b>: o forno do arcanista, que gasta Etherium em vez de lenha. */
+    public static final Block CALEFACTOR = register("calefactor", properties ->
+            new net.thaumcraft.arcana.machine.CalefactorBlock(properties
+                    .mapColor(MapColor.STONE)
+                    .strength(3.0f)
+                    .sound(SoundType.STONE)
+                    .noOcclusion()));
+
+    public static final BlockEntityType<net.thaumcraft.arcana.machine.CalefactorBlockEntity> CALEFACTOR_ENTITY =
+            Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Thaumcraft.id("calefactor"),
+                    new BlockEntityType<>(net.thaumcraft.arcana.machine.CalefactorBlockEntity::new, Set.of(CALEFACTOR)));
+
     /** O <b>Aurem Negro</b>: a fonte que come vida e dá Trevas. Sem corpo — atravessa-se. */
     public static final Block BLACK_AUREM = register("black_aurem", properties ->
             new net.thaumcraft.arcana.machine.BlackAuremBlock(properties

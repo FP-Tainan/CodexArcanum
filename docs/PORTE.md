@@ -14604,3 +14604,69 @@ nenhuma pede nem passa adiante; que o Prisma é de dia e passa a ser de noite co
 pedra-da-lua, multiplicando por três e por 3,75 com o giz; que os três topos do Aurem valem 1,1, 1,5 e
 2,0; que o Aurem apanha um porco e o puxa; e que uma parede o trava. E o `ArcanaSourcesClientTest`, com
 duas fotos.
+
+## A outra metade do Ars Magica 2 — Fatia 4: os Focos e o Calefator (2026-11-01)
+
+A rede já existia e não tinha ninguém a beber dela. Esta fatia traz o primeiro consumidor — e as lentes
+que mudam o que uma máquina faz.
+
+**Um Foco é uma lente**: uma coisa pequena que não faz nada sozinha e que, metida numa máquina, muda os
+números dela. São de três famílias. Os de **grau** — Menor, Foco e Maior — dizem até onde a Mesa de
+Inscrição deixa escrever. Os de **máquina** — de Mana e de Carga — mexem no tempo e no gasto. E os de
+**mira** — de Monstro, de Criatura, de Item — dizem à Pedra do Vidente o que procurar, e servem de
+reagente aos Rituais de Obelisco.
+
+**Entraram oito.** Faltam dois, e é por dependência: o **Foco de Gente** pede uma Essência, que vem com o
+Refinador, e o **Foco de Flicker** pede os Flickers.
+
+**E uma coisa que só se vê lendo a receita com atenção.** As receitas do Foco de Criatura e do Foco de
+Item do original têm **letras no desenho que não estão na chave** — um `L` e um `S` que nunca foram
+definidos. No jogo de 2014, uma letra sem chave vira **casa vazia**, de modo que a receita que se faz não
+é a que o desenho parece dizer: o Foco de Criatura é porco em cima, foco e pena no meio, lã em baixo, com
+a **coluna da esquerda vazia**; e o Foco de Item é pedregulho, foco e bancada numa coluna só. As chaves
+que sobram — couro, picareta de madeira, pá de madeira — ficam escritas e nunca são usadas. Porta-se o
+que o jogo fazia, não o que o desenho sugeria.
+
+**O Foco Maior pede Vinteum Purificado**, que, como ficou escrito na fatia 1, nada no original produz.
+Ele é, por isso, inalcançável em sobrevivência — no original também.
+
+### O Calefator
+
+**O forno do arcanista**: cozinha o que um forno cozinha, **sem combustível**, gastando **0,85** de
+Etherium por batida e **220 batidas** por cozimento. E faz três coisas que um forno não faz.
+
+**Deixa pó.** Uma vez em quatro, um cozimento larga um **Pó de Vinteum** numa casa à parte. Não é sobra de
+nada — é o próprio cozinhar que o produz, e é a razão de ter um Calefator a trabalhar mesmo quando não há
+pressa.
+
+**Dobra o que sai**, de comida, de blocos e das pedras do ramo, **se estiver ligado às três fontes ao
+mesmo tempo** — Luz, Neutro e Trevas. É a recompensa de montar a rede inteira em vez de só um obelisco. E
+comida ainda tem **quinze por cento** de sair dobrada por si, sem isso.
+
+**Gasta dos três ou do maior.** Tendo os três tipos acima do custo, ele tira de cada um; senão, tira só
+do que tiver mais. Não é um consumo de três vezes o preço — é o mesmo preço cobrado três vezes, e é o que
+faz valer a pena ligar as três fontes.
+
+**Os focos mudam-lhe os números, e nas duas direções.** Cada **Foco de Carga** corta o tempo **a
+metade** e multiplica o gasto por **2,25**; cada **Foco de Mana** corta o gasto **a metade**. Três de
+carga levam as 220 batidas a menos de trinta — e o gasto a onze vezes o original.
+
+**A tranca de chave-mestra ainda não entrou.** No original o Calefator é `IKeystoneLockable` e tem três
+casas de runa para a tranca. As casas existem no inventário dele — são as três últimas, e é por isso que
+o `breakBlock` do original larga só as seis primeiras —, mas não aparecem na tela até o sistema de
+chaves-mestras entrar.
+
+**O desenho** são as **28 caixas** do `ModelCalefactor`: o fundo, dezoito aros em degrau que fazem a boca
+do braseiro, quatro pés, quatro pilares, um pilar de dentro e o cristal, que gira sozinho — cada
+Calefator a um passo seu, sorteado quando nasce, **entre menos e mais quinze milésimos** por quadro, de
+modo que metade deles gira ao contrário. E, por cima de tudo, **o que está a cozinhar**: o original
+desenha o próprio item a pairar dentro do braseiro.
+
+**Uma ferramenta que fica:** as caixas de Techne saem agora de um conversor, o `scratchpad/techne.js`,
+que lê o modelo descompilado e escreve as linhas de `BoxMesh`. São dezenas de modelos pela frente, e
+converter à mão era a parte mais lenta e mais fácil de errar.
+
+**Guardas:** o `ArcanaCalefactorGameTest`, com cinco — que os oito focos estão lá com os graus certos;
+que o Calefator cozinha com Etherium; que sem Etherium não cozinha nada; que o Foco de Carga corta o
+tempo e encarece, e o de Mana barateia; e que só a casa de entrada aceita o que vem de fora. E o
+`ArcanaCalefactorClientTest`, com três fotos.

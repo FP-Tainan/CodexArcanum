@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "facing=up": { "model": "thaumcraft:block/calefactor" },
+    "facing=down": { "model": "thaumcraft:block/calefactor" },
+    "facing=north": { "model": "thaumcraft:block/calefactor" },
+    "facing=south": { "model": "thaumcraft:block/calefactor" },
+    "facing=east": { "model": "thaumcraft:block/calefactor" },
+    "facing=west": { "model": "thaumcraft:block/calefactor" }
+  }
+}

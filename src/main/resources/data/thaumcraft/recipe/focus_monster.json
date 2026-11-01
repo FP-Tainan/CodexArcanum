@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "S",
+    "F",
+    "S"
+  ],
+  "key": { "S": "minecraft:iron_sword", "F": "thaumcraft:focus_standard" },
+  "result": { "id": "thaumcraft:focus_monster", "count": 1 }
+}
