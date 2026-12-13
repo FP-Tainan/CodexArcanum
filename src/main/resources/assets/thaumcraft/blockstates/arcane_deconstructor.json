@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "thaumcraft:block/arcane_deconstructor"
+    },
+    "facing=east": {
+      "model": "thaumcraft:block/arcane_deconstructor",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "thaumcraft:block/arcane_deconstructor",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "thaumcraft:block/arcane_deconstructor",
+      "y": 270
+    }
+  }
+}

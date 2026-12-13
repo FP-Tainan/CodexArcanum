@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SWS",
+    "VDV",
+    "SOS"
+  ],
+  "key": {
+    "S": "minecraft:stone",
+    "V": "thaumcraft:vinteum_dust",
+    "D": "minecraft:diamond",
+    "W": "thaumcraft:magic_wall",
+    "O": "minecraft:obsidian"
+  },
+  "result": { "id": "thaumcraft:arcane_reconstructor", "count": 1 }
+}

@@ -158,6 +158,44 @@ public final class ArcanaBlocks {
             Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Thaumcraft.id("obelisk"),
                     new BlockEntityType<>(net.thaumcraft.arcana.machine.ObeliskBlockEntity::new, Set.of(OBELISK)));
 
+    /**
+     * A <b>Parede Mágica</b>: vidro que não se vê atravessar e que não volta para a mão.
+     *
+     * <p>Quebrada, <b>não deixa nada</b> — é material de obra, e faz-se dezesseis de cada vez.
+     */
+    public static final Block MAGIC_WALL = register("magic_wall", properties ->
+            new Block(properties
+                    .mapColor(MapColor.NONE)
+                    .strength(2.0f, 2.0f)
+                    .sound(SoundType.GLASS)
+                    .noOcclusion()
+                    .noLootTable()));
+
+    /** O <b>Reconstrutor Arcano</b>: três anéis que consertam, um ponto de dano de cada vez. */
+    public static final Block ARCANE_RECONSTRUCTOR = register("arcane_reconstructor", properties ->
+            new net.thaumcraft.arcana.machine.ArcaneReconstructorBlock(properties
+                    .mapColor(MapColor.STONE)
+                    .strength(2.0f, 2.0f)
+                    .sound(SoundType.STONE)
+                    .noOcclusion()));
+
+    public static final BlockEntityType<net.thaumcraft.arcana.machine.ArcaneReconstructorBlockEntity> ARCANE_RECONSTRUCTOR_ENTITY =
+            Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Thaumcraft.id("arcane_reconstructor"),
+                    new BlockEntityType<>(net.thaumcraft.arcana.machine.ArcaneReconstructorBlockEntity::new,
+                            Set.of(ARCANE_RECONSTRUCTOR)));
+
+    /** O <b>Desconstrutor Arcano</b>: desfaz o que foi feito, e só bebe Trevas. */
+    public static final Block ARCANE_DECONSTRUCTOR = register("arcane_deconstructor", properties ->
+            new net.thaumcraft.arcana.machine.ArcaneDeconstructorBlock(properties
+                    .mapColor(MapColor.METAL)
+                    .strength(2.0f, 2.0f)
+                    .sound(SoundType.METAL)));
+
+    public static final BlockEntityType<net.thaumcraft.arcana.machine.ArcaneDeconstructorBlockEntity> ARCANE_DECONSTRUCTOR_ENTITY =
+            Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Thaumcraft.id("arcane_deconstructor"),
+                    new BlockEntityType<>(net.thaumcraft.arcana.machine.ArcaneDeconstructorBlockEntity::new,
+                            Set.of(ARCANE_DECONSTRUCTOR)));
+
     /** O <b>Calefator</b>: o forno do arcanista, que gasta Etherium em vez de lenha. */
     public static final Block CALEFACTOR = register("calefactor", properties ->
             new net.thaumcraft.arcana.machine.CalefactorBlock(properties

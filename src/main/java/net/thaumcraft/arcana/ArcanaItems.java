@@ -138,6 +138,12 @@ public final class ArcanaItems {
                 ArcanaBlocks.CERUBLOSSOM, properties.useBlockDescriptionPrefix()));
         register("desert_nova", properties -> new net.minecraft.world.item.BlockItem(
                 ArcanaBlocks.DESERT_NOVA, properties.useBlockDescriptionPrefix()));
+        register("magic_wall", properties -> new net.minecraft.world.item.BlockItem(
+                ArcanaBlocks.MAGIC_WALL, properties.useBlockDescriptionPrefix()));
+        register("arcane_reconstructor", properties -> new net.minecraft.world.item.BlockItem(
+                ArcanaBlocks.ARCANE_RECONSTRUCTOR, properties.useBlockDescriptionPrefix()));
+        register("arcane_deconstructor", properties -> new net.minecraft.world.item.BlockItem(
+                ArcanaBlocks.ARCANE_DECONSTRUCTOR, properties.useBlockDescriptionPrefix()));
         register("calefactor", properties -> new net.minecraft.world.item.BlockItem(
                 ArcanaBlocks.CALEFACTOR, properties.useBlockDescriptionPrefix()));
         register("black_aurem", properties -> new net.minecraft.world.item.BlockItem(

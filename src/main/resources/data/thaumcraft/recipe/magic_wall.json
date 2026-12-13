@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "VSV"
+  ],
+  "key": { "V": "thaumcraft:vinteum_dust", "S": "minecraft:stone" },
+  "result": { "id": "thaumcraft:magic_wall", "count": 16 }
+}

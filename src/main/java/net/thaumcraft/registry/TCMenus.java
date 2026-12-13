@@ -119,6 +119,16 @@ public final class TCMenus {
             new net.fabricmc.fabric.api.menu.v1.ExtendedMenuType<>(net.thaumcraft.inventory.ArcaneSpaMenu::new,
                     net.minecraft.core.BlockPos.STREAM_CODEC));
 
+    /** As casas do Reconstrutor Arcano. */
+    public static final MenuType<net.thaumcraft.arcana.machine.ArcaneReconstructorMenu> ARCANE_RECONSTRUCTOR =
+            Registry.register(BuiltInRegistries.MENU, Thaumcraft.id("arcane_reconstructor"),
+                    new MenuType<>(net.thaumcraft.arcana.machine.ArcaneReconstructorMenu::new, FeatureFlags.VANILLA_SET));
+
+    /** E as do Desconstrutor. */
+    public static final MenuType<net.thaumcraft.arcana.machine.ArcaneDeconstructorMenu> ARCANE_DECONSTRUCTOR =
+            Registry.register(BuiltInRegistries.MENU, Thaumcraft.id("arcane_deconstructor"),
+                    new MenuType<>(net.thaumcraft.arcana.machine.ArcaneDeconstructorMenu::new, FeatureFlags.VANILLA_SET));
+
     /** As casas do Calefator. */
     public static final MenuType<net.thaumcraft.arcana.machine.CalefactorMenu> CALEFACTOR =
             Registry.register(BuiltInRegistries.MENU, Thaumcraft.id("calefactor"),

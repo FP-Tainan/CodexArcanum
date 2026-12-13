@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "thaumcraft:block/arcane_deconstructor_top",
+    "bottom": "thaumcraft:block/arcane_deconstructor_bottom",
+    "side": "thaumcraft:block/arcane_deconstructor_side",
+    "front": "thaumcraft:block/arcane_deconstructor_front"
+  }
+}

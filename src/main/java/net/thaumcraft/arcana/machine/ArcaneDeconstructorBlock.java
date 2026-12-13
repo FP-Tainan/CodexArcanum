@@ -1,0 +1,98 @@
+package net.thaumcraft.arcana.machine;
+
+import com.mojang.serialization.MapCodec;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.phys.BlockHitResult;
+import net.thaumcraft.arcana.ArcanaBlocks;
+import net.thaumcraft.arcana.ArcanaItems;
+
+/**
+ * O <b>Desconstrutor Arcano</b>: o {@code BlockArcaneDeconstructor} da 1.4.0.009.
+ *
+ * <p>Um cubo de ferro com cara — a face da frente é diferente das outras, e ela vira-se para quem o põe.
+ */
+public class ArcaneDeconstructorBlock extends BaseEntityBlock {
+    public static final MapCodec<ArcaneDeconstructorBlock> CODEC = simpleCodec(ArcaneDeconstructorBlock::new);
+
+    public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
+
+    public ArcaneDeconstructorBlock(Properties properties) {
+        super(properties);
+        this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
+    }
+
+    @Override
+    protected MapCodec<? extends BaseEntityBlock> codec() {
+        return CODEC;
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(FACING);
+    }
+
+    /** Vira-se para onde quem o põe <b>está virado</b>, como no {@code onBlockPlacedBy} do original. */
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext contexto) {
+        return this.defaultBlockState().setValue(FACING, contexto.getHorizontalDirection());
+    }
+
+    @Override
+    protected RenderShape getRenderShape(BlockState feitio) {
+        return RenderShape.MODEL;
+    }
+
+    @Override
+    public BlockEntity newBlockEntity(BlockPos onde, BlockState feitio) {
+        return new ArcaneDeconstructorBlockEntity(onde, feitio);
+    }
+
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level nível, BlockState feitio, BlockEntityType<T> tipo) {
+        if (nível.isClientSide()) return null;
+        return createTickerHelper(tipo, ArcanaBlocks.ARCANE_DECONSTRUCTOR_ENTITY,
+                (mundo, onde, estado, máquina) -> máquina.serverTick((net.minecraft.server.level.ServerLevel) mundo));
+    }
+
+    @Override
+    protected InteractionResult useItemOn(ItemStack pilha, BlockState feitio, Level nível, BlockPos onde,
+                                          Player quem, InteractionHand mão, BlockHitResult toque) {
+        if (pilha.is(ArcanaItems.CRYSTAL_WRENCH)) return InteractionResult.PASS;
+        return super.useItemOn(pilha, feitio, nível, onde, quem, mão, toque);
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState feitio, Level nível, BlockPos onde, Player quem, BlockHitResult toque) {
+        if (nível.isClientSide()) return InteractionResult.SUCCESS;
+        if (nível.getBlockEntity(onde) instanceof ArcaneDeconstructorBlockEntity máquina) quem.openMenu(máquina);
+        return InteractionResult.CONSUME;
+    }
+
+    @Override
+    protected void affectNeighborsAfterRemoval(BlockState feitio, net.minecraft.server.level.ServerLevel nível,
+                                               BlockPos onde, boolean moveu) {
+        if (nível.getBlockEntity(onde) instanceof ArcaneDeconstructorBlockEntity máquina) {
+            var solta = new net.minecraft.world.SimpleContainer(ArcaneDeconstructorBlockEntity.SLOT_RUNE_FIRST);
+            for (int i = 0; i < ArcaneDeconstructorBlockEntity.SLOT_RUNE_FIRST; i++) solta.setItem(i, máquina.getItem(i));
+            net.minecraft.world.Containers.dropContents(nível, onde, solta);
+        }
+        super.affectNeighborsAfterRemoval(feitio, nível, onde, moveu);
+    }
+}

@@ -73,6 +73,9 @@
     "thaumcraft:obelisk",
     "thaumcraft:black_aurem",
     "thaumcraft:celestial_prism",
-    "thaumcraft:calefactor"
+    "thaumcraft:calefactor",
+    "thaumcraft:magic_wall",
+    "thaumcraft:arcane_reconstructor",
+    "thaumcraft:arcane_deconstructor"
   ]
 }

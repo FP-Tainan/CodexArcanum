@@ -14670,3 +14670,58 @@ converter à mão era a parte mais lenta e mais fácil de errar.
 que o Calefator cozinha com Etherium; que sem Etherium não cozinha nada; que o Foco de Carga corta o
 tempo e encarece, e o de Mana barateia; e que só a casa de entrada aceita o que vem de fora. E o
 `ArcanaCalefactorClientTest`, com três fotos.
+
+## A outra metade do Ars Magica 2 — Fatia 5: fazer e desfazer (2026-11-01)
+
+Duas máquinas irmãs e opostas: uma conserta o que se gastou, a outra desfaz o que foi feito.
+
+### O Reconstrutor Arcano
+
+**Ele conserta um ponto de dano de cada vez**, de vinte em vinte batidas, a **250** de Etherium por
+ponto. É caro e é lento de propósito: uma picareta de diamante gasta vale uns trezentos mil de Etherium,
+e é por isso que ter um Reconstrutor a trabalhar é ter uma rede inteira a alimentá-lo.
+
+**Ele puxa sozinho.** Põem-se peças gastas nas seis casas da esquerda; ele leva uma para o meio,
+conserta-a, e quando ela fica inteira passa-a para uma das seis casas da direita. Não conserta bloco e
+não conserta o que não se gasta.
+
+**Os focos mexem nos dois números, e de maneiras diferentes.** Cada **Foco de Carga** tira **cinco
+batidas** do passo — três deles levam-no de vinte a cinco. E cada **Foco de Mana** corta o preço, mas
+**cada vez menos**: o primeiro tira 100, o segundo 50, o terceiro 25, de modo que 250 vira 150, depois
+100, depois 75. O terceiro foco vale um quarto do primeiro, e é essa conta que impede o conserto de sair
+de graça.
+
+**O desenho são três anéis a pairar.** Eles sobem meio bloco quando ele acorda e só então começam a
+girar, cada um nos três eixos e a uma velocidade sua, sorteada quando ele nasce — nenhum repete o outro,
+e é isso que faz um Reconstrutor a trabalhar parecer uma coisa viva. E, enquanto trabalha, **o rasto**:
+cada anel desenha-se mais duas vezes nas posições em que esteve, com quatro décimos e quinze centésimos
+de opacidade. O rasto cresce até dez e desaparece devagar quando ele para.
+
+### O Desconstrutor Arcano
+
+**Ele desfaz.** Põe-se uma coisa dentro e ele devolve os ingredientes da receita dela: duzentas batidas
+por peça, a **1,25** de Etherium por batida, e **só de Trevas** — é a única máquina do mod que não aceita
+outro tipo, e é o que dá ao Aurem Negro uma razão de ser além de ser uma fonte.
+
+**Para onde vai o que ele devolve, e é bom saber:** ele procura, nos **vinte e seis** lugares à volta,
+uma caixa que aceite o que saiu; achando, mete lá; não achando, **atira ao chão**, um bloco e meio acima
+de si. Um Desconstrutor sem baú ao lado faz um monte no chão.
+
+**Três coisas dele não fazem nada, e é assim no original.** As **nove casas de saída nunca se enchem** —
+o caminho que as encheria não existe, e até a variável que o original declara para isso (`boolean
+eject`) fica por usar. E as **três casas de Foco de Carga não mexem em nada**: o tempo e o gasto dele são
+números escritos à mão no código, sem olhar para foco nenhum. Ficam como estão: quem jogar o Ars Magica 2
+vê as mesmas casas vazias e os mesmos focos sem efeito.
+
+### E a Parede Mágica
+
+Entrou também a **Parede Mágica**, porque é o que o Reconstrutor pede: vidro que se faz dezesseis de cada
+vez com pó de vinteum e pedra, e que **não deixa nada** quando se quebra — é material de obra.
+
+**O Desconstrutor ainda não se fabrica:** a receita dele pede uma Essência, tábuas de madeira-de-bruxa e
+o Cristal de Défice, que vêm com o Refinador. Até lá existe no criativo. O Reconstrutor já se faz.
+
+**Guardas:** o `ArcanaRepairGameTest`, com seis — que o Reconstrutor puxa a peça gasta e a devolve
+inteira; que os focos mudam o passo e o preço, com a conta do desconto que diminui; que ele não mexe em
+pedra nem em diamante; que o Desconstrutor desfaz um bloco de ferro e entrega ao baú do lado; que ele só
+bebe Trevas; e que a Parede Mágica não deixa nada. E o `ArcanaRepairClientTest`, com três fotos.
