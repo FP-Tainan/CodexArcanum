@@ -43,7 +43,6 @@ import org.jetbrains.annotations.Nullable;
  * falta.
  */
 public class BloodCrucibleBlock extends BaseEntityBlock {
-    public static final MapCodec<BloodCrucibleBlock> CODEC = simpleCodec(BloodCrucibleBlock::new);
 
     /** O grau de vampiro que o crisol pede: o décimo, como no original. */
     public static final int VAMPIRE_LEVEL = 10;
@@ -54,10 +53,6 @@ public class BloodCrucibleBlock extends BaseEntityBlock {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {

@@ -1,12 +1,10 @@
 package net.thaumcraft.shattered;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
@@ -28,19 +26,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * e não dá por nada. Abrir, só quem a vê.
  */
 public class AncientDoorBlock extends DimensionalDoorBlock {
-    public static final MapCodec<AncientDoorBlock> CODEC =
-            com.mojang.serialization.codecs.RecordCodecBuilder.mapCodec(instance -> instance.group(
-                    BlockSetType.CODEC.fieldOf("block_set_type").forGetter(bloco -> bloco.type()),
-                    propertiesCodec()
-            ).apply(instance, AncientDoorBlock::new));
 
     public AncientDoorBlock(BlockSetType type, Properties properties) {
         super(type, properties);
-    }
-
-    @Override
-    public MapCodec<? extends DoorBlock> codec() {
-        return CODEC;
     }
 
     /** Quem a desenha é o miolo dela, e só a quem a possa ver. */

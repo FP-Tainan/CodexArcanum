@@ -39,7 +39,6 @@ import org.jetbrains.annotations.Nullable;
  * entra lá para dentro (seis coisas), atiram-se frascos de vidro, e ao ficar pronto se chega com um frasco na mão.
  */
 public class KettleBlock extends BaseEntityBlock {
-    public static final MapCodec<KettleBlock> CODEC = simpleCodec(KettleBlock::new);
 
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 
@@ -51,10 +50,6 @@ public class KettleBlock extends BaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -137,7 +132,7 @@ public class KettleBlock extends BaseEntityBlock {
     }
 
     private static void give(Player quem, ItemStack coisa) {
-        if (!quem.getInventory().add(coisa)) quem.drop(coisa, false);
+        if (!quem.getInventory().add(coisa)) quem.drop(coisa, false, net.minecraft.util.Prediction.SERVER_ONLY);
     }
 
     /** O que se larga em cima do pote cai dentro dele: o {@code onEntityCollidedWithBlock} do original. */

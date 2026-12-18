@@ -11,8 +11,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
 /**
  * As portas que já estavam lá.
@@ -24,21 +22,25 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
  * <p>É a irmã da {@link RiftFeature}: aquela põe no mundo as fendas que ninguém abriu, esta põe as portas que
  * alguém abriu e já não está cá para as fechar. Uma quer que se aprenda a ver; a outra dá o que ver.
  */
-public class AncientDoorFeature extends Feature<NoneFeatureConfiguration> {
+public class AncientDoorFeature implements Feature {
+
+    private final com.mojang.serialization.MapCodec<? extends Feature> codec = com.mojang.serialization.MapCodec.unit(this);
+
+    @Override
+    public com.mojang.serialization.MapCodec<? extends Feature> codec() {
+        return codec;
+    }
     /** Uma em quantos pedaços. */
     public static final int RARITY = 420;
 
-    public AncientDoorFeature(Codec<NoneFeatureConfiguration> codec) {
-        super(codec);
+    public AncientDoorFeature() {
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        WorldGenLevel level = context.level();
-        RandomSource random = context.random();
+    public boolean place(net.minecraft.world.level.WorldGenLevel level, net.minecraft.world.level.chunk.ChunkGenerator generator, net.minecraft.util.RandomSource random, net.minecraft.core.BlockPos origin) {
         if (random.nextInt(RARITY) != 0) return false;
 
-        BlockPos origem = context.origin();
+        BlockPos origem = origin;
         for (int tentativa = 0; tentativa < 16; tentativa++) {
             int x = origem.getX() + random.nextInt(16);
             int z = origem.getZ() + random.nextInt(16);

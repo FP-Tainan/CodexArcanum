@@ -5,7 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.world.level.LevelHeightAccessor;
-import net.minecraft.world.level.NoiseColumn;
+import net.minecraft.world.level.levelgen.NoiseColumn;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.biome.BiomeManager;
 import net.minecraft.world.level.biome.BiomeSource;
@@ -38,14 +38,6 @@ public class OuterChunkGenerator extends ChunkGenerator {
     }
 
     @Override
-    public void applyCarvers(WorldGenRegion region, long seed, RandomState random, BiomeManager biomes, StructureManager structures, ChunkAccess chunk) {
-    }
-
-    @Override
-    public void buildSurface(WorldGenRegion region, StructureManager structures, RandomState random, ChunkAccess chunk) {
-    }
-
-    @Override
     public void spawnOriginalMobs(WorldGenRegion region) {
     }
 
@@ -55,7 +47,8 @@ public class OuterChunkGenerator extends ChunkGenerator {
     }
 
     @Override
-    public CompletableFuture<ChunkAccess> fillFromNoise(Blender blender, RandomState random, StructureManager structures, ChunkAccess chunk) {
+    public CompletableFuture<ChunkAccess> buildTerrain(ChunkAccess chunk, Blender blender, RandomState random, StructureManager structures,
+            net.minecraft.server.level.WorldGenRegion regiao, java.util.Set<net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>> biomas) {
         return CompletableFuture.completedFuture(chunk);
     }
 
@@ -69,17 +62,18 @@ public class OuterChunkGenerator extends ChunkGenerator {
         return 0;
     }
 
-    @Override
+    /** A altura do chão; o jogo agora a tira da coluna, e isto fica para as contas daqui. */
     public int getBaseHeight(int x, int z, Heightmap.Types type, LevelHeightAccessor level, RandomState random) {
         return level.getMinY();
     }
 
     @Override
     public NoiseColumn getBaseColumn(int x, int z, LevelHeightAccessor level, RandomState random) {
-        return new NoiseColumn(level.getMinY(), new BlockState[0]);
+        return net.thaumcraft.world.Colunas.de(level.getMinY(), new BlockState[0]);
     }
 
     @Override
-    public void addDebugScreenInfo(List<String> info, RandomState random, BlockPos pos) {
+    public void addDebugScreenInfo(java.util.function.BiConsumer<String, String> info, RandomState random, BlockPos pos,
+            net.minecraft.world.level.levelgen.densityfunction.SamplerContext amostra) {
     }
 }

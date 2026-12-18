@@ -422,7 +422,7 @@ public final class GolemHelper {
     /** Uma fonte daquele líquido (o metadado 0 de então). */
     public static boolean isSourceOf(Level world, BlockPos pos, Fluid fluid) {
         FluidState state = world.getFluidState(pos);
-        return state.isSource() && state.getType().isSame(fluid)
+        return state.isSource() && state.getType() == fluid
                 && world.getBlockState(pos).getBlock() == fluid.defaultFluidState().createLegacyBlock().getBlock();
     }
 

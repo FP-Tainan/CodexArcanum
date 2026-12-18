@@ -29,7 +29,6 @@ import net.thaumcraft.arcana.ArcanaItems;
  * <p>Um cubo de ferro com cara — a face da frente é diferente das outras, e ela vira-se para quem o põe.
  */
 public class ArcaneDeconstructorBlock extends BaseEntityBlock {
-    public static final MapCodec<ArcaneDeconstructorBlock> CODEC = simpleCodec(ArcaneDeconstructorBlock::new);
 
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 
@@ -38,10 +37,6 @@ public class ArcaneDeconstructorBlock extends BaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

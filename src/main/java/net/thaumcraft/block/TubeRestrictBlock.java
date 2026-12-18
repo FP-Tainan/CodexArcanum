@@ -15,15 +15,9 @@ import org.jetbrains.annotations.Nullable;
 
 /** O tubo estreito, o metadado cinco do {@code BlockTube}: por fora, o cano com a textura listrada. */
 public class TubeRestrictBlock extends TubeBlock {
-    public static final MapCodec<TubeRestrictBlock> CODEC = simpleCodec(TubeRestrictBlock::new);
 
     public TubeRestrictBlock(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override

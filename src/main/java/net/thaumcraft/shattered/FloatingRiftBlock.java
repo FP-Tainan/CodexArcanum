@@ -28,16 +28,11 @@ import org.jetbrains.annotations.Nullable;
  * com o vazio a ver-se por dentro. Aqui ela ainda não se vê — fatia à parte.
  */
 public class FloatingRiftBlock extends BaseEntityBlock {
-    public static final MapCodec<FloatingRiftBlock> CODEC = simpleCodec(FloatingRiftBlock::new);
 
     public FloatingRiftBlock(Properties properties) {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {

@@ -74,15 +74,15 @@ public class WerewolfStatueRenderer
                         boolean naMão) {
         pose.pushPose();
         pose.translate(0.5f, 0.5f, 0.5f);
-        pose.mulPose(Axis.ZP.rotationDegrees(180.0f));
+        pose.rotateDegrees(Axis.ZP, 180.0f);
         pose.translate(0.0f, -1.0f, 0.0f);
         if (naMão) {
             pose.scale(WerewolfStatueItemRenderer.ENCOLHE, WerewolfStatueItemRenderer.ENCOLHE,
                     WerewolfStatueItemRenderer.ENCOLHE);
-            pose.mulPose(Axis.YP.rotationDegrees(WerewolfStatueItemRenderer.DE_FRENTE));
+            pose.rotateDegrees(Axis.YP, WerewolfStatueItemRenderer.DE_FRENTE);
             pose.translate(0.0f, WerewolfStatueItemRenderer.LEVANTA, 0.0f);
         } else {
-            pose.mulPose(Axis.YP.rotationDegrees(giro));
+            pose.rotateDegrees(Axis.YP, giro);
         }
 
         RenderType tipo = RenderTypes.entityCutout(FOLHA);

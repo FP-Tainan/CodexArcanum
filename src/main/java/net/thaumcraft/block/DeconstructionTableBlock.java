@@ -22,16 +22,11 @@ import org.jetbrains.annotations.Nullable;
  * com a textura dela e um thaumômetro deitado em cima, que desfaz coisas em pontos de pesquisa.
  */
 public class DeconstructionTableBlock extends BaseEntityBlock {
-    public static final MapCodec<DeconstructionTableBlock> CODEC = simpleCodec(DeconstructionTableBlock::new);
 
     public DeconstructionTableBlock(Properties properties) {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {

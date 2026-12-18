@@ -40,7 +40,6 @@ import java.util.List;
  * feijão de mana do aspecto dela (no sete, dois de cada três vezes dá dois). Quanto maior, mais dura.
  */
 public class ManaPodBlock extends BaseEntityBlock {
-    public static final MapCodec<ManaPodBlock> CODEC = simpleCodec(ManaPodBlock::new);
     public static final IntegerProperty AGE = BlockStateProperties.AGE_7;
     /** As toras em que ela pendura: as do jogo de 2014 e as mágicas. */
     public static final TagKey<Block> LOGS = TagKey.create(net.minecraft.core.registries.Registries.BLOCK, Thaumcraft.id("mana_pod_logs"));
@@ -60,10 +59,6 @@ public class ManaPodBlock extends BaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(AGE, 0));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

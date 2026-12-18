@@ -5,7 +5,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -32,7 +32,7 @@ public final class MaleficiumHud {
     }
 
     public static void init() {
-        HudElementRegistry.addLast(Thaumcraft.id("fortress_blade_gauge"), (graphics, tracker) -> draw(graphics));
+        HudElementRegistry.addLast(Thaumcraft.id("fortress_blade_gauge"), graphics -> draw(graphics));
         ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
             if (Boolean.TRUE.equals(stack.get(TCComponents.VOID_TOUCHED))) {
                 lines.add(Math.min(1, lines.size()),
@@ -64,22 +64,22 @@ public final class MaleficiumHud {
             float red = Mth.sin((player.tickCount + rune * 5) / 5.0f) * 0.1f + 0.8f;
             float green = Mth.sin((player.tickCount + rune * 5) / 7.0f) * 0.1f + 0.7f;
             float alpha = Mth.sin((player.tickCount + rune * 5) / 10.0f) * 0.3f;
-            graphics.blit(RenderPipelines.GUI_TEXTURED, SCRIPT, rune * RUNE, 0, rune * RUNE, 0, RUNE, RUNE, 256, 16,
+            graphics.blit(GuiPipeline.TEXTURED, SCRIPT, rune * RUNE, 0, rune * RUNE, 0, RUNE, RUNE, 256, 16,
                     colour(red, green, 0.4f, alpha + 0.7f));
             if (Math.ceil(16.0f * fill) <= rune) continue;
             // a parte já cheia vai do vermelho ao verde — ao contrário, quando a lâmina está descansando
             float hue = (resting ? 16.0f - rune : rune) / 16.0f * 0.3f;
             int filled = java.awt.Color.HSBtoRGB(hue, 1.0f, 1.0f) & 0xFFFFFF;
-            graphics.blit(RenderPipelines.GUI_TEXTURED, SCRIPT, rune * RUNE, 0, rune * RUNE, 0, RUNE, RUNE, 256, 16,
-                    (int) (Mth.clamp(0.9f + alpha, 0.0f, 1.0f) * 255.0f) << 24 | filled);
+            graphics.blit(GuiPipeline.TEXTURED, SCRIPT, rune * RUNE, 0, rune * RUNE, 0, RUNE, RUNE, 256, 16,
+                    (int) (Math.clamp(0.9f + alpha, 0.0f, 1.0f) * 255.0f) << 24 | filled);
         }
         pose.popMatrix();
     }
 
     private static int colour(float red, float green, float blue, float alpha) {
-        return (int) (Mth.clamp(alpha, 0.0f, 1.0f) * 255.0f) << 24
-                | (int) (Mth.clamp(red, 0.0f, 1.0f) * 255.0f) << 16
-                | (int) (Mth.clamp(green, 0.0f, 1.0f) * 255.0f) << 8
-                | (int) (Mth.clamp(blue, 0.0f, 1.0f) * 255.0f);
+        return (int) (Math.clamp(alpha, 0.0f, 1.0f) * 255.0f) << 24
+                | (int) (Math.clamp(red, 0.0f, 1.0f) * 255.0f) << 16
+                | (int) (Math.clamp(green, 0.0f, 1.0f) * 255.0f) << 8
+                | (int) (Math.clamp(blue, 0.0f, 1.0f) * 255.0f);
     }
 }

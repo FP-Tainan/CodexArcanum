@@ -8,7 +8,7 @@ import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.player.Player;
 import net.thaumcraft.Thaumcraft;
 import net.thaumcraft.occulta.NoDrops;
-import net.thaumcraft.occulta.village.VillageGuardEntity;
+import net.thaumcraft.occulta.village.VillageGuards;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -104,7 +104,7 @@ public final class BloodReserve {
     public static void levou(Player quemMatou, LivingEntity quemMorreu) {
         if (NoDrops.marcado(quemMorreu)) return;
         boolean humano = quemMorreu instanceof Villager
-                || quemMorreu instanceof VillageGuardEntity
+                || VillageGuards.isGuard(quemMorreu)
                 || quemMorreu instanceof Player;
         if (!humano) return;
         enche(quemMatou, Blood.de(quemMorreu));

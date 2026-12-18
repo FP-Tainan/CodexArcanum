@@ -25,17 +25,12 @@ import org.jetbrains.annotations.Nullable;
  * embaixo e um transdutor em cima; faltando um dos dois, estoura.
  */
 public class EnergizedNodeBlock extends BaseEntityBlock {
-    public static final MapCodec<EnergizedNodeBlock> CODEC = simpleCodec(EnergizedNodeBlock::new);
     private static final VoxelShape CORE = Block.box(4.8, 4.8, 4.8, 11.2, 11.2, 11.2);
 
     public EnergizedNodeBlock(Properties properties) {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {

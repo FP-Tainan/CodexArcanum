@@ -16,16 +16,11 @@ import net.minecraft.world.level.block.state.BlockState;
  * Limbo tem: o {@code EscapeTarget} do original.
  */
 public class EternalFabricBlock extends Block {
-    public static final MapCodec<EternalFabricBlock> CODEC = simpleCodec(EternalFabricBlock::new);
 
     public EternalFabricBlock(Properties properties) {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity,

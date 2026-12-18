@@ -74,7 +74,7 @@ public class TubeRenderer implements BlockEntityRenderer<TubeBlockEntity, TubeRe
 
         pose.pushPose();
         pose.translate(0.5f, 0.5f, 0.5f);
-        pose.mulPose(camera.orientation);
+        pose.rotate(camera.orientation);
         collector.submitCustomGeometry(pose, RenderTypes.entityTranslucentEmissive(MIST), (matrix, consumer) -> {
             consumer.addVertex(matrix, -half, -half, 0.0f).setColor(color).setUv(0.0f, 1.0f)
                     .setOverlay(OverlayTexture.NO_OVERLAY).setLight(0xF000F0).setNormal(matrix, 0.0f, 0.0f, -1.0f);
@@ -123,7 +123,7 @@ public class TubeRenderer implements BlockEntityRenderer<TubeBlockEntity, TubeRe
             if (!plugged[dir.get3DDataValue()]) continue;
             pose.pushPose();
             pose.translate(0.5f, 0.5f, 0.5f);
-            pose.mulPose(downTowards(dir));
+            pose.rotate(downTowards(dir));
             pose.translate(-0.5f, -0.5f, -0.5f);
             collector.submitCustomGeometry(pose, RenderTypes.entityCutout(PIPE), (matrix, consumer) -> {
                 // um braço da cruz da pipe_1, de 7 a 9, descendo da beirada do bloco para dentro do vizinho

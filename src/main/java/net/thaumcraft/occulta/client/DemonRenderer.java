@@ -57,6 +57,6 @@ public class DemonRenderer extends MobRenderer<DemonEntity, DemonRenderer.State,
         super.setupRotations(estado, pose, rumo, tamanho);
         if (estado.walkAnimationSpeed < 0.01f) return;
         float onda = DemonModel.triângulo(estado.walkAnimationPos + 6.0f, O_PASSO);
-        pose.mulPose(Axis.ZP.rotationDegrees(GINGA * onda));
+        pose.rotateDegrees(Axis.ZP, GINGA * onda);
     }
 }

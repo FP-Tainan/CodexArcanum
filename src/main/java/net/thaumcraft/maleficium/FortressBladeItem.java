@@ -140,7 +140,7 @@ public class FortressBladeItem extends Item implements WarpEvents.WarpingGear {
         } else {
             this.chargedStrike(stack, level, player);
         }
-        player.swing(player.getUsedItemHand());
+        player.swing(player.getUsedItemHand(), net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
         return true;
     }
 
@@ -172,7 +172,7 @@ public class FortressBladeItem extends Item implements WarpEvents.WarpingGear {
                     }
                     Vec3 away = target.position().subtract(player.position()).normalize();
                     target.push(away.x * 5.0, 1.5, away.z * 5.0);
-                    target.hurtMarked = true;
+                    target.needsSync = true;
                     if (level.isClientSide() && clientEffects != null) clientEffects.shockwave(level, player, target);
                 }
                 level.playSound(null, player, TCSounds.SHOCKWAVE.value(), SoundSource.PLAYERS, 5.0f,

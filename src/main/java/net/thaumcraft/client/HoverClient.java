@@ -11,7 +11,7 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
@@ -34,7 +34,7 @@ import net.thaumcraft.item.JarContents;
 import net.thaumcraft.registry.TCComponents;
 import net.thaumcraft.registry.TCSounds;
 import net.thaumcraft.research.Knowledges;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -45,8 +45,7 @@ import java.util.Map;
  * mostrador de Potentia à esquerda ({@code renderHoverHUD}) e as linhas da dica.
  */
 public final class HoverClient {
-    public static final KeyMapping KEY = new KeyMapping("key.thaumcraft.hover", InputConstants.Type.KEYSYM,
-            GLFW.GLFW_KEY_H, KeyMapping.Category.MISC);
+    public static final KeyMapping KEY = new KeyMapping("key.thaumcraft.hover", com.mojang.blaze3d.platform.InputConstants.KEY_H, KeyMapping.Category.MISC);
 
     private static long humUntil;
     private static final Map<Integer, Long> SHOCK = new HashMap<>();
@@ -72,7 +71,7 @@ public final class HoverClient {
             if (armor.getItem() instanceof HoverHarnessItem && !player.getAbilities().instabuild) tick(player, armor);
             sparks(minecraft);
         });
-        HudElementRegistry.addLast(Thaumcraft.id("hover_harness"), (graphics, tracker) -> hud(graphics));
+        HudElementRegistry.addLast(Thaumcraft.id("hover_harness"), graphics -> hud(graphics));
         ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
             if (!(stack.getItem() instanceof HoverHarnessItem harness)) return;
             Minecraft minecraft = Minecraft.getInstance();
@@ -166,11 +165,11 @@ public final class HoverClient {
         if (!(armor.getItem() instanceof HoverHarnessItem)) return;
         int l = graphics.guiHeight();
         int level = Math.round(Hover.fuel(armor) / 64.0f * 48.0f);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, Sparkle.PARTICLES, 6, l / 2 + 24 - level, 224, 48 - level, 8, level, 256, 256, 0xFF00FFBF);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, Sparkle.PARTICLES, 5, l / 2 - 28, 240, 0, 10, 56, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, Sparkle.PARTICLES, 6, l / 2 + 24 - level, 224, 48 - level, 8, level, 256, 256, 0xFF00FFBF);
+        graphics.blit(GuiPipeline.TEXTURED, Sparkle.PARTICLES, 5, l / 2 - 28, 240, 0, 10, 56, 256, 256);
         if (Boolean.TRUE.equals(armor.get(TCComponents.HOVER))) {
             int frame = (int) (System.currentTimeMillis() % 700L) / 50;
-            graphics.blit(RenderPipelines.GUI_TEXTURED, Sparkle.PARTICLES, 2, l / 2 - 43, 16 * frame, 32, 16, 16, 256, 256, 0xA8FFFFFF);
+            graphics.blit(GuiPipeline.TEXTURED, Sparkle.PARTICLES, 2, l / 2 - 43, 16 * frame, 32, 16, 16, 256, 256, 0xA8FFFFFF);
         }
         graphics.item(armor, 2, l / 2 - 43);
     }

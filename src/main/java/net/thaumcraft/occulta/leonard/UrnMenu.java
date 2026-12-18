@@ -53,7 +53,7 @@ public class UrnMenu extends AbstractContainerMenu {
         this.urna = new SimpleContainer(this.casas);
 
         for (int casa = 0; casa < this.casas; casa++) {
-            this.addSlot(new Slot(this.urna, casa, LOSANGO[casa][0], LOSANGO[casa][1]) {
+            this.addSlot(new Slot(this.urna, casa, LOSANGO[casa][0], LOSANGO[casa][1], Slot.Section.CONTAINER) {
                 @Override
                 public boolean mayPlace(ItemStack oquê) {
                     return LeonardsUrnItem.cabe(oquê);
@@ -68,11 +68,11 @@ public class UrnMenu extends AbstractContainerMenu {
         for (int fila = 0; fila < 3; fila++) {
             for (int casa = 0; casa < 9; casa++) {
                 this.addSlot(new Slot(inventário, casa + fila * 9 + 9,
-                        8 + casa * 18, INVENTÁRIO_EM + fila * 18));
+                        8 + casa * 18, INVENTÁRIO_EM + fila * 18, Slot.Section.CONTAINER));
             }
         }
         for (int casa = 0; casa < 9; casa++) {
-            this.addSlot(new Slot(inventário, casa, 8 + casa * 18, INVENTÁRIO_EM + 58));
+            this.addSlot(new Slot(inventário, casa, 8 + casa * 18, INVENTÁRIO_EM + 58, Slot.Section.CONTAINER));
         }
         this.casaTrancada = this.casas + 27 + inventário.getSelectedSlot();
     }

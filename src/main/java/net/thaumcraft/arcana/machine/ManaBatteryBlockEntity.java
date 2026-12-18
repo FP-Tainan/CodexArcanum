@@ -104,7 +104,7 @@ public class ManaBatteryBlockEntity extends PoweredBlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registos) {
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registos) {
         return this.saveWithoutMetadata(registos);
     }
 

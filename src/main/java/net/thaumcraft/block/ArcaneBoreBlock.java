@@ -33,7 +33,6 @@ import org.jetbrains.annotations.Nullable;
  * vira para a face batida. A mão abre a tela do foco e da picareta. Sem a base, cai.
  */
 public class ArcaneBoreBlock extends BaseEntityBlock {
-    public static final MapCodec<ArcaneBoreBlock> CODEC = simpleCodec(ArcaneBoreBlock::new);
     /** O {@code orientation}: para onde cava. */
     public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
     /** O {@code baseOrientation}: a face da base em que a broca foi posta (a base fica do lado oposto). */
@@ -44,10 +43,6 @@ public class ArcaneBoreBlock extends BaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.UP).setValue(BASE, Direction.UP));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

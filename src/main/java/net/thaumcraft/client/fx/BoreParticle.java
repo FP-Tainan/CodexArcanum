@@ -55,9 +55,9 @@ public class BoreParticle extends TerrainParticle {
             this.quadSize *= 0.9f;
             speed = 0.6;
         }
-        this.xd = Mth.clamp(this.xd + dx / d * speed, -0.35, 0.35);
-        this.yd = Mth.clamp(this.yd + dy / d * speed, -0.35, 0.35);
-        this.zd = Mth.clamp(this.zd + dz / d * speed, -0.35, 0.35);
+        this.xd = Math.clamp(this.xd + dx / d * speed, -0.35, 0.35);
+        this.yd = Math.clamp(this.yd + dy / d * speed, -0.35, 0.35);
+        this.zd = Math.clamp(this.zd + dz / d * speed, -0.35, 0.35);
     }
 
     /** O {@code hungryNodeFX}: uma migalha de um bloco em volta, saindo de um canto qualquer dele, rumo ao nó. */

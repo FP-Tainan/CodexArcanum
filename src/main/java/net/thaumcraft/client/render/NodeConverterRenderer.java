@@ -71,14 +71,14 @@ public class NodeConverterRenderer implements BlockEntityRenderer<NodeConverterB
         float v = Math.min(50, count) / 137.0f;
         pose.pushPose();
         pose.translate(0.5f, 1.0f, 0.5f);
-        pose.mulPose(Axis.XP.rotationDegrees(90.0f));
+        pose.rotateDegrees(Axis.XP, 90.0f);
         collector.submitCustomGeometry(pose, RenderTypes.entityCutout(TEXTURE), (m, c) -> ObjMesh.draw(base, m, c, light, OverlayTexture.NO_OVERLAY, -1));
         int glow = world ? 50 + (int) (170.0f * (v * 2.5f * (Mth.sin(ticks / 3.0f) * 0.1f + 0.9f))) : light;
         collector.submitCustomGeometry(pose, RenderTypes.entityCutout(OVER), (m, c) -> ObjMesh.draw(base, m, c, glow, OverlayTexture.NO_OVERLAY, tint));
         for (int a = 0; a < 4; a++) {
             pose.pushPose();
-            pose.mulPose(Axis.ZP.rotationDegrees(90 * a));
-            pose.mulPose(Axis.YP.rotationDegrees(45.0f));
+            pose.rotateDegrees(Axis.ZP, 90 * a);
+            pose.rotateDegrees(Axis.YP, 45.0f);
             pose.translate(0.0f, 0.0f, v);
             collector.submitCustomGeometry(pose, RenderTypes.entityCutout(TEXTURE), (m, c) -> ObjMesh.draw(piston, m, c, light, OverlayTexture.NO_OVERLAY, -1));
             int pistonGlow = world ? 50 + (int) (170.0f * (v * 2.5f * (Mth.sin((ticks + a * 5) / 3.0f) * 0.1f + 0.9f))) : light;

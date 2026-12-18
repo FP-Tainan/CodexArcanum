@@ -85,7 +85,7 @@ public class AlchemicalFurnaceBlockEntity extends BlockEntity implements Contain
 
         if (furnace.burnTime == 0 && furnace.canSmelt()) {
             ItemStack fuel = furnace.items.get(FUEL_SLOT);
-            int burn = burnTimeOf(level, fuel);
+            int burn = net.thaumcraft.crafting.Fuel.burnTime(level, furnace, fuel);
             if (burn > 0) {
                 furnace.burnTime = burn;
                 furnace.burnTimeTotal = burn;
@@ -198,11 +198,6 @@ public class AlchemicalFurnaceBlockEntity extends BlockEntity implements Contain
         for (Aspect aspect : found.getAspects()) this.aspects.add(aspect, found.getAmount(aspect));
         input.shrink(1);
         this.sync();
-    }
-
-    private static int burnTimeOf(Level level, ItemStack fuel) {
-        if (fuel.isEmpty()) return 0;
-        return level.fuelValues().burnDuration(fuel);
     }
 
     // ---- o que se mostra na tela ----
@@ -394,7 +389,7 @@ public class AlchemicalFurnaceBlockEntity extends BlockEntity implements Contain
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
         return this.saveWithoutMetadata(registries);
     }
 

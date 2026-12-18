@@ -78,7 +78,7 @@ public class PrisonJarRenderer implements BlockEntityRenderer<PrisonJarBlockEnti
         if (entity == null) return;
         pose.pushPose();
         pose.translate(0.5f, 0.1f, 0.5f);
-        pose.mulPose(Axis.YP.rotationDegrees(state.spin));
+        pose.rotateDegrees(Axis.YP, state.spin);
         pose.scale(ESCALA, ESCALA, ESCALA);
         @SuppressWarnings("unchecked")
         EntityRenderer<Entity, EntityRenderState> renderer =

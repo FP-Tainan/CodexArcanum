@@ -34,16 +34,16 @@ public class ArcaneChestMenu extends AbstractContainerMenu {
         int slot = 0;
         for (int row = 0; row < rows; row++) {
             for (int col = 0; col < columns; col++) {
-                this.addSlot(new Slot(chest, slot++, 8 + col * 18, 18 + row * 18));
+                this.addSlot(new Slot(chest, slot++, 8 + col * 18, 18 + row * 18, Slot.Section.CONTAINER));
             }
         }
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                this.addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18 + offset, 18 + rows * 18 + 14 + row * 18));
+                this.addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18 + offset, 18 + rows * 18 + 14 + row * 18, Slot.Section.INVENTORY));
             }
         }
         for (int col = 0; col < 9; col++) {
-            this.addSlot(new Slot(inventory, col, 8 + col * 18 + offset, 18 + rows * 18 + 72));
+            this.addSlot(new Slot(inventory, col, 8 + col * 18 + offset, 18 + rows * 18 + 72, Slot.Section.HOTBAR));
         }
     }
 

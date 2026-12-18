@@ -89,7 +89,7 @@ public class TaintSwarmEntity extends Monster implements TaintedMob {
     }
 
     @Override
-    protected void checkFallDamage(double y, boolean onGround, net.minecraft.world.level.block.state.BlockState state, BlockPos pos) {
+    protected void checkFallDamage(boolean onGround, net.minecraft.world.level.block.state.BlockState state, BlockPos pos) {
     }
 
     @Override
@@ -174,7 +174,7 @@ public class TaintSwarmEntity extends Monster implements TaintedMob {
         this.attackTime = 10 + this.random.nextInt(5);
         Vec3 before = target.getDeltaMovement();
         if (this.doHurtTarget(level, target)) target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 0));
-        target.hurtMarked = false;
+        target.needsSync = false;
         target.setDeltaMovement(before);
         this.playSound(TCSounds.SWARMATTACK.value(), 0.3f, 0.9f + this.random.nextFloat() * 0.2f);
     }

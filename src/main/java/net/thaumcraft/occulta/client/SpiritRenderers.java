@@ -64,7 +64,7 @@ public final class SpiritRenderers {
         @Override
         protected void setupRotations(HumanoidRenderState state, PoseStack pose, float giro, float escala) {
             super.setupRotations(state, pose, giro, escala);
-            pose.mulPose(Axis.ZP.rotationDegrees(DEATH_ROTATION));
+            pose.rotateDegrees(Axis.ZP, DEATH_ROTATION);
         }
 
         /**
@@ -76,7 +76,7 @@ public final class SpiritRenderers {
             super.extractRenderState(corpo, state, partial);
             state.walkAnimationPos = 0.0f;
             state.walkAnimationSpeed = 0.0f;
-            state.attackTime = 0.0f;
+            state.swingAnimation = 0.0f;
             state.isCrouching = false;
             state.xRot = 0.0f;
             state.yRot = 0.0f;

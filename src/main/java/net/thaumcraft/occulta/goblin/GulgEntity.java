@@ -120,7 +120,7 @@ public class GulgEntity extends GoblinGodEntity {
                 MURRO + this.random.nextInt(força(longe)));
         if (pegou) {
             noquê.setDeltaMovement(noquê.getDeltaMovement().add(0.0, 0.5 + levanta(longe), 0.0));
-            noquê.hurtMarked = true;
+            noquê.needsSync = true;
         }
         this.playSound(SoundEvents.IRON_GOLEM_ATTACK, 1.0f, 1.0f);
         return pegou;

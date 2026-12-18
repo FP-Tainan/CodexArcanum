@@ -38,7 +38,6 @@ import org.jetbrains.annotations.Nullable;
  * estala ({@code liquid.lavapop}) quando ferve. O comparador lê a essência dissolvida; quebrado, despeja o que tinha.
  */
 public class CrucibleBlock extends BaseEntityBlock {
-    public static final MapCodec<CrucibleBlock> CODEC = simpleCodec(CrucibleBlock::new);
     private static final VoxelShape COLLISION = Shapes.or(Block.box(0, 0, 0, 16, 5, 16),
             Block.box(0, 0, 0, 2, 13.6, 16), Block.box(0, 0, 0, 16, 13.6, 2),
             Block.box(14, 0, 0, 16, 13.6, 16), Block.box(0, 0, 14, 16, 13.6, 16));
@@ -47,10 +46,6 @@ public class CrucibleBlock extends BaseEntityBlock {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {
@@ -84,7 +79,7 @@ public class CrucibleBlock extends BaseEntityBlock {
         if (!crucible.fillBucket()) return InteractionResult.SUCCESS;
         if (!player.getAbilities().instabuild) {
             stack.shrink(1);
-            if (!player.getInventory().add(empty)) player.drop(empty, false);
+            if (!player.getInventory().add(empty)) player.drop(empty, false, net.minecraft.util.Prediction.SERVER_ONLY);
         }
         level.playSound(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, SoundEvents.GENERIC_SWIM, SoundSource.BLOCKS, 0.33f,
                 1.0f + (level.getRandom().nextFloat() - level.getRandom().nextFloat()) * 0.3f);

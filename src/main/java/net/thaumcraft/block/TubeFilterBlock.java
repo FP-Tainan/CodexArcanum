@@ -30,15 +30,9 @@ import org.jetbrains.annotations.Nullable;
  * o rótulo sai, caindo do lado em que se clicou.
  */
 public class TubeFilterBlock extends TubeBlock {
-    public static final MapCodec<TubeFilterBlock> CODEC = simpleCodec(TubeFilterBlock::new);
 
     public TubeFilterBlock(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override

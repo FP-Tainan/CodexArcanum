@@ -22,7 +22,6 @@ import net.minecraft.world.level.block.state.BlockState;
  * céu livre, e é o que se faz aqui.
  */
 public class WitchLogBlock extends RotatedPillarBlock {
-    public static final MapCodec<WitchLogBlock> CODEC = simpleCodec(WitchLogBlock::new);
 
     /** Uma em cem, mais uma por tora ao lado, até cinco. */
     public static final double ENT_CHANCE = 0.01;
@@ -36,10 +35,6 @@ public class WitchLogBlock extends RotatedPillarBlock {
         super(properties);
     }
 
-    @Override
-    public MapCodec<? extends RotatedPillarBlock> codec() {
-        return CODEC;
-    }
 
     /** O {@code dropBlockAsItemWithChance} do original: cortada a tora, o bosque às vezes responde. */
     @Override

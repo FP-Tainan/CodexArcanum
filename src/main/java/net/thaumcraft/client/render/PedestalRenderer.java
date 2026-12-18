@@ -1,5 +1,7 @@
 package net.thaumcraft.client.render;
 
+import com.mojang.math.Axis;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -55,7 +57,7 @@ public class PedestalRenderer implements BlockEntityRenderer<PedestalBlockEntity
         if (state.empty) return;
         pose.pushPose();
         pose.translate(0.5f, 0.95f, 0.5f);
-        pose.mulPose(com.mojang.math.Axis.YP.rotationDegrees(state.ticks / SPIN * 360.0f % 360.0f));
+        pose.rotateDegrees(Axis.YP, state.ticks / SPIN * 360.0f % 360.0f);
         pose.scale(0.5f, 0.5f, 0.5f);
         state.item.submit(pose, collector, state.lightCoords,
                 net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, 0);

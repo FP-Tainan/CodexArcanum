@@ -79,7 +79,7 @@ public class ManaPodRenderer implements BlockEntityRenderer<ManaPodBlockEntity, 
         if (state.age <= 1) return;
         pose.pushPose();
         pose.translate(0.5f, 0.75f, 0.5f);
-        pose.mulPose(Axis.XP.rotationDegrees(180.0f));
+        pose.rotateDegrees(Axis.XP, 180.0f);
         if (state.age > 2) {
             float scale = Mth.sin((state.ticks + state.hash % 100) / 8.0f) * 0.1f + 0.9f;
             int bright = state.age * 10 + (int) (150.0f * scale);

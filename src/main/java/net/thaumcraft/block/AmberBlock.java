@@ -9,16 +9,11 @@ import net.minecraft.world.level.block.state.BlockState;
  * deixando passar a luz com a perda de três ({@code getLightOpacity}).
  */
 public class AmberBlock extends Block {
-    public static final MapCodec<AmberBlock> CODEC = simpleCodec(AmberBlock::new);
 
     public AmberBlock(Properties properties) {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     @Override
     protected int getLightDampening(BlockState state) {

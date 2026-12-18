@@ -64,7 +64,6 @@ import org.jetbrains.annotations.Nullable;
  * {@code EntityDroplet}) não é desta fatia — nem a do gás, que tem a mesma dívida.
  */
 public class BrewLiquidBlock extends BaseEntityBlock {
-    public static final MapCodec<BrewLiquidBlock> CODEC = simpleCodec(BrewLiquidBlock::new);
 
     /** Quantas casas de altura uma poça inteira vale: o {@code quantaPerBlock} do original. */
     public static final int QUANTA = 6;
@@ -97,10 +96,6 @@ public class BrewLiquidBlock extends BaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(LEVEL, 0));
     }
 
-    @Override
-    public MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -301,7 +296,12 @@ public class BrewLiquidBlock extends BaseEntityBlock {
         if (oquê.isAir()) return true;
         if (!oquê.getFluidState().isEmpty()) return false;
         if (oquê.is(this) || keeps(oquê)) return false;
-        return !oquê.blocksMotion() && !isPortal(oquê);
+        return !blocksMotion(oquê) && !isPortal(oquê);
+    }
+
+    /** O {@code blocksMotion} que o 26.4 tirou: sólido, tirando a teia e o broto de bambu. */
+    private static boolean blocksMotion(BlockState oquê) {
+        return oquê.isSolid() && !oquê.is(Blocks.COBWEB) && !oquê.is(Blocks.BAMBOO_SAPLING);
     }
 
     /** E o {@code displaceIfPossible}, que além de poder, <b>faz</b>: o que estava ali cai no chão. */
@@ -318,7 +318,7 @@ public class BrewLiquidBlock extends BaseEntityBlock {
         BlockState oquê = level.getBlockState(onde);
         if (oquê.isAir() || oquê.is(this)) return true;
         if (keeps(oquê)) return false;
-        return !oquê.blocksMotion() && oquê.getFluidState().isEmpty() && !isPortal(oquê);
+        return !blocksMotion(oquê) && oquê.getFluidState().isEmpty() && !isPortal(oquê);
     }
 
     /**

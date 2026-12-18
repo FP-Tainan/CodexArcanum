@@ -35,7 +35,6 @@ import org.jetbrains.annotations.Nullable;
  * por perto, o outro lado é quase sempre pesadelo.
  */
 public class DreamCatcherBlock extends BaseEntityBlock {
-    public static final MapCodec<DreamCatcherBlock> CODEC = simpleCodec(DreamCatcherBlock::new);
 
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 
@@ -46,10 +45,6 @@ public class DreamCatcherBlock extends BaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -122,8 +117,8 @@ public class DreamCatcherBlock extends BaseEntityBlock {
         ItemStack velha = alma.drop();
         alma.setWeave(teia);
         if (!quem.hasInfiniteMaterials()) naMão.shrink(1);
-        if (!velha.isEmpty() && !quem.getInventory().add(velha)) quem.drop(velha, false);
-        server.playSound(null, pos, SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, 1.0f, 1.0f);
+        if (!velha.isEmpty() && !quem.getInventory().add(velha)) quem.drop(velha, false, net.minecraft.util.Prediction.SERVER_ONLY);
+        server.playSound(null, pos, SoundEvents.WOOL.placeSound().orElseThrow().value(), SoundSource.BLOCKS, 1.0f, 1.0f);
         return InteractionResult.SUCCESS;
     }
 

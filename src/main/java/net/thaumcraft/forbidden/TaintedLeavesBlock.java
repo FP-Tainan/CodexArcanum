@@ -16,21 +16,12 @@ import net.minecraft.world.level.block.state.BlockState;
  * {@code dropBlockAsItem} do {@code removeLeaves} do original.
  */
 public class TaintedLeavesBlock extends LeavesBlock {
-    public static final MapCodec<TaintedLeavesBlock> CODEC = simpleCodec(TaintedLeavesBlock::new);
 
     public TaintedLeavesBlock(Properties properties) {
-        super(0.0f, properties);
+        // as folhas do ramo não soltam folhinha ao vento: no 26.4 isso já não é do bloco de folhas
+        super(java.util.Optional.empty(), properties);
     }
 
-    @Override
-    public MapCodec<? extends LeavesBlock> codec() {
-        return CODEC;
-    }
-
-    /** As folhas do ramo não soltam folhinha ao vento. */
-    @Override
-    protected void spawnFallingLeavesParticle(net.minecraft.world.level.Level level, BlockPos pos, RandomSource random) {
-    }
 
     @Override
     protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {

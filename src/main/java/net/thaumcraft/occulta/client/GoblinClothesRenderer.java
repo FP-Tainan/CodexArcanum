@@ -109,7 +109,7 @@ public final class GoblinClothesRenderer implements ArmorRenderer {
             default -> FOLHA_PEITO;
         };
         coletor.submitModel(modelo, estado, pose, RenderTypes.armorCutoutNoCull(folha), luz,
-                OverlayTexture.NO_OVERLAY, -1, null, 0, null);
+                OverlayTexture.NO_OVERLAY, -1, null, 0);
     }
 
     /** O bípede da roupa, que acende só o que a casa pede. */

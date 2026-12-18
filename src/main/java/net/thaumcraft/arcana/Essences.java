@@ -333,7 +333,7 @@ public final class Essences {
             } else {
                 level.destroyBlock(onde, true, quem);
             }
-            level.playSound(null, onde, SoundEvents.STONE_BREAK, SoundSource.BLOCKS, 1.0f, 1.2f);
+            level.playSound(null, onde, SoundEvents.STONE.breakSound().orElseThrow().value(), SoundSource.BLOCKS, 1.0f, 1.2f);
             return true;
         }
     });
@@ -1247,7 +1247,7 @@ public final class Essences {
         public boolean onEntity(ServerLevel level, Spell feitiço, LivingEntity quem, Entity alvo) {
             double sobe = feitiço.add(level, SpellModifierKind.VELOCITY_ADDED, BASE);
             alvo.push(0.0, sobe, 0.0);
-            alvo.hurtMarked = true;
+            alvo.needsSync = true;
             return true;
         }
     });
@@ -1295,7 +1295,7 @@ public final class Essences {
             double força = feitiço.add(level, SpellModifierKind.VELOCITY_ADDED, BASE);
             double ângulo = Math.atan2(alvo.getZ() - quem.getZ(), alvo.getX() - quem.getX());
             alvo.push(força * Math.cos(ângulo), SOBE, força * Math.sin(ângulo));
-            alvo.hurtMarked = true;
+            alvo.needsSync = true;
             return true;
         }
     });
@@ -1353,7 +1353,7 @@ public final class Essences {
             double quanto = daqui.distanceTo(ali) + 0.1;
             Vec3 linha = ali.subtract(daqui);
             alvo.push(linha.x / 2.5 / quanto, linha.y / 2.5 / quanto, linha.z / 2.5 / quanto);
-            alvo.hurtMarked = true;
+            alvo.needsSync = true;
         }
     });
 
@@ -1505,7 +1505,7 @@ public final class Essences {
         public boolean onEntity(ServerLevel level, Spell feitiço, LivingEntity quem, Entity alvo) {
             if (alvo instanceof net.minecraft.world.entity.player.Player gente) {
                 if (gente.getMainHandItem().isEmpty()) return false;
-                gente.drop(gente.getMainHandItem().copy(), false);
+                gente.drop(gente.getMainHandItem().copy(), false, net.minecraft.util.Prediction.SERVER_ONLY);
                 gente.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY);
                 return true;
             }
@@ -2181,9 +2181,9 @@ public final class Essences {
             if (!(feitio.getBlock() instanceof net.minecraft.world.level.block.BonemealableBlock planta)) {
                 return false;
             }
-            if (!planta.isValidBonemealTarget(level, onde, feitio)) return false;
-            if (!planta.isBonemealSuccess(level, level.getRandom(), onde, feitio)) return true;
-            planta.performBonemeal(level, level.getRandom(), onde, feitio);
+            if (!planta.isValidBonemealTarget(level, onde, feitio, net.minecraft.world.level.block.BonemealSource.INTERACTION)) return false;
+            if (!planta.isBonemealSuccess(level, level.getRandom(), onde, feitio, net.minecraft.world.level.block.BonemealSource.INTERACTION)) return true;
+            planta.performBonemeal(level, level.getRandom(), onde, feitio, net.minecraft.world.level.block.BonemealSource.INTERACTION);
             level.levelEvent(2005, onde, 0);
             return true;
         }

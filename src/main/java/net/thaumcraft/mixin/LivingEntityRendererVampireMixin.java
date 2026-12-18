@@ -1,5 +1,7 @@
 package net.thaumcraft.mixin;
 
+import com.mojang.math.Axis;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -67,7 +69,7 @@ public abstract class LivingEntityRendererVampireMixin {
             }
 
             // e então a mesma volta que o desenhista do jogo dá antes de desenhar qualquer vivo
-            pose.mulPose(com.mojang.math.Axis.YP.rotationDegrees(180.0f - estado.bodyRot));
+            pose.rotateDegrees(Axis.YP, 180.0f - estado.bodyRot);
             pose.scale(-1.0f, -1.0f, 1.0f);
             pose.translate(0.0f, -1.501f, 0.0f);
 
@@ -75,7 +77,7 @@ public abstract class LivingEntityRendererVampireMixin {
             modelo.setupAnim(doMorcego);
             coletor.submitModel(modelo, doMorcego, pose,
                     RenderTypes.entityCutout(VampireBatModels.PELE),
-                    estado.lightCoords, OverlayTexture.NO_OVERLAY, -1, null, estado.outlineColor, null);
+                    estado.lightCoords, OverlayTexture.NO_OVERLAY, -1, null, estado.outlineColor);
 
             pose.popPose();
         }

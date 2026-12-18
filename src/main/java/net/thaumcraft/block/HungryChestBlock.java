@@ -37,7 +37,6 @@ import org.jetbrains.annotations.Nullable;
  * vai para dentro com um barulho de mastigar, e o que não couber fica por cima. Não forma baú duplo.
  */
 public class HungryChestBlock extends BaseEntityBlock {
-    public static final MapCodec<HungryChestBlock> CODEC = simpleCodec(HungryChestBlock::new);
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     /** O contorno do original: um dezesseis avos para dentro dos lados, catorze de altura. */
     private static final VoxelShape SHAPE = Block.box(1.0, 0.0, 1.0, 15.0, 14.0, 15.0);
@@ -49,10 +48,6 @@ public class HungryChestBlock extends BaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

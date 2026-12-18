@@ -22,17 +22,12 @@ import org.jetbrains.annotations.Nullable;
  * pelo {@link net.thaumcraft.client.render.CentrifugeRenderer}.
  */
 public class CentrifugeBlock extends BaseEntityBlock {
-    public static final MapCodec<CentrifugeBlock> CODEC = simpleCodec(CentrifugeBlock::new);
     private static final VoxelShape SHAPE = Block.box(4.0, 0.0, 4.0, 12.0, 16.0, 12.0);
 
     public CentrifugeBlock(Properties properties) {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {

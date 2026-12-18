@@ -24,7 +24,6 @@ import org.jetbrains.annotations.Nullable;
  * braços de cano saindo para quem se liga a ela.
  */
 public class TubeBufferBlock extends TubeBlock {
-    public static final MapCodec<TubeBufferBlock> CODEC = simpleCodec(TubeBufferBlock::new);
     private static final VoxelShape BOX = Block.box(4.0, 4.0, 4.0, 12.0, 12.0, 12.0);
     private static final VoxelShape[] ARMS = {
             Block.box(7.0, 0.0, 7.0, 9.0, 4.0, 9.0),
@@ -37,11 +36,6 @@ public class TubeBufferBlock extends TubeBlock {
 
     public TubeBufferBlock(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override

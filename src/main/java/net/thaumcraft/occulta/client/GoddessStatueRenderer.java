@@ -66,15 +66,15 @@ public class GoddessStatueRenderer
                         boolean naMão) {
         pose.pushPose();
         pose.translate(0.5f, 0.5f, 0.5f);
-        pose.mulPose(Axis.ZP.rotationDegrees(180.0f));
+        pose.rotateDegrees(Axis.ZP, 180.0f);
         pose.translate(0.0f, -1.0f, 0.0f);
         if (naMão) {
             pose.scale(GoddessStatueItemRenderer.ENCOLHE, GoddessStatueItemRenderer.ENCOLHE,
                     GoddessStatueItemRenderer.ENCOLHE);
-            pose.mulPose(Axis.YP.rotationDegrees(GoddessStatueItemRenderer.DE_FRENTE));
+            pose.rotateDegrees(Axis.YP, GoddessStatueItemRenderer.DE_FRENTE);
             pose.translate(0.0f, GoddessStatueItemRenderer.LEVANTA, 0.0f);
         } else {
-            pose.mulPose(Axis.YP.rotationDegrees(giro));
+            pose.rotateDegrees(Axis.YP, giro);
         }
 
         RenderType tipo = RenderTypes.entityCutout(FOLHA);

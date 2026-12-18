@@ -20,7 +20,6 @@ import net.thaumcraft.block.entity.ArcaneBoreBaseBlockEntity;
  * O bico nasce virado conforme o jogador olha e a varinha o gira para a face batida.
  */
 public class ArcaneBoreBaseBlock extends BaseEntityBlock {
-    public static final MapCodec<ArcaneBoreBaseBlock> CODEC = simpleCodec(ArcaneBoreBaseBlock::new);
     /** O {@code orientation}: para onde o bico aponta (e onde os itens saem). */
     public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
 
@@ -29,10 +28,6 @@ public class ArcaneBoreBaseBlock extends BaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

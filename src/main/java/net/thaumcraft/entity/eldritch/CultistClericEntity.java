@@ -112,7 +112,7 @@ public class CultistClericEntity extends CultistEntity implements RangedAttackMo
         double d0 = target.getX() - this.getX();
         double d1 = target.getBoundingBox().minY + target.getBbHeight() / 2.0f - (this.getY() + this.getBbHeight() / 2.0f);
         double d2 = target.getZ() - this.getZ();
-        this.swing(InteractionHand.MAIN_HAND);
+        this.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
         if (this.random.nextFloat() > 0.66f) {
             GolemOrbEntity blast = new GolemOrbEntity(this.level(), this, target, true);
             blast.setPos(blast.getX() + blast.getDeltaMovement().x / 2.0, blast.getY(), blast.getZ() + blast.getDeltaMovement().z / 2.0);

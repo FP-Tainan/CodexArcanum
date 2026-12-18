@@ -39,10 +39,10 @@ public class PechMenu extends AbstractContainerMenu {
         this.pech = pech;
         this.player = inventory.player;
         if (pech != null) pech.trading = true;
-        this.addSlot(new Slot(this.inventory, 0, 36, 29));
+        this.addSlot(new Slot(this.inventory, 0, 36, 29, Slot.Section.CONTAINER));
         for (int i = 0; i < 2; i++) {
             for (int j = 0; j < 2; j++) {
-                this.addSlot(new Slot(this.inventory, 1 + j + i * 2, 106 + 18 * j, 20 + 18 * i) {
+                this.addSlot(new Slot(this.inventory, 1 + j + i * 2, 106 + 18 * j, 20 + 18 * i, Slot.Section.CONTAINER) {
                     @Override
                     public boolean mayPlace(ItemStack stack) {
                         return false;
@@ -51,9 +51,9 @@ public class PechMenu extends AbstractContainerMenu {
             }
         }
         for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 9; j++) this.addSlot(new Slot(inventory, j + i * 9 + 9, 8 + j * 18, 84 + i * 18));
+            for (int j = 0; j < 9; j++) this.addSlot(new Slot(inventory, j + i * 9 + 9, 8 + j * 18, 84 + i * 18, Slot.Section.INVENTORY));
         }
-        for (int i = 0; i < 9; i++) this.addSlot(new Slot(inventory, i, 8 + i * 18, 142));
+        for (int i = 0; i < 9; i++) this.addSlot(new Slot(inventory, i, 8 + i * 18, 142, Slot.Section.HOTBAR));
     }
 
     @Nullable
@@ -172,7 +172,7 @@ public class PechMenu extends AbstractContainerMenu {
         for (int a = 0; a < 5; a++) {
             ItemStack stack = this.inventory.removeItemNoUpdate(a);
             if (stack.isEmpty()) continue;
-            ItemEntity dropped = player.drop(stack, false);
+            ItemEntity dropped = player.drop(stack, false, net.minecraft.util.Prediction.SERVER_ONLY);
             if (dropped != null) PechEntity.PechDrops.mark(dropped);
         }
     }

@@ -209,7 +209,7 @@ public enum Curse implements StringRepresentable {
         ItemStack naMão = quem.getMainHandItem();
         if (naMão.isEmpty()) return;
         if (quem instanceof Player gente) {
-            gente.drop(naMão.copy(), true);
+            gente.drop(naMão.copy(), true, net.minecraft.util.Prediction.SERVER_ONLY);
             gente.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         } else {
             quem.spawnAtLocation(level, naMão.copy());

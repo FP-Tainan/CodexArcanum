@@ -63,7 +63,7 @@ public class HandMirrorItem extends Item {
             stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
             level.playSound(null, pos, TCSounds.JAR.value(), SoundSource.BLOCKS, 1.0f, 2.0f);
             player.sendSystemMessage(Component.translatable("tc.handmirrorlinked").withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC));
-            player.swing(InteractionHand.MAIN_HAND, true);
+            player.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
         }
         return InteractionResult.SUCCESS;
     }

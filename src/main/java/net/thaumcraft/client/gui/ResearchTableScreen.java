@@ -1,16 +1,13 @@
 package net.thaumcraft.client.gui;
 
-import com.mojang.blaze3d.PrimitiveTopology;
-import com.mojang.blaze3d.pipeline.BlendFunction;
-import com.mojang.blaze3d.pipeline.ColorTargetState;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.renderpearl.api.pipeline.BlendFunction;
+import com.mojang.renderpearl.api.pipeline.ColorTargetState;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.BindGroupLayouts;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.variant.GuiRenderPipelineVariant;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -63,28 +60,11 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
     private static final int HEX_SIZE = 9;
 
     /** A luz que soma, textura e cor: o {@code glBlendFunc(SRC_ALPHA, ONE)} do destaque do hexágono. */
-    static final RenderPipeline GUI_ADDITIVE = RenderPipelines.register(RenderPipeline.builder()
-            .withLocation(Thaumcraft.id("pipeline/gui_additive"))
-            .withBindGroupLayout(BindGroupLayouts.GLOBALS)
-            .withBindGroupLayout(BindGroupLayouts.MATRICES_PROJECTION)
-            .withVertexShader("core/position_tex_color")
-            .withFragmentShader("core/position_tex_color")
-            .withBindGroupLayout(BindGroupLayouts.SAMPLER0)
-            .withColorTargetState(new ColorTargetState(BlendFunction.LIGHTNING))
-            .withVertexBinding(0, DefaultVertexFormat.POSITION_TEX_COLOR)
-            .withPrimitiveTopology(PrimitiveTopology.QUADS)
-            .build());
+    static final GuiPipeline GUI_ADDITIVE = GuiPipeline.of(new GuiRenderPipelineVariant(
+            "thaumcraft_additive", true, new ColorTargetState(BlendFunction.LIGHTNING)));
     /** E a mesma soma sem textura, para as linhas das ligações. */
-    private static final RenderPipeline GUI_ADDITIVE_FILL = RenderPipelines.register(RenderPipeline.builder()
-            .withLocation(Thaumcraft.id("pipeline/gui_additive_fill"))
-            .withBindGroupLayout(BindGroupLayouts.GLOBALS)
-            .withBindGroupLayout(BindGroupLayouts.MATRICES_PROJECTION)
-            .withVertexShader("core/gui")
-            .withFragmentShader("core/gui")
-            .withColorTargetState(new ColorTargetState(BlendFunction.LIGHTNING))
-            .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
-            .withPrimitiveTopology(PrimitiveTopology.QUADS)
-            .build());
+    private static final GuiPipeline GUI_ADDITIVE_FILL = GuiPipeline.of(new GuiRenderPipelineVariant(
+            "thaumcraft_additive_fill", false, new ColorTargetState(BlendFunction.LIGHTNING)));
 
     private record Rune(int q, int r, long start, long decay, int rune) {
     }
@@ -127,32 +107,34 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
     }
 
     // ----------------------------------------------------------------- o fundo
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partial) {
-        super.extractBackground(graphics, mouseX, mouseY, partial);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); float partial = graphics.partialTicks();
+        super.extractBackground(graphics);
         int x = this.leftPos, y = this.topPos;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, x, y, 0, 0, 255, 167, 256, 256);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, x + 40, y + 167, 0, 166, 184, 88, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, x, y, 0, 0, 255, 167, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, x + 40, y + 167, 0, 166, 184, 88, 256, 256);
         if (this.page < this.lastPage) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, x + 51, y + 121, 208, 208, 24, 8, 256, 256);
+            graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, x + 51, y + 121, 208, 208, 24, 8, 256, 256);
         }
         if (this.page > 0) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, x + 27, y + 121, 184, 208, 24, 8, 256, 256);
+            graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, x + 27, y + 121, 184, 208, 24, 8, 256, 256);
         }
         long now = System.nanoTime();
         if (this.select1 != null && this.select2 != null) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, x + 35, y + 139, 184, 184, 32, 16, 256, 256);
+            graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, x + 35, y + 139, 184, 184, 32, 16, 256, 256);
             if (this.butcount2 < now) this.drawOrb(graphics, x + 43, y + 139);
-            else graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, x + 35, y + 139, 184, 168, 32, 16, 256, 256);
+            else graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, x + 35, y + 139, 184, 168, 32, 16, 256, 256);
         }
         this.note = ResearchNotes.get(this.menu.getSlot(ResearchTableBlockEntity.NOTE).getItem());
         if (this.knows("RESEARCHDUPE") && this.note != null && this.note.complete()) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, x + 37, y + 5, 232, 200, 24, 24, 256, 256);
+            graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, x + 37, y + 5, 232, 200, 24, 24, 256, 256);
         }
         this.drawAspects(graphics, x + 10, y + 40);
         this.drawSheet(graphics, x, y, mouseX, mouseY);
@@ -194,7 +176,7 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
             this.runes.clear();
             return;
         }
-        graphics.blit(RenderPipelines.GUI_TEXTURED, PARCHMENT, x + 94, y + 8, 0, 0, 150, 150, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, PARCHMENT, x + 94, y + 8, 0, 0, 150, 150, 256, 256);
         Map<String, ResearchNote.Cell> cells = this.note.byKey();
         long time = System.currentTimeMillis();
         var random = this.minecraft.level.getRandom();
@@ -242,7 +224,7 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
                 Hex hex = cell.hex();
                 if (cell.type() != 1) {
                     if (hex.equals(hp)) this.drawHex(graphics, HEX2, GUI_ADDITIVE, hex, x + 169, y + 83, 0xFFFFFFFF);
-                    this.drawHex(graphics, HEX1, RenderPipelines.GUI_TEXTURED, hex, x + 169, y + 83, 0x40FFFFFF);
+                    this.drawHex(graphics, HEX1, GuiPipeline.TEXTURED, hex, x + 169, y + 83, 0x40FFFFFF);
                 } else {
                     this.drawOrb(graphics, x + 161 + hex.pixelX(HEX_SIZE), y + 75 + hex.pixelY(HEX_SIZE));
                 }
@@ -258,7 +240,7 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
             pose.translate((float) (px - Math.floor(px)), (float) (py - Math.floor(py)));
             int ix = (int) Math.floor(px), iy = (int) Math.floor(py);
             if (!knowledge.hasDiscovered(aspect)) {
-                graphics.blit(RenderPipelines.GUI_TEXTURED, UNKNOWN, ix, iy, 0, 0, 16, 16, 16, 16, 0x80000000);
+                graphics.blit(GuiPipeline.TEXTURED, UNKNOWN, ix, iy, 0, 0, 16, 16, 16, 16, 0x80000000);
             } else if (cell.type() == 1 || this.highlight.contains(hex.key())) {
                 AspectTags.draw(graphics, this.font, ix, iy, aspect, 0, 0, 1.0f, false, 0);
             } else if (cell.type() == 2) {
@@ -285,7 +267,7 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
         }
     }
 
-    private void drawHex(GuiGraphicsExtractor graphics, Identifier texture, RenderPipeline pipeline, Hex hex, int x,
+    private void drawHex(GuiGraphicsExtractor graphics, Identifier texture, GuiPipeline pipeline, Hex hex, int x,
                          int y, int colour) {
         Matrix3x2fStack pose = graphics.pose();
         pose.pushMatrix();
@@ -297,7 +279,7 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
     /** A linha azul que pulsa entre dois aspectos ligados: três pontos de largura, somando luz. */
     private void drawLine(GuiGraphicsExtractor graphics, double x, double y, double x2, double y2) {
         float alpha = 0.3f + Mth.sin((float) (this.ticks() + x)) * 0.3f + 0.3f;
-        int colour = Mth.clamp((int) (alpha * 255.0f), 0, 255) << 24 | 0x0099CC;
+        int colour = Math.clamp((int) (alpha * 255.0f), 0, 255) << 24 | 0x0099CC;
         double dx = x2 - x, dy = y2 - y;
         float length = (float) Math.sqrt(dx * dx + dy * dy);
         Matrix3x2fStack pose = graphics.pose();
@@ -315,8 +297,8 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
         pose.pushMatrix();
         pose.translate((float) x, (float) y);
         pose.rotate((float) Math.toRadians(-90.0));
-        int colour = Mth.clamp((int) (alpha * 255.0f), 0, 255) << 24;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, SCRIPT, -5, -5, 16 * rune, 0, 10, 10, 16, 16, 256, 16, colour);
+        int colour = Math.clamp((int) (alpha * 255.0f), 0, 255) << 24;
+        graphics.blit(GuiPipeline.TEXTURED, SCRIPT, -5, -5, 16 * rune, 0, 10, 10, 16, 16, 256, 16, colour);
         pose.popMatrix();
     }
 
@@ -326,8 +308,8 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
         float red = 0.7f + Mth.sin((float) ((count + x) / 10.0)) * 0.15f + 0.15f;
         float green = 0.7f + Mth.sin((float) ((count + x + y) / 11.0)) * 0.15f + 0.15f;
         float blue = 0.7f + Mth.sin((float) ((count + y) / 12.0)) * 0.15f + 0.15f;
-        int colour = 0xFF000000 | (int) (Mth.clamp(red, 0, 1) * 255) << 16 | (int) (Mth.clamp(green, 0, 1) * 255) << 8
-                | (int) (Mth.clamp(blue, 0, 1) * 255);
+        int colour = 0xFF000000 | (int) (Math.clamp(red, 0, 1) * 255) << 16 | (int) (Math.clamp(green, 0, 1) * 255) << 8
+                | (int) (Math.clamp(blue, 0, 1) * 255);
         this.drawOrb(graphics, x, y, colour);
     }
 
@@ -338,7 +320,7 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
         Matrix3x2fStack pose = graphics.pose();
         pose.pushMatrix();
         pose.translate((float) x, (float) y);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, PARTICLES, 0, 0, u * 256.0f, 128.0f, 16, 16, 16, 16, 256, 256,
+        graphics.blit(GuiPipeline.TEXTURED, PARTICLES, 0, 0, u * 256.0f, 128.0f, 16, 16, 16, 16, 256, 256,
                 0xFF000000 | colour);
         pose.popMatrix();
     }
@@ -346,15 +328,16 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
     // ----------------------------------------------------------------- por cima
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partial) {
-        super.extractRenderState(graphics, mouseX, mouseY, partial);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); float partial = graphics.partialTicks();
+        super.extractRenderState(graphics);
         int gx = this.leftPos, gy = this.topPos;
         if (this.note != null && this.knows("RESEARCHDUPE") && this.note.complete()) {
             int dx = mouseX - (gx + 37), dy = mouseY - (gy + 5);
             if (dx >= 0 && dy >= 0 && dx < 24 && dy < 24) {
                 Research research = Researches.get(this.note.key());
                 if (research != null) {
-                    graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, gx + 100, gy + 21, 184, 224, 48, 16, 256, 256);
+                    graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, gx + 100, gy + 21, 184, 224, 48, 16, 256, 256);
                     AspectList cost = research.tags().copy();
                     for (Aspect aspect : cost.getAspects()) cost.add(aspect, this.note.copies());
                     int count = 0;
@@ -393,7 +376,7 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
                             pose.pushMatrix();
                             pose.translate(at[0], at[1]);
                             pose.scale(1.25f, 1.25f);
-                            graphics.blit(RenderPipelines.GUI_TEXTURED, BACK, 0, 0, 0, 0, 16, 16, 16, 16);
+                            graphics.blit(GuiPipeline.TEXTURED, BACK, 0, 0, 0, 0, 16, 16, 16, 16);
                             pose.popMatrix();
                         }
                         AspectTags.draw(graphics, this.font, mx + 26, my + 8, aspect.components()[1], 0, 0, 1.0f, false, 0);

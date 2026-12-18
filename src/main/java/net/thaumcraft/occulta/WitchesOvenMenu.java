@@ -35,11 +35,11 @@ public class WitchesOvenMenu extends AbstractContainerMenu {
         this.data = data;
         this.addDataSlots(data);
 
-        this.addSlot(new Slot(oven, WitchesOvenBlockEntity.INPUT, 56, 17));
-        this.addSlot(new Slot(oven, WitchesOvenBlockEntity.FUEL, 56, 53));
+        this.addSlot(new Slot(oven, WitchesOvenBlockEntity.INPUT, 56, 17, Slot.Section.CONTAINER));
+        this.addSlot(new Slot(oven, WitchesOvenBlockEntity.FUEL, 56, 53, Slot.Section.CONTAINER));
         this.addSlot(new FurnaceResultSlot(inventory.player, oven, WitchesOvenBlockEntity.OUTPUT, 118, 21));
         this.addSlot(new FurnaceResultSlot(inventory.player, oven, WitchesOvenBlockEntity.BYPRODUCT, 118, 53));
-        this.addSlot(new Slot(oven, WitchesOvenBlockEntity.JARS, 83, 53) {
+        this.addSlot(new Slot(oven, WitchesOvenBlockEntity.JARS, 83, 53, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return stack.is(OccultaItems.CLAY_JAR);
@@ -48,11 +48,11 @@ public class WitchesOvenMenu extends AbstractContainerMenu {
 
         for (int linha = 0; linha < 3; linha++) {
             for (int coluna = 0; coluna < 9; coluna++) {
-                this.addSlot(new Slot(inventory, coluna + linha * 9 + 9, 8 + coluna * 18, 84 + linha * 18));
+                this.addSlot(new Slot(inventory, coluna + linha * 9 + 9, 8 + coluna * 18, 84 + linha * 18, Slot.Section.INVENTORY));
             }
         }
         for (int coluna = 0; coluna < 9; coluna++) {
-            this.addSlot(new Slot(inventory, coluna, 8 + coluna * 18, 142));
+            this.addSlot(new Slot(inventory, coluna, 8 + coluna * 18, 142, Slot.Section.HOTBAR));
         }
     }
 

@@ -79,16 +79,16 @@ public class VisRelayRenderer<T extends VisRelayBlockEntity> implements BlockEnt
         pose.pushPose();
         pose.translate(0.5f, 0.5f, 0.5f);
         switch (facing) {
-            case DOWN -> pose.mulPose(Axis.XP.rotationDegrees(-90.0f));
-            case UP -> pose.mulPose(Axis.XP.rotationDegrees(90.0f));
-            case SOUTH -> pose.mulPose(Axis.YP.rotationDegrees(180.0f));
-            case WEST -> pose.mulPose(Axis.YP.rotationDegrees(90.0f));
-            case EAST -> pose.mulPose(Axis.YP.rotationDegrees(-90.0f));
+            case DOWN -> pose.rotateDegrees(Axis.XP, -90.0f);
+            case UP -> pose.rotateDegrees(Axis.XP, 90.0f);
+            case SOUTH -> pose.rotateDegrees(Axis.YP, 180.0f);
+            case WEST -> pose.rotateDegrees(Axis.YP, 90.0f);
+            case EAST -> pose.rotateDegrees(Axis.YP, -90.0f);
             default -> {
             }
         }
-        pose.mulPose(Axis.XP.rotationDegrees(180.0f));
-        pose.mulPose(Axis.ZP.rotationDegrees(45.0f));
+        pose.rotateDegrees(Axis.XP, 180.0f);
+        pose.rotateDegrees(Axis.ZP, 45.0f);
         pose.pushPose();
         pose.scale(0.75f, 0.75f, 0.75f);
         pose.translate(0.0f, 0.0f, -0.16f);
@@ -103,16 +103,16 @@ public class VisRelayRenderer<T extends VisRelayBlockEntity> implements BlockEnt
     static void charger(PoseStack pose, SubmitNodeCollector collector, int colour, int glow, int light) {
         pose.pushPose();
         pose.translate(0.5f, 0.5f, 0.5f);
-        pose.mulPose(Axis.XP.rotationDegrees(-90.0f));
-        pose.mulPose(Axis.XP.rotationDegrees(180.0f));
-        pose.mulPose(Axis.ZP.rotationDegrees(45.0f));
+        pose.rotateDegrees(Axis.XP, -90.0f);
+        pose.rotateDegrees(Axis.XP, 180.0f);
+        pose.rotateDegrees(Axis.ZP, 45.0f);
         part(pose, collector, "RingFloat", light);
         pose.pushPose();
-        pose.mulPose(Axis.XP.rotationDegrees(180.0f));
+        pose.rotateDegrees(Axis.XP, 180.0f);
         pose.translate(0.0f, 0.0f, 0.5f);
         for (int a = 0; a < 4; a++) {
             part(pose, collector, "Support", light);
-            pose.mulPose(Axis.ZP.rotationDegrees(90.0f));
+            pose.rotateDegrees(Axis.ZP, 90.0f);
         }
         pose.popPose();
         crystal(pose, collector, colour, glow);

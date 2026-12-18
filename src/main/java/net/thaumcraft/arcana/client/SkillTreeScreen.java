@@ -122,8 +122,9 @@ public class SkillTreeScreen extends AbstractContainerScreen<OcculusMenu> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float partial) {
-        super.extractBackground(g, mouseX, mouseY, partial);
+    public void extractBackground(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX(), mouseY = g.mouseY(); float partial = g.partialTicks();
+        super.extractBackground(g);
         this.postas.clear();
         if (this.minecraft == null || this.minecraft.player == null) return;
 
@@ -218,7 +219,8 @@ public class SkillTreeScreen extends AbstractContainerScreen<OcculusMenu> {
     // ------------------------------------------------------------------ as figuras e os cliques
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX(), mouseY = g.mouseY();
         // as figuras das peças, por cima das molduras
         for (Posta posta : this.postas) {
             var item = ArcanaItems.itemOf(posta.perícia().part());

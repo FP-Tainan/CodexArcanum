@@ -22,16 +22,11 @@ import org.jetbrains.annotations.Nullable;
  * de experiência.
  */
 public class CrabSpawnerBlock extends BaseEntityBlock {
-    public static final MapCodec<CrabSpawnerBlock> CODEC = simpleCodec(CrabSpawnerBlock::new);
 
     public CrabSpawnerBlock(Properties properties) {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {
@@ -55,8 +50,9 @@ public class CrabSpawnerBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected void spawnAfterBreak(BlockState state, ServerLevel level, BlockPos pos, ItemStack tool, boolean dropExperience) {
-        super.spawnAfterBreak(state, level, pos, tool, dropExperience);
+    protected void spawnAfterBreak(BlockState state, ServerLevel level, BlockPos pos, ItemStack tool, boolean dropExperience,
+                                   net.minecraft.world.entity.Entity breaker) {
+        super.spawnAfterBreak(state, level, pos, tool, dropExperience, breaker);
         if (dropExperience) this.tryDropExperience(level, pos, tool, UniformInt.of(6, 10));
     }
 }

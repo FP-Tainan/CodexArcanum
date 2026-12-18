@@ -33,7 +33,6 @@ import org.jetbrains.annotations.Nullable;
  * mão, a fechadura a toma e começa a abrir — e solta faíscas azuis enquanto isso.
  */
 public class AncientLockBlock extends BaseEntityBlock {
-    public static final MapCodec<AncientLockBlock> CODEC = simpleCodec(AncientLockBlock::new);
     public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
 
     /** As faíscas, do lado de quem vê. */
@@ -49,10 +48,6 @@ public class AncientLockBlock extends BaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.DOWN));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

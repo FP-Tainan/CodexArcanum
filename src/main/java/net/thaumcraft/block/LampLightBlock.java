@@ -15,16 +15,11 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * não cai nada dela; só ilumina com força quinze, até a lâmpada que a pôs ser quebrada.
  */
 public class LampLightBlock extends Block {
-    public static final MapCodec<LampLightBlock> CODEC = simpleCodec(LampLightBlock::new);
 
     public LampLightBlock(Properties properties) {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {

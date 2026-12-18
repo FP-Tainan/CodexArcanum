@@ -8,17 +8,12 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.thaumcraft.registry.TCBlocks;
 import net.thaumcraft.registry.TCEffects;
-import net.thaumcraft.registry.TCFluids;
-import net.thaumcraft.registry.TCItems;
 
 import java.util.function.ToIntFunction;
 
@@ -27,23 +22,12 @@ import java.util.function.ToIntFunction;
  * anda a cada cinco tiques). Um jogador sem a proteção contra a dobra que entra numa fonte dele ganha a proteção — tanto
  * menos tempo quanto mais dobra permanente tem — e a fonte some. Borbulha branco e estala de vez em quando.
  */
-public abstract class PurifyingFluid extends ThaumFluid {
+public class PurifyingFluid extends ThaumFluid {
     /** A dobra permanente do jogador (a fatia da dobra liga isto ao conhecimento dele). */
     public static ToIntFunction<Player> permanentWarp = player -> 0;
 
-    @Override
-    protected Fluid source() {
-        return TCFluids.PURIFYING;
-    }
-
-    @Override
-    protected Fluid flowing() {
-        return TCFluids.PURIFYING_FLOWING;
-    }
-
-    @Override
-    protected Item bucket() {
-        return TCItems.BUCKET_PURE;
+    public PurifyingFluid(Properties properties) {
+        super(properties);
     }
 
     @Override
@@ -84,36 +68,6 @@ public abstract class PurifyingFluid extends ThaumFluid {
         if (random.nextInt(25) == 0) {
             level.playLocalSound(pos.getX() + random.nextFloat(), pos.getY() + 1.0, pos.getZ() + random.nextFloat(), SoundEvents.LAVA_POP,
                     SoundSource.BLOCKS, 0.1f + random.nextFloat() * 0.1f, 0.9f + random.nextFloat() * 0.15f, false);
-        }
-    }
-
-    public static class Source extends PurifyingFluid {
-        @Override
-        public int getAmount(FluidState state) {
-            return 8;
-        }
-
-        @Override
-        public boolean isSource(FluidState state) {
-            return true;
-        }
-    }
-
-    public static class Flowing extends PurifyingFluid {
-        @Override
-        protected void createFluidStateDefinition(StateDefinition.Builder<Fluid, FluidState> builder) {
-            super.createFluidStateDefinition(builder);
-            builder.add(LEVEL);
-        }
-
-        @Override
-        public int getAmount(FluidState state) {
-            return state.getValue(LEVEL);
-        }
-
-        @Override
-        public boolean isSource(FluidState state) {
-            return false;
         }
     }
 }

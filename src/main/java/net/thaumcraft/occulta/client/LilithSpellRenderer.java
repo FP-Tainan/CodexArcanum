@@ -72,8 +72,8 @@ public class LilithSpellRenderer extends EntityRenderer<LilithSpellEntity, Lilit
         int qual = Math.clamp(estado.qual, 0, CORES.length - 1);
         pose.pushPose();
         // virada para quem olha, que é o que o original faz com a matriz da câmara
-        pose.mulPose(câmara.orientation);
-        pose.mulPose(Axis.YP.rotationDegrees(180.0f));
+        pose.rotate(câmara.orientation);
+        pose.rotateDegrees(Axis.YP, 180.0f);
         float quão = TAMANHOS[qual] * TAMANHO / 16.0f;
         pose.scale(quão, quão, quão);
 

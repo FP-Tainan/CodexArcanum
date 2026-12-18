@@ -18,16 +18,11 @@ import org.jetbrains.annotations.Nullable;
  * balançando, virado para longe da face em que foi posto (é por trás dele que sai o cano).
  */
 public class FluxScrubberBlock extends BaseEntityBlock {
-    public static final MapCodec<FluxScrubberBlock> CODEC = simpleCodec(FluxScrubberBlock::new);
 
     public FluxScrubberBlock(Properties properties) {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {

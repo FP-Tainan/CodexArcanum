@@ -16,7 +16,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.thaumcraft.Thaumcraft;
 
-import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 
 /**
@@ -33,7 +33,7 @@ import java.util.Set;
  * <p>A diferença importa: com Fortuna III, um minério do jogo pode render o quádruplo, e um destes rende
  * sempre três a mais. É menos, e é de propósito — no Ars Magica 2 a Fortuna nos minérios dele vale pouco.
  */
-public class FlatFortuneFunction extends LootItemConditionalFunction {
+public class FlatFortuneFunction extends LootItemConditionalFunction.ContextUser {
     public static final MapCodec<FlatFortuneFunction> MAP_CODEC = RecordCodecBuilder.mapCodec(
             i -> commonFields(i)
                     .and(Enchantment.CODEC.fieldOf("enchantment").forGetter(f -> f.enchantment))
@@ -41,24 +41,24 @@ public class FlatFortuneFunction extends LootItemConditionalFunction {
 
     private final Holder<Enchantment> enchantment;
 
-    private FlatFortuneFunction(List<LootItemCondition> predicates, Holder<Enchantment> enchantment) {
-        super(predicates);
+    private FlatFortuneFunction(Optional<Holder<LootItemCondition>> condition, Holder<Enchantment> enchantment) {
+        super(condition);
         this.enchantment = enchantment;
     }
 
     @Override
-    public MapCodec<? extends LootItemConditionalFunction> codec() {
+    public MapCodec<? extends LootItemConditionalFunction.ContextUser> codec() {
         return MAP_CODEC;
     }
 
     @Override
-    public Set<ContextKey<?>> getReferencedContextParams() {
+    public Set<ContextKey<?>> getRequiredParams() {
         return Set.of(LootContextParams.TOOL);
     }
 
     @Override
     protected ItemStack run(ItemStack pilha, LootContext contexto) {
-        ItemInstance ferramenta = contexto.getOptionalParameter(LootContextParams.TOOL);
+        ItemInstance ferramenta = contexto.getOptional(LootContextParams.TOOL);
         if (ferramenta == null) return pilha;
         int grau = EnchantmentHelper.getItemEnchantmentLevel(this.enchantment, ferramenta);
         if (grau > 0) pilha.grow(grau);

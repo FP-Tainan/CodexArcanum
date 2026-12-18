@@ -74,18 +74,18 @@ public class CrystalBallRenderer implements BlockEntityRenderer<CrystalBallBlock
 
         pose.pushPose();
         pose.translate(0.5f, 0.5f, 0.5f);
-        pose.mulPose(Axis.ZP.rotationDegrees(180.0f));
+        pose.rotateDegrees(Axis.ZP, 180.0f);
         pose.translate(0.0f, -1.0f, 0.0f);
 
         for (String qual : new String[] {"baseBottom", "baseMiddle", "baseTop"}) {
             coletor.submitModelPart(raiz.getChild(qual), pose, pé, luz, OverlayTexture.NO_OVERLAY, null);
         }
         coletor.submitModelPart(raiz.getChild("globeInner"), pose, vidro, luz, OverlayTexture.NO_OVERLAY,
-                null, miolo, null);
+                null, miolo);
         coletor.submitModelPart(raiz.getChild("globeMiddle"), pose, vidro, luz, OverlayTexture.NO_OVERLAY,
-                null, VIDRO, null);
+                null, VIDRO, 0);
         coletor.submitModelPart(raiz.getChild("globeOuter"), pose, vidro, luz, OverlayTexture.NO_OVERLAY,
-                null, VIDRO, null);
+                null, VIDRO, 0);
         pose.popPose();
     }
 }

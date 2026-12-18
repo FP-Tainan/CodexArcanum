@@ -92,14 +92,14 @@ public final class ShieldRunesFx implements ThaumFx.Effect {
     public void submit(PoseStack pose, SubmitNodeCollector collector, ThaumFx.View view, float partial) {
         float fade = (this.age + partial) / this.maxAge;
         int frame = Math.min(15, (int) (14.0f * fade) + 1);
-        float alpha = Mth.clamp((1.0f - fade) * 3.0f, 0.0f, 1.0f);
+        float alpha = Math.clamp((1.0f - fade) * 3.0f, 0.0f, 1.0f);
         int colour = (int) (alpha * 255.0f) << 24 | 0xFFFFFF;
         float s = 0.4f * this.target.getBbHeight();
         pose.pushPose();
         pose.translate(Mth.lerp(partial, this.px, this.x) - view.camera().x, Mth.lerp(partial, this.py, this.y) - view.camera().y,
                 Mth.lerp(partial, this.pz, this.z) - view.camera().z);
-        pose.mulPose(Axis.YP.rotationDegrees(180.0f - this.yaw));
-        pose.mulPose(Axis.XP.rotationDegrees(-this.pitch));
+        pose.rotateDegrees(Axis.YP, 180.0f - this.yaw);
+        pose.rotateDegrees(Axis.XP, -this.pitch);
         pose.scale(s, s, s);
         float[] mesh = ObjModel.part("hemis", null);
         collector.submitCustomGeometry(pose, AdditiveGlow.twoSided(FRAMES[frame]),

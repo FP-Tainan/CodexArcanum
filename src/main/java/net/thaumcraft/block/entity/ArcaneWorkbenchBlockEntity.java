@@ -74,7 +74,7 @@ public class ArcaneWorkbenchBlockEntity extends BaseContainerBlockEntity {
     }
 
     @Override
-    public net.minecraft.nbt.CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+    public net.minecraft.nbt.CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
         return this.saveWithoutMetadata(registries);
     }
 

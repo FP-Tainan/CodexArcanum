@@ -114,32 +114,32 @@ public class BannerRenderer implements BlockEntityRenderer<BannerBlockEntity, Ba
 
     /** O {@code renderTileEntityAt}, a partir do meio do bloco, um e meio acima do chão. */
     static void draw(Parts parts, State state, PoseStack pose, SubmitNodeCollector collector, int light) {
-        pose.mulPose(Axis.XP.rotationDegrees(180.0f));
+        pose.rotateDegrees(Axis.XP, 180.0f);
         if (state.inWorld) {
-            pose.mulPose(Axis.YP.rotationDegrees(180.0f));
-            pose.mulPose(Axis.YP.rotationDegrees(state.facing * 360 / 16.0f));
+            pose.rotateDegrees(Axis.YP, 180.0f);
+            pose.rotateDegrees(Axis.YP, state.facing * 360 / 16.0f);
         }
         var type = RenderTypes.entityCutoutCull(state.sheet != null ? state.sheet
                 : (state.aspect == null && state.color == -1 ? CULTIST : BLANK));
         if (!state.wall) {
-            collector.submitModelPart(parts.pole, pose, type, light, OverlayTexture.NO_OVERLAY, null, -1, null);
+            collector.submitModelPart(parts.pole, pose, type, light, OverlayTexture.NO_OVERLAY, null, -1, 0);
         } else {
             pose.translate(0.0, 0.0, -0.4125);
         }
-        collector.submitModelPart(parts.beam, pose, type, light, OverlayTexture.NO_OVERLAY, null, -1, null);
+        collector.submitModelPart(parts.beam, pose, type, light, OverlayTexture.NO_OVERLAY, null, -1, 0);
         int tint = state.color >= 0 ? 0xFF000000 | COLORS[state.color] : -1;
-        collector.submitModelPart(parts.b1, pose, type, light, OverlayTexture.NO_OVERLAY, null, tint, null);
-        collector.submitModelPart(parts.b2, pose, type, light, OverlayTexture.NO_OVERLAY, null, tint, null);
+        collector.submitModelPart(parts.b1, pose, type, light, OverlayTexture.NO_OVERLAY, null, tint, 0);
+        collector.submitModelPart(parts.b2, pose, type, light, OverlayTexture.NO_OVERLAY, null, tint, 0);
         float rx = (0.005f + 0.005f * Mth.cos(state.wave * (float) Math.PI * 0.02f)) * (float) Math.PI;
         parts.banner.xRot = rx;
-        collector.submitModelPart(parts.banner, pose, type, light, OverlayTexture.NO_OVERLAY, null, tint, null);
+        collector.submitModelPart(parts.banner, pose, type, light, OverlayTexture.NO_OVERLAY, null, tint, 0);
         if (state.aspect != null) {
             // o aspecto, pintado no pano e acompanhando o balanço dele (o drawTag, a 0,75 de opacidade)
             pose.pushPose();
             pose.translate(0.0f, 0.0f, 0.05001f);
             pose.scale(0.0375f, 0.0375f, 0.0375f);
-            pose.mulPose(Axis.YP.rotationDegrees(180.0f));
-            pose.mulPose(Axis.XP.rotationDegrees(-rx * (180.0f / (float) Math.PI) * 2.0f));
+            pose.rotateDegrees(Axis.YP, 180.0f);
+            pose.rotateDegrees(Axis.XP, -rx * (180.0f / (float) Math.PI) * 2.0f);
             int colour = 0xBF000000 | state.aspect.color() & 0xFFFFFF;
             collector.submitCustomGeometry(pose, RenderTypes.entityTranslucent(state.aspect.image()), (m, c) -> {
                 c.addVertex(m, -8.0f, 20.0f, 0.0f).setColor(colour).setUv(0.0f, 1.0f).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(m, 0, 0, 1);

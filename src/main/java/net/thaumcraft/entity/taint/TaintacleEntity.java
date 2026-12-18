@@ -112,7 +112,7 @@ public class TaintacleEntity extends Monster implements TaintedMob {
         if (target != null) {
             double dx = target.getX() - this.getX(), dz = target.getZ() - this.getZ();
             float yaw = (float) (Math.atan2(dz, dx) * 180.0 / Math.PI) - 90.0f;
-            this.setYRot(this.getYRot() + Mth.clamp(Mth.wrapDegrees(yaw - this.getYRot()), -5.0f, 5.0f));
+            this.setYRot(this.getYRot() + Math.clamp(Mth.wrapDegrees(yaw - this.getYRot()), -5.0f, 5.0f));
             this.yBodyRot = this.getYRot();
         }
     }

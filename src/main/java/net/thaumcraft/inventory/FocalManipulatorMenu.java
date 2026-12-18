@@ -31,7 +31,7 @@ public class FocalManipulatorMenu extends AbstractContainerMenu {
         super(TCMenus.FOCAL_MANIPULATOR, id);
         this.table = table;
         Container source = table != null ? table : new SimpleContainer(1);
-        this.addSlot(new Slot(source, 0, 88, 60) {
+        this.addSlot(new Slot(source, 0, 88, 60, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return stack.getItem() instanceof FocusItem;
@@ -43,9 +43,9 @@ public class FocalManipulatorMenu extends AbstractContainerMenu {
             }
         });
         for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 9; j++) this.addSlot(new Slot(inventory, j + i * 9 + 9, 16 + j * 18, 151 + i * 18));
+            for (int j = 0; j < 9; j++) this.addSlot(new Slot(inventory, j + i * 9 + 9, 16 + j * 18, 151 + i * 18, Slot.Section.INVENTORY));
         }
-        for (int i = 0; i < 9; i++) this.addSlot(new Slot(inventory, i, 16 + i * 18, 209));
+        for (int i = 0; i < 9; i++) this.addSlot(new Slot(inventory, i, 16 + i * 18, 209, Slot.Section.HOTBAR));
     }
 
     /** O {@code enchantItem}. */

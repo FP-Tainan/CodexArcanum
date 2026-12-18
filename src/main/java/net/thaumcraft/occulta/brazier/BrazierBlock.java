@@ -38,7 +38,6 @@ import java.util.Random;
  * ardeu.
  */
 public class BrazierBlock extends BaseEntityBlock {
-    public static final MapCodec<BrazierBlock> CODEC = simpleCodec(BrazierBlock::new);
 
     private static final VoxelShape SHAPE = Block.box(3.2, 0.0, 3.2, 12.8, 15.2, 12.8);
 
@@ -46,10 +45,6 @@ public class BrazierBlock extends BaseEntityBlock {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {

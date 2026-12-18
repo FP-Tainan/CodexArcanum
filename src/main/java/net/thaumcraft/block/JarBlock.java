@@ -33,17 +33,12 @@ import org.jetbrains.annotations.Nullable;
  * em diante aquele jarro só aceita aquilo. Agachado, o toque arranca o rótulo de volta.
  */
 public class JarBlock extends BaseEntityBlock {
-    public static final MapCodec<JarBlock> CODEC = simpleCodec(JarBlock::new);
     private static final VoxelShape SHAPE = Block.box(3.0, 0.0, 3.0, 13.0, 13.0, 13.0);
 
     public JarBlock(Properties properties) {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {
@@ -88,7 +83,7 @@ public class JarBlock extends BaseEntityBlock {
             if (!level.isClientSide()) {
                 jar.setLabel(null);
                 if (!player.getAbilities().instabuild) {
-                    player.getInventory().placeItemBackInInventory(new ItemStack(net.thaumcraft.registry.TCResources.get("jar_label")));
+                    player.getInventory().placeItemBackInInventory(new ItemStack(net.thaumcraft.registry.TCResources.get("jar_label")), net.minecraft.util.Prediction.SERVER_ONLY);
                 }
                 level.playSound(null, pos, TCSounds.JAR.value(), SoundSource.BLOCKS, 0.6f, 1.2f);
             }

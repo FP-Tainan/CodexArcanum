@@ -618,7 +618,7 @@ public final class Focuses {
             drops.replaceAll(is -> net.thaumcraft.crafting.SpecialMining.refine(is, chance, level.getRandom()));
         }
         for (ItemStack drop : drops) Block.popResource(level, pos, drop);
-        state.spawnAfterBreak(level, pos, tool, true);
+        state.spawnAfterBreak(level, pos, tool, true, player);
         level.removeBlock(pos, false);
         level.levelEvent(net.minecraft.world.level.block.LevelEvent.PARTICLES_DESTROY_BLOCK, pos, Block.getId(state));
         PlayerBlockBreakEvents.AFTER.invoker().afterBlockBreak(level, player, pos, state, entity);

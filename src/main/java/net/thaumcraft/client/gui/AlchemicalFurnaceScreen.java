@@ -2,7 +2,7 @@ package net.thaumcraft.client.gui;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -65,15 +65,16 @@ public class AlchemicalFurnaceScreen extends AbstractContainerScreen<AlchemicalF
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partial) {
-        super.extractBackground(graphics, mouseX, mouseY, partial);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, this.leftPos, this.topPos, 0, 0,
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); float partial = graphics.partialTicks();
+        super.extractBackground(graphics);
+        graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, this.leftPos, this.topPos, 0, 0,
                 this.imageWidth, this.imageHeight, 256, 256);
 
         // a chama, que encolhe conforme o combustível acaba
         int lit = Math.round(FLAME_H * this.menu.burnt());
         if (lit > 0) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND,
+            graphics.blit(GuiPipeline.TEXTURED, BACKGROUND,
                     this.leftPos + FLAME_X, this.topPos + FLAME_Y + FLAME_H - lit,
                     FLAME_U, FLAME_H - lit, FLAME_W, lit, 256, 256);
         }
@@ -81,25 +82,26 @@ public class AlchemicalFurnaceScreen extends AbstractContainerScreen<AlchemicalF
         // o tubo da esquerda enche com a essência guardada, e a moldura de vidro vai por cima
         int held = Math.round(VIS_H * this.menu.filled());
         if (held > 0) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND,
+            graphics.blit(GuiPipeline.TEXTURED, BACKGROUND,
                     this.leftPos + VIS_X, this.topPos + VIS_Y + VIS_H - held,
                     VIS_U, VIS_H - held, VIS_W, held, 256, 256);
         }
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND,
+        graphics.blit(GuiPipeline.TEXTURED, BACKGROUND,
                 this.leftPos + GLASS_X, this.topPos + GLASS_Y, GLASS_U, 0, GLASS_W, GLASS_H, 256, 256);
 
         // e o tubo da direita anda com o cozimento
         int done = Math.round(COOK_H * this.menu.cooked());
         if (done > 0) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND,
+            graphics.blit(GuiPipeline.TEXTURED, BACKGROUND,
                     this.leftPos + COOK_X, this.topPos + COOK_Y + COOK_H - done,
                     COOK_U, COOK_H - done, COOK_W, done, 256, 256);
         }
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partial) {
-        super.extractRenderState(graphics, mouseX, mouseY, partial);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); float partial = graphics.partialTicks();
+        super.extractRenderState(graphics);
 
         // sob o cursor do tubo da esquerda, o que há lá dentro por extenso
         if (!this.isHovering(GLASS_X, GLASS_Y, GLASS_W, GLASS_H, mouseX, mouseY)) return;

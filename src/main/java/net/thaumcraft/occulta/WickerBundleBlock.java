@@ -36,7 +36,6 @@ import net.minecraft.world.phys.BlockHitResult;
  * pedido; o segundo é um sacrifício.
  */
 public class WickerBundleBlock extends RotatedPillarBlock {
-    public static final MapCodec<WickerBundleBlock> CODEC = simpleCodec(WickerBundleBlock::new);
 
     /** Se o feixe foi passado por Sangue Infernal. */
     public static final BooleanProperty SANGUE = BooleanProperty.create("bloodied");
@@ -111,10 +110,6 @@ public class WickerBundleBlock extends RotatedPillarBlock {
                 .setValue(AXIS, Direction.Axis.Y).setValue(SANGUE, false));
     }
 
-    @Override
-    public MapCodec<? extends RotatedPillarBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> construtor) {
@@ -229,7 +224,7 @@ public class WickerBundleBlock extends RotatedPillarBlock {
         level.addFreshEntity(bicho);
 
         for (int volta = 0; volta < PÓS; volta++) {
-            level.sendParticles(ParticleTypes.ITEM_SNOWBALL,
+            level.sendParticles(new net.minecraft.core.particles.ItemParticleOption(ParticleTypes.ITEM, net.minecraft.world.item.Items.SNOWBALL),
                     pés.getX() + level.getRandom().nextDouble(),
                     pés.getY() - 2 + level.getRandom().nextDouble() * 3.9,
                     pés.getZ() + 1 + level.getRandom().nextDouble(),

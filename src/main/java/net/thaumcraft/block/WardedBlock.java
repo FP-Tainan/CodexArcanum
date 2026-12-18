@@ -24,7 +24,6 @@ import net.thaumcraft.block.entity.WardedBlockEntity;
  * (as dos outros).
  */
 public class WardedBlock extends BaseEntityBlock {
-    public static final MapCodec<WardedBlock> CODEC = simpleCodec(WardedBlock::new);
     /** A luz do bloco guardado: o {@code light} do {@code TileWarded}, que aqui vai no estado. */
     public static final IntegerProperty LIGHT = IntegerProperty.create("light", 0, 15);
 
@@ -33,10 +32,6 @@ public class WardedBlock extends BaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(LIGHT, 0));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

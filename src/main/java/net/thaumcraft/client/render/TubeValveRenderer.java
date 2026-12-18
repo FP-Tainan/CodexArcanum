@@ -82,9 +82,9 @@ public class TubeValveRenderer implements BlockEntityRenderer<TubeValveBlockEnti
         pose.pushPose();
         pose.translate(0.5f, 0.5f, 0.5f);
         // a roda é desenhada apontando para cima; daqui ela vai para o lado do manípulo
-        pose.mulPose(upTowards(facing));
+        pose.rotate(upTowards(facing));
         // fechando, uma volta e meia e doze centésimos para dentro
-        pose.mulPose(Axis.YP.rotationDegrees(-rotation * 1.5f));
+        pose.rotateDegrees(Axis.YP, -rotation * 1.5f);
         pose.translate(0.0f, -(rotation / TubeValveBlockEntity.CLOSED) * 0.12f, 0.0f);
 
         // a haste
@@ -96,7 +96,7 @@ public class TubeValveRenderer implements BlockEntityRenderer<TubeValveBlockEnti
 
         // e a roda: a figura deitada, meio bloco de largura, por cima da haste
         pose.pushPose();
-        pose.mulPose(Axis.XP.rotationDegrees(90.0f));
+        pose.rotateDegrees(Axis.XP, 90.0f);
         pose.translate(-0.25f, -0.25f, -0.25f);
         pose.scale(0.5f, 0.5f, 0.5f);
         collector.submitCustomGeometry(pose, RenderTypes.entityCutout(WHEEL_TEXTURE), (matrix, consumer) ->

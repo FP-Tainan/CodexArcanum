@@ -1,14 +1,13 @@
 package net.thaumcraft.client.render;
 
-import com.mojang.blaze3d.PrimitiveTopology;
-import com.mojang.blaze3d.pipeline.BlendFunction;
-import com.mojang.blaze3d.pipeline.ColorTargetState;
-import com.mojang.blaze3d.pipeline.DepthStencilState;
+import com.mojang.renderpearl.api.pipeline.BlendFunction;
+import com.mojang.renderpearl.api.pipeline.ColorTargetState;
+import com.mojang.renderpearl.api.pipeline.DepthStencilState;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
-import com.mojang.blaze3d.platform.CompareOp;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import net.minecraft.client.renderer.BindGroupLayouts;
-import net.minecraft.client.renderer.RenderPipelines;
+import com.mojang.renderpearl.api.pipeline.CompareOp;
+import net.minecraft.client.renderer.oit.OitStage;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.resources.Identifier;
@@ -31,92 +30,65 @@ import java.util.function.Function;
  * do jogo, peça por peça, com a única troca que importa: a mistura do raio, {@code SRC_ALPHA, ONE}.
  */
 public final class AdditiveGlow {
+    /*
+     * No 26.4 os pipelines de entidade deixaram de ser registrados um a um: o jogo monta cada um a partir de uma
+     * variante ({@link EntityRenderPipelineVariant}), que diz a mistura, a profundidade, a luz e as faces. As variantes
+     * daqui são a {@code eyes} do jogo peça por peça (o mesmo sombreador {@code core/entity}, emissivo, sem
+     * sobreposição e sem luz de face), trocando só o que importa: a mistura do raio, {@code SRC_ALPHA, ONE}.
+     */
+
     /** O {@code eyes} do jogo com a mistura aditiva do original, e sem escrever profundidade. */
-    public static final RenderPipeline PIPELINE = RenderPipelines.register(
-            RenderPipeline.builder(RenderPipelines.MATRICES_FOG_SNIPPET)
-                    .withLocation(Thaumcraft.id("pipeline/additive_glow"))
-                    .withVertexShader("core/entity")
-                    .withFragmentShader("core/entity")
-                    .withShaderDefine("EMISSIVE")
-                    .withShaderDefine("NO_OVERLAY")
-                    .withShaderDefine("NO_CARDINAL_LIGHTING")
-                    .withBindGroupLayout(BindGroupLayouts.SAMPLER0)
-                    .withColorTargetState(new ColorTargetState(BlendFunction.LIGHTNING))
-                    .withVertexBinding(0, DefaultVertexFormat.ENTITY)
-                    .withPrimitiveTopology(PrimitiveTopology.QUADS)
-                    .withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false))
-                    .build());
+    private static final EntityRenderPipelineVariant ADDITIVE = variant("thaumcraft_additive_glow",
+            BlendFunction.LIGHTNING, new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false), true, true);
 
     /** O mesmo com a mistura comum ({@code SRC_ALPHA, ONE_MINUS_SRC_ALPHA}): os raios de tipo 5 e 6 do original. */
-    public static final RenderPipeline BLENDED_PIPELINE = RenderPipelines.register(
-            RenderPipeline.builder(RenderPipelines.MATRICES_FOG_SNIPPET)
-                    .withLocation(Thaumcraft.id("pipeline/blended_glow"))
-                    .withVertexShader("core/entity")
-                    .withFragmentShader("core/entity")
-                    .withShaderDefine("EMISSIVE")
-                    .withShaderDefine("NO_OVERLAY")
-                    .withShaderDefine("NO_CARDINAL_LIGHTING")
-                    .withBindGroupLayout(BindGroupLayouts.SAMPLER0)
-                    .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
-                    .withVertexBinding(0, DefaultVertexFormat.ENTITY)
-                    .withPrimitiveTopology(PrimitiveTopology.QUADS)
-                    .withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false))
-                    .build());
+    private static final EntityRenderPipelineVariant BLENDED_VARIANT = variant("thaumcraft_blended_glow",
+            BlendFunction.TRANSLUCENT, new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false), true, false);
 
     /** O mesmo, desenhando as duas faces: o {@code glDisable(GL_CULL_FACE)} de efeitos como o clarão do escudo rúnico. */
-    public static final RenderPipeline TWO_SIDED_PIPELINE = RenderPipelines.register(
-            RenderPipeline.builder(RenderPipelines.MATRICES_FOG_SNIPPET)
-                    .withLocation(Thaumcraft.id("pipeline/additive_glow_two_sided"))
-                    .withVertexShader("core/entity")
-                    .withFragmentShader("core/entity")
-                    .withShaderDefine("EMISSIVE")
-                    .withShaderDefine("NO_OVERLAY")
-                    .withShaderDefine("NO_CARDINAL_LIGHTING")
-                    .withBindGroupLayout(BindGroupLayouts.SAMPLER0)
-                    .withColorTargetState(new ColorTargetState(BlendFunction.LIGHTNING))
-                    .withVertexBinding(0, DefaultVertexFormat.ENTITY)
-                    .withPrimitiveTopology(PrimitiveTopology.QUADS)
-                    .withCull(false)
-                    .withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false))
-                    .build());
+    private static final EntityRenderPipelineVariant TWO_SIDED_VARIANT = variant("thaumcraft_additive_glow_two_sided",
+            BlendFunction.LIGHTNING, new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false), false, true);
 
-    /** O mesmo aditivo, nas duas faces e por cima de tudo ({@code glDisable(GL_DEPTH_TEST)}): o que se vê através das paredes. */
-    public static final RenderPipeline XRAY_PIPELINE = RenderPipelines.register(
-            RenderPipeline.builder(RenderPipelines.MATRICES_FOG_SNIPPET)
-                    .withLocation(Thaumcraft.id("pipeline/additive_glow_xray"))
-                    .withVertexShader("core/entity")
-                    .withFragmentShader("core/entity")
-                    .withShaderDefine("EMISSIVE")
-                    .withShaderDefine("NO_OVERLAY")
-                    .withShaderDefine("NO_CARDINAL_LIGHTING")
-                    .withBindGroupLayout(BindGroupLayouts.SAMPLER0)
-                    .withColorTargetState(new ColorTargetState(BlendFunction.LIGHTNING))
-                    .withVertexBinding(0, DefaultVertexFormat.ENTITY)
-                    .withPrimitiveTopology(PrimitiveTopology.QUADS)
-                    .withCull(false)
-                    .withDepthStencilState(new DepthStencilState(CompareOp.ALWAYS_PASS, false))
-                    .build());
+    /**
+     * O mesmo aditivo, nas duas faces e por cima de tudo ({@code glDisable(GL_DEPTH_TEST)}): o que se vê através das
+     * paredes. Com a transparência melhorada (OIT) do 26.4 ligada, quem decide a profundidade é ela, e o brilho deixa
+     * de atravessar as paredes; sem ela, fica como era.
+     */
+    private static final EntityRenderPipelineVariant XRAY_VARIANT = new EntityRenderPipelineVariant(
+            "thaumcraft_additive_glow_xray", new ColorTargetState(BlendFunction.LIGHTNING),
+            new DepthStencilState(CompareOp.ALWAYS_PASS, false), EntityRenderPipelineVariant.Lighting.NONE,
+            true, false, false, false, false, true, false, false, true);
+
+    private static EntityRenderPipelineVariant variant(String name, BlendFunction blend, DepthStencilState depth,
+                                                       boolean cull, boolean additive) {
+        return new EntityRenderPipelineVariant(name, new ColorTargetState(blend), depth,
+                EntityRenderPipelineVariant.Lighting.NONE, true, false, false, cull, false, true, false, false, additive);
+    }
+
+    private static Function<OitStage, RenderPipeline> pipeline(EntityRenderPipelineVariant variant) {
+        return oit -> RenderPipelines.entity(new RenderPipelines.EntityParameters(variant, oit));
+    }
 
     private static final Function<Identifier, RenderType> XRAY = Util.memoize(texture ->
-            RenderType.create("thaumcraft_additive_glow_xray", RenderSetup.builder(XRAY_PIPELINE)
+            RenderType.create("thaumcraft_additive_glow_xray", RenderSetup.builder(pipeline(XRAY_VARIANT))
                     .withTexture("Sampler0", texture)
                     .sortOnUpload()
                     .createRenderSetup()));
 
     private static final Function<Identifier, RenderType> BY_TEXTURE = Util.memoize(texture ->
-            RenderType.create("thaumcraft_additive_glow", RenderSetup.builder(PIPELINE)
+            RenderType.create("thaumcraft_additive_glow", RenderSetup.builder(pipeline(ADDITIVE))
                     .withTexture("Sampler0", texture)
                     .sortOnUpload()
                     .createRenderSetup()));
 
     private static final Function<Identifier, RenderType> TWO_SIDED = Util.memoize(texture ->
-            RenderType.create("thaumcraft_additive_glow_two_sided", RenderSetup.builder(TWO_SIDED_PIPELINE)
+            RenderType.create("thaumcraft_additive_glow_two_sided", RenderSetup.builder(pipeline(TWO_SIDED_VARIANT))
                     .withTexture("Sampler0", texture)
                     .sortOnUpload()
                     .createRenderSetup()));
 
     private static final Function<Identifier, RenderType> BLENDED = Util.memoize(texture ->
-            RenderType.create("thaumcraft_blended_glow", RenderSetup.builder(BLENDED_PIPELINE)
+            RenderType.create("thaumcraft_blended_glow", RenderSetup.builder(pipeline(BLENDED_VARIANT))
                     .withTexture("Sampler0", texture)
                     .sortOnUpload()
                     .createRenderSetup()));

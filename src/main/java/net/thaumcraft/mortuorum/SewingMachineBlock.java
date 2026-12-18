@@ -14,7 +14,6 @@ import net.minecraft.world.phys.BlockHitResult;
  * A Máquina de Costura: o {@code BlockSewing} do Necromancy — onde os pedaços viram peça de corpo.
  */
 public class SewingMachineBlock extends BaseEntityBlock {
-    public static final MapCodec<SewingMachineBlock> CODEC = simpleCodec(SewingMachineBlock::new);
 
     /**
      * O tamanho que ela ocupa: o {@code setBlockBounds(0.3F, 0.5F, 0.2F, 0.7F, 0.0F, 0.95F)} do original.
@@ -29,10 +28,6 @@ public class SewingMachineBlock extends BaseEntityBlock {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {

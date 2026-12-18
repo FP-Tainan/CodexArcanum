@@ -7,7 +7,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RotatedPillarBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -36,25 +36,25 @@ public final class MaleficiumBlocks {
     /** As folhas distorcidas. */
     public static final Block WARPWOOD_LEAVES = register("warpwood_leaves", properties ->
             new net.thaumcraft.block.MagicalLeavesBlock(false, properties
-                    .mapColor(MapColor.COLOR_PURPLE).strength(0.1f).randomTicks().sound(SoundType.GRASS)
+                    .mapColor(MapColor.COLOR_PURPLE).strength(0.1f).randomTicks().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.GRASS)
                     .noOcclusion().isValidSpawn((state, level, pos, type) -> false)
-                    .isSuffocating((state, level, pos) -> false).isViewBlocking((state, level, pos) -> false)
-                    .ignitedByLava().pushReaction(PushReaction.DESTROY).isRedstoneConductor((state, level, pos) -> false)));
+                    .isSuffocating((state, level, pos) -> false).isViewBlocking((state, level, pos, caixa) -> false)
+                    .ignitedByLava().pushReaction(PushReaction.POPPED).isRedstoneConductor((state, level, pos) -> false)));
 
     /** A muda da árvore distorcida. */
     public static final Block WARPWOOD_SAPLING = register("warpwood_sapling", properties ->
             new WarpwoodSaplingBlock(properties.mapColor(MapColor.COLOR_PURPLE).noCollision().randomTicks()
-                    .instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY)));
+                    .instabreak().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.GRASS).pushReaction(PushReaction.POPPED)));
 
     /** A beladona, que fere e envenena quem passa por ela. */
     public static final Block NIGHTSHADE_BUSH = register("nightshade_bush", properties ->
             new NightshadeBushBlock(properties.mapColor(MapColor.PLANT).noCollision().instabreak()
-                    .sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY)));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.GRASS).pushReaction(PushReaction.POPPED)));
 
     /** A luzinha que o Lumos deixa pelo caminho. */
     public static final Block LUMOS = register("lumos", properties ->
             new LumosBlock(properties.mapColor(MapColor.NONE).noCollision().instabreak().noLootTable()
-                    .lightLevel(state -> 15).sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY)));
+                    .lightLevel(state -> 15).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOL).pushReaction(PushReaction.POPPED)));
 
     /** A entidade de bloco do Lumos, que só existe para a chama ter onde se pendurar. */
     public static final net.minecraft.world.level.block.entity.BlockEntityType<LumosBlockEntity> LUMOS_ENTITY =
@@ -67,7 +67,7 @@ public final class MaleficiumBlocks {
 
     private static BlockBehaviour.Properties log(BlockBehaviour.Properties properties) {
         return properties.mapColor(MapColor.COLOR_PURPLE).instrument(NoteBlockInstrument.BASS)
-                .strength(2.5f).sound(SoundType.WOOD).ignitedByLava();
+                .strength(2.5f).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD).ignitedByLava();
     }
 
     private static Block register(String name, java.util.function.Function<BlockBehaviour.Properties, Block> factory) {

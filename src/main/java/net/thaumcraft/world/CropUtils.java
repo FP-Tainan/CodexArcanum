@@ -38,7 +38,7 @@ public final class CropUtils {
         BlockState state = level.getBlockState(pos);
         if (state.isAir()) return false;
         Block block = state.getBlock();
-        if (block instanceof BonemealableBlock growable && !growable.isValidBonemealTarget(level, pos, state)
+        if (block instanceof BonemealableBlock growable && !growable.isValidBonemealTarget(level, pos, state, net.minecraft.world.level.block.BonemealSource.INTERACTION)
                 && !(block instanceof StemBlock)) {
             return true;
         }

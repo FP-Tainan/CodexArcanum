@@ -1,7 +1,8 @@
 package net.thaumcraft.client.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -30,21 +31,23 @@ public class HoleRenderer implements BlockEntityRenderer<HoleBlockEntity, HoleRe
     private static final Identifier TUNNEL = Thaumcraft.id("textures/misc/tunnel.png");
     private static final Identifier FIELD = Thaumcraft.id("textures/misc/particlefield.png");
     /** O shader do portal com as cores do original: {@code shaders/core/hole}. */
-    private static final com.mojang.blaze3d.pipeline.RenderPipeline PIPELINE = RenderPipelines.register(
+    private static final com.mojang.blaze3d.pipeline.RenderPipeline PIPELINE =
             com.mojang.blaze3d.pipeline.RenderPipeline.builder()
                     .withLocation(Thaumcraft.id("pipeline/hole"))
                     .withBindGroupLayout(net.minecraft.client.renderer.BindGroupLayouts.GLOBALS)
-                    .withBindGroupLayout(net.minecraft.client.renderer.BindGroupLayouts.MATRICES_PROJECTION)
+                    // no 26.4 as matrizes vêm em dois grupos, a projeção e as transformações
+                    .withBindGroupLayout(net.minecraft.client.renderer.BindGroupLayouts.PROJECTION)
+                    .withBindGroupLayout(net.minecraft.client.renderer.BindGroupLayouts.DYNAMIC_TRANSFORMS)
                     .withBindGroupLayout(net.minecraft.client.renderer.BindGroupLayouts.FOG)
                     .withVertexShader(Thaumcraft.id("core/hole"))
                     .withFragmentShader(Thaumcraft.id("core/hole"))
                     .withBindGroupLayout(net.minecraft.client.renderer.BindGroupLayouts.SAMPLER0_SAMPLER1)
                     .withVertexBinding(0, com.mojang.blaze3d.vertex.DefaultVertexFormat.POSITION)
-                    .withPrimitiveTopology(com.mojang.blaze3d.PrimitiveTopology.QUADS)
-                    .withDepthStencilState(com.mojang.blaze3d.pipeline.DepthStencilState.DEFAULT)
-                    .build());
+                    .withPrimitiveTopology(com.mojang.renderpearl.api.pipeline.PrimitiveTopology.QUADS)
+                    .withDepthStencilState(com.mojang.renderpearl.api.pipeline.DepthStencilState.DEFAULT)
+                    .build();
     static final RenderType HOLE = RenderType.create("thaumcraft_hole",
-            RenderSetup.builder(PIPELINE)
+            RenderSetup.nonOitBuilder(PIPELINE)
                     .withTexture("Sampler0", TUNNEL)
                     .withTexture("Sampler1", FIELD)
                     .createRenderSetup());

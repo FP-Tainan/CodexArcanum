@@ -5,7 +5,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
-import net.minecraft.world.entity.monster.EnderMan;
+import net.minecraft.world.entity.monster.Enderman;
 import net.thaumcraft.shattered.RiftBlockEntity;
 import net.thaumcraft.shattered.RiftWalkers;
 import net.thaumcraft.shattered.ShatteredBlocks;
@@ -24,7 +24,7 @@ public class RiftWalkersGameTest {
         BlockPos fenda = new BlockPos(1, 2, 1);
         helper.setBlock(fenda, ShatteredBlocks.RIFT);
 
-        EnderMan perto = EntityTypes.ENDERMAN.create(helper.getLevel(), EntitySpawnReason.EVENT);
+        Enderman perto = EntityTypes.ENDERMAN.create(helper.getLevel(), EntitySpawnReason.EVENT);
         perto.snapTo(helper.absoluteVec(new net.minecraft.world.phys.Vec3(2.5, 2.0, 1.5)), 0.0f, 0.0f);
         helper.getLevel().addFreshEntity(perto);
         if (!RiftWalkers.walksTheVeil(perto)) helper.fail("este estava ao pé de uma fenda");
@@ -49,7 +49,7 @@ public class RiftWalkersGameTest {
         }
         // só a casa da fenda e o que lhe encosta: os testes correm lado a lado, e um olhar largo apanhava os
         // endermans do teste do lado
-        if (!helper.getLevel().getEntitiesOfClass(EnderMan.class, perto(helper, onde)).isEmpty()) {
+        if (!helper.getLevel().getEntitiesOfClass(Enderman.class, perto(helper, onde)).isEmpty()) {
             helper.fail("uma fenda daquele tamanho não põe ninguém cá fora");
         }
         helper.succeed();
@@ -68,11 +68,11 @@ public class RiftWalkersGameTest {
         for (int volta = 0; volta < 400000; volta++) {
             RiftWalkers.maybeEmerge(helper.getLevel(), helper.absolutePos(onde), fenda);
         }
-        int quantos = helper.getLevel().getEntitiesOfClass(EnderMan.class, perto).size();
+        int quantos = helper.getLevel().getEntitiesOfClass(Enderman.class, perto).size();
         if (quantos == 0) helper.fail("com tantas voltas, algum havia de ter saído");
         if (quantos > RiftWalkers.CROWD) helper.fail("e a fenda pára nos " + RiftWalkers.CROWD + "; achei " + quantos);
 
-        for (EnderMan quem : helper.getLevel().getEntitiesOfClass(EnderMan.class, perto)) quem.discard();
+        for (Enderman quem : helper.getLevel().getEntitiesOfClass(Enderman.class, perto)) quem.discard();
         helper.succeed();
     }
 

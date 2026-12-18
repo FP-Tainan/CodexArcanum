@@ -106,7 +106,7 @@ public class SickleItem extends Item {
             if (firstAndPlain) continue;
             for (ItemStack drop : net.minecraft.world.level.block.Block.getDrops(state, level, pos, null, player, tool)) {
                 if (this.collectLoot && player instanceof ServerPlayer) {
-                    if (!player.getInventory().add(drop)) player.drop(drop, false);
+                    if (!player.getInventory().add(drop)) player.drop(drop, false, net.minecraft.util.Prediction.SERVER_ONLY);
                 } else {
                     net.minecraft.world.level.block.Block.popResource(level, pos, drop);
                 }

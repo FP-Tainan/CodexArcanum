@@ -52,7 +52,6 @@ import org.jetbrains.annotations.Nullable;
  * facas.
  */
 public class PlacedItemBlock extends HorizontalDirectionalBlock implements EntityBlock {
-    public static final MapCodec<PlacedItemBlock> CODEC = simpleCodec(PlacedItemBlock::new);
 
     /** Uma lasca de bloco: o que mal chega para a coisa não ficar enterrada no chão. */
     private static final VoxelShape FORMA = Block.box(3.2, 0.0, 3.2, 12.8, 0.8, 12.8);
@@ -62,10 +61,6 @@ public class PlacedItemBlock extends HorizontalDirectionalBlock implements Entit
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> construtor) {

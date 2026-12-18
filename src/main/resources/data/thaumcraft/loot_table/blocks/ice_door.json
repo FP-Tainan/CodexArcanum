@@ -9,15 +9,13 @@
           "name": "thaumcraft:ice_door"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:block_state_property",
-          "block": "thaumcraft:ice_door",
-          "properties": {
-            "half": "lower"
-          }
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "thaumcraft:ice_door",
+        "state": {
+          "half": "lower"
         }
-      ]
+      }
     }
   ]
 }

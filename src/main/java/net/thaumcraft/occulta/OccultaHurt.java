@@ -148,7 +148,7 @@ public final class OccultaHurt {
         double força = 1.0 + grau * 0.75;
         double alto = 0.5 + grau * 0.2;
         quemBateu.push(para.x / plano * força, alto, para.z / plano * força);
-        quemBateu.hurtMarked = true;
+        quemBateu.needsSync = true;
     }
 
     /**

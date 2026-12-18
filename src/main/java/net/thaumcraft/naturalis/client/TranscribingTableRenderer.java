@@ -69,15 +69,15 @@ public class TranscribingTableRenderer
         // o diário deitado no tampo, um pouco torto, como no original
         pose.pushPose();
         pose.translate(0.59f, 1.02f, 0.29f);
-        pose.mulPose(Axis.XP.rotationDegrees(90.0f));
-        pose.mulPose(Axis.ZP.rotationDegrees(20.0f));
+        pose.rotateDegrees(Axis.XP, 90.0f);
+        pose.rotateDegrees(Axis.ZP, 20.0f);
         state.log.submit(pose, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
         pose.popPose();
 
         // e a pena, girando deitada acima do tampo
         pose.pushPose();
         pose.translate(0.5f, 1.0f, 0.5f);
-        pose.mulPose(Axis.YP.rotationDegrees(state.ticks % 360.0f));
+        pose.rotateDegrees(Axis.YP, state.ticks % 360.0f);
         pose.translate(-0.25f, 0.0f, -0.25f);
         pose.scale(0.5f, 0.5f, 0.5f);
         collector.submitCustomGeometry(pose, RenderTypes.entityCutout(QUILL), (matrix, consumer) ->

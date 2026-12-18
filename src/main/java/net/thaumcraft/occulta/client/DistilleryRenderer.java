@@ -94,9 +94,9 @@ public class DistilleryRenderer implements BlockEntityRenderer<DistilleryBlockEn
         pose.pushPose();
         // o mesmo caminho do original: meio do bloco, de cabeça para baixo, um bloco abaixo, e o giro
         pose.translate(0.5f, 0.5f, 0.5f);
-        pose.mulPose(Axis.ZP.rotationDegrees(180.0f));
+        pose.rotateDegrees(Axis.ZP, 180.0f);
         pose.translate(0.0f, -1.0f, 0.0f);
-        pose.mulPose(Axis.YP.rotationDegrees(angle(facing)));
+        pose.rotateDegrees(Axis.YP, angle(facing));
 
         part(pose, collector, STILL_BASE, -5.0f, 18.0f, -2.0f, 0.0f, light);
         part(pose, collector, STILL_MIDDLE, -3.0f, 14.0f, 0.0f, 0.0f, light);
@@ -131,7 +131,7 @@ public class DistilleryRenderer implements BlockEntityRenderer<DistilleryBlockEn
                              float px, float py, float pz, float tilt, int light) {
         pose.pushPose();
         pose.translate(px / 16.0f, py / 16.0f, pz / 16.0f);
-        if (tilt != 0.0f) pose.mulPose(Axis.XP.rotationDegrees(tilt));
+        if (tilt != 0.0f) pose.rotateDegrees(Axis.XP, tilt);
         pose.scale(1.0f / 16.0f, 1.0f / 16.0f, 1.0f / 16.0f);
         collector.submitCustomGeometry(pose, RenderTypes.entityCutout(TEXTURE),
                 (m, v) -> MeshDrawer.draw(mesh, m, v, light, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF));

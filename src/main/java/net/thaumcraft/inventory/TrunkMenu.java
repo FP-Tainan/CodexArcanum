@@ -31,15 +31,15 @@ public class TrunkMenu extends AbstractContainerMenu {
         this.numRows = trunk == null ? 3 : trunk.getRows();
         if (trunk != null) {
             for (int j = 0; j < this.numRows; j++) {
-                for (int i1 = 0; i1 < 9; i1++) this.addSlot(new Slot(trunk.inventory, i1 + j * 9, 8 + i1 * 18, 15 + j * 23));
+                for (int i1 = 0; i1 < 9; i1++) this.addSlot(new Slot(trunk.inventory, i1 + j * 9, 8 + i1 * 18, 15 + j * 23, Slot.Section.CONTAINER));
             }
             trunk.setOpen(true);
             trunk.playSound(SoundEvents.CHEST_OPEN, 0.5f, trunk.level().getRandom().nextFloat() * 0.1f + 0.9f);
         }
         for (int k = 0; k < 3; k++) {
-            for (int j1 = 0; j1 < 9; j1++) this.addSlot(new Slot(playerInv, j1 + k * 9 + 9, 8 + j1 * 18, 118 + k * 18));
+            for (int j1 = 0; j1 < 9; j1++) this.addSlot(new Slot(playerInv, j1 + k * 9 + 9, 8 + j1 * 18, 118 + k * 18, Slot.Section.INVENTORY));
         }
-        for (int l = 0; l < 9; l++) this.addSlot(new Slot(playerInv, l, 8 + l * 18, 176));
+        for (int l = 0; l < 9; l++) this.addSlot(new Slot(playerInv, l, 8 + l * 18, 176, Slot.Section.HOTBAR));
     }
 
     public static void open(ServerPlayer player, TravelingTrunkEntity trunk) {

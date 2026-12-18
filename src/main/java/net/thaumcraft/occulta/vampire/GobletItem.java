@@ -226,7 +226,7 @@ public class GobletItem extends Item {
                                   net.minecraft.world.entity.LivingEntity presa) {
         if (!(cálice.getItem() instanceof GobletItem) || !cheio(cálice)) return false;
         if (!(presa instanceof net.minecraft.world.entity.npc.villager.Villager)
-                && !(presa instanceof net.thaumcraft.occulta.village.VillageGuardEntity)) {
+                && !net.thaumcraft.occulta.village.VillageGuards.isGuard(presa)) {
             return false;
         }
 

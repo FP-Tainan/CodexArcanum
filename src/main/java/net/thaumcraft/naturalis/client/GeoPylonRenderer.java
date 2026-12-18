@@ -79,19 +79,19 @@ public class GeoPylonRenderer implements BlockEntityRenderer<GeoPylonBlockEntity
 
         pose.pushPose();
         pose.translate(0.5f, 1.0f + bob, 0.5f);
-        pose.mulPose(Axis.XP.rotationDegrees(270.0f));
+        pose.rotateDegrees(Axis.XP, 270.0f);
         pose.scale(2.0f, 2.0f, 2.0f);
 
         // o anel de fora, girando para um lado
         pose.pushPose();
         pose.scale(2.25f, 2.25f, 1.25f);
         pose.translate(0.0f, 0.0f, 0.05f + bob);
-        pose.mulPose(Axis.ZP.rotationDegrees(-ticks * 0.5f));
+        pose.rotateDegrees(Axis.ZP, -ticks * 0.5f);
         part(pose, collector, "RingFloat", state.lightCoords);
         pose.popPose();
 
         // e o de dentro, para o outro
-        pose.mulPose(Axis.ZP.rotationDegrees(ticks * 0.5f));
+        pose.rotateDegrees(Axis.ZP, ticks * 0.5f);
         pose.pushPose();
         pose.translate(0.0f, 0.0f, 0.2f);
         part(pose, collector, "RingBase", state.lightCoords);

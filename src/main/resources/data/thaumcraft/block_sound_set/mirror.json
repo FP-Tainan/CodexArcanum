@@ -1,0 +1,9 @@
+{
+  "break_sound": "thaumcraft:jar",
+  "fall_sound": "thaumcraft:jar",
+  "hit_sound": "thaumcraft:jar",
+  "place_sound": "thaumcraft:jar",
+  "step_sound": "thaumcraft:jar",
+  "volume": 0.5,
+  "pitch": 2
+}

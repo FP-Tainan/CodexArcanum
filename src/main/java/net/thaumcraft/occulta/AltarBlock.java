@@ -34,7 +34,6 @@ import java.util.List;
  * de altar ao lado, e o bando todo tem de ser <b>exatamente seis</b>. Dois por três é a única forma que fecha isso.
  */
 public class AltarBlock extends BaseEntityBlock {
-    public static final MapCodec<AltarBlock> CODEC = simpleCodec(AltarBlock::new);
 
     /** Se este bloco faz parte de um altar inteiro: muda a cara dele, como a marca do original. */
     public static final BooleanProperty JOINED = BooleanProperty.create("joined");
@@ -47,10 +46,6 @@ public class AltarBlock extends BaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(JOINED, false));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

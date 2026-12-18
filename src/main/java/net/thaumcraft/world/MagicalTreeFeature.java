@@ -10,8 +10,6 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
 /**
  * As árvores mágicas pelo mundo: o {@code generateGreatwood} e o {@code generateSilverwood} do
@@ -24,19 +22,23 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
  * pinheiro-de-prata só nasce em terra mágica e nos morros de floresta e de bétula do jogo antigo, que o de
  * hoje fundiu na floresta e na floresta de bétulas.
  */
-public class MagicalTreeFeature extends Feature<NoneFeatureConfiguration> {
+public class MagicalTreeFeature implements Feature {
+
+    private final com.mojang.serialization.MapCodec<? extends Feature> codec = com.mojang.serialization.MapCodec.unit(this);
+
+    @Override
+    public com.mojang.serialization.MapCodec<? extends Feature> codec() {
+        return codec;
+    }
     private final boolean silverwood;
 
-    public MagicalTreeFeature(Codec<NoneFeatureConfiguration> codec, boolean silverwood) {
-        super(codec);
+    public MagicalTreeFeature(boolean silverwood) {
         this.silverwood = silverwood;
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        WorldGenLevel level = context.level();
-        BlockPos pos = context.origin();
-        RandomSource random = context.random();
+    public boolean place(net.minecraft.world.level.WorldGenLevel level, net.minecraft.world.level.chunk.ChunkGenerator generator, net.minecraft.util.RandomSource random, net.minecraft.core.BlockPos origin) {
+        BlockPos pos = origin;
         Holder<Biome> biome = level.getBiome(pos);
         if (this.silverwood) {
             if (!silverwoodGrows(biome)) return false;

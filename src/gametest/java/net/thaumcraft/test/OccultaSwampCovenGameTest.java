@@ -66,7 +66,7 @@ public class OccultaSwampCovenGameTest {
     /** E o molde carrega, com a clareira inteira: vinte e nove por dez por vinte e nove. */
     @GameTest(maxTicks = 20)
     public void theClearingTemplateLoads(GameTestHelper helper) {
-        var moldes = helper.getLevel().getServer().getStructureManager();
+        var moldes = helper.getLevel().getServer().getStructureTemplateManager();
         var molde = moldes.get(Thaumcraft.id("swamp_coven"));
         if (molde.isEmpty()) {
             helper.fail("o molde do coven devia carregar");

@@ -80,12 +80,12 @@ public class ResearchTableRenderer implements BlockEntityRenderer<ResearchTableB
         int overlay = OverlayTexture.NO_OVERLAY;
         pose.pushPose();
         pose.translate(0.5f, 1.0f, 0.5f);
-        pose.mulPose(Axis.XP.rotationDegrees(180.0f));
+        pose.rotateDegrees(Axis.XP, 180.0f);
         // o original gira conforme para onde a outra metade está: a mesa cresce para o lado dela
         switch (state.facing) {
-            case NORTH -> pose.mulPose(Axis.YP.rotationDegrees(270.0f));
-            case SOUTH -> pose.mulPose(Axis.YP.rotationDegrees(90.0f));
-            case WEST -> pose.mulPose(Axis.YP.rotationDegrees(180.0f));
+            case NORTH -> pose.rotateDegrees(Axis.YP, 270.0f);
+            case SOUTH -> pose.rotateDegrees(Axis.YP, 90.0f);
+            case WEST -> pose.rotateDegrees(Axis.YP, 180.0f);
             default -> {
             }
         }
@@ -94,10 +94,10 @@ public class ResearchTableRenderer implements BlockEntityRenderer<ResearchTableB
         if (state.ink) {
             box(pose, collector, TABLE, INKWELL, light, overlay, 0xFFFFFFFF, true);
             pose.pushPose();
-            pose.mulPose(Axis.YP.rotationDegrees(-90.0f));
-            pose.mulPose(Axis.XP.rotationDegrees(180.0f));
+            pose.rotateDegrees(Axis.YP, -90.0f);
+            pose.rotateDegrees(Axis.XP, 180.0f);
             pose.translate(-0.17f, 0.1f, -0.15f);
-            pose.mulPose(Axis.YP.rotationDegrees(15.0f));
+            pose.rotateDegrees(Axis.YP, 15.0f);
             pose.scale(0.5f, 0.5f, 0.5f);
             collector.submitCustomGeometry(pose, RenderTypes.entityCutout(QUILL), (matrix, consumer) ->
                     ExtrudedSprite.draw(matrix, consumer, 16, 0.025f, light, overlay, 0xFFFFFFFF));
@@ -108,8 +108,8 @@ public class ResearchTableRenderer implements BlockEntityRenderer<ResearchTableB
         for (int a = 0; a < 6; a++) {
             pose.pushPose();
             pose.translate(0.1f, -0.01f - a * 0.015f, 0.35f);
-            pose.mulPose(Axis.XN.rotationDegrees(90.0f));
-            pose.mulPose(Axis.ZP.rotationDegrees(15 + a % 3 * 2));
+            pose.rotateDegrees(Axis.XN, 90.0f);
+            pose.rotateDegrees(Axis.ZP, 15 + a % 3 * 2);
             pose.scale(0.5f, 0.6f, 0.6f);
             collector.submitCustomGeometry(pose, RenderTypes.entityTranslucent(PARCHMENT), (matrix, consumer) -> {
                 sheet(matrix, consumer, light, overlay);
@@ -122,7 +122,7 @@ public class ResearchTableRenderer implements BlockEntityRenderer<ResearchTableB
             pose.pushPose();
             pose.scale(UNIT, UNIT, UNIT);
             pose.translate(-2.0f, -2.0f, 2.0f);
-            pose.mulPose(Axis.YP.rotationDegrees(SCROLL_TURN));
+            pose.rotateDegrees(Axis.YP, SCROLL_TURN);
             pose.scale(16.0f, 16.0f, 16.0f);
             box(pose, collector, SCROLL, TUBE, light, overlay, 0xFFFFFFFF, false);
             pose.popPose();
@@ -130,7 +130,7 @@ public class ResearchTableRenderer implements BlockEntityRenderer<ResearchTableB
             pose.scale(1.2f, 1.2f, 1.2f);
             pose.scale(UNIT, UNIT, UNIT);
             pose.translate(-2.0f, -2.0f, 2.0f);
-            pose.mulPose(Axis.YP.rotationDegrees(SCROLL_TURN));
+            pose.rotateDegrees(Axis.YP, SCROLL_TURN);
             pose.scale(16.0f, 16.0f, 16.0f);
             box(pose, collector, SCROLL, RIBBON, light, overlay, 0xFF000000 | state.noteColor, false);
             pose.popPose();
@@ -177,16 +177,16 @@ public class ResearchTableRenderer implements BlockEntityRenderer<ResearchTableB
                            SubmitNodeCollector collector, int light, int overlay, boolean foil, int tint) {
             pose.pushPose();
             pose.translate(0.5f, 1.0f, 0.5f);
-            pose.mulPose(Axis.XP.rotationDegrees(180.0f));
+            pose.rotateDegrees(Axis.XP, 180.0f);
             pose.scale(0.6f, 0.6f, 0.6f);
             pose.translate(-0.5f, 0.0f, 0.0f);
             box(pose, collector, TABLE, BODY, light, overlay, 0xFFFFFFFF, false);
             box(pose, collector, TABLE, INKWELL, light, overlay, 0xFFFFFFFF, true);
             pose.pushPose();
-            pose.mulPose(Axis.YP.rotationDegrees(-90.0f));
-            pose.mulPose(Axis.XP.rotationDegrees(180.0f));
+            pose.rotateDegrees(Axis.YP, -90.0f);
+            pose.rotateDegrees(Axis.XP, 180.0f);
             pose.translate(-0.17f, 0.1f, -0.15f);
-            pose.mulPose(Axis.YP.rotationDegrees(15.0f));
+            pose.rotateDegrees(Axis.YP, 15.0f);
             pose.scale(0.5f, 0.5f, 0.5f);
             collector.submitCustomGeometry(pose, RenderTypes.entityCutout(QUILL), (matrix, consumer) ->
                     ExtrudedSprite.draw(matrix, consumer, 16, 0.025f, light, overlay, 0xFFFFFFFF));
@@ -194,8 +194,8 @@ public class ResearchTableRenderer implements BlockEntityRenderer<ResearchTableB
             for (int a = 0; a < 6; a++) {
                 pose.pushPose();
                 pose.translate(0.1f, -0.01f - a * 0.015f, 0.35f);
-                pose.mulPose(Axis.XN.rotationDegrees(90.0f));
-                pose.mulPose(Axis.ZP.rotationDegrees(15 + a % 3 * 2));
+                pose.rotateDegrees(Axis.XN, 90.0f);
+                pose.rotateDegrees(Axis.ZP, 15 + a % 3 * 2);
                 pose.scale(0.5f, 0.6f, 0.6f);
                 collector.submitCustomGeometry(pose, RenderTypes.entityTranslucent(PARCHMENT),
                         (matrix, consumer) -> sheet(matrix, consumer, light, overlay));

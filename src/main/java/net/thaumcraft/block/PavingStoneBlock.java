@@ -47,8 +47,6 @@ public class PavingStoneBlock extends BaseEntityBlock {
         }
     };
 
-    public static final MapCodec<PavingStoneBlock> TRAVEL_CODEC = simpleCodec(p -> new PavingStoneBlock(false, p));
-    public static final MapCodec<PavingStoneBlock> WARDING_CODEC = simpleCodec(p -> new PavingStoneBlock(true, p));
 
     private final boolean warding;
 
@@ -57,10 +55,6 @@ public class PavingStoneBlock extends BaseEntityBlock {
         this.warding = warding;
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return this.warding ? WARDING_CODEC : TRAVEL_CODEC;
-    }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {

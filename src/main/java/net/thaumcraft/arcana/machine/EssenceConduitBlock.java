@@ -27,7 +27,6 @@ import net.thaumcraft.arcana.ArcanaBlocks;
  * <p>Desenha-se inteiro no desenhista do bloco-entidade, como no original — não é uma caixa de texturas.
  */
 public class EssenceConduitBlock extends BaseEntityBlock {
-    public static final MapCodec<EssenceConduitBlock> CODEC = simpleCodec(EssenceConduitBlock::new);
 
     /** A face em que ele está colado. */
     public static final net.minecraft.world.level.block.state.properties.EnumProperty<Direction> FACING =
@@ -40,10 +39,6 @@ public class EssenceConduitBlock extends BaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.UP));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

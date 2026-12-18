@@ -116,7 +116,7 @@ public class EldritchAltarBlockEntity extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
         return this.saveWithoutMetadata(registries);
     }
 

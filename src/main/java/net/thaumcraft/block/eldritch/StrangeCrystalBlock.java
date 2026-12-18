@@ -24,7 +24,6 @@ import net.thaumcraft.block.entity.eldritch.StrangeCrystalBlockEntity;
  * trás, caem. Quebrados, deixam um fragmento equilibrado.
  */
 public class StrangeCrystalBlock extends BaseEntityBlock {
-    public static final MapCodec<StrangeCrystalBlock> CODEC = simpleCodec(StrangeCrystalBlock::new);
     public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
 
     public StrangeCrystalBlock(Properties properties) {
@@ -32,10 +31,6 @@ public class StrangeCrystalBlock extends BaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.UP));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

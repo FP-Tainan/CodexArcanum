@@ -22,7 +22,6 @@ import net.minecraft.world.phys.shapes.Shapes;
  * tocha e solta faíscas de vez em quando. Quebrada, estala como gelo e se desfaz em nove faíscas.
  */
 public class LumosBlock extends BaseEntityBlock {
-    public static final MapCodec<LumosBlock> CODEC = simpleCodec(LumosBlock::new);
 
     /** Os efeitos do lado de quem vê, que o cliente pendura aqui ao abrir. */
     public interface ClientEffects {
@@ -36,10 +35,6 @@ public class LumosBlock extends BaseEntityBlock {
         super(properties);
     }
 
-    @Override
-    public MapCodec<LumosBlock> codec() {
-        return CODEC;
-    }
 
     /**
      * O bloco em si não se desenha — no original a textura dele é {@code thaumcraft:blank}. O que se vê é a chama

@@ -139,17 +139,17 @@ public final class BoreFx {
             var cam = view.camera();
             pose.pushPose();
             pose.translate(this.x - cam.x, this.y - cam.y, this.z - cam.z);
-            pose.mulPose(Axis.XP.rotationDegrees(90.0f));
-            pose.mulPose(Axis.ZN.rotationDegrees(180.0f + this.rotYaw));
-            pose.mulPose(Axis.XP.rotationDegrees(this.rotPitch));
+            pose.rotateDegrees(Axis.XP, 90.0f);
+            pose.rotateDegrees(Axis.ZN, 180.0f + this.rotYaw);
+            pose.rotateDegrees(Axis.XP, this.rotPitch);
             float x0 = -0.15f * size, x1 = 0.15f * size;
             float x0b = -0.15f * size * this.endMod, x1b = 0.15f * size * this.endMod;
-            pose.mulPose(Axis.YP.rotationDegrees(rot));
+            pose.rotateDegrees(Axis.YP, rot);
             float length = this.length * size;
-            int colour = Mth.clamp((int) (op * 255.0f), 0, 255) << 24 | (int) (this.red * 255) << 16
+            int colour = Math.clamp((int) (op * 255.0f), 0, 255) << 24 | (int) (this.red * 255) << 16
                     | (int) (this.green * 255) << 8 | (int) (this.blue * 255);
             for (int t = 0; t < 3; t++) {
-                pose.mulPose(Axis.YP.rotationDegrees(60.0f));
+                pose.rotateDegrees(Axis.YP, 60.0f);
                 float v0 = -1.0f + var12 + t / 3.0f;
                 float v1 = length + v0;
                 collector.submitCustomGeometry(pose, AdditiveGlow.twoSided(texture), (matrix, consumer) ->
@@ -234,9 +234,9 @@ public final class BoreFx {
                 this.scale *= 0.9f;
                 speed = 0.6;
             }
-            this.mx = Mth.clamp(this.mx + dx / d * speed, -0.35, 0.35);
-            this.my = Mth.clamp(this.my + dy / d * speed, -0.35, 0.35);
-            this.mz = Mth.clamp(this.mz + dz / d * speed, -0.35, 0.35);
+            this.mx = Math.clamp(this.mx + dx / d * speed, -0.35, 0.35);
+            this.my = Math.clamp(this.my + dy / d * speed, -0.35, 0.35);
+            this.mz = Math.clamp(this.mz + dz / d * speed, -0.35, 0.35);
             return true;
         }
 

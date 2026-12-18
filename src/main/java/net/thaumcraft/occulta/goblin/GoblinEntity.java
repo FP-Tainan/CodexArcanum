@@ -145,9 +145,11 @@ public class GoblinEntity extends AgeableMob implements Merchant {
         this.goalSelector.addGoal(2, new GoblinDigGoal(this, GoblinDigGoal.ALCANCE));
         this.goalSelector.addGoal(3, new AvoidEntityGoal<>(this, Player.class,
                 8.0f, 0.6, 0.6, quem -> !this.temCoragem()));
+        // o guarda mora no Villager Civilization: pergunta-se pelo nome, e sem esse mod ninguém é guarda
         this.goalSelector.addGoal(3, new AvoidEntityGoal<>(this,
-                net.thaumcraft.occulta.village.VillageGuardEntity.class,
-                12.0f, 0.8, 0.8, quem -> !this.temCoragem()));
+                net.minecraft.world.entity.Mob.class,
+                12.0f, 0.8, 0.8, quem -> !this.temCoragem()
+                        && net.thaumcraft.occulta.village.VillageGuards.isGuard(quem)));
         this.goalSelector.addGoal(4, new MeleeAttackGoal(this, 1.0, true));
         this.goalSelector.addGoal(6, new OpenDoorGoal(this, true));
         this.goalSelector.addGoal(7, new MoveTowardsRestrictionGoal(this, 0.6));
@@ -282,7 +284,7 @@ public class GoblinEntity extends AgeableMob implements Merchant {
             return InteractionResult.SUCCESS;
         }
 
-        if (!quem.getInventory().add(dele.copy())) quem.drop(dele.copy(), false);
+        if (!quem.getInventory().add(dele.copy())) quem.drop(dele.copy(), false, net.minecraft.util.Prediction.SERVER_ONLY);
         this.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
         return InteractionResult.SUCCESS;
     }

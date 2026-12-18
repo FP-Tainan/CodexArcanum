@@ -24,8 +24,6 @@ public class MagicalLeavesBlock extends LeavesBlock {
     public static ClientEffects clientEffects = (level, pos, random) -> {
     };
 
-    public static final MapCodec<MagicalLeavesBlock> CODEC = simpleCodec(properties -> new MagicalLeavesBlock(false, properties));
-    public static final MapCodec<MagicalLeavesBlock> SILVER_CODEC = simpleCodec(properties -> new MagicalLeavesBlock(true, properties));
 
     /** O cinza azulado das folhas do pinheiro-de-prata: 8952234 no original. */
     public static final int SILVERWOOD_COLOR = 0x8898AA;
@@ -33,7 +31,8 @@ public class MagicalLeavesBlock extends LeavesBlock {
     private final boolean silverwood;
 
     public MagicalLeavesBlock(boolean silverwood, Properties properties) {
-        super(0.0f, properties);
+        // sem folha caindo, como no original: no 26.4 a folha que cai já não é do bloco de folhas
+        super(java.util.Optional.empty(), properties);
         this.silverwood = silverwood;
     }
 
@@ -41,15 +40,6 @@ public class MagicalLeavesBlock extends LeavesBlock {
         return this.silverwood;
     }
 
-    @Override
-    public MapCodec<? extends LeavesBlock> codec() {
-        return this.silverwood ? SILVER_CODEC : CODEC;
-    }
-
-    @Override
-    protected void spawnFallingLeavesParticle(Level level, BlockPos pos, RandomSource random) {
-        // o original não tinha folha caindo
-    }
 
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {

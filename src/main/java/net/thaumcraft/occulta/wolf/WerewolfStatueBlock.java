@@ -37,7 +37,6 @@ import org.jetbrains.annotations.Nullable;
  * <p>Aguenta pancada como pedra e <b>mil de estouro</b>: não se tira um lugar de culto com um creeper.
  */
 public class WerewolfStatueBlock extends BaseEntityBlock {
-    public static final MapCodec<WerewolfStatueBlock> CODEC = simpleCodec(WerewolfStatueBlock::new);
 
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 
@@ -49,10 +48,6 @@ public class WerewolfStatueBlock extends BaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

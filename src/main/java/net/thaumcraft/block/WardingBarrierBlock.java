@@ -27,16 +27,11 @@ import net.thaumcraft.registry.TCBlocks;
  * pedra de proteção um ou dois blocos abaixo, e some se não houver.
  */
 public class WardingBarrierBlock extends Block {
-    public static final MapCodec<WardingBarrierBlock> CODEC = simpleCodec(WardingBarrierBlock::new);
 
     public WardingBarrierBlock(Properties properties) {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {

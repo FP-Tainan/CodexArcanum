@@ -30,7 +30,6 @@ public class VishroomBlock extends VegetationBlock {
     public static ClientEffects clientEffects = (x, y, z) -> {
     };
 
-    public static final MapCodec<VishroomBlock> CODEC = simpleCodec(VishroomBlock::new);
     /** A caixa do {@code BlockCustomPlant}: quatro décimos para cada lado do meio, oito décimos de altura. */
     private static final VoxelShape SHAPE = Block.box(1.6, 0.0, 1.6, 14.4, 12.8, 14.4);
 
@@ -38,10 +37,6 @@ public class VishroomBlock extends VegetationBlock {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends VegetationBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {

@@ -86,9 +86,9 @@ public class SpinningWheelRenderer
     static void draw(PoseStack pose, SubmitNodeCollector collector, State state) {
         pose.pushPose();
         pose.translate(0.5f, 0.5f, 0.5f);
-        pose.mulPose(Axis.ZP.rotationDegrees(180.0f));
+        pose.rotateDegrees(Axis.ZP, 180.0f);
         pose.translate(0.0f, -1.0f, 0.0f);
-        pose.mulPose(Axis.YP.rotationDegrees(angle(state.facing)));
+        pose.rotateDegrees(Axis.YP, angle(state.facing));
 
         int luz = state.lightCoords;
         part(pose, collector, SEAT, 0f, 18f, 0f, 0.26025f, 0f, 0f, luz);
@@ -128,9 +128,9 @@ public class SpinningWheelRenderer
                      float rx, float ry, float rz, int light, Identifier folha) {
         pose.pushPose();
         pose.translate(px / 16.0f, py / 16.0f, pz / 16.0f);
-        if (rz != 0.0f) pose.mulPose(Axis.ZP.rotation(rz));
-        if (ry != 0.0f) pose.mulPose(Axis.YP.rotation(ry));
-        if (rx != 0.0f) pose.mulPose(Axis.XP.rotation(rx));
+        if (rz != 0.0f) pose.rotate(Axis.ZP, rz);
+        if (ry != 0.0f) pose.rotate(Axis.YP, ry);
+        if (rx != 0.0f) pose.rotate(Axis.XP, rx);
         pose.scale(1.0f / 16.0f, 1.0f / 16.0f, 1.0f / 16.0f);
         collector.submitCustomGeometry(pose, RenderTypes.entityCutout(folha),
                 (m, v) -> MeshDrawer.draw(mesh, m, v, light, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF));

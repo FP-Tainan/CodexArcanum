@@ -2,7 +2,7 @@ package net.thaumcraft.client.fx;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -62,7 +62,7 @@ public final class ThaumFx {
         EFFECTS.add(effect);
     }
 
-    private static void draw(LevelRenderContext context) {
+    private static void draw(LevelSubmitContext context) {
         if (EFFECTS.isEmpty()) return;
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.player == null) return;

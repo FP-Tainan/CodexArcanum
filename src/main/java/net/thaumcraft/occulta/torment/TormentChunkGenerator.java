@@ -6,7 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelHeightAccessor;
-import net.minecraft.world.level.NoiseColumn;
+import net.minecraft.world.level.levelgen.NoiseColumn;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.biome.BiomeManager;
 import net.minecraft.world.level.biome.BiomeSource;
@@ -64,16 +64,6 @@ public class TormentChunkGenerator extends ChunkGenerator {
         return this.planta;
     }
 
-    @Override
-    public void applyCarvers(WorldGenRegion region, long seed, RandomState random, BiomeManager biomes,
-                             StructureManager structures, ChunkAccess chunk) {
-    }
-
-    @Override
-    public void buildSurface(WorldGenRegion region, StructureManager structures, RandomState random,
-                             ChunkAccess chunk) {
-    }
-
     /** No Tormento não nasce nada sozinho: o {@code getPossibleCreatures} do original devolve nulo. */
     @Override
     public void spawnOriginalMobs(WorldGenRegion region) {
@@ -95,8 +85,8 @@ public class TormentChunkGenerator extends ChunkGenerator {
     }
 
     @Override
-    public CompletableFuture<ChunkAccess> fillFromNoise(Blender blender, RandomState random,
-                                                        StructureManager structures, ChunkAccess chunk) {
+    public CompletableFuture<ChunkAccess> buildTerrain(ChunkAccess chunk, Blender blender, RandomState random, StructureManager structures,
+            net.minecraft.server.level.WorldGenRegion regiao, java.util.Set<net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>> biomas) {
         TormentMaze maze = maze();
         ChunkPos onde = chunk.getPos();
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
@@ -127,7 +117,7 @@ public class TormentChunkGenerator extends ChunkGenerator {
     }
 
     /** O chão de pisar daquela casa: o topo do andar mais alto que tiver chão ali. */
-    @Override
+    /** A altura do chão; o jogo agora a tira da coluna, e isto fica para as contas daqui. */
     public int getBaseHeight(int x, int z, Heightmap.Types type, LevelHeightAccessor level,
                              RandomState random) {
         TormentMaze maze = maze();
@@ -148,10 +138,11 @@ public class TormentChunkGenerator extends ChunkGenerator {
             coluna[k] = marca == TormentMaze.NADA || marca == TormentMaze.AR
                     ? Blocks.AIR.defaultBlockState() : TormentMaze.blockOf(marca);
         }
-        return new NoiseColumn(level.getMinY(), coluna);
+        return net.thaumcraft.world.Colunas.de(level.getMinY(), coluna);
     }
 
     @Override
-    public void addDebugScreenInfo(List<String> info, RandomState random, BlockPos pos) {
+    public void addDebugScreenInfo(java.util.function.BiConsumer<String, String> info, RandomState random, BlockPos pos,
+            net.minecraft.world.level.levelgen.densityfunction.SamplerContext amostra) {
     }
 }

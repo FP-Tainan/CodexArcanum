@@ -88,7 +88,7 @@ public class TaglockItem extends Item {
         ItemStack cheio = onde.getItemInHand().copyWithCount(1);
         cheio.set(OccultaComponents.TAGLOCK, tinha);
         onde.getItemInHand().shrink(1);
-        if (!quem.getInventory().add(cheio)) quem.drop(cheio, false);
+        if (!quem.getInventory().add(cheio)) quem.drop(cheio, false, net.minecraft.util.Prediction.SERVER_ONLY);
         level.playSound(null, onde.getClickedPos(), SoundEvents.BOTTLE_FILL,
                 SoundSource.BLOCKS, 1.0f, 1.2f);
         return InteractionResult.SUCCESS;
@@ -122,7 +122,7 @@ public class TaglockItem extends Item {
         ItemStack cheio = onde.getItemInHand().copyWithCount(1);
         cheio.set(OccultaComponents.TAGLOCK, new Taglock(achado.getUUID(), nome));
         onde.getItemInHand().shrink(1);
-        if (!quem.getInventory().add(cheio)) quem.drop(cheio, false);
+        if (!quem.getInventory().add(cheio)) quem.drop(cheio, false, net.minecraft.util.Prediction.SERVER_ONLY);
         level.playSound(null, onde.getClickedPos(), SoundEvents.BOTTLE_FILL,
                 SoundSource.BLOCKS, 1.0f, 1.2f);
         return InteractionResult.SUCCESS;
@@ -138,7 +138,7 @@ public class TaglockItem extends Item {
         ItemStack cheio = stack.copyWithCount(1);
         bind(cheio, alvo);
         stack.shrink(1);
-        if (!quem.getInventory().add(cheio)) quem.drop(cheio, false);
+        if (!quem.getInventory().add(cheio)) quem.drop(cheio, false, net.minecraft.util.Prediction.SERVER_ONLY);
         quem.level().playSound(null, quem.getX(), quem.getY(), quem.getZ(), SoundEvents.BOTTLE_FILL,
                 SoundSource.PLAYERS, 1.0f, 1.2f);
         return InteractionResult.SUCCESS;

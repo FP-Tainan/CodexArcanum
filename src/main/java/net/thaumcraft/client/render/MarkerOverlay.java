@@ -47,7 +47,7 @@ public final class MarkerOverlay {
         LevelRenderEvents.COLLECT_SUBMITS.register(MarkerOverlay::draw);
     }
 
-    private static void draw(net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext context) {
+    private static void draw(net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext context) {
         Minecraft mc = Minecraft.getInstance();
         Player player = mc.player;
         if (player == null || mc.level == null) return;
@@ -108,7 +108,7 @@ public final class MarkerOverlay {
         pose.pushPose();
         pose.translate(at.getX() + 0.5 + dir.getStepX() * 0.01f * nudge - camera.x, at.getY() + 0.5 + dir.getStepY() * 0.01f * nudge - camera.y,
                 at.getZ() + 0.5 + dir.getStepZ() * 0.01f * nudge - camera.z);
-        pose.mulPose(new Quaternionf().rotationAxis((float) Math.toRadians(90.0), -dir.getStepY(), dir.getStepX(), -dir.getStepZ()));
+        pose.rotate(new Quaternionf().rotationAxis((float) Math.toRadians(90.0), -dir.getStepY(), dir.getStepX(), -dir.getStepZ()));
         pose.translate(0.0, 0.0, dir.getStepZ() < 0 ? 0.5 : -0.5);
         pose.scale(scale, scale, scale);
         int colour = 0xFF000000 | rgb;
@@ -176,7 +176,7 @@ public final class MarkerOverlay {
                 dz = dz * f3 + dz2 * f4;
             }
             float alpha = f2a * (1.0f - f4);
-            cols[i] = (int) (Mth.clamp(alpha, 0, 1) * 255) << 24 | (int) (r * 255) << 16 | (int) (g * 255) << 8 | (int) (b * 255);
+            cols[i] = (int) (Math.clamp(alpha, 0, 1) * 255) << 24 | (int) (r * 255) << 16 | (int) (g * 255) << 8 | (int) (b * 255);
             px[i] = dx * f2;
             py[i] = dy * f2;
             pz[i] = dz * f2;

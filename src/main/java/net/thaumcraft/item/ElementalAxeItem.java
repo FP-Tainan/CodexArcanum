@@ -58,7 +58,7 @@ public class ElementalAxeItem extends Item {
             d8 /= d11;
             d10 /= d11;
             var m = e.getDeltaMovement();
-            e.setDeltaMovement(Mth.clamp(m.x - d6 * 0.3, -0.35, 0.35), Mth.clamp(m.y - d8 * 0.3, -0.35, 0.35), Mth.clamp(m.z - d10 * 0.3, -0.35, 0.35));
+            e.setDeltaMovement(Math.clamp(m.x - d6 * 0.3, -0.35, 0.35), Math.clamp(m.y - d8 * 0.3, -0.35, 0.35), Math.clamp(m.z - d10 * 0.3, -0.35, 0.35));
             if (level.isClientSide() && ToolFx.client != null) {
                 var r = level.getRandom();
                 ToolFx.client.bubble(level, e.getX() + (r.nextFloat() - r.nextFloat()) * 0.125f, e.getY() + (r.nextFloat() - r.nextFloat()) * 0.125f,

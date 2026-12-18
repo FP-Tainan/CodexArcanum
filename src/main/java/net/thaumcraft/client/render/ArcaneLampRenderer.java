@@ -55,15 +55,15 @@ public class ArcaneLampRenderer<T extends BlockEntity> implements BlockEntityRen
         switch (state.facing) {
             case DOWN -> {
                 pose.translate(-0.5f, 0.5f, 0.0f);
-                pose.mulPose(Axis.ZN.rotationDegrees(90.0f));
+                pose.rotateDegrees(Axis.ZN, 90.0f);
             }
             case UP -> {
                 pose.translate(0.5f, 0.5f, 0.0f);
-                pose.mulPose(Axis.ZP.rotationDegrees(90.0f));
+                pose.rotateDegrees(Axis.ZP, 90.0f);
             }
-            case NORTH -> pose.mulPose(Axis.YP.rotationDegrees(90.0f));
-            case SOUTH -> pose.mulPose(Axis.YP.rotationDegrees(270.0f));
-            case WEST -> pose.mulPose(Axis.YP.rotationDegrees(180.0f));
+            case NORTH -> pose.rotateDegrees(Axis.YP, 90.0f);
+            case SOUTH -> pose.rotateDegrees(Axis.YP, 270.0f);
+            case WEST -> pose.rotateDegrees(Axis.YP, 180.0f);
             case EAST -> {
             }
         }

@@ -38,7 +38,6 @@ import org.jetbrains.annotations.Nullable;
  * inteiro ainda não está no porte, e quando vier é esse pedaço que entra com ele.
  */
 public class DiseaseBlock extends Block {
-    public static final MapCodec<DiseaseBlock> CODEC = simpleCodec(DiseaseBlock::new);
 
     /** De quantas em quantas batidas ela mexe: a viscosidade do fluido dividida por duzentos. */
     public static final int TICK = 15;
@@ -56,10 +55,6 @@ public class DiseaseBlock extends Block {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     /**
      * <b>Não se esbarra nela</b>: atravessa-se como qualquer líquido. A caixa de <b>ver</b> continua sendo o

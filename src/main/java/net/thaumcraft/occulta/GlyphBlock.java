@@ -22,7 +22,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * firme.
  */
 public class GlyphBlock extends Block {
-    public static final MapCodec<GlyphBlock> CODEC = simpleCodec(GlyphBlock::new);
 
     /** Qual dos doze desenhos este glifo tem. */
     public static final IntegerProperty SHAPE = IntegerProperty.create("shape", 0, 11);
@@ -38,10 +37,6 @@ public class GlyphBlock extends Block {
         this.registerDefaultState(this.stateDefinition.any().setValue(SHAPE, 0));
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

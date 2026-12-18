@@ -26,7 +26,6 @@ import org.jetbrains.annotations.Nullable;
  * pintura, que copia para o diário o que as mesas de decomposição em volta vão tirando.
  */
 public class TranscribingTableBlock extends BaseEntityBlock {
-    public static final MapCodec<TranscribingTableBlock> CODEC = simpleCodec(TranscribingTableBlock::new);
 
     /** O tampo da mesa arcana, do jeito que a 4.2.3.5 o media. */
     private static final VoxelShape SHAPE = Block.box(0.0, 0.0, 0.0, 16.0, 13.0, 16.0);
@@ -35,10 +34,6 @@ public class TranscribingTableBlock extends BaseEntityBlock {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {

@@ -30,16 +30,11 @@ import net.thaumcraft.registry.TCItems;
  * a pintura sai. Só o estandarte colorido aceita pintura — o dos cultistas não.
  */
 public class BannerBlock extends BaseEntityBlock {
-    public static final MapCodec<BannerBlock> CODEC = simpleCodec(BannerBlock::new);
 
     public BannerBlock(Properties properties) {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {
@@ -80,7 +75,7 @@ public class BannerBlock extends BaseEntityBlock {
                 stack.shrink(1);
             }
         }
-        level.playSound(null, pos, SoundEvents.WOOL_STEP, SoundSource.BLOCKS, 1.0f, 1.0f);
+        level.playSound(null, pos, SoundEvents.WOOL.stepSound().orElseThrow().value(), SoundSource.BLOCKS, 1.0f, 1.0f);
         return InteractionResult.SUCCESS;
     }
 

@@ -159,7 +159,7 @@ public final class MaleficiumFoci {
             }
             Vec3 fora = alvo.position().subtract(player.position()).normalize();
             alvo.push(fora.x * (5.0 + potency), 1.5 + potency * 0.1, fora.z * (5.0 + potency));
-            alvo.hurtMarked = true;
+            alvo.needsSync = true;
         }
         level.playSound(null, player, TCSounds.SHOCKWAVE.value(), SoundSource.PLAYERS, 5.0f,
                 1.5f * level.getRandom().nextFloat());

@@ -80,10 +80,9 @@ public class CultistArmorRenderer implements ArmorRenderer {
                        EquipmentSlot slot, int light, HumanoidModel<HumanoidRenderState> context) {
         Model model = slot == EquipmentSlot.CHEST || slot == EquipmentSlot.FEET ? this.outer : this.inner;
         model.slot = slot;
-        collector.submitModel(model, state, pose, RenderTypes.armorCutoutNoCull(this.texture), light, OverlayTexture.NO_OVERLAY, -1, null, 0, null);
-        if (stack.hasFoil()) {
-            collector.submitModel(model, state, pose, RenderTypes.armorEntityGlint(), light, OverlayTexture.NO_OVERLAY, -1, null, 0, null);
-        }
+        // no 26.4 o brilho de encantamento vem junto com a armadura, num tipo de desenho só
+        collector.submitModel(model, state, pose, stack.hasFoil() ? RenderTypes.armorCutoutNoCullGlint(this.texture)
+                : RenderTypes.armorCutoutNoCull(this.texture), light, OverlayTexture.NO_OVERLAY, -1, null, 0);
     }
 
     /** O modelo de uma peça: mostra o que é dela e balança as abas. */

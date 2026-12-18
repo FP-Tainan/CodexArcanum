@@ -68,7 +68,12 @@ public class ArcaneChestRenderer implements BlockEntityRenderer<ArcaneChestBlock
         float open = 1.0f - state.open;
         open = 1.0f - open * open * open;
         collector.submitModel(this.model, open, pose, state.lightCoords, OverlayTexture.NO_OVERLAY, -1,
-                state.sheet, this.sprites, 0, state.breakProgress);
+                state.sheet, this.sprites, 0);
+        if (state.breakProgress != null) {
+            // no 26.4 as rachaduras de quebrar vão à parte, como no baú do jogo
+            collector.order(1).submitCrumblingOverlay(this.model, open, pose, state.sheet.renderType(this.model.renderType()),
+                    state.lightCoords, OverlayTexture.NO_OVERLAY, -1, state.breakProgress);
+        }
         pose.popPose();
     }
 }

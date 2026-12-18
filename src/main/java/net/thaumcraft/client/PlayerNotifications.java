@@ -3,7 +3,7 @@ package net.thaumcraft.client;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.thaumcraft.Thaumcraft;
@@ -39,7 +39,7 @@ public final class PlayerNotifications {
     }
 
     public static void init() {
-        HudElementRegistry.addLast(Thaumcraft.id("notifications"), (graphics, tracker) -> draw(graphics));
+        HudElementRegistry.addLast(Thaumcraft.id("notifications"), graphics -> draw(graphics));
     }
 
     private static long now() {
@@ -118,8 +118,8 @@ public final class PlayerNotifications {
                 pose.pushMatrix();
                 pose.translate(k - 9, l - entry * 8 + shift - 6.0f);
                 pose.scale(0.03125f, 0.03125f);
-                int tint = Mth.clamp((int) (alpha / 511.0f * 255.0f), 0, 255) << 24 | li.colour() & 0xFFFFFF;
-                graphics.blit(RenderPipelines.GUI_TEXTURED, li.image(), 0, 0, 0, 0, 256, 256, 256, 256, tint);
+                int tint = Math.clamp((int) (alpha / 511.0f * 255.0f), 0, 255) << 24 | li.colour() & 0xFFFFFF;
+                graphics.blit(GuiPipeline.TEXTURED, li.image(), 0, 0, 0, 0, 256, 256, 256, 256, tint);
                 pose.popMatrix();
             }
             if (newest) {
@@ -130,8 +130,8 @@ public final class PlayerNotifications {
                         l - entry * 8 + shift - 2.0f - 8.0f * scale);
                 pose.scale(scale, scale);
                 int px = 16 * ((minecraft.player.tickCount + entry * 3) % 16);
-                int tint = Mth.clamp((int) ((0.5f - a / 511.0f) * 255.0f), 0, 255) << 24 | 0xFFFFFF;
-                graphics.blit(RenderPipelines.GUI_TEXTURED, Sparkle.PARTICLES, 0, 0, px, 80, 16, 16, 256, 256, tint);
+                int tint = Math.clamp((int) ((0.5f - a / 511.0f) * 255.0f), 0, 255) << 24 | 0xFFFFFF;
+                graphics.blit(GuiPipeline.TEXTURED, Sparkle.PARTICLES, 0, 0, px, 80, 16, 16, 256, 256, tint);
                 pose.popMatrix();
             }
         }
@@ -156,16 +156,16 @@ public final class PlayerNotifications {
             pose.pushMatrix();
             pose.translate((float) x, (float) y);
             pose.scale(0.075f * alpha, 0.075f * alpha);
-            int tint = Mth.clamp((int) (alpha * 0.66f * 255.0f), 0, 255) << 24 | li.aspect().color() & 0xFFFFFF;
-            graphics.blit(RenderPipelines.GUI_TEXTURED, li.aspect().image(), 0, 0, 0, 0, 256, 256, 256, 256, tint);
+            int tint = Math.clamp((int) (alpha * 0.66f * 255.0f), 0, 255) << 24 | li.aspect().color() & 0xFFFFFF;
+            graphics.blit(GuiPipeline.TEXTURED, li.aspect().image(), 0, 0, 0, 0, 256, 256, 256, 256, tint);
             pose.popMatrix();
         }
         if (mainAlpha > 0.0f) {
             pose.pushMatrix();
             pose.translate(sw - 16, 0.0f);
             pose.scale(0.0625f, 0.0625f);
-            int tint = Mth.clamp((int) (mainAlpha * 255.0f), 0, 255) << 24 | 0xFFFFFF;
-            graphics.blit(RenderPipelines.GUI_TEXTURED, BOOK, 0, 0, 0, 0, 256, 256, 256, 256, tint);
+            int tint = Math.clamp((int) (mainAlpha * 255.0f), 0, 255) << 24 | 0xFFFFFF;
+            graphics.blit(GuiPipeline.TEXTURED, BOOK, 0, 0, 0, 0, 256, 256, 256, 256, tint);
             pose.popMatrix();
         }
     }

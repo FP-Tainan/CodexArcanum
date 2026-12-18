@@ -46,7 +46,7 @@ public class PrimalArrowRenderer extends ArrowRenderer<PrimalArrowEntity, Primal
     @Override
     public void extractRenderState(PrimalArrowEntity arrow, State state, float partial) {
         super.extractRenderState(arrow, state, partial);
-        state.type = Mth.clamp(arrow.arrowType(), 0, 5);
+        state.type = Math.clamp(arrow.arrowType(), 0, 5);
         state.fade = (100.0f - arrow.inGroundTicks()) / 100.0f;
         state.ticks = arrow.tickCount;
     }
@@ -58,21 +58,21 @@ public class PrimalArrowRenderer extends ArrowRenderer<PrimalArrowEntity, Primal
 
     @Override
     public void submit(State state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
-        float fade = Mth.clamp(state.fade, 0.0f, 1.0f);
+        float fade = Math.clamp(state.fade, 0.0f, 1.0f);
         pose.pushPose();
-        pose.mulPose(Axis.YP.rotationDegrees(state.yRot - 90.0f));
-        pose.mulPose(Axis.ZP.rotationDegrees(state.xRot));
-        int tint = Mth.clamp((int) (fade * 255.0f), 0, 255) << 24 | 0xFFFFFF;
+        pose.rotateDegrees(Axis.YP, state.yRot - 90.0f);
+        pose.rotateDegrees(Axis.ZP, state.xRot);
+        int tint = Math.clamp((int) (fade * 255.0f), 0, 255) << 24 | 0xFFFFFF;
         collector.submitModel(this.model, state, pose, AdditiveGlow.of(ARROW), state.lightCoords, OverlayTexture.NO_OVERLAY, tint, null,
-                state.outlineColor, null);
+                state.outlineColor);
         pose.popPose();
         // o fogo-fátuo: dezesseis quadros de quatro por quatro, sempre virado para quem olha
         int rgb = COLORS[state.type + 1];
-        int colour = Mth.clamp((int) (fade * 255.0f), 0, 255) << 24 | rgb;
+        int colour = Math.clamp((int) (fade * 255.0f), 0, 255) << 24 | rgb;
         int i = state.ticks % 16;
         float x0 = (i % 4) / 4.0f, x1 = x0 + 0.24975f, y0 = (i / 4) / 4.0f, y1 = y0 + 0.24975f;
         pose.pushPose();
-        pose.mulPose(camera.orientation);
+        pose.rotate(camera.orientation);
         // desenhado dos dois lados: o original não descartava a face de trás
         collector.submitCustomGeometry(pose, state.type < 5 ? AdditiveGlow.of(WISP) : AdditiveGlow.blended(WISP), (m, c) -> {
             vertex(m, c, -0.5f, -0.5f, x1, y1, colour);

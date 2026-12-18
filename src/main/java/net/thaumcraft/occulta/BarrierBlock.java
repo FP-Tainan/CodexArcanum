@@ -31,7 +31,6 @@ import java.util.UUID;
  * barreira que não trava gente trava só o que não é gente.
  */
 public class BarrierBlock extends BaseEntityBlock {
-    public static final MapCodec<BarrierBlock> CODEC = simpleCodec(BarrierBlock::new);
 
     /** Quanto tempo uma casa de barreira dura sem que o rito a renove: o {@code 30} do original. */
     public static final int TICKS_TO_LIVE = 30;
@@ -45,10 +44,6 @@ public class BarrierBlock extends BaseEntityBlock {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {

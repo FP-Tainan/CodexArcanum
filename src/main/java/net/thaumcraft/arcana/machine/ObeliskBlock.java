@@ -35,7 +35,6 @@ import net.thaumcraft.arcana.ArcanaItems;
  * ligar.
  */
 public class ObeliskBlock extends BaseEntityBlock {
-    public static final MapCodec<ObeliskBlock> CODEC = simpleCodec(ObeliskBlock::new);
 
     public static final net.minecraft.world.level.block.state.properties.EnumProperty<Direction> FACING =
             BlockStateProperties.HORIZONTAL_FACING;
@@ -48,10 +47,6 @@ public class ObeliskBlock extends BaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

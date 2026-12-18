@@ -320,7 +320,7 @@ public class WandItem extends Item {
             if (!held.isContinuous(focusStack)) {
                 // tiro único: sai de uma vez, sem segurar, e só depois da espera do foco (o setCooldown do original)
                 cast(level, player, stack, held);
-                player.swing(hand);
+                player.swing(hand, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
                 return InteractionResult.SUCCESS;
             }
             // o jato: o original zera a espera ao começar, e o primeiro tique já sai

@@ -7,8 +7,6 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraft.world.level.material.MapColor;
 import net.thaumcraft.registry.TCBlocks;
 
@@ -18,22 +16,24 @@ import net.thaumcraft.registry.TCBlocks;
  * <p>Uma tentativa por pedaço, e uma em mil dá certo: no chão de terra, areia ou pedra se desenha o disco de
  * treze por treze de pedra arcana com a orla de tijolo, e no meio dele fica o altar.
  */
-public class AncientAltarFeature extends Feature<NoneFeatureConfiguration> {
+public class AncientAltarFeature implements Feature {
+
+    private final com.mojang.serialization.MapCodec<? extends Feature> codec = com.mojang.serialization.MapCodec.unit(this);
+
+    @Override
+    public com.mojang.serialization.MapCodec<? extends Feature> codec() {
+        return codec;
+    }
     /** O {@code spawnChance} do original. */
     public static final int RARITY = 1000;
 
-    public AncientAltarFeature(Codec<NoneFeatureConfiguration> codec) {
-        super(codec);
+    public AncientAltarFeature() {
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        WorldGenLevel level = context.level();
-        RandomSource random = context.random();
-        if (context.chunkGenerator() instanceof net.minecraft.world.level.levelgen.FlatLevelSource) return false;
+    public boolean place(net.minecraft.world.level.WorldGenLevel level, net.minecraft.world.level.chunk.ChunkGenerator generator, net.minecraft.util.RandomSource random, net.minecraft.core.BlockPos origin) {
+        if (generator instanceof net.minecraft.world.level.levelgen.FlatLevelSource) return false;
         if (random.nextInt(RARITY) != 0) return false;
-
-        BlockPos origin = context.origin();
         int x = (origin.getX() & ~15) + 8 + random.nextIntBetweenInclusive(-4, 4);
         int z = (origin.getZ() & ~15) + 8 + random.nextIntBetweenInclusive(-4, 4);
         BlockPos chão = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z)).below();

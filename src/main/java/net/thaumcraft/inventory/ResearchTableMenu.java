@@ -37,13 +37,13 @@ public class ResearchTableMenu extends AbstractContainerMenu {
         this.table = entity != null ? entity : new SimpleContainer(2);
         this.table.startOpen(inventory.player);
 
-        this.addSlot(new Slot(this.table, ResearchTableBlockEntity.INK, 14, 10) {
+        this.addSlot(new Slot(this.table, ResearchTableBlockEntity.INK, 14, 10, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return stack.getItem() instanceof ScribingToolsItem;
             }
         });
-        this.addSlot(new Slot(this.table, ResearchTableBlockEntity.NOTE, 70, 10) {
+        this.addSlot(new Slot(this.table, ResearchTableBlockEntity.NOTE, 70, 10, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return stack.is(TCItems.RESEARCH_NOTES);
@@ -51,11 +51,11 @@ public class ResearchTableMenu extends AbstractContainerMenu {
         });
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                this.addSlot(new Slot(inventory, col + row * 9 + 9, 48 + col * 18, 175 + row * 18));
+                this.addSlot(new Slot(inventory, col + row * 9 + 9, 48 + col * 18, 175 + row * 18, Slot.Section.INVENTORY));
             }
         }
         for (int col = 0; col < 9; col++) {
-            this.addSlot(new Slot(inventory, col, 48 + col * 18, 233));
+            this.addSlot(new Slot(inventory, col, 48 + col * 18, 233, Slot.Section.HOTBAR));
         }
     }
 

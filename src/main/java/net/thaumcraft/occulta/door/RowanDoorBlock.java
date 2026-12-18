@@ -33,19 +33,14 @@ import net.thaumcraft.occulta.OccultaItems;
  * é o da matéria: é ter de <b>cuidar</b> de uma chave.
  */
 public class RowanDoorBlock extends DoorBlock {
-    public static final MapCodec<RowanDoorBlock> CODEC = simpleCodec(RowanDoorBlock::new);
 
     /** O que sobra de uma porta arrombada. */
     public static final int GRAVETOS = 24;
 
     public RowanDoorBlock(Properties properties) {
-        super(BlockSetType.OAK, properties);
+        super(BlockSetType.DEFAULT_WOOD, properties);
     }
 
-    @Override
-    public MapCodec<? extends DoorBlock> codec() {
-        return CODEC;
-    }
 
     /** Sem a chave, a porta não se mexe. */
     @Override

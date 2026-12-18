@@ -1,5 +1,7 @@
 package net.thaumcraft.occulta.client;
 
+import com.mojang.math.Axis;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.serialization.MapCodec;
 import java.util.function.Consumer;
@@ -39,7 +41,7 @@ public record BeartrapItemRenderer(ModelPart raiz) implements SpecialModelRender
     public void getExtents(Consumer<Vector3fc> cantos) {
         PoseStack pose = new PoseStack();
         pose.translate(0.5f, 0.5f, 0.5f);
-        pose.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(180.0f));
+        pose.rotateDegrees(Axis.ZP, 180.0f);
         pose.translate(0.0f, -1.0f, 0.0f);
         this.raiz.getExtentsForGui(pose, cantos);
     }

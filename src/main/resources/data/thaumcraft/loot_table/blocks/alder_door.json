@@ -9,15 +9,13 @@
           "name": "thaumcraft:alder_door"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:block_state_property",
-          "block": "thaumcraft:alder_door",
-          "properties": {
-            "half": "lower"
-          }
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "thaumcraft:alder_door",
+        "state": {
+          "half": "lower"
         }
-      ]
+      }
     }
   ]
 }

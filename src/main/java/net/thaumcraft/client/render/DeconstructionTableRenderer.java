@@ -79,7 +79,7 @@ public class DeconstructionTableRenderer implements BlockEntityRenderer<Deconstr
         if (state.hasHeld) {
             pose.pushPose();
             pose.translate(0.5f, 1.15f, 0.5f);
-            pose.mulPose(Axis.YP.rotationDegrees(state.ticks % 360.0f));
+            pose.rotateDegrees(Axis.YP, state.ticks % 360.0f);
             // o sobe-e-desce do item solto do jogo antigo, com o começo que o original lhe dá
             pose.translate(0.0f, Mth.sin(state.ticks / 10.0f + Mth.sin(state.ticks / 14.0f) * 0.2f + 0.2f) * 0.1f + 0.1f, 0.0f);
             state.held.submit(pose, collector, 0xF000F0, OverlayTexture.NO_OVERLAY, 0);
@@ -90,8 +90,8 @@ public class DeconstructionTableRenderer implements BlockEntityRenderer<Deconstr
             Aspect aspect = state.aspect;
             pose.pushPose();
             pose.translate(0.5f, 1.081f, 0.5f);
-            pose.mulPose(Axis.XP.rotationDegrees(90.0f));
-            pose.mulPose(Axis.ZP.rotationDegrees(state.ticks % 360.0f));
+            pose.rotateDegrees(Axis.XP, 90.0f);
+            pose.rotateDegrees(Axis.ZP, state.ticks % 360.0f);
             pose.scale(0.024f, 0.024f, 0.024f);
             int colour = 0xCC000000 | aspect.color();
             int light = state.lightCoords;

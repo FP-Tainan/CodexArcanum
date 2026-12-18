@@ -43,7 +43,6 @@ import java.util.List;
  * 3 os lados de cima e 2 os cantos de cima. Nada disso se desenha sozinho: o modelo inteiro sai do meio.
  */
 public class AdvancedAlchemicalFurnaceBlock extends BaseEntityBlock {
-    public static final MapCodec<AdvancedAlchemicalFurnaceBlock> CODEC = simpleCodec(AdvancedAlchemicalFurnaceBlock::new);
     public static final IntegerProperty PART = IntegerProperty.create("part", 0, 4);
     /** A luz do meio, que acompanha o calor (o {@code getLightValue} do original). */
     public static final IntegerProperty LIGHT = IntegerProperty.create("light", 0, 12);
@@ -54,10 +53,6 @@ public class AdvancedAlchemicalFurnaceBlock extends BaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(PART, 0).setValue(LIGHT, 0));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

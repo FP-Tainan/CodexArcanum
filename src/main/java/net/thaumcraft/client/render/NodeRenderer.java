@@ -142,7 +142,7 @@ public class NodeRenderer implements BlockEntityRenderer<NodeBlockEntity, NodeRe
 
         pose.pushPose();
         pose.translate(0.5, 0.5 + state.yOffset, 0.5);
-        pose.mulPose(new org.joml.Quaternionf(orientation));
+        pose.rotate(new org.joml.Quaternionf(orientation));
 
         int index = 0;
         for (NodeRenderState.Wisp wisp : state.wisps) {
@@ -169,7 +169,7 @@ public class NodeRenderer implements BlockEntityRenderer<NodeBlockEntity, NodeRe
         int argb = (int) (Math.max(0.0f, Math.min(1.0f, alpha)) * 255.0f) << 24 | color & 0xFFFFFF;
 
         pose.pushPose();
-        pose.mulPose(Axis.ZP.rotationDegrees(angle));
+        pose.rotateDegrees(Axis.ZP, angle);
         collector.submitCustomGeometry(pose, RenderTypes.entityTranslucentEmissive(NODES), (matrix, consumer) -> {
             vertex(matrix, consumer, -size, -size, u0, v1, argb);
             vertex(matrix, consumer, size, -size, u1, v1, argb);

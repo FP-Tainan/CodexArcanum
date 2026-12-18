@@ -42,7 +42,6 @@ import org.jetbrains.annotations.Nullable;
  * dois vizinhos maculados, tronco, abóbora e cacto viram crosta, e com três, terra, areia e argila viram solo maculado.
  */
 public class TaintFibreBlock extends Block {
-    public static final MapCodec<TaintFibreBlock> CODEC = simpleCodec(TaintFibreBlock::new);
     public static final IntegerProperty KIND = IntegerProperty.create("kind", 0, 4);
     private static final VoxelShape PLANT = Block.box(3.2, 0, 3.2, 12.8, 12.8, 12.8);
     private static final VoxelShape[] FILM = {
@@ -57,10 +56,6 @@ public class TaintFibreBlock extends Block {
         this.registerDefaultState(this.stateDefinition.any().setValue(KIND, 0));
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

@@ -2,7 +2,7 @@ package net.thaumcraft.client.gui;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -26,15 +26,16 @@ public class ArcaneBoreScreen extends AbstractContainerScreen<ArcaneBoreMenu> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mx, int my, float partial) {
-        super.extractBackground(graphics, mx, my, partial);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        int mx = graphics.mouseX(), my = graphics.mouseY(); float partial = graphics.partialTicks();
+        super.extractBackground(graphics);
         int k = this.leftPos, l = this.topPos;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, k, l, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, k, l, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
         ArcaneBoreBlockEntity bore = this.menu.bore;
         if (bore == null) return;
         ItemStack pick = bore.pickaxe();
         if (!pick.isEmpty() && pick.getDamageValue() + 1 >= pick.getMaxDamage()) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, k + 74, l + 18, 184, 0, 16, 16, 256, 256);
+            graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, k + 74, l + 18, 184, 0, 16, 16, 256, 256);
         }
         Matrix3x2fStack pose = graphics.pose();
         pose.pushMatrix();

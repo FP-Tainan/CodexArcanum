@@ -2,7 +2,7 @@ package net.thaumcraft.arcana.client;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -25,9 +25,10 @@ public class ArcaneReconstructorScreen extends AbstractContainerScreen<ArcaneRec
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int rato, int ratoY, float parcial) {
-        super.extractBackground(graphics, rato, ratoY, parcial);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, FOLHA, this.leftPos, this.topPos, 0, 0,
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        int rato = graphics.mouseX(), ratoY = graphics.mouseY(); float parcial = graphics.partialTicks();
+        super.extractBackground(graphics);
+        graphics.blit(GuiPipeline.TEXTURED, FOLHA, this.leftPos, this.topPos, 0, 0,
                 this.imageWidth, this.imageHeight, 256, 256);
     }
 }

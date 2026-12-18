@@ -75,7 +75,7 @@ public class EarmuffsRenderer implements ArmorRenderer {
                        EquipmentSlot slot, int light, HumanoidModel<HumanoidRenderState> context) {
         if (slot != EquipmentSlot.HEAD) return;
         collector.submitModel(this.model, state, pose, RenderTypes.armorCutoutNoCull(TEXTURE), light,
-                OverlayTexture.NO_OVERLAY, -1, null, 0, null);
+                OverlayTexture.NO_OVERLAY, -1, null, 0);
     }
 
     /** O modelo: a cabeça com as conchas e o arco, e o resto do corpo escondido. */

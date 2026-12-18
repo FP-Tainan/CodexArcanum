@@ -97,7 +97,7 @@ public class FortressBladeRenderer {
         Identifier folha = texture(metalOf(stack));
         pose.pushPose();
         // de lado a bainha é só o fio dela: mostra-se a face larga, como a lâmina
-        pose.mulPose(Axis.YP.rotationDegrees(90.0f));
+        pose.rotateDegrees(Axis.YP, 90.0f);
         pose.scale(0.45f, 0.45f, 0.45f);
         pose.translate(0.0f, 22.0f * UNIT, 0.0f);
         pose.scale(THICK_X, LONG_Y, THICK_Z);

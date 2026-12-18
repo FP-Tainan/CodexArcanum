@@ -30,16 +30,11 @@ import org.jetbrains.annotations.Nullable;
  * (ou outro recipiente) na mão despeja no tanque; a mão vazia abre a tela.
  */
 public class ArcaneSpaBlock extends BaseEntityBlock {
-    public static final MapCodec<ArcaneSpaBlock> CODEC = simpleCodec(ArcaneSpaBlock::new);
 
     public ArcaneSpaBlock(Properties properties) {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {

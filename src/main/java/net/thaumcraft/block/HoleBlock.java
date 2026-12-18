@@ -22,16 +22,11 @@ import org.jetbrains.annotations.Nullable;
  * se quebra — e brilha um pouco; quem o desenha é o desenhista, com as paredes de estrelas do túnel.
  */
 public class HoleBlock extends BaseEntityBlock {
-    public static final MapCodec<HoleBlock> CODEC = simpleCodec(HoleBlock::new);
 
     public HoleBlock(Properties properties) {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {

@@ -98,7 +98,7 @@ public class EldritchObeliskRenderer implements BlockEntityRenderer<EldritchObel
         pose.translate(0.5f, y0, 0.5f);
         for (int a = 0; a < 4; a++) {
             pose.pushPose();
-            pose.mulPose(Axis.YP.rotationDegrees(a * 90.0f));
+            pose.rotateDegrees(Axis.YP, a * 90.0f);
             pose.translate(0.0f, 0.0f, -0.5f);
             collector.submitCustomGeometry(pose, RenderTypes.entityTranslucent(side), (m, v) -> {
                 vertex(m, v, -0.5f, HEIGHT, 0.0f, 0.0f, 1.0f, light);
@@ -114,13 +114,13 @@ public class EldritchObeliskRenderer implements BlockEntityRenderer<EldritchObel
         float[] mesh = ObjModel.part("obelisk_cap", "Cap");
         pose.pushPose();
         pose.translate(0.5f, y0, 0.5f);
-        pose.mulPose(Axis.XP.rotationDegrees(90.0f));
+        pose.rotateDegrees(Axis.XP, 90.0f);
         collector.submitCustomGeometry(pose, RenderTypes.entityTranslucent(cap),
                 (m, v) -> ObjMesh.draw(mesh, m, v, light, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF));
         pose.popPose();
         pose.pushPose();
         pose.translate(0.5f, 4.0f + state.bob, 0.5f);
-        pose.mulPose(Axis.XP.rotationDegrees(-90.0f));
+        pose.rotateDegrees(Axis.XP, -90.0f);
         collector.submitCustomGeometry(pose, RenderTypes.entityTranslucent(cap),
                 (m, v) -> ObjMesh.draw(mesh, m, v, light, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF));
         pose.popPose();

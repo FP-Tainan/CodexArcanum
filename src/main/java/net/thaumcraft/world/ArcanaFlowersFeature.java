@@ -7,8 +7,6 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.thaumcraft.arcana.ArcanaBlocks;
 
 /**
@@ -25,7 +23,14 @@ import net.thaumcraft.arcana.ArcanaBlocks;
  * de Cristal pede. A Flor-de-despertar e a Raiz de Tarma vêm com o Refinador de Essência, que é quem as
  * usa.
  */
-public class ArcanaFlowersFeature extends Feature<NoneFeatureConfiguration> {
+public class ArcanaFlowersFeature implements Feature {
+
+    private final com.mojang.serialization.MapCodec<? extends Feature> codec = com.mojang.serialization.MapCodec.unit(this);
+
+    @Override
+    public com.mojang.serialization.MapCodec<? extends Feature> codec() {
+        return codec;
+    }
     /** Quantos lugares cada moita tenta. */
     public static final int TRIES = 8;
     /** O quanto a moita se espalha para os lados e para cima. */
@@ -34,21 +39,19 @@ public class ArcanaFlowersFeature extends Feature<NoneFeatureConfiguration> {
     /** Até que altura o original sorteia o ponto de partida. */
     public static final int MAX_Y = 128;
 
-    public ArcanaFlowersFeature(Codec<NoneFeatureConfiguration> codec) {
-        super(codec);
+    public ArcanaFlowersFeature() {
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        moita(context, ArcanaBlocks.CERUBLOSSOM);
-        moita(context, ArcanaBlocks.DESERT_NOVA);
+    public boolean place(net.minecraft.world.level.WorldGenLevel level, net.minecraft.world.level.chunk.ChunkGenerator generator, net.minecraft.util.RandomSource random, net.minecraft.core.BlockPos origin) {
+        moita(level, generator, random, origin, ArcanaBlocks.CERUBLOSSOM);
+        moita(level, generator, random, origin, ArcanaBlocks.DESERT_NOVA);
         return true;
     }
 
-    private static void moita(FeaturePlaceContext<NoneFeatureConfiguration> context, Block qual) {
-        WorldGenLevel level = context.level();
-        RandomSource sorte = context.random();
-        BlockPos origem = context.origin();
+    private static void moita(net.minecraft.world.level.WorldGenLevel level, net.minecraft.world.level.chunk.ChunkGenerator generator, net.minecraft.util.RandomSource random, net.minecraft.core.BlockPos origin, Block qual) {
+        RandomSource sorte = random;
+        BlockPos origem = origin;
         int x = (origem.getX() & ~15) + sorte.nextInt(16) + 8;
         int y = sorte.nextInt(MAX_Y);
         int z = (origem.getZ() & ~15) + sorte.nextInt(16) + 8;

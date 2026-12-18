@@ -37,7 +37,6 @@ import java.util.List;
  * três quartos, tem a cor de carne crua e a casa dele não tem colisão nenhuma — quem lhe toca, passa.
  */
 public class TormentPortalBlock extends Block {
-    public static final MapCodec<TormentPortalBlock> CODEC = simpleCodec(TormentPortalBlock::new);
 
     /** Uma em vinte: o {@code MORE_TORMENT_CHANCE}. */
     public static final double MAIS_TORMENTO = 0.05;
@@ -75,10 +74,6 @@ public class TormentPortalBlock extends Block {
                 .setValue(AXIS, net.minecraft.core.Direction.Axis.X));
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(

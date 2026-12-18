@@ -384,9 +384,9 @@ public class DimensionalPortalRenderer
     }
 
     private static int argb(float a, float r, float g, float b) {
-        return ((int) (Mth.clamp(a, 0.0f, 1.0f) * 255.0f) << 24)
-                | ((int) (Mth.clamp(r, 0.0f, 1.0f) * 255.0f) << 16)
-                | ((int) (Mth.clamp(g, 0.0f, 1.0f) * 255.0f) << 8)
-                | (int) (Mth.clamp(b, 0.0f, 1.0f) * 255.0f);
+        return ((int) (Math.clamp(a, 0.0f, 1.0f) * 255.0f) << 24)
+                | ((int) (Math.clamp(r, 0.0f, 1.0f) * 255.0f) << 16)
+                | ((int) (Math.clamp(g, 0.0f, 1.0f) * 255.0f) << 8)
+                | (int) (Math.clamp(b, 0.0f, 1.0f) * 255.0f);
     }
 }

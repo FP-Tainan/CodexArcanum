@@ -3,15 +3,13 @@
   "pools": [
     {
       "rolls": 1,
-      "conditions": [
-        {
-          "condition": "minecraft:block_state_property",
-          "block": "thaumcraft:coffin",
-          "properties": {
-            "part": "foot"
-          }
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "thaumcraft:coffin",
+        "state": {
+          "part": "foot"
         }
-      ],
+      },
       "entries": [
         {
           "type": "minecraft:item",

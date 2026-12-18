@@ -97,9 +97,9 @@ public class BeartrapRenderer implements BlockEntityRenderer<BeartrapBlockEntity
 
         pose.pushPose();
         pose.translate(0.5f, 0.5f, 0.5f);
-        pose.mulPose(Axis.ZP.rotationDegrees(180.0f));
+        pose.rotateDegrees(Axis.ZP, 180.0f);
         pose.translate(0.0f, -1.0f, 0.0f);
-        if (para != null) pose.mulPose(Axis.YP.rotationDegrees(giro(para)));
+        if (para != null) pose.rotateDegrees(Axis.YP, giro(para));
 
         peça(coletor, pose, tipo, luz, cor, raiz.getChild("base"));
         peça(coletor, pose, tipo, luz, cor, raiz.getChild("diskLeft"));
@@ -137,7 +137,7 @@ public class BeartrapRenderer implements BlockEntityRenderer<BeartrapBlockEntity
         }
         pose.pushPose();
         pose.translate(qual.x / 16.0f, qual.y / 16.0f, qual.z / 16.0f);
-        pose.mulPose(Axis.XP.rotation(xRot));
+        pose.rotate(Axis.XP, xRot);
         pose.translate(-qual.x / 16.0f, -qual.y / 16.0f, -qual.z / 16.0f);
         peça(coletor, pose, tipo, luz, cor, qual);
         pose.popPose();
@@ -145,7 +145,7 @@ public class BeartrapRenderer implements BlockEntityRenderer<BeartrapBlockEntity
 
     private static void peça(SubmitNodeCollector coletor, PoseStack pose, RenderType tipo, int luz, int cor,
                              ModelPart qual) {
-        coletor.submitModelPart(qual, pose, tipo, luz, OverlayTexture.NO_OVERLAY, null, cor, null);
+        coletor.submitModelPart(qual, pose, tipo, luz, OverlayTexture.NO_OVERLAY, null, cor, 0);
     }
 
     /** Para onde ela olha, pelos quatro ângulos do original. */

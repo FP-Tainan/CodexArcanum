@@ -23,16 +23,11 @@ import net.thaumcraft.registry.TCSounds;
  * devagar; some sozinho, num tique ao acaso ou, a cada toque, uma vez em cem.
  */
 public class SparkFieldBlock extends Block {
-    public static final MapCodec<SparkFieldBlock> CODEC = simpleCodec(SparkFieldBlock::new);
 
     public SparkFieldBlock(Properties properties) {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {

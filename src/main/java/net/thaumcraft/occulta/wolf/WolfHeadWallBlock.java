@@ -26,7 +26,6 @@ import java.util.Map;
  * fundo, a meia altura. Ela olha <b>para fora</b> da parede, e o giro dela não se escolhe: é o lado.
  */
 public class WolfHeadWallBlock extends BaseEntityBlock {
-    public static final MapCodec<WolfHeadWallBlock> CODEC = simpleCodec(WolfHeadWallBlock::new);
 
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 
@@ -42,10 +41,6 @@ public class WolfHeadWallBlock extends BaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

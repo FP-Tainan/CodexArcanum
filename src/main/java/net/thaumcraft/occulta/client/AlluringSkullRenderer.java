@@ -118,7 +118,7 @@ public class AlluringSkullRenderer implements BlockEntityRenderer<AlluringSkullB
             }
         }
         pose.scale(-1.0f, -1.0f, 1.0f);
-        pose.mulPose(Axis.YP.rotationDegrees(rumo));
+        pose.rotateDegrees(Axis.YP, rumo);
         coletor.submitModelPart(raiz.getChild("head"), pose, tipo, luz, OverlayTexture.NO_OVERLAY, null);
         pose.popPose();
     }

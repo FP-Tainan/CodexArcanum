@@ -59,7 +59,7 @@ public class GolemBobberRenderer extends EntityRenderer<GolemBobberEntity, Golem
         pose.pushPose();
         pose.pushPose();
         pose.scale(0.5f, 0.5f, 0.5f);
-        pose.mulPose(camera.orientation);
+        pose.rotate(camera.orientation);
         collector.submitCustomGeometry(pose, RenderTypes.entityCutout(TEXTURE), (m, c) -> {
             vertex(c, m, s.lightCoords, 0.0f, 0, 0, 1);
             vertex(c, m, s.lightCoords, 1.0f, 0, 1, 1);

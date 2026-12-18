@@ -32,7 +32,6 @@ import net.thaumcraft.occulta.OccultaBlocks;
  * deixa passar e não faz nada. É a conta que o {@code canPlayerManifest} guarda.
  */
 public class SpiritPortalBlock extends Block {
-    public static final MapCodec<SpiritPortalBlock> CODEC = simpleCodec(SpiritPortalBlock::new);
 
     /** Em que eixo o vão está deitado, como o portal do Nether do jogo. */
     public static final EnumProperty<Direction.Axis> AXIS = BlockStateProperties.HORIZONTAL_AXIS;
@@ -68,10 +67,6 @@ public class SpiritPortalBlock extends Block {
         this.registerDefaultState(this.stateDefinition.any().setValue(AXIS, Direction.Axis.X));
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

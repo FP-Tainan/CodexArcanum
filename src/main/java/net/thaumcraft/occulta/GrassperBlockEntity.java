@@ -79,7 +79,7 @@ public class GrassperBlockEntity extends BlockEntity {
     }
 
     @Override
-    public net.minecraft.nbt.CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registos) {
+    public net.minecraft.nbt.CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registos) {
         return this.saveCustomOnly(registos);
     }
 }

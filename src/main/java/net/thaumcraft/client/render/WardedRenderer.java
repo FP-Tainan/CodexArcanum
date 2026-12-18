@@ -97,8 +97,8 @@ public class WardedRenderer implements BlockEntityRenderer<WardedBlockEntity, Wa
         float g = Mth.sin(ticks / 3.0f + pos.getY()) * 0.2f + (mine ? 0.7f : 0.28f);
         float b = Mth.sin(ticks / 4.0f + pos.getZ()) * 0.2f + 0.28f;
         float a = mine ? 0.5f : 0.25f;
-        state.colour = (int) (a * 255) << 24 | (int) (Mth.clamp(r, 0, 1) * 255) << 16
-                | (int) (Mth.clamp(g, 0, 1) * 255) << 8 | (int) (Mth.clamp(b, 0, 1) * 255);
+        state.colour = (int) (a * 255) << 24 | (int) (Math.clamp(r, 0, 1) * 255) << 16
+                | (int) (Math.clamp(g, 0, 1) * 255) << 8 | (int) (Math.clamp(b, 0, 1) * 255);
         for (int side = 0; side < 6; side++) {
             Direction facing = FACES[side];
             state.faces[side] = level.getBlockState(pos.relative(facing)).is(TCBlocks.WARDED)

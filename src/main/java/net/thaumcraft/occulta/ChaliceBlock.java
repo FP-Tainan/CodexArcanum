@@ -44,7 +44,6 @@ import org.jetbrains.annotations.Nullable;
  * — mas já não tem nada dentro.
  */
 public class ChaliceBlock extends Block implements EntityBlock {
-    public static final MapCodec<ChaliceBlock> CODEC = simpleCodec(ChaliceBlock::new);
 
     /** Se há alguma coisa dentro dele. */
     public static final BooleanProperty CHEIO = BooleanProperty.create("filled");
@@ -57,10 +56,6 @@ public class ChaliceBlock extends Block implements EntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(CHEIO, false));
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> construtor) {

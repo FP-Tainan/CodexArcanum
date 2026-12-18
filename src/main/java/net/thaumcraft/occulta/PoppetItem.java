@@ -145,7 +145,7 @@ public class PoppetItem extends Item {
             float força = (DRAW_TICKS - aindaFalta) / 20.0f;
             var olhar = quem.getLookAngle();
             alvo.push(olhar.x * 0.9 * força, olhar.y * 0.3 * força, olhar.z * 0.9 * força);
-            alvo.hurtMarked = true;
+            alvo.needsSync = true;
             wear(stack, server);
             return true;
         }

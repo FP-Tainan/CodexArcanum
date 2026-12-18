@@ -1859,8 +1859,8 @@ public final class Rites {
                 if (!(feitio.getBlock() instanceof net.minecraft.world.level.block.BonemealableBlock planta)) {
                     break;
                 }
-                if (!planta.isValidBonemealTarget(level, casa, feitio)) break;
-                planta.performBonemeal(level, level.getRandom(), casa, feitio);
+                if (!planta.isValidBonemealTarget(level, casa, feitio, net.minecraft.world.level.block.BonemealSource.INTERACTION)) break;
+                planta.performBonemeal(level, level.getRandom(), casa, feitio, net.minecraft.world.level.block.BonemealSource.INTERACTION);
             }
         }
     }
@@ -2593,7 +2593,7 @@ public final class Rites {
             var quanto = sinal(bicho, x, y, z);
             if (quanto == null) return;
             bicho.setDeltaMovement(bicho.getDeltaMovement().add(quanto));
-            bicho.hurtMarked = true;
+            bicho.needsSync = true;
         }
 
         /** E o puxão, que é o mesmo vetor virado de meia-volta — e só para quem está na borda. */
@@ -2607,7 +2607,7 @@ public final class Rites {
             if (quanto == null) return;
             // meia-volta em torno do Y: o x e o z trocam de sinal, e o y fica zero
             bicho.setDeltaMovement(-quanto.x, 0.0, -quanto.z);
-            bicho.hurtMarked = true;
+            bicho.needsSync = true;
         }
 
         /**

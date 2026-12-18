@@ -1,5 +1,7 @@
 package net.thaumcraft.maleficium.client;
 
+import net.thaumcraft.client.ClientRegistries;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -26,11 +28,11 @@ public final class MaleficiumEntityRenderers {
     }
 
     public static void init() {
-        net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(
+        ClientRegistries.entity(
                 net.thaumcraft.maleficium.entity.MaleficiumEntities.DARK_MATTER, DarkMatter::new);
-        net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(
+        ClientRegistries.entity(
                 net.thaumcraft.maleficium.entity.MaleficiumEntities.HOMING_SHARD, Shard::new);
-        net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(
+        ClientRegistries.entity(
                 net.thaumcraft.maleficium.entity.MaleficiumEntities.DIFFUSION, Diffusion::new);
     }
 
@@ -131,7 +133,7 @@ public final class MaleficiumEntityRenderers {
     private static void quad(PoseStack pose, SubmitNodeCollector collector, RenderType type, CameraRenderState camera,
                              float u0, float u1, float v0, float v1, float scale, int colour) {
         pose.pushPose();
-        pose.mulPose(camera.orientation);
+        pose.rotate(camera.orientation);
         pose.scale(scale, scale, scale);
         collector.submitCustomGeometry(pose, type, (m, c) -> {
             corner(m, c, -0.5f, -0.5f, u0, v1, colour);

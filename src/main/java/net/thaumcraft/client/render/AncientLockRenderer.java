@@ -108,14 +108,14 @@ public class AncientLockRenderer implements BlockEntityRenderer<AncientLockBlock
         pose.translate(0.5f, 0.5f, 0.5f);
         for (int u = 0; u < 4; u++) {
             pose.pushPose();
-            pose.mulPose(new Quaternionf().rotationAxis(u * Mth.HALF_PI, new Vector3f(dir.getStepX(), dir.getStepY(), dir.getStepZ())));
+            pose.rotate(new Quaternionf().rotationAxis(u * Mth.HALF_PI, new Vector3f(dir.getStepX(), dir.getStepY(), dir.getStepZ())));
             for (int a = 1; a < 5 - (state.count + u * 5) / 20; a++) {
                 pose.pushPose();
                 pose.translate(0.0f, 0.25f + 0.5f * a, 0.0f);
                 float w = Mth.sin((state.ticks + a * 10 + u * 20) / 20.0f) * 0.1f;
                 if (a == 1 || a == 4) w = w / 2.0f + 0.2f;
                 pose.scale(0.5f + w, 0.5f, 0.5f + w);
-                collector.submitModelPart(this.cube, pose, RenderTypes.entityCutout(TEXTURE), light, OverlayTexture.NO_OVERLAY, null, -1, null);
+                collector.submitModelPart(this.cube, pose, RenderTypes.entityCutout(TEXTURE), light, OverlayTexture.NO_OVERLAY, null, -1, 0);
                 pose.popPose();
             }
             pose.popPose();
@@ -126,9 +126,9 @@ public class AncientLockRenderer implements BlockEntityRenderer<AncientLockBlock
             pose.pushPose();
             pose.translate(0.5f + dir.getStepX() * 0.525f, 0.285f, 0.5f + dir.getStepZ() * 0.525f);
             switch (dir) {
-                case NORTH -> pose.mulPose(Axis.YP.rotationDegrees(180.0f));
-                case WEST -> pose.mulPose(Axis.YP.rotationDegrees(270.0f));
-                case EAST -> pose.mulPose(Axis.YP.rotationDegrees(90.0f));
+                case NORTH -> pose.rotateDegrees(Axis.YP, 180.0f);
+                case WEST -> pose.rotateDegrees(Axis.YP, 270.0f);
+                case EAST -> pose.rotateDegrees(Axis.YP, 90.0f);
                 default -> {
                 }
             }

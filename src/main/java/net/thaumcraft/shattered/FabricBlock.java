@@ -21,16 +21,11 @@ import net.minecraft.world.phys.BlockHitResult;
  * o lugar. Fora de um bolso ele não responde.
  */
 public class FabricBlock extends Block {
-    public static final MapCodec<FabricBlock> CODEC = simpleCodec(FabricBlock::new);
 
     public FabricBlock(Properties properties) {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,

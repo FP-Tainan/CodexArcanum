@@ -64,7 +64,7 @@ public class OccultaMonkeyGameTest {
         // e o murro, que não lê nada disso
         var porco = helper.spawn(EntityTypes.PIG, new BlockPos(3, 2, 2));
         porco.setNoAi(true);
-        porco.setInvulnerable(false);
+        porco.setPermanentlyInvulnerable(false);
         float antes = porco.getHealth();
         macaco.doHurtTarget(helper.getLevel(), porco);
         float tirou = antes - porco.getHealth();

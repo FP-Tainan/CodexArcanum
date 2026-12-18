@@ -49,7 +49,7 @@ public class EldritchWardenRenderer extends MobRenderer<EldritchWardenEntity, El
                 eye.resetPose();
                 eye.yRot = state.yRot * Mth.DEG_TO_RAD;
                 eye.xRot = state.xRot * Mth.DEG_TO_RAD;
-                collector.submitModelPart(eye, pose, AdditiveGlow.of(SKIN), own.eyeLight, OverlayTexture.NO_OVERLAY, null, -1, null);
+                collector.submitModelPart(eye, pose, AdditiveGlow.of(SKIN), own.eyeLight, OverlayTexture.NO_OVERLAY, null, -1, 0);
                 pose.popPose();
             }
         });

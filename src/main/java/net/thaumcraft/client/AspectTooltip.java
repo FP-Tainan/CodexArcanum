@@ -1,5 +1,7 @@
 package net.thaumcraft.client;
 
+import net.minecraft.client.gui.GuiPipeline;
+
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -59,7 +61,7 @@ public final class AspectTooltip {
         net.fabricmc.fabric.api.client.screen.v1.ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {
             if (!(screen instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> container)) return;
             net.fabricmc.fabric.api.client.screen.v1.ScreenEvents.afterExtract(screen)
-                    .register((self, graphics, mouseX, mouseY, partial) -> aspectsOnCursor(container, graphics, mouseX, mouseY));
+                    .register((self, graphics) -> aspectsOnCursor(container, graphics, graphics.mouseX(), graphics.mouseY()));
         });
     }
 
@@ -68,10 +70,11 @@ public final class AspectTooltip {
                                         net.minecraft.client.gui.GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.player == null) return;
-        boolean shift = com.mojang.blaze3d.platform.InputConstants.isKeyDown(minecraft.getWindow(), org.lwjgl.glfw.GLFW.GLFW_KEY_LEFT_SHIFT)
-                || com.mojang.blaze3d.platform.InputConstants.isKeyDown(minecraft.getWindow(), org.lwjgl.glfw.GLFW.GLFW_KEY_RIGHT_SHIFT);
+        boolean shift = com.mojang.blaze3d.platform.InputConstants.isKeyDown(com.mojang.blaze3d.platform.InputConstants.KEY_LSHIFT)
+                || com.mojang.blaze3d.platform.InputConstants.isKeyDown(com.mojang.blaze3d.platform.InputConstants.KEY_RSHIFT);
         if (!shift) return;
-        var slot = ((net.thaumcraft.mixin.ContainerScreenHoverMixin) screen).thaumcraft$hoveredSlot();
+        var widget = ((net.thaumcraft.mixin.ContainerScreenHoverMixin) screen).thaumcraft$hoveredSlot();
+        var slot = widget == null ? null : widget.slot();
         if (slot == null || !slot.hasItem()) return;
         net.minecraft.world.item.ItemStack stack = slot.getItem();
         PlayerKnowledge knowledge = Knowledges.of(minecraft.player);
@@ -88,12 +91,12 @@ public final class AspectTooltip {
             pose.pushMatrix();
             pose.translate(x - 2, y - 2);
             pose.scale(1.25f, 1.25f);
-            graphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, BACK, 0, 0, 0, 0, 16, 16, 16, 16);
+            graphics.blit(GuiPipeline.TEXTURED, BACK, 0, 0, 0, 0, 16, 16, 16, 16);
             pose.popMatrix();
             if (knowledge.hasDiscovered(aspect)) {
                 net.thaumcraft.client.gui.AspectTags.draw(graphics, minecraft.font, x, y, aspect, aspects.getAmount(aspect), 0, 1.0f, false, ticks);
             } else {
-                graphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, UNKNOWN, x, y, 0, 0, 16, 16, 16, 16);
+                graphics.blit(GuiPipeline.TEXTURED, UNKNOWN, x, y, 0, 0, 16, 16, 16, 16);
             }
             index++;
         }

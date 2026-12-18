@@ -29,7 +29,6 @@ import org.jetbrains.annotations.Nullable;
  * oitavo do tempo de fogo; soprando num forno comum, empurra o cozimento um tique a cada dois. Com redstone, para.
  */
 public class BellowsBlock extends BaseEntityBlock {
-    public static final MapCodec<BellowsBlock> CODEC = simpleCodec(BellowsBlock::new);
     public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
     /** A caixa do original: um décimo de folga dos lados. */
     private static final VoxelShape SHAPE = Block.box(1.6, 0.0, 1.6, 14.4, 16.0, 14.4);
@@ -39,10 +38,6 @@ public class BellowsBlock extends BaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.SOUTH));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

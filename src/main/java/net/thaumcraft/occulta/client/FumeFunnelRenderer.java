@@ -129,9 +129,9 @@ public class FumeFunnelRenderer implements BlockEntityRenderer<FumeFunnelBlockEn
                        boolean ovenLeft, boolean ovenRight, boolean ovenBelow, int light) {
         pose.pushPose();
         pose.translate(0.5f, 0.5f, 0.5f);
-        pose.mulPose(Axis.ZP.rotationDegrees(180.0f));
+        pose.rotateDegrees(Axis.ZP, 180.0f);
         pose.translate(0.0f, -1.0f, 0.0f);
-        pose.mulPose(Axis.YP.rotationDegrees(angle(facing)));
+        pose.rotateDegrees(Axis.YP, angle(facing));
 
         if (ovenLeft) {
             part(pose, collector, TUBE_LEFT, -10.0f, 17.0f, -1.0f, light);

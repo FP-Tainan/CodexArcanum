@@ -107,16 +107,16 @@ public final class BeamPower implements ThaumFx.Effect {
         Vec3 cam = view.camera();
         pose.pushPose();
         pose.translate(this.x - cam.x, this.y - cam.y, this.z - cam.z);
-        pose.mulPose(Axis.XP.rotationDegrees(90.0f));
-        pose.mulPose(Axis.ZN.rotationDegrees(180.0f + this.rotYaw));
-        pose.mulPose(Axis.XP.rotationDegrees(this.rotPitch));
+        pose.rotateDegrees(Axis.XP, 90.0f);
+        pose.rotateDegrees(Axis.ZN, 180.0f + this.rotYaw);
+        pose.rotateDegrees(Axis.XP, this.rotPitch);
         float x0 = -0.15f * size, x1 = 0.15f * size;
         float alpha = this.opacity * (revealing ? 1.0f : 0.1f);
-        int colour = Mth.clamp((int) (alpha * 255.0f), 0, 255) << 24 | (int) (this.red * 255) << 16
+        int colour = Math.clamp((int) (alpha * 255.0f), 0, 255) << 24 | (int) (this.red * 255) << 16
                 | (int) (this.green * 255) << 8 | (int) (this.blue * 255);
         float length = this.length;
         for (int t = 0; t < 2; t++) {
-            pose.mulPose(Axis.YP.rotationDegrees(90.0f));
+            pose.rotateDegrees(Axis.YP, 90.0f);
             float v0 = -1.0f + var12 + t / 3.0f;
             float v1 = length + v0;
             collector.submitCustomGeometry(pose, AdditiveGlow.twoSided(TEXTURE), (matrix, consumer) ->
@@ -137,7 +137,7 @@ public final class BeamPower implements ThaumFx.Effect {
         float iy = (float) (this.ptY + (this.tY - this.ptY) * partial - cam.y);
         float iz = (float) (this.ptZ + (this.tZ - this.ptZ) * partial - cam.z);
         float flareAlpha = this.opacity * (revealing ? 1.0f : 0.2f);
-        int glow = Mth.clamp((int) (flareAlpha * 255.0f), 0, 255) << 24 | (int) (this.red * 255) << 16
+        int glow = Math.clamp((int) (flareAlpha * 255.0f), 0, 255) << 24 | (int) (this.red * 255) << 16
                 | (int) (this.green * 255) << 8 | (int) (this.blue * 255);
         collector.submitCustomGeometry(pose, AdditiveGlow.of(Sparkle.PARTICLES), (matrix, consumer) ->
                 Sparkle.billboard(matrix, consumer, view, ix, iy, iz, s, u0, u1, fv0, fv1, glow));

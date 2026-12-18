@@ -64,7 +64,6 @@ import org.jetbrains.annotations.Nullable;
  * faz uma armadilha de mortos-vivos não quer que o primeiro deles a parta.
  */
 public class AlluringSkullBlock extends Block implements EntityBlock {
-    public static final MapCodec<AlluringSkullBlock> CODEC = simpleCodec(AlluringSkullBlock::new);
 
     /** Para onde ela está pregada: no chão, ou numa das quatro paredes. */
     public static final EnumProperty<Direction> FACING = EnumProperty.create("facing", Direction.class,
@@ -100,10 +99,6 @@ public class AlluringSkullBlock extends Block implements EntityBlock {
                 .setValue(FACING, Direction.UP).setValue(ROTATION, 0).setValue(ACORDADA, false));
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> construtor) {

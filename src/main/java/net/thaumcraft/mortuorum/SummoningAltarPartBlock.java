@@ -24,7 +24,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * coluna. Não se põe nem se pega: nasce e morre com o altar, e tudo o que se faz nela vale para ele.
  */
 public class SummoningAltarPartBlock extends Block {
-    public static final MapCodec<SummoningAltarPartBlock> CODEC = simpleCodec(SummoningAltarPartBlock::new);
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 
     /** A tábua da mesa fica na metade de cima do bloco. */
@@ -35,10 +34,6 @@ public class SummoningAltarPartBlock extends Block {
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

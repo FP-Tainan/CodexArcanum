@@ -16,7 +16,7 @@ public class SewingResultSlot extends Slot {
     private final Container machine;
 
     public SewingResultSlot(Player player, Container grid, Container machine, Container result, int index, int x, int y) {
-        super(result, index, x, y);
+        super(result, index, x, y, Slot.Section.CONTAINER);
         this.player = player;
         this.grid = grid;
         this.machine = machine;

@@ -155,7 +155,7 @@ public class NitorRenderer implements BlockEntityRenderer<NitorBlockEntity, Nito
 
         pose.pushPose();
         pose.translate((float) x, (float) y, (float) z);
-        pose.mulPose(camera.orientation);
+        pose.rotate(camera.orientation);
         collector.submitCustomGeometry(pose, AdditiveGlow.of(WISP), (matrix, consumer) -> {
             corner(matrix, consumer, -half, -half, 0.0f, 1.0f, colour);
             corner(matrix, consumer, half, -half, 1.0f, 1.0f, colour);

@@ -509,7 +509,10 @@ public class NaturalisGameTest {
         if (base != 42.0) helper.fail("o original lhe dá 42 de vida; tem " + base);
         if (!(criadora instanceof net.thaumcraft.api.TaintedMob)) helper.fail("ela é uma criatura da mácula");
         var veneno = new net.minecraft.world.effect.MobEffectInstance(net.thaumcraft.registry.TCEffects.FLUX_TAINT, 100);
-        if (criadora.canBeAffected(veneno)) helper.fail("o veneno da mácula não pega nela");
+        // no 26.4 o canBeAffected é final; a recusa dela está no addEffect
+        if (criadora.addEffect(veneno) || criadora.hasEffect(net.thaumcraft.registry.TCEffects.FLUX_TAINT)) {
+            helper.fail("o veneno da mácula não pega nela");
+        }
         if (!criadora.canBeAffected(new net.minecraft.world.effect.MobEffectInstance(
                 net.minecraft.world.effect.MobEffects.SLOWNESS, 100))) {
             helper.fail("mas a lentidão pega");

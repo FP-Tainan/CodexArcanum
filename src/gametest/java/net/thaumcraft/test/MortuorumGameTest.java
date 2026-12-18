@@ -114,7 +114,8 @@ public class MortuorumGameTest {
         var fluido = helper.getLevel().getFluidState(helper.absolutePos(onde));
         if (!fluido.is(net.thaumcraft.mortuorum.MortuorumFluids.BLOOD)) helper.fail("o bloco devia ser sangue");
         if (!fluido.isSource()) helper.fail("e uma fonte");
-        if (net.thaumcraft.mortuorum.MortuorumFluids.BLOOD.getBucket() != MortuorumItems.BUCKET_BLOOD) {
+        if (net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.thaumcraft.mortuorum.MortuorumFluids.BLOOD.getBucket())
+                != MortuorumItems.BUCKET_BLOOD) {
             helper.fail("o balde do sangue é o balde de sangue");
         }
         helper.succeed();

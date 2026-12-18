@@ -31,17 +31,12 @@ import org.jetbrains.annotations.Nullable;
  * experiência. Cheio, solta faíscas de feitiço pela tampa. Conta como estante para a mesa de encantar.
  */
 public class BrainJarBlock extends BaseEntityBlock {
-    public static final MapCodec<BrainJarBlock> CODEC = simpleCodec(BrainJarBlock::new);
     private static final VoxelShape SHAPE = Block.box(3.0, 0.0, 3.0, 13.0, 12.0, 13.0);
 
     public BrainJarBlock(Properties properties) {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {

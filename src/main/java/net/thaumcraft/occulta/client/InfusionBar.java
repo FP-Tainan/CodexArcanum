@@ -3,7 +3,7 @@ package net.thaumcraft.occulta.client;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 import net.thaumcraft.Thaumcraft;
@@ -55,7 +55,7 @@ public final class InfusionBar {
     }
 
     public static void init() {
-        HudElementRegistry.addLast(Thaumcraft.id("infusion_bar"), (graphics, tracker) -> desenha(graphics));
+        HudElementRegistry.addLast(Thaumcraft.id("infusion_bar"), graphics -> desenha(graphics));
     }
 
     /** O que enche o tubo daquela infusão. */
@@ -90,14 +90,14 @@ public final class InfusionBar {
         int debaixo = y + ALTO;
         while (falta > 0) {
             int pedaço = Math.min(falta, LARGO);
-            graphics.blit(RenderPipelines.GUI_TEXTURED, oquê, x, debaixo - pedaço,
+            graphics.blit(GuiPipeline.TEXTURED, oquê, x, debaixo - pedaço,
                     0.0f, (float) (LARGO - pedaço), LARGO, pedaço, 16, 16);
             debaixo -= pedaço;
             falta -= pedaço;
         }
 
         // e o vidro por cima, que é a tira de um esticada pelo tubo inteiro
-        graphics.blit(RenderPipelines.GUI_TEXTURED, VIDRO, x, y, 0.0f, 0.0f, LARGO, ALTO, LARGO, 1);
+        graphics.blit(GuiPipeline.TEXTURED, VIDRO, x, y, 0.0f, 0.0f, LARGO, ALTO, LARGO, 1);
 
         desenhaOBicho(graphics, quem, y);
     }
@@ -113,7 +113,7 @@ public final class InfusionBar {
         if (cargas <= 0 || net.thaumcraft.occulta.infusion.beast.CreaturePowers.dele(quem) == null) return;
         int x = graphics.guiWidth() - A_SEGUNDA;
         for (int risco = 0; risco < cargas; risco++) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, ARGILA, x, y + ALTO - 2 - risco * 2,
+            graphics.blit(GuiPipeline.TEXTURED, ARGILA, x, y + ALTO - 2 - risco * 2,
                     0.0f, 0.0f, LARGO, 1, 16, 16);
         }
     }

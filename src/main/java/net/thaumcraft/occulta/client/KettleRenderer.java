@@ -114,9 +114,9 @@ public class KettleRenderer implements BlockEntityRenderer<KettleBlockEntity, Ke
         pose.pushPose();
         // o caminho do original: meio do bloco, de cabeça para baixo, um bloco abaixo, e o giro da marca
         pose.translate(0.5f, 0.5f, 0.5f);
-        pose.mulPose(Axis.ZP.rotationDegrees(180.0f));
+        pose.rotateDegrees(Axis.ZP, 180.0f);
         pose.translate(0.0f, -1.0f, 0.0f);
-        pose.mulPose(Axis.YP.rotationDegrees(angle(state.facing)));
+        pose.rotateDegrees(Axis.YP, angle(state.facing));
 
         part(pose, collector, SIDE, -5.0f, 18.0f, -5.0f, 0.0f, state.lightCoords, 0xFFFFFFFF);
         part(pose, collector, SIDE, -4.0f, 18.0f, 4.0f, 0.0f, state.lightCoords, 0xFFFFFFFF);
@@ -175,7 +175,7 @@ public class KettleRenderer implements BlockEntityRenderer<KettleBlockEntity, Ke
                              float px, float py, float pz, float giroY, int light, int cor) {
         pose.pushPose();
         pose.translate(px / 16.0f, py / 16.0f, pz / 16.0f);
-        if (giroY != 0.0f) pose.mulPose(Axis.YP.rotationDegrees(giroY));
+        if (giroY != 0.0f) pose.rotateDegrees(Axis.YP, giroY);
         pose.scale(1.0f / 16.0f, 1.0f / 16.0f, 1.0f / 16.0f);
         collector.submitCustomGeometry(pose, RenderTypes.entityCutout(TEXTURE),
                 (m, v) -> MeshDrawer.draw(mesh, m, v, light, OverlayTexture.NO_OVERLAY, cor));
@@ -187,9 +187,9 @@ public class KettleRenderer implements BlockEntityRenderer<KettleBlockEntity, Ke
         pose.pushPose();
         pose.translate(0.0f, 9.0f / 16.0f, 0.0f);
         // a ordem é a do ModelRenderer de 2014: primeiro o Z, depois o Y, e só então o X
-        pose.mulPose(Axis.ZP.rotation(giro[2]));
-        pose.mulPose(Axis.YP.rotation(giro[1]));
-        if (giro[0] != 0.0f) pose.mulPose(Axis.XP.rotation(giro[0]));
+        pose.rotate(Axis.ZP, giro[2]);
+        pose.rotate(Axis.YP, giro[1]);
+        if (giro[0] != 0.0f) pose.rotate(Axis.XP, giro[0]);
         pose.scale(1.0f / 16.0f, 1.0f / 16.0f, 1.0f / 16.0f);
         collector.submitCustomGeometry(pose, RenderTypes.entityCutout(TEXTURE),
                 (m, v) -> MeshDrawer.draw(CHAIN, m, v, light, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF));

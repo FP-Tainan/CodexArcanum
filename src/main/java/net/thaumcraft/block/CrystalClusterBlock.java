@@ -31,7 +31,6 @@ import org.jetbrains.annotations.Nullable;
  * {@link net.thaumcraft.client.render.CrystalClusterRenderer}.
  */
 public class CrystalClusterBlock extends BaseEntityBlock {
-    public static final MapCodec<CrystalClusterBlock> CODEC = simpleCodec(properties -> new CrystalClusterBlock(6, properties));
     /** A face em que foi posto: o {@code orientation} do {@code TileCrystal}. */
     public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
     /** O {@code BlockCustomOreItem.colors}: 0 branco, depois ar, fogo, água, terra, ordem, entropia. */
@@ -57,10 +56,6 @@ public class CrystalClusterBlock extends BaseEntityBlock {
         return this.kind;
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

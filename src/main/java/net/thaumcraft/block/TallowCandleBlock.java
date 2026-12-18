@@ -21,17 +21,12 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * Os pingos de sebo em volta do pé mudam de vela para vela (as variantes do modelo).
  */
 public class TallowCandleBlock extends Block {
-    public static final MapCodec<TallowCandleBlock> CODEC = simpleCodec(TallowCandleBlock::new);
     private static final VoxelShape SHAPE = Block.box(6.0, 0.0, 6.0, 10.0, 8.0, 10.0);
 
     public TallowCandleBlock(Properties properties) {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {

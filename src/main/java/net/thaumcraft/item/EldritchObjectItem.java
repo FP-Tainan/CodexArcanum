@@ -56,7 +56,7 @@ public class EldritchObjectItem extends Item {
         BlockPos pos = context.getClickedPos();
         Player player = context.getPlayer();
         if (this.kind == Kind.OBELISK_PLACER && context.getClickedFace() == net.minecraft.core.Direction.UP) {
-            if (player != null) player.swing(context.getHand());
+            if (player != null) player.swing(context.getHand(), net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
             for (int a = 1; a <= 6; a++) {
                 if (!level.isEmptyBlock(pos.above(a))) return InteractionResult.FAIL;
             }
@@ -66,7 +66,7 @@ public class EldritchObjectItem extends Item {
             return InteractionResult.SUCCESS;
         }
         if (this.kind == Kind.PRIMORDIAL_PEARL && level.getBlockEntity(pos) instanceof NodeBlockEntity node) {
-            if (player != null) player.swing(context.getHand());
+            if (player != null) player.swing(context.getHand(), net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
             if (!level.isClientSide()) pearl(level, pos, node, context.getItemInHand(), player);
             return InteractionResult.SUCCESS;
         }

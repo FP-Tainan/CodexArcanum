@@ -16,16 +16,11 @@ import net.thaumcraft.block.entity.ArcaneWorkbenchBlockEntity;
  * A bancada arcana: uma mesa que a varinha benzeu e que passou a montar o que precisa de vis.
  */
 public class ArcaneWorkbenchBlock extends BaseEntityBlock {
-    public static final MapCodec<ArcaneWorkbenchBlock> CODEC = simpleCodec(ArcaneWorkbenchBlock::new);
 
     public ArcaneWorkbenchBlock(Properties properties) {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {

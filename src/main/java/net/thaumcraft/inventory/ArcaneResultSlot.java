@@ -15,7 +15,7 @@ public class ArcaneResultSlot extends Slot {
     private final Player player;
 
     public ArcaneResultSlot(ArcaneWorkbenchMenu menu, Player player, Container result, int index, int x, int y) {
-        super(result, index, x, y);
+        super(result, index, x, y, Slot.Section.CONTAINER);
         this.menu = menu;
         this.player = player;
     }

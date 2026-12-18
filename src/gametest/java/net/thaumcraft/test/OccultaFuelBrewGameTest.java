@@ -23,7 +23,7 @@ public class OccultaFuelBrewGameTest {
         var quais = OccultaItems.fuelBrews();
         int antes = 0;
         for (int i = 0; i < quais.size(); i++) {
-            int quanto = helper.getLevel().fuelValues().burnDuration(new ItemStack(quais.get(i)));
+            int quanto = net.thaumcraft.crafting.Fuel.burnTime(helper.getLevel(), new ItemStack(quais.get(i)));
             if (quanto != OccultaItems.FUEL_BREW_TICKS.get(i)) {
                 helper.fail("o grau " + (i + 1) + " arde " + OccultaItems.FUEL_BREW_TICKS.get(i)
                         + " batidas, e ardeu " + quanto);
@@ -33,7 +33,7 @@ public class OccultaFuelBrewGameTest {
             antes = quanto;
         }
         // o mais forte vale mais que um balde de lava, que é o que o original quer dele
-        int lava = helper.getLevel().fuelValues().burnDuration(new ItemStack(Items.LAVA_BUCKET));
+        int lava = net.thaumcraft.crafting.Fuel.burnTime(helper.getLevel(), new ItemStack(Items.LAVA_BUCKET));
         if (antes <= lava) helper.fail("o quarto grau arde mais que um balde de lava");
         helper.succeed();
     }

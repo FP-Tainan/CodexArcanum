@@ -159,7 +159,7 @@ public class HornedHuntsmanEntity extends Monster implements RangedAttackMob {
         this.goalSelector.addGoal(1, new FloatGoal(this));
         this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.0, true));
         this.goalSelector.addGoal(3, new MoveTowardsTargetGoal(this, 1.0, 48.0f));
-        this.goalSelector.addGoal(4, new RangedAttackGoal(this, 1.0, ATIRA_DE, 60, ALCANCE));
+        this.goalSelector.addGoal(4, new RangedAttackGoal(this, 1.0, () -> ATIRA_DE, () -> 60, ALCANCE));
         this.goalSelector.addGoal(5, new RandomStrollGoal(this, 1.0));
         this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 6.0f));
         this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
@@ -411,10 +411,7 @@ public class HornedHuntsmanEntity extends Monster implements RangedAttackMob {
         return true;
     }
 
-    @Override
-    public boolean canBeAffected(MobEffectInstance qual) {
-        return qual.getEffect() != MobEffects.WITHER && super.canBeAffected(qual);
-    }
+    // Não pega o Wither: no 26.4 isso é a etiqueta minecraft:immune_to_wither, em data/minecraft/tags/entity_type.
 
     @Override
     public boolean removeWhenFarAway(double distância) {

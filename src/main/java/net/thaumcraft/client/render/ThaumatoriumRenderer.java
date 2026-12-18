@@ -72,11 +72,11 @@ public class ThaumatoriumRenderer implements BlockEntityRenderer<ThaumatoriumBlo
         int light = state.lightCoords;
         pose.pushPose();
         pose.translate(0.5f, 0.0f, 0.5f);
-        pose.mulPose(Axis.XN.rotationDegrees(90.0f));
+        pose.rotateDegrees(Axis.XN, 90.0f);
         switch (state.facing) {
-            case NORTH -> pose.mulPose(Axis.ZP.rotationDegrees(270.0f));
-            case SOUTH -> pose.mulPose(Axis.ZP.rotationDegrees(90.0f));
-            case EAST -> pose.mulPose(Axis.ZP.rotationDegrees(180.0f));
+            case NORTH -> pose.rotateDegrees(Axis.ZP, 270.0f);
+            case SOUTH -> pose.rotateDegrees(Axis.ZP, 90.0f);
+            case EAST -> pose.rotateDegrees(Axis.ZP, 180.0f);
             default -> {
             }
         }
@@ -88,9 +88,9 @@ public class ThaumatoriumRenderer implements BlockEntityRenderer<ThaumatoriumBlo
             pose.pushPose();
             pose.translate(0.5f + state.facing.getStepX() / 1.99f, 1.325f, 0.5f + state.facing.getStepZ() / 1.99f);
             switch (state.facing) {
-                case NORTH -> pose.mulPose(Axis.YP.rotationDegrees(180.0f));
-                case WEST -> pose.mulPose(Axis.YP.rotationDegrees(270.0f));
-                case EAST -> pose.mulPose(Axis.YP.rotationDegrees(90.0f));
+                case NORTH -> pose.rotateDegrees(Axis.YP, 180.0f);
+                case WEST -> pose.rotateDegrees(Axis.YP, 270.0f);
+                case EAST -> pose.rotateDegrees(Axis.YP, 90.0f);
                 default -> {
                 }
             }

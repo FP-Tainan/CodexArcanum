@@ -10,15 +10,13 @@
             {
               "type": "minecraft:item",
               "name": "thaumcraft:filled_chalice",
-              "conditions": [
-                {
-                  "condition": "minecraft:block_state_property",
-                  "block": "thaumcraft:chalice",
-                  "properties": {
-                    "filled": "true"
-                  }
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "thaumcraft:chalice",
+                "state": {
+                  "filled": "true"
                 }
-              ]
+              }
             },
             {
               "type": "minecraft:item",

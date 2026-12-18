@@ -56,8 +56,8 @@ public class FrostShardRenderer extends EntityRenderer<FrostShardEntity, FrostSh
     public void submit(State state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
         Random random = new Random(state.id);
         pose.pushPose();
-        pose.mulPose(Axis.YP.rotationDegrees(state.yaw));
-        pose.mulPose(Axis.ZP.rotationDegrees(state.pitch));
+        pose.rotateDegrees(Axis.YP, state.yaw);
+        pose.rotateDegrees(Axis.ZP, state.pitch);
         float base = state.damage * 0.1f;
         pose.scale(base + random.nextFloat() * 0.1f, base + random.nextFloat() * 0.1f, base + random.nextFloat() * 0.1f);
         collector.submitCustomGeometry(pose, RenderTypes.entityTranslucent(TEXTURE), (matrix, consumer) ->

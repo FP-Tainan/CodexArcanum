@@ -6,7 +6,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -32,8 +32,8 @@ public final class ArcanaBlocks {
                     .noCollision()
                     .noOcclusion()
                     .instabreak()
-                    .pushReaction(PushReaction.DESTROY)
-                    .sound(SoundType.STONE)
+                    .pushReaction(PushReaction.POPPED)
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE)
                     .lightLevel(estado -> 3)));
 
     public static final BlockEntityType<SpellRuneBlockEntity> SPELL_RUNE_ENTITY =
@@ -50,7 +50,7 @@ public final class ArcanaBlocks {
             new InscriptionTableBlock(properties
                     .mapColor(MapColor.WOOD)
                     .strength(2.5f)
-                    .sound(SoundType.WOOD)
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD)
                     .noOcclusion()));
 
     public static final BlockEntityType<InscriptionTableBlockEntity> INSCRIPTION_TABLE_ENTITY =
@@ -66,7 +66,7 @@ public final class ArcanaBlocks {
             new OcculusBlock(properties
                     .mapColor(MapColor.STONE)
                     .strength(3.0f)
-                    .sound(SoundType.STONE)
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE)
                     .lightLevel(estado -> 7)));
 
     /**
@@ -80,8 +80,8 @@ public final class ArcanaBlocks {
                     .noCollision()
                     .noOcclusion()
                     .instabreak()
-                    .pushReaction(PushReaction.DESTROY)
-                    .sound(SoundType.STONE)));
+                    .pushReaction(PushReaction.POPPED)
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE)));
 
     /**
      * A <b>Cerublossom</b>: a florzinha azul que acende um pouco.
@@ -94,8 +94,8 @@ public final class ArcanaBlocks {
                     .noCollision()
                     .noOcclusion()
                     .instabreak()
-                    .pushReaction(PushReaction.DESTROY)
-                    .sound(SoundType.GRASS)
+                    .pushReaction(PushReaction.POPPED)
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.GRASS)
                     .lightLevel(estado -> 5)));
 
     /** A <b>Nova do Deserto</b>: a flor da areia, que abre um anel de luz à sua volta. */
@@ -105,8 +105,8 @@ public final class ArcanaBlocks {
                     .noCollision()
                     .noOcclusion()
                     .instabreak()
-                    .pushReaction(PushReaction.DESTROY)
-                    .sound(SoundType.GRASS)));
+                    .pushReaction(PushReaction.POPPED)
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.GRASS)));
 
     /** O <b>Elo Partido</b>: a marca que a rede deixa onde um caminho se rompeu. Não se vê e não se parte. */
     public static final Block BROKEN_POWER_LINK = register("broken_power_link", properties ->
@@ -116,14 +116,14 @@ public final class ArcanaBlocks {
                     .noOcclusion()
                     .noLootTable()
                     .strength(-1.0f, 3600000.0f)
-                    .pushReaction(PushReaction.DESTROY)));
+                    .pushReaction(PushReaction.POPPED)));
 
     /** O <b>Conduto de Essência</b>: o degrau que leva a rede mais dez casas adiante. */
     public static final Block ESSENCE_CONDUIT = register("essence_conduit", properties ->
             new net.thaumcraft.arcana.machine.EssenceConduitBlock(properties
                     .mapColor(MapColor.COLOR_LIGHT_BLUE)
                     .strength(3.0f)
-                    .sound(SoundType.WOOL)
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOL)
                     .noOcclusion()));
 
     public static final BlockEntityType<net.thaumcraft.arcana.machine.EssenceConduitBlockEntity> ESSENCE_CONDUIT_ENTITY =
@@ -135,7 +135,7 @@ public final class ArcanaBlocks {
             new net.thaumcraft.arcana.machine.ManaBatteryBlock(properties
                     .mapColor(MapColor.METAL)
                     .strength(2.0f, 2.0f)
-                    .sound(SoundType.METAL)));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.METAL)));
 
     public static final BlockEntityType<net.thaumcraft.arcana.machine.ManaBatteryBlockEntity> MANA_BATTERY_ENTITY =
             Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Thaumcraft.id("mana_battery"),
@@ -150,7 +150,7 @@ public final class ArcanaBlocks {
             new net.thaumcraft.arcana.machine.ObeliskBlock(properties
                     .mapColor(MapColor.STONE)
                     .strength(2.0f, 2.0f)
-                    .sound(SoundType.STONE)
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE)
                     .noOcclusion()
                     .lightLevel(estado -> 11)));
 
@@ -167,7 +167,7 @@ public final class ArcanaBlocks {
             new Block(properties
                     .mapColor(MapColor.NONE)
                     .strength(2.0f, 2.0f)
-                    .sound(SoundType.GLASS)
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.GLASS)
                     .noOcclusion()
                     .noLootTable()));
 
@@ -176,7 +176,7 @@ public final class ArcanaBlocks {
             new net.thaumcraft.arcana.machine.ArcaneReconstructorBlock(properties
                     .mapColor(MapColor.STONE)
                     .strength(2.0f, 2.0f)
-                    .sound(SoundType.STONE)
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE)
                     .noOcclusion()));
 
     public static final BlockEntityType<net.thaumcraft.arcana.machine.ArcaneReconstructorBlockEntity> ARCANE_RECONSTRUCTOR_ENTITY =
@@ -189,7 +189,7 @@ public final class ArcanaBlocks {
             new net.thaumcraft.arcana.machine.ArcaneDeconstructorBlock(properties
                     .mapColor(MapColor.METAL)
                     .strength(2.0f, 2.0f)
-                    .sound(SoundType.METAL)));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.METAL)));
 
     public static final BlockEntityType<net.thaumcraft.arcana.machine.ArcaneDeconstructorBlockEntity> ARCANE_DECONSTRUCTOR_ENTITY =
             Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Thaumcraft.id("arcane_deconstructor"),
@@ -201,7 +201,7 @@ public final class ArcanaBlocks {
             new net.thaumcraft.arcana.machine.CalefactorBlock(properties
                     .mapColor(MapColor.STONE)
                     .strength(3.0f)
-                    .sound(SoundType.STONE)
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE)
                     .noOcclusion()));
 
     public static final BlockEntityType<net.thaumcraft.arcana.machine.CalefactorBlockEntity> CALEFACTOR_ENTITY =
@@ -213,7 +213,7 @@ public final class ArcanaBlocks {
             new net.thaumcraft.arcana.machine.BlackAuremBlock(properties
                     .mapColor(MapColor.COLOR_BLACK)
                     .strength(2.0f, 2.0f)
-                    .sound(SoundType.STONE)
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE)
                     .noOcclusion()
                     .noCollision()
                     .lightLevel(estado -> 11)));
@@ -227,7 +227,7 @@ public final class ArcanaBlocks {
             new net.thaumcraft.arcana.machine.CelestialPrismBlock(properties
                     .mapColor(MapColor.QUARTZ)
                     .strength(2.0f, 2.0f)
-                    .sound(SoundType.STONE)
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE)
                     .noOcclusion()
                     .lightLevel(estado -> 11)));
 
@@ -262,12 +262,12 @@ public final class ArcanaBlocks {
                     .mapColor(MapColor.STONE)
                     .strength(3.0f, 3.0f)
                     .requiresCorrectToolForDrops()
-                    .sound(SoundType.STONE))));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE))));
             MATERIAL_BLOCKS.put(qual, register(qual + "_block", properties -> new Block(properties
                     .mapColor(MapColor.STONE)
                     .strength(3.0f, 3.0f)
                     .requiresCorrectToolForDrops()
-                    .sound(SoundType.STONE))));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE))));
         }
     }
 

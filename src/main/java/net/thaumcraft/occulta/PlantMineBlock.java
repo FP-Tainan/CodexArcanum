@@ -43,7 +43,6 @@ import net.thaumcraft.occulta.brew.WitchProjectile;
  * <b>gasta</b>.
  */
 public class PlantMineBlock extends VegetationBlock {
-    public static final MapCodec<PlantMineBlock> CODEC = simpleCodec(PlantMineBlock::new);
 
     /** O que ela parece, e o que ela faz. */
     public static final EnumProperty<Look> CARA = EnumProperty.create("look", Look.class);
@@ -58,10 +57,6 @@ public class PlantMineBlock extends VegetationBlock {
                 .setValue(CARA, Look.ROSE).setValue(EFEITO, Effect.WEBS));
     }
 
-    @Override
-    protected MapCodec<? extends VegetationBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

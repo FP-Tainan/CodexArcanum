@@ -110,9 +110,9 @@ public final class EssentiaTrail implements ThaumFx.Effect {
         this.motion.my += 0.01 * 0.2f;
         this.motion.pushOutOfBlocks(level, this.random);
         this.motion.move(level);
-        this.motion.mx = Mth.clamp((float) (this.motion.mx * 0.985), -0.05f, 0.05f);
-        this.motion.my = Mth.clamp((float) (this.motion.my * 0.985), -0.05f, 0.05f);
-        this.motion.mz = Mth.clamp((float) (this.motion.mz * 0.985), -0.05f, 0.05f);
+        this.motion.mx = Math.clamp((float) (this.motion.mx * 0.985), -0.05f, 0.05f);
+        this.motion.my = Math.clamp((float) (this.motion.my * 0.985), -0.05f, 0.05f);
+        this.motion.mz = Math.clamp((float) (this.motion.mz * 0.985), -0.05f, 0.05f);
         double dx = this.targetX - this.motion.x, dy = this.targetY - this.motion.y, dz = this.targetZ - this.motion.z;
         double d = Mth.sqrt((float) (dx * dx + dy * dy + dz * dz));
         if (d < 2.0) this.scale *= 0.98f;
@@ -131,8 +131,8 @@ public final class EssentiaTrail implements ThaumFx.Effect {
         float px = (float) (this.prevX + (this.motion.x - this.prevX) * partial - view.camera().x);
         float py = (float) (this.prevY + (this.motion.y - this.prevY) * partial - view.camera().y);
         float pz = (float) (this.prevZ + (this.motion.z - this.prevZ) * partial - view.camera().z);
-        int colour = 0x80000000 | (int) (Mth.clamp(this.r, 0.0f, 1.0f) * 255) << 16 | (int) (Mth.clamp(this.g, 0.0f, 1.0f) * 255) << 8
-                | (int) (Mth.clamp(this.b, 0.0f, 1.0f) * 255);
+        int colour = 0x80000000 | (int) (Math.clamp(this.r, 0.0f, 1.0f) * 255) << 16 | (int) (Math.clamp(this.g, 0.0f, 1.0f) * 255) << 8
+                | (int) (Math.clamp(this.b, 0.0f, 1.0f) * 255);
         collector.submitCustomGeometry(pose, AdditiveGlow.blended(Sparkle.PARTICLES),
                 (matrix, consumer) -> Sparkle.billboard(matrix, consumer, view, px, py, pz, size, 0.5625f, 0.625f, 0.0625f, 0.125f, colour));
     }

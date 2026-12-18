@@ -76,7 +76,7 @@ public final class BrewRegistry {
 
         // ------------------------------------------------------------ as lãs, que pintam o caldo
         for (DyeColor cor : DyeColor.values()) {
-            register(new BrewActions.SetColor(Items.WOOL.pick(cor), 0, cor.getTextureDiffuseColor() & 0xFFFFFF));
+            register(new BrewActions.SetColor(Items.WOOL.pick(cor), 0, net.minecraft.util.CommonColors.TEXTURE_TINT_COLORS.pick(cor) & 0xFFFFFF));
         }
 
         // ------------------------------------------------------------ os que abrem espaço

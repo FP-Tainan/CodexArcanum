@@ -120,9 +120,9 @@ public class CalefactorRenderer implements BlockEntityRenderer<CalefactorBlockEn
                 (m, v) -> MeshDrawer.draw(CORPO, m, v, estado.lightCoords, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF));
         // o cristal gira nos três eixos em torno do ponto dele
         pose.translate(0.0f, 20.0f, 0.0f);
-        pose.mulPose(Axis.XP.rotation(estado.spin));
-        pose.mulPose(Axis.YP.rotation(estado.spin));
-        pose.mulPose(Axis.ZP.rotation(estado.spin));
+        pose.rotate(Axis.XP, estado.spin);
+        pose.rotate(Axis.YP, estado.spin);
+        pose.rotate(Axis.ZP, estado.spin);
         coletor.submitCustomGeometry(pose, RenderTypes.entityCutout(PELE),
                 (m, v) -> MeshDrawer.draw(CRISTAL, m, v, estado.lightCoords, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF));
         pose.popPose();
@@ -141,23 +141,23 @@ public class CalefactorRenderer implements BlockEntityRenderer<CalefactorBlockEn
         switch (onde) {
             case DOWN -> {
                 pose.translate(0.5f, -0.5f, 0.5f);
-                pose.mulPose(Axis.XP.rotationDegrees(180.0f));
+                pose.rotateDegrees(Axis.XP, 180.0f);
             }
             case NORTH -> {
                 pose.translate(0.5f, 0.5f, -0.5f);
-                pose.mulPose(Axis.XP.rotationDegrees(270.0f));
+                pose.rotateDegrees(Axis.XP, 270.0f);
             }
             case SOUTH -> {
                 pose.translate(0.5f, 0.5f, 1.5f);
-                pose.mulPose(Axis.XP.rotationDegrees(90.0f));
+                pose.rotateDegrees(Axis.XP, 90.0f);
             }
             case WEST -> {
                 pose.translate(-0.5f, 0.5f, 0.5f);
-                pose.mulPose(Axis.ZP.rotationDegrees(90.0f));
+                pose.rotateDegrees(Axis.ZP, 90.0f);
             }
             case EAST -> {
                 pose.translate(1.5f, 0.5f, 0.5f);
-                pose.mulPose(Axis.ZP.rotationDegrees(270.0f));
+                pose.rotateDegrees(Axis.ZP, 270.0f);
             }
             default -> pose.translate(0.5f, 1.5f, 0.5f);
         }

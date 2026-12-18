@@ -54,7 +54,7 @@ public final class SilverwoodTree {
         int start = y + height - 5;
         int end = y + height + 3 + random.nextInt(3);
         for (int yy = start; yy <= end; yy++) {
-            int cty = Mth.clamp(yy, y + height - 3, y + height);
+            int cty = Math.clamp(yy, y + height - 3, y + height);
             for (int xx = x - 5; xx <= x + 5; xx++) {
                 for (int zz = z - 5; zz <= z + 5; zz++) {
                     double dx = xx - x, dy = yy - cty, dz = zz - z;

@@ -258,7 +258,7 @@ public final class OccultaEffects {
                         double quanto = -0.25 * (1.0 + grau);
                         voando.setDeltaMovement(vai.x * quanto,
                                 vai.x > 0.0 || vai.z > 0.0 ? vai.y * quanto : vai.y, vai.z * quanto);
-                        voando.hurtMarked = true;
+                        voando.needsSync = true;
                     }
                     return true;
                 }
@@ -950,7 +950,7 @@ public final class OccultaEffects {
     private static void afunda(LivingEntity quem, double quanto) {
         Vec3 anda = quem.getDeltaMovement();
         quem.setDeltaMovement(anda.x, quanto, anda.z);
-        quem.hurtMarked = true;
+        quem.needsSync = true;
     }
 
     /**

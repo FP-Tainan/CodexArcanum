@@ -56,7 +56,7 @@ public class CandelabraRenderer implements BlockEntityRenderer<CandelabraBlockEn
         RenderType tipo = RenderTypes.entityCutout(FOLHA);
         pose.pushPose();
         pose.translate(0.5f, 0.5f, 0.5f);
-        pose.mulPose(Axis.ZP.rotationDegrees(180.0f));
+        pose.rotateDegrees(Axis.ZP, 180.0f);
         pose.translate(0.0f, -1.0f, 0.0f);
         for (String qual : PEÇAS) {
             coletor.submitModelPart(raiz.getChild(qual), pose, tipo, luz, OverlayTexture.NO_OVERLAY, null);

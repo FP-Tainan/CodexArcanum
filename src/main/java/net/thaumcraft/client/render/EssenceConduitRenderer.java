@@ -106,7 +106,7 @@ public class EssenceConduitRenderer implements BlockEntityRenderer<EssenceCondui
             // o translate(0,1,0) e o scale(5,-5,5) do original, já com o espelho de fora dentro da conta
             pose.translate(0.0f, -1.0f, 0.0f);
             pose.scale(ESCALA, ESCALA, -ESCALA);
-            pose.mulPose(Axis.YP.rotationDegrees(estado.spin));
+            pose.rotateDegrees(Axis.YP, estado.spin);
             coletor.submitCustomGeometry(pose, RenderTypes.entityTranslucent(PELE),
                     (m, v) -> ObjMesh.draw(cristal, m, v, SEM_SOMBRA, OverlayTexture.NO_OVERLAY, CIANO));
             pose.popPose();
@@ -119,23 +119,23 @@ public class EssenceConduitRenderer implements BlockEntityRenderer<EssenceCondui
         switch (onde) {
             case DOWN -> {
                 pose.translate(0.5f, -0.5f, 0.5f);
-                pose.mulPose(Axis.XP.rotationDegrees(180.0f));
+                pose.rotateDegrees(Axis.XP, 180.0f);
             }
             case NORTH -> {
                 pose.translate(0.5f, 0.5f, -0.5f);
-                pose.mulPose(Axis.XP.rotationDegrees(270.0f));
+                pose.rotateDegrees(Axis.XP, 270.0f);
             }
             case SOUTH -> {
                 pose.translate(0.5f, 0.5f, 1.5f);
-                pose.mulPose(Axis.XP.rotationDegrees(90.0f));
+                pose.rotateDegrees(Axis.XP, 90.0f);
             }
             case WEST -> {
                 pose.translate(-0.5f, 0.5f, 0.5f);
-                pose.mulPose(Axis.ZP.rotationDegrees(90.0f));
+                pose.rotateDegrees(Axis.ZP, 90.0f);
             }
             case EAST -> {
                 pose.translate(1.5f, 0.5f, 0.5f);
-                pose.mulPose(Axis.ZP.rotationDegrees(270.0f));
+                pose.rotateDegrees(Axis.ZP, 270.0f);
             }
             default -> pose.translate(0.5f, 1.5f, 0.5f);
         }

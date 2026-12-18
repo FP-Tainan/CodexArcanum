@@ -97,8 +97,8 @@ public class PrimalOrbEntity extends net.minecraft.world.entity.projectile.Throw
                     double dy = (t.getBoundingBox().minY + t.getBbHeight() * 0.9 - this.getY()) / d;
                     double dz = (t.getZ() - this.getZ()) / d;
                     var m = this.getDeltaMovement().add(dx * 0.2, dy * 0.2, dz * 0.2);
-                    this.setDeltaMovement(net.minecraft.util.Mth.clamp(m.x, -0.2, 0.2), net.minecraft.util.Mth.clamp(m.y, -0.2, 0.2),
-                            net.minecraft.util.Mth.clamp(m.z, -0.2, 0.2));
+                    this.setDeltaMovement(Math.clamp(m.x, -0.2, 0.2), Math.clamp(m.y, -0.2, 0.2),
+                            Math.clamp(m.z, -0.2, 0.2));
                 }
             }
         }

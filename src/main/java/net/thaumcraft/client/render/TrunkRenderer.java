@@ -95,7 +95,7 @@ public class TrunkRenderer extends MobRenderer<TravelingTrunkEntity, TrunkRender
                 if (s.isInvisible) return;
                 pose.pushPose();
                 pose.translate(8.0f / 16.0f, 7.0f / 16.0f, 15.0f / 16.0f);
-                pose.mulPose(Axis.XP.rotation(Model.lidAngle(s.lidrot)));
+                pose.rotate(Axis.XP, Model.lidAngle(s.lidrot));
                 pose.translate(-0.075f, -0.115f, -0.94301f);
                 pose.scale(0.15f, 0.15f, 0.15f);
                 Identifier tex = Thaumcraft.id("textures/item/golem_upgrade_" + (s.upgrade < 0 ? "empty" : GolemUpgradeItem.NAMES[s.upgrade]) + ".png");
@@ -156,7 +156,7 @@ public class TrunkRenderer extends MobRenderer<TravelingTrunkEntity, TrunkRender
             pose.scale(1.0f, -1.0f, -1.0f);
             pose.translate(-0.5f, -0.5f, -0.5f);
             State s = new State();
-            collector.submitModel(this.model, s, pose, RenderTypes.entityCutout(TEXTURE), light, overlay, -1, null, 0, null);
+            collector.submitModel(this.model, s, pose, RenderTypes.entityCutout(TEXTURE), light, overlay, -1, null, 0);
             pose.popPose();
         }
 

@@ -48,7 +48,7 @@ public class EmberRenderer extends EntityRenderer<EmberEntity, EmberRenderer.Sta
 
         pose.pushPose();
         pose.scale(scale, scale, scale);
-        pose.mulPose(camera.orientation);
+        pose.rotate(camera.orientation);
         collector.submitCustomGeometry(pose, AdditiveGlow.of(Sparkle.PARTICLES), (matrix, consumer) -> {
             int colour = 0xE6FFFFFF;
             corner(matrix, consumer, -0.5f, -0.5f, u0, v1, colour);

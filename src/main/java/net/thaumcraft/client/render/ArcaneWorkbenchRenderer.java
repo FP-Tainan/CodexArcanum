@@ -60,8 +60,8 @@ public class ArcaneWorkbenchRenderer implements BlockEntityRenderer<ArcaneWorkbe
         if (!state.hasWand) return;
         pose.pushPose();
         pose.translate(0.65f, 1.0625f, 0.25f);
-        pose.mulPose(Axis.XP.rotationDegrees(90.0f));
-        pose.mulPose(Axis.ZP.rotationDegrees(20.0f));
+        pose.rotateDegrees(Axis.XP, 90.0f);
+        pose.rotateDegrees(Axis.ZP, 20.0f);
 
         state.wand.submit(pose, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
         pose.popPose();

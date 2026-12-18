@@ -22,7 +22,6 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
  * dos restos ({@link #SUM}, deslocada de nove) para o modelo escolher a figura de cada face.
  */
 public class ObsidianTotemBlock extends Block {
-    public static final MapCodec<ObsidianTotemBlock> CODEC = simpleCodec(ObsidianTotemBlock::new);
 
     public enum Part implements StringRepresentable {
         BASE("base"), CARVED("carved"), SHADED("shaded");
@@ -47,10 +46,6 @@ public class ObsidianTotemBlock extends Block {
         this.registerDefaultState(this.stateDefinition.any().setValue(PART, Part.BASE).setValue(SUM, 9));
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

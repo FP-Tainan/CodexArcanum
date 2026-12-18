@@ -41,7 +41,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * enfeita-a. O modelo de Techne do original saiu, e fica no histórico.
  */
 public class WitchesCauldronBlock extends BaseEntityBlock {
-    public static final MapCodec<WitchesCauldronBlock> CODEC = simpleCodec(WitchesCauldronBlock::new);
 
     /** O tamanho dele é o do crisol: fundo cheio e as quatro paredes, com o meio vazio. */
     private static final VoxelShape SHAPE = net.minecraft.world.phys.shapes.Shapes.or(
@@ -53,10 +52,6 @@ public class WitchesCauldronBlock extends BaseEntityBlock {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
@@ -102,7 +97,7 @@ public class WitchesCauldronBlock extends BaseEntityBlock {
             ItemStack frasco = caldeirão.bottle((net.minecraft.server.level.ServerLevel) level, pos, player);
             if (frasco.isEmpty()) return InteractionResult.CONSUME;
             if (!player.hasInfiniteMaterials()) held.shrink(1);
-            if (!player.getInventory().add(frasco)) player.drop(frasco, false);
+            if (!player.getInventory().add(frasco)) player.drop(frasco, false, net.minecraft.util.Prediction.SERVER_ONLY);
             level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1.0f, 1.0f);
             return InteractionResult.SUCCESS;
         }

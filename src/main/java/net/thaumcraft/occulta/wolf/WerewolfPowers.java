@@ -407,7 +407,7 @@ public final class WerewolfPowers {
         if (!arranca || !(emQuem instanceof Player vítima)) return;
 
         emQuem.setItemSlot(casa, net.minecraft.world.item.ItemStack.EMPTY);
-        var caiu = vítima.drop(peça, true, false);
+        var caiu = vítima.drop(peça, true, net.minecraft.util.Prediction.SERVER_ONLY);
         if (caiu != null) caiu.setPickUpDelay(RASGADA_NO_CHÃO);
     }
 

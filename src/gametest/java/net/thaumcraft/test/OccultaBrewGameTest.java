@@ -107,7 +107,7 @@ public class OccultaBrewGameTest {
             helper.fail("e a mesma receita tem sempre a mesma cor");
         }
         int comLã = Brew.color(List.of(Items.NETHER_WART, Items.SPIDER_EYE, Items.WOOL.red()));
-        if (comLã != (net.minecraft.world.item.DyeColor.RED.getTextureDiffuseColor() & 0xFFFFFF)) {
+        if (comLã != (net.minecraft.util.CommonColors.TEXTURE_TINT_COLORS.pick(net.minecraft.world.item.DyeColor.RED) & 0xFFFFFF)) {
             helper.fail("a lã vermelha manda na cor à força; deu " + Integer.toHexString(comLã));
         }
         helper.succeed();
@@ -666,7 +666,7 @@ public class OccultaBrewGameTest {
         // com o grau alto, quase toda pancada estoura; vinte tentativas bastam
         for (int volta = 0; volta < 20 && perto.getHealth() >= antes; volta++) {
             bicho.hurtServer(level, level.damageSources().magic(), 1.0f);
-            bicho.invulnerableTime = 0;
+            bicho.setInvulnerableTime(0);
             bicho.setHealth(20.0f);
         }
         if (perto.getHealth() >= antes) helper.fail("quem estava ao lado devia ter apanhado do estouro");

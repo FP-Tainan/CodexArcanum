@@ -148,7 +148,7 @@ public final class RiftCrackRenderer {
         // o original escolhe a onda de cada canto por uma conta com o lugar dele, e é a mesma sempre
         int qual = Math.abs((int) ((px + py) * (px + py + 1) / 2 + pz));
         // e o pé não se mexe: o esvoaçar cresce com a altura
-        double quanto = Mth.clamp(py / comprido, 0.0f, 1.0f);
+        double quanto = Math.clamp(py / comprido, 0.0f, 1.0f);
         quanto *= quanto;
         double a = ondas[(qual + 1) % FLUTTER_WAVES] * quanto;
         double b = ondas[(qual + 2) % FLUTTER_WAVES] * quanto;
@@ -168,7 +168,7 @@ public final class RiftCrackRenderer {
 
     /** A cor do corpo com a luz daquele canto por cima. */
     private static int tinge(float luz) {
-        float quanto = Mth.clamp(luz, 0.0f, 1.0f);
+        float quanto = Math.clamp(luz, 0.0f, 1.0f);
         return (ALPHA << 24)
                 | (Math.round(RED * quanto) << 16)
                 | (Math.round(GREEN * quanto) << 8)
@@ -177,6 +177,6 @@ public final class RiftCrackRenderer {
 
     /** O quanto o rasgão mede de ponta a ponta, em blocos — serve aos testes. */
     public static double span(float tamanho) {
-        return Mth.clamp(tamanho / SIZE_SCALE, 0.0, 64.0);
+        return Math.clamp(tamanho / SIZE_SCALE, 0.0, 64.0);
     }
 }

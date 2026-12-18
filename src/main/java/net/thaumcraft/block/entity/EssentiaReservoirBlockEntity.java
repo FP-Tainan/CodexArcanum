@@ -226,7 +226,7 @@ public class EssentiaReservoirBlockEntity extends BlockEntity implements net.tha
             level.setBlock(pos, this.getBlockState().setValue(EssentiaReservoirBlock.FACING, to), 3);
             this.setChanged();
         }
-        player.swing(InteractionHand.MAIN_HAND);
+        player.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
         return true;
     }
 
@@ -256,7 +256,7 @@ public class EssentiaReservoirBlockEntity extends BlockEntity implements net.tha
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
         return this.saveWithoutMetadata(registries);
     }
 }

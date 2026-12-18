@@ -38,11 +38,6 @@ import org.jetbrains.annotations.Nullable;
  * mão. Isso o original também faz, e não é um desvio — é só a metade da história que fica de pé.
  */
 public class AreaMarkerBlock extends BaseEntityBlock {
-    public static final MapCodec<AreaMarkerBlock> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-            net.minecraft.util.StringRepresentable.fromEnum(Feitio::values)
-                    .fieldOf("kind").forGetter(b -> b.feitio),
-            propertiesCodec()
-    ).apply(i, AreaMarkerBlock::new));
 
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 
@@ -84,10 +79,6 @@ public class AreaMarkerBlock extends BaseEntityBlock {
         return this.feitio;
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> construtor) {

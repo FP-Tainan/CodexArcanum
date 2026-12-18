@@ -63,7 +63,6 @@ import java.util.List;
  * Quem o quiser desligar tem de ir dormir.
  */
 public class FetishBlock extends BaseEntityBlock {
-    public static final MapCodec<FetishBlock> CODEC = simpleCodec(FetishBlock::new);
 
     /** Para que lado ele olha: o dado de bloco do original, nos quatro rumos do chão. */
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
@@ -76,10 +75,6 @@ public class FetishBlock extends BaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> construtor) {
@@ -225,7 +220,7 @@ public class FetishBlock extends BaseEntityBlock {
             if (!quem.hasInfiniteMaterials()) {
                 naMão.shrink(1);
                 if (!quem.getInventory().add(new ItemStack(Items.BUCKET))) {
-                    quem.drop(new ItemStack(Items.BUCKET), false);
+                    quem.drop(new ItemStack(Items.BUCKET), false, net.minecraft.util.Prediction.SERVER_ONLY);
                 }
             }
             servidor.playSound(null, onde, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1.0f, 1.0f);

@@ -528,7 +528,7 @@ public final class Symbols {
                 double quanto = EMPURRA
                         + (bicho.hasEffect(net.minecraft.world.effect.MobEffects.SLOWNESS) ? SE_LENTO : 0.0);
                 bicho.push(rumo.x * quanto, ACIMA, rumo.z * quanto);
-                bicho.hurtMarked = true;
+                bicho.needsSync = true;
             });
         }
     }
@@ -833,7 +833,7 @@ public final class Symbols {
             emVolta(level, quem, onde, raio, bicho -> {
                 if (bicho == quem) return;
                 if (bicho instanceof ServerPlayer gente) {
-                    gente.drop(gente.getInventory().getSelectedItem(), true);
+                    gente.drop(gente.getInventory().getSelectedItem(), true, net.minecraft.util.Prediction.SERVER_ONLY);
                     gente.getInventory().setSelectedItem(net.minecraft.world.item.ItemStack.EMPTY);
                     return;
                 }

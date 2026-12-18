@@ -3,7 +3,7 @@ package net.thaumcraft.arcana;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 /**
  * A <b>Banha de Porco</b>: o pedaço do {@code onLivingDrops} do {@code AMEventHandler} que faz cair gordura
@@ -24,7 +24,7 @@ public final class ArcanaDrops {
             if (!source.isBuiltin() || !key.identifier().getNamespace().equals("minecraft")) return;
             if (!key.identifier().getPath().equals("entities/pig")) return;
             table.withPool(net.minecraft.world.level.storage.loot.LootPool.lootPool()
-                    .setRolls(ConstantValue.exactly(1.0f))
+                    .setRolls(ContextIntProviders.exactly(1))
                     .when(LootItemRandomChanceCondition.randomChance(BANHA))
                     .add(LootItem.lootTableItem(ArcanaItems.MATERIALS.get("animal_fat"))));
         });

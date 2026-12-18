@@ -23,7 +23,6 @@ import org.jetbrains.annotations.Nullable;
  * leva um choque (o {@code TileEldritchTrap}). Dureza quinze; quebrada, de um a quatro de experiência.
  */
 public class RunedStoneBlock extends BaseEntityBlock {
-    public static final MapCodec<RunedStoneBlock> CODEC = simpleCodec(RunedStoneBlock::new);
 
     /** As runas que sobem do ar em volta, do lado de quem vê. */
     public static ClientEffects clientEffects = (level, x, y, z, random) -> {
@@ -37,10 +36,6 @@ public class RunedStoneBlock extends BaseEntityBlock {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {
@@ -67,8 +62,9 @@ public class RunedStoneBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected void spawnAfterBreak(BlockState state, ServerLevel level, BlockPos pos, ItemStack tool, boolean dropExperience) {
-        super.spawnAfterBreak(state, level, pos, tool, dropExperience);
+    protected void spawnAfterBreak(BlockState state, ServerLevel level, BlockPos pos, ItemStack tool, boolean dropExperience,
+                                   net.minecraft.world.entity.Entity breaker) {
+        super.spawnAfterBreak(state, level, pos, tool, dropExperience, breaker);
         if (dropExperience) this.tryDropExperience(level, pos, tool, UniformInt.of(1, 4));
     }
 }

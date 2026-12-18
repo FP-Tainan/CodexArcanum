@@ -9,15 +9,13 @@
           "name": "minecraft:oak_door"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:block_state_property",
-          "block": "thaumcraft:cursed_wooden_door",
-          "properties": {
-            "half": "lower"
-          }
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "thaumcraft:cursed_wooden_door",
+        "state": {
+          "half": "lower"
         }
-      ]
+      }
     }
   ]
 }

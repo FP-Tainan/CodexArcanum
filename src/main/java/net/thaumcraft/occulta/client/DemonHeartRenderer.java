@@ -83,9 +83,9 @@ public class DemonHeartRenderer implements BlockEntityRenderer<DemonHeartBlockEn
 
         pose.pushPose();
         pose.translate(0.5f, 0.5f, 0.5f);
-        pose.mulPose(Axis.ZP.rotationDegrees(180.0f));
+        pose.rotateDegrees(Axis.ZP, 180.0f);
         pose.scale(TAMANHO, TAMANHO, TAMANHO);
-        pose.mulPose(Axis.YP.rotationDegrees(giro(estado.facing)));
+        pose.rotateDegrees(Axis.YP, giro(estado.facing));
         pose.translate(DESLOCA_X, DESLOCA_Y, DESLOCA_Z);
 
         for (String qual : PARADAS) desenha(coletor, pose, tipo, luz, qual);

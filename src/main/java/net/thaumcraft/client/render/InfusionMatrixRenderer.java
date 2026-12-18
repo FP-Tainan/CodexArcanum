@@ -83,9 +83,9 @@ public class InfusionMatrixRenderer implements BlockEntityRenderer<InfusionMatri
     static void draw(PoseStack pose, SubmitNodeCollector collector, float ticks, float startUp, boolean active,
                      int instabilityLevel, int craftCount, int light) {
         pose.pushPose();
-        pose.mulPose(Axis.YP.rotationDegrees(ticks % 360.0f * startUp));
-        pose.mulPose(Axis.XP.rotationDegrees(35.0f * startUp));
-        pose.mulPose(Axis.ZP.rotationDegrees(45.0f * startUp));
+        pose.rotateDegrees(Axis.YP, ticks % 360.0f * startUp);
+        pose.rotateDegrees(Axis.XP, 35.0f * startUp);
+        pose.rotateDegrees(Axis.ZP, 45.0f * startUp);
         float instability = Math.min(6.0f, 1.0f + instabilityLevel * 0.66f * (Math.min(craftCount, 50) / 50.0f));
 
         for (int pass = 0; pass < (active ? 2 : 1); pass++) {
@@ -101,9 +101,9 @@ public class InfusionMatrixRenderer implements BlockEntityRenderer<InfusionMatri
                         pose.pushPose();
                         pose.translate(b1 + (a == 0 ? -0.25f : 0.25f), b2 + (b == 0 ? -0.25f : 0.25f),
                                 c == 0 ? b3 - 0.25f : b3 + 0.25f);
-                        if (a > 0) pose.mulPose(Axis.XP.rotationDegrees(90.0f));
-                        if (b > 0) pose.mulPose(Axis.YP.rotationDegrees(90.0f));
-                        if (c > 0) pose.mulPose(Axis.ZP.rotationDegrees(90.0f));
+                        if (a > 0) pose.rotateDegrees(Axis.XP, 90.0f);
+                        if (b > 0) pose.rotateDegrees(Axis.YP, 90.0f);
+                        if (c > 0) pose.rotateDegrees(Axis.ZP, 90.0f);
                         pose.scale(0.45f / 16.0f, 0.45f / 16.0f, 0.45f / 16.0f);
                         if (pass == 0) {
                             collector.submitCustomGeometry(pose, RenderTypes.entityCutout(TEXTURE),
@@ -111,7 +111,7 @@ public class InfusionMatrixRenderer implements BlockEntityRenderer<InfusionMatri
                         } else {
                             // o brilho roxo por cima, somando luz, cada cubo no seu compasso
                             float alpha = (Mth.sin((ticks + a * 2 + b * 3 + c * 4) / 4.0f) * 0.1f + 0.2f) * startUp;
-                            int colour = (int) (Mth.clamp(alpha, 0.0f, 1.0f) * 255.0f) << 24 | 0xCC19FF;
+                            int colour = (int) (Math.clamp(alpha, 0.0f, 1.0f) * 255.0f) << 24 | 0xCC19FF;
                             collector.submitCustomGeometry(pose, AdditiveGlow.of(TEXTURE),
                                     (m, v) -> MeshDrawer.draw(CUBE_OVER, m, v, 0xF000F0, OverlayTexture.NO_OVERLAY, colour));
                         }
@@ -132,12 +132,12 @@ public class InfusionMatrixRenderer implements BlockEntityRenderer<InfusionMatri
         pose.translate(0.5f, 0.5f, 0.5f);
         Random random = new Random(245L);
         for (int i = 0; i < 20; i++) {
-            pose.mulPose(Axis.XP.rotationDegrees(random.nextFloat() * 360.0f));
-            pose.mulPose(Axis.YP.rotationDegrees(random.nextFloat() * 360.0f));
-            pose.mulPose(Axis.ZP.rotationDegrees(random.nextFloat() * 360.0f));
-            pose.mulPose(Axis.XP.rotationDegrees(random.nextFloat() * 360.0f));
-            pose.mulPose(Axis.YP.rotationDegrees(random.nextFloat() * 360.0f));
-            pose.mulPose(Axis.ZP.rotationDegrees(random.nextFloat() * 360.0f + spin * 360.0f));
+            pose.rotateDegrees(Axis.XP, random.nextFloat() * 360.0f);
+            pose.rotateDegrees(Axis.YP, random.nextFloat() * 360.0f);
+            pose.rotateDegrees(Axis.ZP, random.nextFloat() * 360.0f);
+            pose.rotateDegrees(Axis.XP, random.nextFloat() * 360.0f);
+            pose.rotateDegrees(Axis.YP, random.nextFloat() * 360.0f);
+            pose.rotateDegrees(Axis.ZP, random.nextFloat() * 360.0f + spin * 360.0f);
             float l = (random.nextFloat() * 20.0f + 5.0f) / (20.0f / grow);
             float w = (random.nextFloat() * 2.0f + 1.0f) / (20.0f / grow);
             collector.submitCustomGeometry(pose, RenderTypes.dragonRays(), (m, v) -> {

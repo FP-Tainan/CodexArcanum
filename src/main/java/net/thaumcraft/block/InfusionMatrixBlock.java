@@ -24,17 +24,12 @@ import org.jetbrains.annotations.Nullable;
  * estiver certa — o pedestal dois blocos abaixo e os quatro pilares nos cantos dele.
  */
 public class InfusionMatrixBlock extends BaseEntityBlock {
-    public static final MapCodec<InfusionMatrixBlock> CODEC = simpleCodec(InfusionMatrixBlock::new);
     private static final VoxelShape SHAPE = Block.box(0.0, 0.0, 0.0, 16.0, 16.0, 16.0);
 
     public InfusionMatrixBlock(Properties properties) {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {

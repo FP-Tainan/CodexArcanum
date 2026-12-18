@@ -29,7 +29,7 @@ public class EvilTrunkMenu extends AbstractContainerMenu {
         if (trunk != null) {
             for (int row = 0; row < EvilTrunkEntity.ROWS; row++) {
                 for (int col = 0; col < 9; col++) {
-                    this.addSlot(new Slot(trunk.inventory, col + row * 9, 8 + col * 18, 15 + row * 23));
+                    this.addSlot(new Slot(trunk.inventory, col + row * 9, 8 + col * 18, 15 + row * 23, Slot.Section.CONTAINER));
                 }
             }
             trunk.setOpen(true);
@@ -37,11 +37,11 @@ public class EvilTrunkMenu extends AbstractContainerMenu {
         }
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                this.addSlot(new Slot(playerInv, col + row * 9 + 9, 8 + col * 18, 118 + row * 18));
+                this.addSlot(new Slot(playerInv, col + row * 9 + 9, 8 + col * 18, 118 + row * 18, Slot.Section.INVENTORY));
             }
         }
         for (int col = 0; col < 9; col++) {
-            this.addSlot(new Slot(playerInv, col, 8 + col * 18, 176));
+            this.addSlot(new Slot(playerInv, col, 8 + col * 18, 176, Slot.Section.HOTBAR));
         }
     }
 

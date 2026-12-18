@@ -112,7 +112,7 @@ public class SummoningAltarRenderer implements BlockEntityRenderer<SummoningAlta
         };
         pose.pushPose();
         pose.translate(0.5f, 1.5f, 0.5f);
-        pose.mulPose(Axis.YP.rotationDegrees(angle));
+        pose.rotateDegrees(Axis.YP, angle);
         pose.scale(1.0f, -1.0f, -1.0f);
 
         int light = state.lightCoords;
@@ -124,12 +124,12 @@ public class SummoningAltarRenderer implements BlockEntityRenderer<SummoningAlta
         pose.scale(-0.5f, -0.5f, 0.5f);
         torch(pose, collector);
         pose.scale(0.1f, 0.1f, 0.1f);
-        pose.mulPose(Axis.ZP.rotationDegrees(90.0f));
+        pose.rotateDegrees(Axis.ZP, 90.0f);
         pose.translate(-4.0f, -8.0f, 8.0f);
         // o livro do original vai desenhado em medida de bloco; o de hoje já se encolhe por dentro
         pose.scale(16.0f, 16.0f, 16.0f);
         collector.submitModel(this.book, new BookModel.State(1.22f, 0.0f, 0.0f), pose,
-                RenderTypes.entitySolid(BOOK), 0xF000F0, OverlayTexture.NO_OVERLAY, 0xFFE5E5E5, null, 0, null);
+                RenderTypes.entitySolid(BOOK), 0xF000F0, OverlayTexture.NO_OVERLAY, 0xFFE5E5E5, null, 0);
         pose.popPose();
 
         pose.popPose();
@@ -153,25 +153,25 @@ public class SummoningAltarRenderer implements BlockEntityRenderer<SummoningAlta
         switch (state.facing) {
             case NORTH -> {
                 pose.translate(-1.0f, 0.2f, 3.0f);
-                pose.mulPose(Axis.XP.rotationDegrees(-90.0f));
+                pose.rotateDegrees(Axis.XP, -90.0f);
                 pose.translate(0.0f, 0.4f, 0.0f);
             }
             case WEST -> {
                 pose.translate(-3.2f, 0.2f, 0.0f);
-                pose.mulPose(Axis.YP.rotationDegrees(270.0f));
-                pose.mulPose(Axis.XP.rotationDegrees(-90.0f));
+                pose.rotateDegrees(Axis.YP, 270.0f);
+                pose.rotateDegrees(Axis.XP, -90.0f);
                 pose.translate(0.0f, -0.4f, 0.0f);
             }
             case SOUTH -> {
                 pose.translate(-1.0f, 0.2f, -2.2f);
-                pose.mulPose(Axis.YP.rotationDegrees(180.0f));
-                pose.mulPose(Axis.XP.rotationDegrees(-90.0f));
+                pose.rotateDegrees(Axis.YP, 180.0f);
+                pose.rotateDegrees(Axis.XP, -90.0f);
                 pose.translate(0.0f, -0.4f, 0.0f);
             }
             default -> {
                 pose.translate(1.2f, 0.2f, 0.0f);
-                pose.mulPose(Axis.YP.rotationDegrees(90.0f));
-                pose.mulPose(Axis.XP.rotationDegrees(-90.0f));
+                pose.rotateDegrees(Axis.YP, 90.0f);
+                pose.rotateDegrees(Axis.XP, -90.0f);
                 pose.translate(0.0f, -0.4f, 0.0f);
             }
         }
@@ -179,7 +179,7 @@ public class SummoningAltarRenderer implements BlockEntityRenderer<SummoningAlta
         pose.translate(0.0f, 0.0f, (float) (0.05 * Math.sin(0.001 * System.currentTimeMillis()) + 0.1));
 
         // o quadro em que o jogo desenha um bicho vivo: virado de costas, de cabeça para baixo e assentado no chão
-        pose.mulPose(Axis.YP.rotationDegrees(180.0f));
+        pose.rotateDegrees(Axis.YP, 180.0f);
         pose.scale(-1.0f, -1.0f, 1.0f);
         pose.translate(0.0f, -1.5078125f, 0.0f);
 
@@ -245,8 +245,8 @@ public class SummoningAltarRenderer implements BlockEntityRenderer<SummoningAlta
                             float px, float py, float pz, float rotX, float rotZ, int light) {
         pose.pushPose();
         pose.translate(px / 16.0f, py / 16.0f, pz / 16.0f);
-        if (rotZ != 0.0f) pose.mulPose(Axis.ZP.rotation(rotZ));
-        if (rotX != 0.0f) pose.mulPose(Axis.XP.rotation(rotX));
+        if (rotZ != 0.0f) pose.rotate(Axis.ZP, rotZ);
+        if (rotX != 0.0f) pose.rotate(Axis.XP, rotX);
         pose.scale(1.0f / 16.0f, 1.0f / 16.0f, 1.0f / 16.0f);
         collector.submitCustomGeometry(pose, RenderTypes.entityCutout(TEXTURE),
                 (m, v) -> MeshDrawer.draw(mesh, m, v, light, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF));

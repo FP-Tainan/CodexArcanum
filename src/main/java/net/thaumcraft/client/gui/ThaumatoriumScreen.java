@@ -3,7 +3,7 @@ package net.thaumcraft.client.gui;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundSource;
@@ -59,12 +59,13 @@ public class ThaumatoriumScreen extends AbstractContainerScreen<ThaumatoriumMenu
     }
 
     private void blit(GuiGraphicsExtractor graphics, int x, int y, int u, int v, int w, int h, int colour) {
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, x, y, u, v, w, h, 256, 256, colour);
+        graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, x, y, u, v, w, h, 256, 256, colour);
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mx, int my, float partial) {
-        super.extractBackground(graphics, mx, my, partial);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        int mx = graphics.mouseX(), my = graphics.mouseY(); float partial = graphics.partialTicks();
+        super.extractBackground(graphics);
         int k = this.leftPos, l = this.topPos;
         this.blit(graphics, k, l, 0, 0, this.imageWidth, this.imageHeight, -1);
         ThaumatoriumBlockEntity tile = this.tile();
@@ -94,7 +95,7 @@ public class ThaumatoriumScreen extends AbstractContainerScreen<ThaumatoriumMenu
             if (x >= 0 && y >= 0 && x < 16 && y < 16 || marked) this.blit(graphics, k + 104, l + 8, 176, 96, 48, 48, -1);
             var player = this.minecraft.player;
             float alpha = 0.6f + Mth.sin(player.tickCount / 5.0f) * 0.4f + 0.4f;
-            this.blit(graphics, k + 88, l + 16, 176, 56, 24, 24, Mth.clamp((int) (alpha * 255), 0, 255) << 24 | 0xFFFFFF);
+            this.blit(graphics, k + 88, l + 16, 176, 56, 24, 24, Math.clamp((int) (alpha * 255), 0, 255) << 24 | 0xFFFFFF);
         }
         this.drawAspects(graphics, k, l, recipe, marked);
         this.drawOutput(graphics, k, l, mx, my, recipe, marked);
@@ -142,7 +143,7 @@ public class ThaumatoriumScreen extends AbstractContainerScreen<ThaumatoriumMenu
         graphics.itemDecorations(this.font, recipe.result(), x + 112, y + 16);
         if (tile.recipeHash.size() < tile.maxRecipes || marked) {
             float alpha = 0.3f + Mth.sin(this.minecraft.player.tickCount / 4.0f) * 0.3f + 0.3f;
-            graphics.fill(x + 112, y + 16, x + 128, y + 32, Mth.clamp((int) ((1.0f - alpha) * 160), 0, 255) << 24 | 0x404040);
+            graphics.fill(x + 112, y + 16, x + 128, y + 32, Math.clamp((int) ((1.0f - alpha) * 160), 0, 255) << 24 | 0x404040);
         }
         int xx = mx - (x + 112), yy = my - (y + 16);
         if (xx >= 0 && yy >= 0 && xx < 16 && yy < 16) graphics.setTooltipForNextFrame(this.font, recipe.result(), mx, my);

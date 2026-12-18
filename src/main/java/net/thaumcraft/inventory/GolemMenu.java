@@ -51,9 +51,9 @@ public class GolemMenu extends AbstractContainerMenu {
         }
         this.ghostCount = ghosts;
         for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 9; j++) this.addSlot(new Slot(playerInv, j + i * 9 + 9, 8 + j * 18, 84 + i * 18));
+            for (int j = 0; j < 9; j++) this.addSlot(new Slot(playerInv, j + i * 9 + 9, 8 + j * 18, 84 + i * 18, Slot.Section.INVENTORY));
         }
-        for (int i = 0; i < 9; i++) this.addSlot(new Slot(playerInv, i, 8 + i * 18, 142));
+        for (int i = 0; i < 9; i++) this.addSlot(new Slot(playerInv, i, 8 + i * 18, 142, Slot.Section.HOTBAR));
     }
 
     public static void open(ServerPlayer player, GolemEntity golem) {
@@ -82,7 +82,7 @@ public class GolemMenu extends AbstractContainerMenu {
         private final boolean fluid;
 
         Ghost(GolemMenu menu, int index, int x, int y, boolean fluid) {
-            super(menu.golem.inventory, index, x, y);
+            super(menu.golem.inventory, index, x, y, Slot.Section.CONTAINER);
             this.menu = menu;
             this.index = index;
             this.fluid = fluid;

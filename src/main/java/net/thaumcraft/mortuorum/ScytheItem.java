@@ -35,11 +35,11 @@ public class ScytheItem extends Item {
         if (!take(quemBateu, Items.GLASS_BOTTLE)) return;
 
         if (!quemBateu.getInventory().add(new ItemStack(MortuorumItems.SOUL_IN_A_JAR))) {
-            quemBateu.drop(new ItemStack(MortuorumItems.SOUL_IN_A_JAR), false);
+            quemBateu.drop(new ItemStack(MortuorumItems.SOUL_IN_A_JAR), false, net.minecraft.util.Prediction.SERVER_ONLY);
         }
         // o original atira o corpo para cima com dez mil de empuxo; aqui um salto que se possa ver
         target.setDeltaMovement(target.getDeltaMovement().x, 2.0, target.getDeltaMovement().z);
-        target.hurtMarked = true;
+        target.needsSync = true;
         target.level().broadcastEntityEvent(target, (byte) 60);
     }
 

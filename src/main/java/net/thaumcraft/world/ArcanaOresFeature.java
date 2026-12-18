@@ -8,9 +8,6 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
-import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration;
 import net.minecraft.world.level.levelgen.structure.templatesystem.BlockMatchTest;
 import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
 import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
@@ -42,29 +39,33 @@ import java.util.List;
  * quase toda abaixo do zero; ela quase nunca pega, e é essa a raridade que o original tinha — a
  * pedra-do-sol é uma pedra do Nether que de vez em quando aparece numa poça de lava deste lado.
  */
-public class ArcanaOresFeature extends Feature<NoneFeatureConfiguration> {
+public class ArcanaOresFeature implements Feature {
+
+    private final com.mojang.serialization.MapCodec<? extends Feature> codec = com.mojang.serialization.MapCodec.unit(this);
+
+    @Override
+    public com.mojang.serialization.MapCodec<? extends Feature> codec() {
+        return codec;
+    }
     private static final RuleTest PEDRA = new TagMatchTest(BlockTags.STONE_ORE_REPLACEABLES);
     private static final RuleTest LAVA = new BlockMatchTest(Blocks.LAVA);
 
-    public ArcanaOresFeature(Codec<NoneFeatureConfiguration> codec) {
-        super(codec);
+    public ArcanaOresFeature() {
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        veio(context, ArcanaBlocks.ORES.get("vinteum"), PEDRA, 4, 6, 10, 45);
-        veio(context, ArcanaBlocks.ORES.get("chimerite"), PEDRA, 6, 8, 10, 80);
-        veio(context, ArcanaBlocks.ORES.get("blue_topaz"), PEDRA, 6, 8, 10, 80);
-        veio(context, ArcanaBlocks.ORES.get("sunstone"), LAVA, 3, 20, 5, 120);
+    public boolean place(net.minecraft.world.level.WorldGenLevel level, net.minecraft.world.level.chunk.ChunkGenerator generator, net.minecraft.util.RandomSource random, net.minecraft.core.BlockPos origin) {
+        veio(level, generator, random, origin, ArcanaBlocks.ORES.get("vinteum"), PEDRA, 4, 6, 10, 45);
+        veio(level, generator, random, origin, ArcanaBlocks.ORES.get("chimerite"), PEDRA, 6, 8, 10, 80);
+        veio(level, generator, random, origin, ArcanaBlocks.ORES.get("blue_topaz"), PEDRA, 6, 8, 10, 80);
+        veio(level, generator, random, origin, ArcanaBlocks.ORES.get("sunstone"), LAVA, 3, 20, 5, 120);
         return true;
     }
 
     /** O {@code generateOre} do original: tantas tentativas, cada uma num ponto sorteado entre duas alturas. */
-    static void veio(FeaturePlaceContext<NoneFeatureConfiguration> context, net.minecraft.world.level.block.Block bloco,
+    static void veio(net.minecraft.world.level.WorldGenLevel level, net.minecraft.world.level.chunk.ChunkGenerator generator, net.minecraft.util.RandomSource random, net.minecraft.core.BlockPos origin, net.minecraft.world.level.block.Block bloco,
                      RuleTest onde, int tamanho, int tentativas, int mínimo, int máximo) {
-        WorldGenLevel level = context.level();
-        RandomSource random = context.random();
-        BlockPos origem = context.origin();
+        BlockPos origem = origin;
         int cx = origem.getX() & ~15, cz = origem.getZ() & ~15;
         BlockState estado = bloco.defaultBlockState();
 
@@ -72,20 +73,26 @@ public class ArcanaOresFeature extends Feature<NoneFeatureConfiguration> {
             BlockPos ponto = new BlockPos(cx + random.nextInt(16),
                     random.nextInt(máximo - mínimo) + mínimo,
                     cz + random.nextInt(16));
-            Feature.ORE.place(new OreConfiguration(List.of(OreConfiguration.target(onde, estado)), tamanho),
-                    level, context.chunkGenerator(), random, ponto);
+            new net.minecraft.world.level.levelgen.feature.OreFeature(onde, estado, tamanho).place(
+                    level, generator, random, ponto);
         }
     }
 
     /** E o {@code generateNether}, que é uma linha só: a mesma passagem da pedra-do-sol. */
-    public static class Nether extends Feature<NoneFeatureConfiguration> {
-        public Nether(Codec<NoneFeatureConfiguration> codec) {
-            super(codec);
+    public static class Nether implements Feature {
+
+    private final com.mojang.serialization.MapCodec<? extends Feature> codec = com.mojang.serialization.MapCodec.unit(this);
+
+    @Override
+    public com.mojang.serialization.MapCodec<? extends Feature> codec() {
+        return codec;
+    }
+        public Nether() {
         }
 
         @Override
-        public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-            veio(context, ArcanaBlocks.ORES.get("sunstone"), LAVA, 3, 20, 5, 120);
+        public boolean place(net.minecraft.world.level.WorldGenLevel level, net.minecraft.world.level.chunk.ChunkGenerator generator, net.minecraft.util.RandomSource random, net.minecraft.core.BlockPos origin) {
+            veio(level, generator, random, origin, ArcanaBlocks.ORES.get("sunstone"), LAVA, 3, 20, 5, 120);
             return true;
         }
     }

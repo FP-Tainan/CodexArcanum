@@ -52,8 +52,8 @@ public class BiomeGameTest {
     }
 
     private static net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> exact(GameTestHelper helper, BlockPos pos) {
-        return helper.getLevel().getNoiseBiome(net.minecraft.core.QuartPos.fromBlock(pos.getX()), net.minecraft.core.QuartPos.fromBlock(pos.getY()),
-                net.minecraft.core.QuartPos.fromBlock(pos.getZ()));
+        // no 26.4 o bioma é guardado por bloco, e o do pedaço é o exato
+        return helper.getLevel().getChunkAt(pos).getBiome(pos.getX(), pos.getY(), pos.getZ());
     }
 
     @GameTest
@@ -71,7 +71,8 @@ public class BiomeGameTest {
         if (state.getValue(ManaPodBlock.AGE) != 7) helper.fail("cresce até sete: " + state.getValue(ManaPodBlock.AGE));
         if (pod.aspect == null) helper.fail("no três ela escolhe o aspecto");
         if (state.getLightEmission() != 7) helper.fail("e brilha do tamanho que tem");
-        var drops = net.minecraft.world.level.block.Block.getDrops(state, helper.getLevel(), helper.absolutePos(podPos), pod);
+        var drops = net.minecraft.world.level.block.Block.getDrops(state, helper.getLevel(), helper.absolutePos(podPos), pod, null,
+                net.minecraft.world.item.ItemStack.EMPTY);
         if (drops.isEmpty() || !drops.get(0).is(net.thaumcraft.registry.TCItems.MANA_BEAN)) helper.fail("quebrada, dá feijão");
         if (CrystalEssenceItem.aspectOf(drops.get(0)) != pod.aspect) helper.fail("do aspecto dela");
         // sem a tora, ela cai

@@ -181,7 +181,7 @@ public class OverworldInfusion extends Infusion {
 
         Vec3 olhar = quem.getLookAngle();
         bicho.setDeltaMovement(olhar.x * SOCO, agachado ? SOBE_AGACHADO : SOBE, olhar.z * SOCO);
-        bicho.hurtMarked = true;
+        bicho.needsSync = true;
     }
 
     /** Se aquele bicho tem metal em algum dos cinco lugares que o original olha. */

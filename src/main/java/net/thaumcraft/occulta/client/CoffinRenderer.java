@@ -74,9 +74,9 @@ public class CoffinRenderer implements BlockEntityRenderer<CoffinBlockEntity, Co
     public void submit(State estado, PoseStack pose, SubmitNodeCollector coletor, CameraRenderState câmara) {
         pose.pushPose();
         pose.translate(0.5f, 0.5f, 0.5f);
-        pose.mulPose(Axis.ZP.rotationDegrees(180.0f));
+        pose.rotateDegrees(Axis.ZP, 180.0f);
         pose.translate(0.0f, DESCE, 0.0f);
-        pose.mulPose(Axis.YP.rotationDegrees(SpinningWheelRenderer.angle(estado.facing)));
+        pose.rotateDegrees(Axis.YP, SpinningWheelRenderer.angle(estado.facing));
 
         RenderType tipo = RenderTypes.entityCutout(FOLHA);
         int luz = estado.lightCoords;
@@ -92,14 +92,14 @@ public class CoffinRenderer implements BlockEntityRenderer<CoffinBlockEntity, Co
          * vira-se meia volta, e com isso o caixão fica fechado nas duas pontas e aberto no meio.
          */
         pose.pushPose();
-        if (!estado.cabeça) pose.mulPose(Axis.YP.rotationDegrees(180.0f));
+        if (!estado.cabeça) pose.rotateDegrees(Axis.YP, 180.0f);
         desenha(coletor, pose, tipo, luz, "side_end");
         pose.popPose();
 
         // e a tampa, que gira em volta da borda
         pose.pushPose();
         pose.translate(-7.0f / 16.0f, -5.0f / 16.0f, 0.0f);
-        pose.mulPose(Axis.ZP.rotationDegrees(-estado.tampa * TAMPA_ABERTA));
+        pose.rotateDegrees(Axis.ZP, -estado.tampa * TAMPA_ABERTA);
         pose.translate(7.0f / 16.0f, 5.0f / 16.0f, 0.0f);
         desenha(coletor, pose, tipo, luz, "lid");
         pose.popPose();

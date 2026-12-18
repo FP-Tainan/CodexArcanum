@@ -39,7 +39,6 @@ import org.jetbrains.annotations.Nullable;
  * na mão afina o cristal na cor do fragmento. Desenhado pelo {@link net.thaumcraft.client.render.VisRelayRenderer}.
  */
 public class VisRelayBlock extends BaseEntityBlock {
-    public static final MapCodec<VisRelayBlock> CODEC = simpleCodec(VisRelayBlock::new);
     /** A face em que foi posto: o cristal aponta para lá, e o apoio fica do lado oposto. */
     public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
     /** Ligado à rede. */
@@ -51,10 +50,6 @@ public class VisRelayBlock extends BaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.UP).setValue(LIT, false));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

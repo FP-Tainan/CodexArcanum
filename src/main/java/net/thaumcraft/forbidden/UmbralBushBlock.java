@@ -15,16 +15,11 @@ import net.minecraft.world.level.block.state.BlockState;
  * dez a cada batida do acaso, e de uma vez só quando alguém lhe joga farinha de osso.
  */
 public class UmbralBushBlock extends DoublePlantBlock implements net.minecraft.world.level.block.BonemealableBlock {
-    public static final MapCodec<UmbralBushBlock> CODEC = simpleCodec(UmbralBushBlock::new);
 
     public UmbralBushBlock(Properties properties) {
         super(properties);
     }
 
-    @Override
-    public MapCodec<? extends DoublePlantBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
@@ -48,17 +43,19 @@ public class UmbralBushBlock extends DoublePlantBlock implements net.minecraft.w
     }
 
     @Override
-    public boolean isValidBonemealTarget(net.minecraft.world.level.LevelReader level, BlockPos pos, BlockState state) {
+    public boolean isValidBonemealTarget(net.minecraft.world.level.LevelReader level, BlockPos pos, BlockState state,
+                                         net.minecraft.world.level.block.BonemealSource source) {
         return true;
     }
 
     @Override
-    public boolean isBonemealSuccess(net.minecraft.world.level.Level level, RandomSource random, BlockPos pos, BlockState state) {
+    public boolean isBonemealSuccess(net.minecraft.world.level.Level level, RandomSource random, BlockPos pos, BlockState state,
+                                     net.minecraft.world.level.block.BonemealSource source) {
         return true;
     }
 
     @Override
-    public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state) {
+    public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state, net.minecraft.world.level.block.BonemealSource source) {
         this.spread(level, pos, random);
     }
 }

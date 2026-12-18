@@ -22,7 +22,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * o veneno de que o mod precisa; com tesoura, o pé sai inteiro.
  */
 public class NightshadeBushBlock extends VegetationBlock {
-    public static final MapCodec<NightshadeBushBlock> CODEC = simpleCodec(NightshadeBushBlock::new);
     /** A caixa do arbusto do jogo antigo: um pouco menor que o bloco. */
     private static final VoxelShape SHAPE = Block.box(2.0, 0.0, 2.0, 14.0, 13.0, 14.0);
 
@@ -30,10 +29,6 @@ public class NightshadeBushBlock extends VegetationBlock {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends VegetationBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected VoxelShape getShape(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos, CollisionContext context) {

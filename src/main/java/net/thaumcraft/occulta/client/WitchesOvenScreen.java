@@ -2,7 +2,7 @@ package net.thaumcraft.occulta.client;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -30,21 +30,22 @@ public class WitchesOvenScreen extends AbstractContainerScreen<WitchesOvenMenu> 
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partial) {
-        super.extractBackground(graphics, mouseX, mouseY, partial);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, this.leftPos, this.topPos, 0, 0,
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); float partial = graphics.partialTicks();
+        super.extractBackground(graphics);
+        graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, this.leftPos, this.topPos, 0, 0,
                 this.imageWidth, this.imageHeight, 256, 256);
 
         int fogo = this.menu.burnScaled(FLAME_H);
         if (fogo > 0) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND,
+            graphics.blit(GuiPipeline.TEXTURED, BACKGROUND,
                     this.leftPos + FLAME_X, this.topPos + FLAME_Y + FLAME_H - fogo,
                     FLAME_U, FLAME_V + FLAME_H - fogo, FLAME_W, fogo + 2, 256, 256);
         }
 
         int cozido = this.menu.cookScaled(COOK_W);
         if (cozido > 0) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND,
+            graphics.blit(GuiPipeline.TEXTURED, BACKGROUND,
                     this.leftPos + COOK_X, this.topPos + COOK_Y, COOK_U, COOK_V, cozido + 1, COOK_H, 256, 256);
         }
     }

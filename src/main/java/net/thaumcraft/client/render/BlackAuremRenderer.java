@@ -66,10 +66,10 @@ public class BlackAuremRenderer implements BlockEntityRenderer<BlackAuremBlockEn
         pose.pushPose();
         pose.translate(0.5f, 1.0f, 0.5f);
         // o original vira a figura para quem olha com o rumo e a inclinação da câmara
-        pose.mulPose(Axis.YP.rotationDegrees(180.0f - câmara.yRot));
-        pose.mulPose(Axis.XP.rotationDegrees(-câmara.xRot));
+        pose.rotateDegrees(Axis.YP, 180.0f - câmara.yRot);
+        pose.rotateDegrees(Axis.XP, -câmara.xRot);
         pose.translate(0.0f, MEIO, 0.0f);
-        pose.mulPose(Axis.ZP.rotationDegrees(estado.spin));
+        pose.rotateDegrees(Axis.ZP, estado.spin);
         pose.scale(ESCALA, ESCALA, ESCALA);
         pose.translate(0.0f, -MEIO, 0.0f);
         coletor.submitCustomGeometry(pose, RenderTypes.entityTranslucentEmissive(PELE), BlackAuremRenderer::sprite);

@@ -31,7 +31,6 @@ import org.jetbrains.annotations.Nullable;
  * quando está, solta fumaça e brasa pela boca, como qualquer fogão do jogo.
  */
 public class AlchemicalFurnaceBlock extends BaseEntityBlock {
-    public static final MapCodec<AlchemicalFurnaceBlock> CODEC = simpleCodec(AlchemicalFurnaceBlock::new);
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
 
@@ -42,10 +41,6 @@ public class AlchemicalFurnaceBlock extends BaseEntityBlock {
                 .setValue(LIT, false));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder) {

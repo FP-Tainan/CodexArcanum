@@ -80,9 +80,9 @@ public class WitchesOvenRenderer implements BlockEntityRenderer<WitchesOvenBlock
         pose.pushPose();
         // o mesmo caminho do RenderWitchesOven: meio do bloco, de cabeça para baixo, um bloco abaixo, e o giro
         pose.translate(0.5f, 0.5f, 0.5f);
-        pose.mulPose(Axis.ZP.rotationDegrees(180.0f));
+        pose.rotateDegrees(Axis.ZP, 180.0f);
         pose.translate(0.0f, -1.0f, 0.0f);
-        pose.mulPose(Axis.YP.rotationDegrees(angle(facing)));
+        pose.rotateDegrees(Axis.YP, angle(facing));
 
         part(pose, collector, BODY, -6.0f, 14.0f, -6.0f, light);
         part(pose, collector, LID_BOTTOM, -7.0f, 14.0f, -7.0f, light);

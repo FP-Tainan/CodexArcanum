@@ -25,7 +25,6 @@ import org.jetbrains.annotations.Nullable;
  * são palavras soltas, e é aqui que elas viram frase.
  */
 public class InscriptionTableBlock extends BaseEntityBlock {
-    public static final MapCodec<InscriptionTableBlock> CODEC = simpleCodec(InscriptionTableBlock::new);
 
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 
@@ -34,10 +33,6 @@ public class InscriptionTableBlock extends BaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

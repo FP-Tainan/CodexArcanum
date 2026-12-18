@@ -70,10 +70,10 @@ public class CultistPortalRenderer extends EntityRenderer<CultistPortalEntity, C
         long time = System.nanoTime() / 50000000L;
         int frame = 15 - (int) time % 16;
         float u0 = frame / 16.0f, u1 = u0 + 0.0625f;
-        int colour = (int) (Mth.clamp(state.alpha, 0.0f, 1.0f) * 255.0f) << 24 | 0xFFFFFF;
+        int colour = (int) (Math.clamp(state.alpha, 0.0f, 1.0f) * 255.0f) << 24 | 0xFFFFFF;
         pose.pushPose();
         pose.translate(0.0f, state.height / 2.0f, 0.0f);
-        pose.mulPose(camera.orientation);
+        pose.rotate(camera.orientation);
         pose.scale(state.scale, state.scaley, state.scale);
         collector.submitCustomGeometry(pose, RenderTypes.entityTranslucent(TEXTURE), (m, c) -> {
             corner(m, c, -1.0f, -1.0f, u1, 0.0f, colour);

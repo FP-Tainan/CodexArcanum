@@ -22,17 +22,12 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * mudas mágicas dele.
  */
 public class WarpwoodSaplingBlock extends VegetationBlock implements BonemealableBlock {
-    public static final MapCodec<WarpwoodSaplingBlock> CODEC = simpleCodec(WarpwoodSaplingBlock::new);
     private static final VoxelShape SHAPE = Block.box(1.6, 0.0, 1.6, 14.4, 12.8, 14.4);
 
     public WarpwoodSaplingBlock(Properties properties) {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends VegetationBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
@@ -55,17 +50,17 @@ public class WarpwoodSaplingBlock extends VegetationBlock implements Bonemealabl
     }
 
     @Override
-    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
+    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, net.minecraft.world.level.block.BonemealSource source) {
         return true;
     }
 
     @Override
-    public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state) {
+    public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state, net.minecraft.world.level.block.BonemealSource source) {
         return random.nextFloat() < 0.45f;
     }
 
     @Override
-    public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state) {
+    public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state, net.minecraft.world.level.block.BonemealSource source) {
         this.grow(level, pos, state, random);
     }
 }

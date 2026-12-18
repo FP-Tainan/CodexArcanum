@@ -14,7 +14,7 @@ import net.thaumcraft.Thaumcraft;
 import net.thaumcraft.occulta.vampire.Vampire;
 import net.thaumcraft.occulta.vampire.VampireHooks;
 import net.thaumcraft.occulta.vampire.VampirePowers;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 /**
  * O que um vampiro <b>vê</b>: a barra de sangue e a tecla que escolhe o poder.
@@ -28,7 +28,7 @@ import org.lwjgl.glfw.GLFW;
 public final class VampireClient {
     /** A tecla que passa ao poder seguinte, e a mesma com Ctrl que liga a visão. */
     public static final KeyMapping TECLA = new KeyMapping("key.thaumcraft.vampire_power",
-            InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_V, KeyMapping.Category.MISC);
+            com.mojang.blaze3d.platform.InputConstants.KEY_V, KeyMapping.Category.MISC);
 
     /** Onde a barra fica, e de que tamanho. */
     public static final int MARGEM = 8;
@@ -49,12 +49,12 @@ public final class VampireClient {
             while (TECLA.consumeClick()) {
                 if (minecraft.player == null || minecraft.gui.screen() != null) continue;
                 if (!Vampire.é(minecraft.player)) continue;
-                boolean visão = InputConstants.isKeyDown(minecraft.getWindow(), GLFW.GLFW_KEY_LEFT_CONTROL)
-                        || InputConstants.isKeyDown(minecraft.getWindow(), GLFW.GLFW_KEY_RIGHT_CONTROL);
+                boolean visão = InputConstants.isKeyDown(com.mojang.blaze3d.platform.InputConstants.KEY_LCONTROL)
+                        || InputConstants.isKeyDown(com.mojang.blaze3d.platform.InputConstants.KEY_RCONTROL);
                 ClientPlayNetworking.send(new VampireHooks.Escolha(visão));
             }
         });
-        HudElementRegistry.addLast(Thaumcraft.id("vampire_blood"), (graphics, tracker) -> barra(graphics));
+        HudElementRegistry.addLast(Thaumcraft.id("vampire_blood"), graphics -> barra(graphics));
     }
 
     /** A barra de sangue, e o poder escolhido por cima dela. */

@@ -110,18 +110,18 @@ public final class OreScan implements ThaumFx.Effect {
         float px = (float) (at.getX() + 0.5 - view.camera().x);
         float py = (float) (at.getY() + 0.5 - view.camera().y);
         float pz = (float) (at.getZ() + 0.5 - view.camera().z);
-        int colour = Mth.clamp((int) (alpha * 255.0f), 0, 255) << 24 | rgb;
+        int colour = Math.clamp((int) (alpha * 255.0f), 0, 255) << 24 | rgb;
         collector.submitCustomGeometry(pose, AdditiveGlow.xray(NODES),
                 (m, c) -> Sparkle.billboard(m, c, view, px, py, pz, scale, u0, u1, v0, v1, colour));
     }
 
     /** O {@code drawSpecialBlockoverlay}: o vidro protegido nas seis faces, na cor dada. */
     private static void blockOverlay(PoseStack pose, SubmitNodeCollector collector, ThaumFx.View view, BlockPos at, int rgb, float alpha) {
-        int colour = Mth.clamp((int) (alpha * 255.0f), 0, 255) << 24 | rgb;
+        int colour = Math.clamp((int) (alpha * 255.0f), 0, 255) << 24 | rgb;
         for (Direction dir : Direction.values()) {
             pose.pushPose();
             pose.translate(at.getX() + 0.5 - view.camera().x, at.getY() + 0.5 - view.camera().y, at.getZ() + 0.5 - view.camera().z);
-            pose.mulPose(new Quaternionf().rotationAxis((float) Math.toRadians(90.0), -dir.getStepY(), dir.getStepX(), -dir.getStepZ()));
+            pose.rotate(new Quaternionf().rotationAxis((float) Math.toRadians(90.0), -dir.getStepY(), dir.getStepX(), -dir.getStepZ()));
             pose.translate(0.0, 0.0, dir.getStepZ() < 0 ? 0.5 : -0.5);
             collector.submitCustomGeometry(pose, AdditiveGlow.xray(GLASS), (m, c) -> {
                 vertex(m, c, -0.5f, 0.5f, 0.0f, 1.0f, colour);

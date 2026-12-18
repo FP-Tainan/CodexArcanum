@@ -41,7 +41,6 @@ import java.util.List;
  * forte por cima e por baixo, e abre a porta arcana ao lado; explosão e chefão não a derrubam.
  */
 public class ArcanePressurePlateBlock extends BaseEntityBlock {
-    public static final MapCodec<ArcanePressurePlateBlock> CODEC = simpleCodec(ArcanePressurePlateBlock::new);
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
     /** O que dispara a placa (e a cara dela: applate1, 2 e 3). */
     public static final net.minecraft.world.level.block.state.properties.IntegerProperty SETTING =
@@ -54,10 +53,6 @@ public class ArcanePressurePlateBlock extends BaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(POWERED, false).setValue(SETTING, 0));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

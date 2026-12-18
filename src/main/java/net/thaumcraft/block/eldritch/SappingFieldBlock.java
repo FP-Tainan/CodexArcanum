@@ -28,7 +28,6 @@ import net.thaumcraft.registry.TCSounds;
  * fica fraco, e uma vez em cem murcha; some sozinho.
  */
 public class SappingFieldBlock extends Block {
-    public static final MapCodec<SappingFieldBlock> CODEC = simpleCodec(SappingFieldBlock::new);
 
     public interface ClientEffects {
         void spark(Level level, BlockPos pos, RandomSource random);
@@ -41,10 +40,6 @@ public class SappingFieldBlock extends Block {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {

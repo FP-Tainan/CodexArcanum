@@ -37,7 +37,7 @@ public class EldritchCrabRenderer extends MobRenderer<EldritchCrabEntity, Eldrit
             public void submit(PoseStack pose, SubmitNodeCollector collector, int light, State state, float yRot, float xRot) {
                 if (state.isInvisible) return;
                 collector.submitModel(this.getParentModel(), state, pose, RenderTypes.entityTranslucent(OVERLAY), 200,
-                        OverlayTexture.NO_OVERLAY, -1, null, state.outlineColor, null);
+                        OverlayTexture.NO_OVERLAY, -1, null, state.outlineColor);
             }
         });
     }

@@ -33,18 +33,12 @@ public class SkullWallBlock extends WallBlock {
      */
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 
-    public static final MapCodec<WallBlock> CODEC =
-            simpleCodec(SkullWallBlock::new).xmap(bloco -> (WallBlock) bloco, bloco -> (SkullWallBlock) bloco);
 
     public SkullWallBlock(Properties properties) {
         super(properties);
         this.registerDefaultState(this.defaultBlockState().setValue(FACING, Direction.NORTH));
     }
 
-    @Override
-    public MapCodec<WallBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

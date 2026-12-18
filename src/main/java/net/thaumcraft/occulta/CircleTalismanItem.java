@@ -184,7 +184,7 @@ public class CircleTalismanItem extends Item {
         if (talismã.getCount() > 1) {
             talismã.shrink(1);
             ItemStack branco = new ItemStack(OccultaItems.CIRCLE_TALISMAN);
-            if (quem != null && !quem.getInventory().add(branco)) quem.drop(branco, false);
+            if (quem != null && !quem.getInventory().add(branco)) quem.drop(branco, false, net.minecraft.util.Prediction.SERVER_ONLY);
             return;
         }
         talismã.remove(OccultaComponents.CIRCLE_RINGS);

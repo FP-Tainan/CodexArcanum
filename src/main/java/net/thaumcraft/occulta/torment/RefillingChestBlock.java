@@ -24,17 +24,12 @@ import org.jetbrains.annotations.Nullable;
  * estando no Tormento, ele se enche outra vez.
  */
 public class RefillingChestBlock extends ChestBlock {
-    public static final MapCodec<RefillingChestBlock> CODEC = simpleCodec(RefillingChestBlock::new);
 
     public RefillingChestBlock(Properties properties) {
         super(() -> OccultaBlocks.REFILLING_CHEST_ENTITY, SoundEvents.CHEST_OPEN, SoundEvents.CHEST_CLOSE,
                 properties);
     }
 
-    @Override
-    public MapCodec<? extends ChestBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     public BlockEntity newBlockEntity(BlockPos onde, BlockState feitio) {

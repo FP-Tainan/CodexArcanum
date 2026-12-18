@@ -15,7 +15,6 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
  * dela. As paridades ficam guardadas no estado, acertadas quando o bloco é posto.
  */
 public class AncientRockBlock extends Block {
-    public static final MapCodec<AncientRockBlock> CODEC = simpleCodec(AncientRockBlock::new);
     public static final BooleanProperty ODD_X = BooleanProperty.create("odd_x");
     public static final BooleanProperty ODD_Y = BooleanProperty.create("odd_y");
     public static final BooleanProperty ODD_Z = BooleanProperty.create("odd_z");
@@ -25,10 +24,6 @@ public class AncientRockBlock extends Block {
         this.registerDefaultState(this.stateDefinition.any().setValue(ODD_X, false).setValue(ODD_Y, false).setValue(ODD_Z, false));
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

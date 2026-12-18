@@ -17,7 +17,6 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
  * duas mesas encostadas, as transformam na mesa de pesquisa.
  */
 public class TableBlock extends Block {
-    public static final MapCodec<TableBlock> CODEC = simpleCodec(TableBlock::new);
     public static final EnumProperty<Direction.Axis> AXIS = BlockStateProperties.HORIZONTAL_AXIS;
 
     public TableBlock(Properties properties) {
@@ -25,10 +24,6 @@ public class TableBlock extends Block {
         this.registerDefaultState(this.stateDefinition.any().setValue(AXIS, Direction.Axis.X));
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

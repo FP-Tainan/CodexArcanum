@@ -4,7 +4,7 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -140,11 +140,11 @@ public class BiomeBookScreen extends Screen {
 
     @Override
     public boolean keyPressed(net.minecraft.client.input.KeyEvent tecla) {
-        if (tecla.key() == org.lwjgl.glfw.GLFW.GLFW_KEY_RIGHT) {
+        if (tecla.key() == com.mojang.blaze3d.platform.InputConstants.KEY_RIGHT) {
             this.vira(this.folha + 1);
             return true;
         }
-        if (tecla.key() == org.lwjgl.glfw.GLFW.GLFW_KEY_LEFT) {
+        if (tecla.key() == com.mojang.blaze3d.platform.InputConstants.KEY_LEFT) {
             this.vira(this.folha - 1);
             return true;
         }
@@ -154,12 +154,13 @@ public class BiomeBookScreen extends Screen {
     // ------------------------------------------------------------------ e o desenho
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int rato, int ratoY, float parcial) {
-        super.extractRenderState(graphics, rato, ratoY, parcial);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int rato = graphics.mouseX(), ratoY = graphics.mouseY(); float parcial = graphics.partialTicks();
+        super.extractRenderState(graphics);
 
         int x = (this.width - LARGURA) / 2;
         int y = 2;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, FOLHA, x, y, 0.0f, 0.0f, LARGURA, ALTURA, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, FOLHA, x, y, 0.0f, 0.0f, LARGURA, ALTURA, 256, 256);
 
         if (this.páginas.isEmpty()) return;
 
@@ -189,7 +190,7 @@ public class BiomeBookScreen extends Screen {
             int topo = y + MARCADOR_ALTO * i + MARCADOR_Y;
             boolean noRato = rato >= aba && rato <= aba + ABA_LARGA
                     && ratoY >= topo && ratoY <= topo + ABA_ALTA;
-            graphics.blit(RenderPipelines.GUI_TEXTURED, ABA, aba, topo,
+            graphics.blit(GuiPipeline.TEXTURED, ABA, aba, topo,
                     0.0f, noRato ? ABA_ALTA : 0.0f, ABA_LARGA, ABA_ALTA, ABA_LARGA, ABA_ALTA * 2);
             graphics.text(this.font, qual.rótuloEscrito(), aba + 2, topo + 2,
                     qual.equals(página.seção()) ? TINTA : APAGADO, SEM_SOMBRA);

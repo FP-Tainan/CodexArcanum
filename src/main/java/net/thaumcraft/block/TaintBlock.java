@@ -35,8 +35,6 @@ import net.thaumcraft.world.TCBiomes;
  * às vezes pega o fluxo da mácula.
  */
 public class TaintBlock extends Block {
-    public static final MapCodec<TaintBlock> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-            Codec.INT.fieldOf("kind").forGetter(block -> block.kind), propertiesCodec()).apply(instance, TaintBlock::new));
     public static final int CRUST = 0, SOIL = 1, FLESH = 2;
     /** O número (o metadado do original): 0 a crosta, 1 o solo, 2 a carne. */
     public final int kind;
@@ -48,10 +46,6 @@ public class TaintBlock extends Block {
         this.kind = kind;
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     @Override
     protected boolean isRandomlyTicking(BlockState state) {

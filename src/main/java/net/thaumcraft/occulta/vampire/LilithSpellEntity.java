@@ -181,7 +181,7 @@ public class LilithSpellEntity extends Projectile {
                 double força = EMPURRA + (quem.hasEffect(MobEffects.SLOWNESS) ? EMPURRA_MAIS : 0.0);
                 quem.setDeltaMovement(this.getDeltaMovement().x * força, EMPURRA_PARA_CIMA,
                         this.getDeltaMovement().z * força);
-                quem.hurtMarked = true;
+                quem.needsSync = true;
             }
             case IMPEDIMENTA -> {
                 if (quem.hasEffect(MobEffects.SLOWNESS)) return;
@@ -198,7 +198,7 @@ public class LilithSpellEntity extends Projectile {
                 rumo = rumo.normalize();
                 quem.setDeltaMovement(quem.getDeltaMovement()
                         .add(rumo.x * PUXA, PUXA_PARA_CIMA, rumo.z * PUXA));
-                quem.hurtMarked = true;
+                quem.needsSync = true;
             }
         }
     }

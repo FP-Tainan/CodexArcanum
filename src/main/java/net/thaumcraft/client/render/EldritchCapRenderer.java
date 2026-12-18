@@ -79,7 +79,7 @@ public class EldritchCapRenderer<T extends BlockEntity> implements BlockEntityRe
         Identifier tex = state.outer ? CAP_2 : this.texture;
         pose.pushPose();
         pose.translate(0.5f, 0.0f, 0.5f);
-        pose.mulPose(Axis.XP.rotationDegrees(-90.0f));
+        pose.rotateDegrees(Axis.XP, -90.0f);
         float[] cap = ObjModel.part("obelisk_cap", "Cap");
         collector.submitCustomGeometry(pose, RenderTypes.entityCutout(tex),
                 (m, v) -> ObjMesh.draw(cap, m, v, light, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF));
@@ -89,10 +89,10 @@ public class EldritchCapRenderer<T extends BlockEntity> implements BlockEntityRe
         pose.translate(0.5f, 0.0f, 0.5f);
         for (int a = 0; a < state.eyes; a++) {
             pose.pushPose();
-            pose.mulPose(Axis.YP.rotationDegrees(a * 90.0f));
+            pose.rotateDegrees(Axis.YP, a * 90.0f);
             pose.translate(0.46f, 0.2f, 0.0f);
-            pose.mulPose(Axis.YP.rotationDegrees(90.0f));
-            pose.mulPose(Axis.XP.rotationDegrees(-18.0f));
+            pose.rotateDegrees(Axis.YP, 90.0f);
+            pose.rotateDegrees(Axis.XP, -18.0f);
             state.eye.submit(pose, collector, light, OverlayTexture.NO_OVERLAY, 0);
             pose.popPose();
         }

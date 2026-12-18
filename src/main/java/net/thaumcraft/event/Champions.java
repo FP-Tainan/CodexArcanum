@@ -25,7 +25,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Blaze;
-import net.minecraft.world.entity.monster.EnderMan;
+import net.minecraft.world.entity.monster.Enderman;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.spider.Spider;
 import net.minecraft.world.entity.monster.Witch;
@@ -107,7 +107,7 @@ public final class Champions {
         WHITELIST.put(e -> e instanceof Zombie, 0);
         WHITELIST.put(e -> e instanceof Spider, 0);
         WHITELIST.put(e -> e instanceof Blaze, 0);
-        WHITELIST.put(e -> e instanceof EnderMan, 0);
+        WHITELIST.put(e -> e instanceof Enderman, 0);
         WHITELIST.put(e -> e instanceof AbstractSkeleton, 0);
         WHITELIST.put(e -> e instanceof Witch, 1);
         WHITELIST.put(e -> e instanceof net.thaumcraft.entity.eldritch.EldritchCrabEntity, 0);

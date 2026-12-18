@@ -285,7 +285,7 @@ public class FireBatEntity extends Monster {
         }
         this.attackTime = 20;
         if ((this.isExplosive() || level.getRandom().nextInt(10) == 0) && !this.isDevil()) {
-            target.invulnerableTime = 0;
+            target.setInvulnerableTime(0);
             level.explode(this, this.getX(), this.getY(), this.getZ(), 1.5f + (this.isExplosive() ? this.damBonus * 0.33f : 0.0f),
                     false, Level.ExplosionInteraction.NONE);
             this.discard();
@@ -317,7 +317,7 @@ public class FireBatEntity extends Monster {
     }
 
     @Override
-    protected void checkFallDamage(double y, boolean onGround, BlockState state, BlockPos pos) {
+    protected void checkFallDamage(boolean onGround, BlockState state, BlockPos pos) {
     }
 
     @Override

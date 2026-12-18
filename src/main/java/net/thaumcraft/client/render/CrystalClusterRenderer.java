@@ -100,16 +100,16 @@ public class CrystalClusterRenderer implements BlockEntityRenderer<CrystalCluste
         int tint = 0xFF000000 | r << 16 | g << 8 | b;
         pose.pushPose();
         orient(pose, facing);
-        pose.mulPose(Axis.YP.rotationDegrees(a1));
-        pose.mulPose(Axis.XP.rotationDegrees(a2));
+        pose.rotateDegrees(Axis.YP, a1);
+        pose.rotateDegrees(Axis.XP, a2);
         pose.scale((0.15f + rand.nextFloat() * 0.075f) * size, (0.5f + rand.nextFloat() * 0.1f) * size,
                 (0.15f + rand.nextFloat() * 0.05f) * size);
         int light = (int) (210.0f * shade);
         // o ModelCrystal: o ponto de giro em (0, 32, 0), girado de 0,7071 radiano em z e em x, em dezesseis avos
         pose.scale(1.0f / 16.0f, 1.0f / 16.0f, 1.0f / 16.0f);
         pose.translate(0.0f, 32.0f, 0.0f);
-        pose.mulPose(Axis.ZP.rotation(0.7071f));
-        pose.mulPose(Axis.XP.rotation(0.7071f));
+        pose.rotate(Axis.ZP, 0.7071f);
+        pose.rotate(Axis.XP, 0.7071f);
         collector.submitCustomGeometry(pose, RenderTypes.entityTranslucent(TEXTURE),
                 (m, c) -> MeshDrawer.draw(CRYSTAL, m, c, light, OverlayTexture.NO_OVERLAY, tint));
         pose.popPose();
@@ -120,24 +120,24 @@ public class CrystalClusterRenderer implements BlockEntityRenderer<CrystalCluste
         switch (facing) {
             case DOWN -> {
                 pose.translate(0.5f, 1.3f, 0.5f);
-                pose.mulPose(Axis.XP.rotationDegrees(180.0f));
+                pose.rotateDegrees(Axis.XP, 180.0f);
             }
             case UP -> pose.translate(0.5f, -0.3f, 0.5f);
             case NORTH -> {
                 pose.translate(0.5f, 0.5f, 1.3f);
-                pose.mulPose(Axis.XP.rotationDegrees(-90.0f));
+                pose.rotateDegrees(Axis.XP, -90.0f);
             }
             case SOUTH -> {
                 pose.translate(0.5f, 0.5f, -0.3f);
-                pose.mulPose(Axis.XP.rotationDegrees(90.0f));
+                pose.rotateDegrees(Axis.XP, 90.0f);
             }
             case WEST -> {
                 pose.translate(1.3f, 0.5f, 0.5f);
-                pose.mulPose(Axis.ZP.rotationDegrees(90.0f));
+                pose.rotateDegrees(Axis.ZP, 90.0f);
             }
             case EAST -> {
                 pose.translate(-0.3f, 0.5f, 0.5f);
-                pose.mulPose(Axis.ZP.rotationDegrees(-90.0f));
+                pose.rotateDegrees(Axis.ZP, -90.0f);
             }
         }
     }
@@ -161,7 +161,7 @@ public class CrystalClusterRenderer implements BlockEntityRenderer<CrystalCluste
                            int tint) {
             pose.pushPose();
             pose.translate(0.5f, 0.5f, 0.5f);
-            pose.mulPose(Axis.YP.rotationDegrees(90.0f));
+            pose.rotateDegrees(Axis.YP, 90.0f);
             pose.translate(-0.5f, -0.5f, -0.5f);
             draw(pose, collector, this.kind, Direction.UP, BlockPos.ZERO, 0);
             pose.popPose();

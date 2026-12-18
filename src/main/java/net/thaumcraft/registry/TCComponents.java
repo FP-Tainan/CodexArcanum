@@ -222,14 +222,14 @@ public final class TCComponents {
             register("chest_access", builder -> builder
                     .persistent(net.thaumcraft.naturalis.ArcaneChestItem.ACCESS_CODEC)
                     .networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.fromCodec(
-                            net.thaumcraft.naturalis.ArcaneChestItem.ACCESS_CODEC)));
+                            net.thaumcraft.naturalis.ArcaneChestItem.ACCESS_CODEC, net.minecraft.nbt.NbtAccounter::defaultQuota)));
 
     /** O que uma chave de táumio do Magia Naturalis guarda: forjador, alma ligada e a lista que ela carrega. */
     public static final DataComponentType<net.thaumcraft.naturalis.ArcaneKeyItem.Bond> ARCANE_KEY =
             register("arcane_key", builder -> builder
                     .persistent(net.thaumcraft.naturalis.ArcaneKeyItem.Bond.CODEC)
                     .networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.fromCodec(
-                            net.thaumcraft.naturalis.ArcaneKeyItem.Bond.CODEC)));
+                            net.thaumcraft.naturalis.ArcaneKeyItem.Bond.CODEC, net.minecraft.nbt.NbtAccounter::defaultQuota)));
 
     /** A terra que o Amostrador de Bioma guardou: o nome dela, a cor da folhagem e o que ela cobraria. */
     public static final DataComponentType<String> SAMPLED_BIOME = register("sampled_biome",

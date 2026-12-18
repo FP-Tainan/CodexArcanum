@@ -94,11 +94,11 @@ public class FluxScrubberRenderer implements BlockEntityRenderer<FluxScrubberBlo
         pose.pushPose();
         pose.translate(0.5f, 0.5f, 0.5f);
         switch (state.facing) {
-            case 0 -> pose.mulPose(Axis.XP.rotationDegrees(-90.0f));
-            case 1 -> pose.mulPose(Axis.XP.rotationDegrees(90.0f));
-            case 3 -> pose.mulPose(Axis.YP.rotationDegrees(180.0f));
-            case 4 -> pose.mulPose(Axis.YP.rotationDegrees(90.0f));
-            case 5 -> pose.mulPose(Axis.YP.rotationDegrees(-90.0f));
+            case 0 -> pose.rotateDegrees(Axis.XP, -90.0f);
+            case 1 -> pose.rotateDegrees(Axis.XP, 90.0f);
+            case 3 -> pose.rotateDegrees(Axis.YP, 180.0f);
+            case 4 -> pose.rotateDegrees(Axis.YP, 90.0f);
+            case 5 -> pose.rotateDegrees(Axis.YP, -90.0f);
             default -> {
             }
         }

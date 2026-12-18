@@ -32,7 +32,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * <p>O que sai vem dentro de <b>potes de barro</b>, e é por isso que cada receita pede um tanto deles.
  */
 public class DistilleryBlock extends BaseEntityBlock {
-    public static final MapCodec<DistilleryBlock> CODEC = simpleCodec(DistilleryBlock::new);
 
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 
@@ -44,10 +43,6 @@ public class DistilleryBlock extends BaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

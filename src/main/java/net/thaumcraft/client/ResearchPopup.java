@@ -4,7 +4,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Util;
@@ -30,11 +30,11 @@ public final class ResearchPopup {
     }
 
     public static void init() {
-        HudElementRegistry.addLast(Thaumcraft.id("research_popup"), (graphics, tracker) -> {
+        HudElementRegistry.addLast(Thaumcraft.id("research_popup"), graphics -> {
             if (Minecraft.getInstance().gui.screen() == null) draw(graphics);
         });
         ScreenEvents.AFTER_INIT.register((client, screen, width, height) ->
-                ScreenEvents.afterExtract(screen).register((s, graphics, mouseX, mouseY, partial) -> draw(graphics)));
+                ScreenEvents.afterExtract(screen).register((s, graphics) -> draw(graphics)));
     }
 
     /** O {@code queueResearchInformation}: entra na fila, e o livro passa a abrir na casa dela. */
@@ -64,7 +64,7 @@ public final class ResearchPopup {
         int y = -(int) (var3 * 36.0);
         var font = Minecraft.getInstance().font;
         Research research = QUEUE.getFirst();
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, FRAME, x, y, 160, 32);
+        graphics.blitSprite(GuiPipeline.TEXTURED, FRAME, x, y, 160, 32);
         graphics.text(font, "Research Completed!", x + 30, y + 7, -256, false);
         Component name = research.name();
         int offset = font.width(name);
@@ -82,7 +82,7 @@ public final class ResearchPopup {
         if (research.iconStack() != null) {
             graphics.item(research.iconStack().get(), x + 8, y + 8);
         } else if (research.icon() != null) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, research.icon(), x + 8, y + 8, 0, 0, 16, 16, 16, 16);
+            graphics.blit(GuiPipeline.TEXTURED, research.icon(), x + 8, y + 8, 0, 0, 16, 16, 16, 16);
         }
     }
 }

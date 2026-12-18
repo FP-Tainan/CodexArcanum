@@ -61,7 +61,7 @@ public class PechRenderer extends MobRenderer<PechEntity, PechRenderer.State, Pe
         state.mumble = pech.mumble;
         state.passenger = pech.isPassenger();
         state.crouching = pech.isCrouching();
-        state.attack = pech.getAttackAnim(partial);
+        state.attack = pech.getSwingAnimation(partial);
         ItemStack stack = pech.getMainHandItem();
         state.bow = stack.is(Items.BOW);
         state.wand = stack.is(TCItems.WAND);
@@ -93,29 +93,29 @@ public class PechRenderer extends MobRenderer<PechEntity, PechRenderer.State, Pe
             if (state.bow) {
                 float s = 0.625f;
                 pose.translate(0.0f, 0.125f, 0.3125f);
-                pose.mulPose(Axis.YP.rotationDegrees(-20.0f));
+                pose.rotateDegrees(Axis.YP, -20.0f);
                 pose.scale(s, -s, s);
-                pose.mulPose(Axis.XP.rotationDegrees(-100.0f));
-                pose.mulPose(Axis.YP.rotationDegrees(45.0f));
+                pose.rotateDegrees(Axis.XP, -100.0f);
+                pose.rotateDegrees(Axis.YP, 45.0f);
             } else if (state.tool) {
                 float s = 0.625f;
                 if (state.wand) pose.translate(0.0f, -0.125f, 0.0f);
                 if (state.rod) {
                     // a vara de pesca gira em volta de si ao ser desenhada (o shouldRotateAroundWhenRendering)
-                    pose.mulPose(Axis.ZP.rotationDegrees(180.0f));
+                    pose.rotateDegrees(Axis.ZP, 180.0f);
                     pose.translate(0.0f, -0.125f, 0.0f);
                 }
                 pose.translate(0.0f, 0.1875f, 0.0f);
                 pose.scale(s, -s, s);
-                pose.mulPose(Axis.XP.rotationDegrees(-100.0f));
-                pose.mulPose(Axis.YP.rotationDegrees(45.0f));
+                pose.rotateDegrees(Axis.XP, -100.0f);
+                pose.rotateDegrees(Axis.YP, 45.0f);
             } else {
                 float s = 0.375f;
                 pose.translate(0.25f, 0.1875f, -0.1875f);
                 pose.scale(s, s, s);
-                pose.mulPose(Axis.ZP.rotationDegrees(60.0f));
-                pose.mulPose(Axis.XP.rotationDegrees(-90.0f));
-                pose.mulPose(Axis.ZP.rotationDegrees(20.0f));
+                pose.rotateDegrees(Axis.ZP, 60.0f);
+                pose.rotateDegrees(Axis.XP, -90.0f);
+                pose.rotateDegrees(Axis.ZP, 20.0f);
             }
             // o item de 2014 era desenhado de (0, 0, 0) a (1, 1, -1/16); o de hoje, centrado no meio
             pose.translate(0.5f, 0.5f, -0.03125f);

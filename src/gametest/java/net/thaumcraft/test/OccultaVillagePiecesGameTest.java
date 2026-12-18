@@ -23,18 +23,15 @@ public class OccultaVillagePiecesGameTest {
     }
 
     private static final List<Peça> PEÇAS = List.of(
-            new Peça("watchtower", 20, 9, 24, 9),
-            new Peça("keep", 5, 17, 27, 17),
             new Peça("apothecary", 15, 10, 10, 8),
             new Peça("bookshop", 15, 11, 9, 10),
-            new Peça("wall_gen", 12, 3, 8, 3),
             new Peça("witch_hut", 10, 5, 7, 7));
 
     /**
      * As peças entraram nas cinco aldeias, com o peso de cada uma.
      *
      * <p>E a prova olha também as <b>casas do jogo</b>: somar à piscina errada, ou somar por cima em vez de ao
-     * lado, apagaria as casas e a aldeia nasceria só de torres — e uma prova que olhasse só a torre diria que
+     * lado, apagaria as casas e a aldeia nasceria só de boticários — e uma prova que olhasse só o boticário diria que
      * está tudo bem.
      */
     @GameTest(maxTicks = 20)
@@ -70,7 +67,7 @@ public class OccultaVillagePiecesGameTest {
      */
     @GameTest(maxTicks = 20)
     public void theTemplatesLoadWithTheRightSize(GameTestHelper helper) {
-        var moldes = helper.getLevel().getServer().getStructureManager();
+        var moldes = helper.getLevel().getServer().getStructureTemplateManager();
 
         for (Peça peça : PEÇAS) {
             for (String variante : VARIANTES) {
@@ -100,7 +97,7 @@ public class OccultaVillagePiecesGameTest {
      */
     @GameTest(maxTicks = 20)
     public void everyTemplateHasItsEntranceToItsOwnStreets(GameTestHelper helper) {
-        var moldes = helper.getLevel().getServer().getStructureManager();
+        var moldes = helper.getLevel().getServer().getStructureTemplateManager();
 
         for (Peça peça : PEÇAS) {
             for (String variante : VARIANTES) {

@@ -7,19 +7,17 @@
         {
           "type": "minecraft:item",
           "name": "thaumcraft:snow_slab",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": 2,
-              "conditions": [
-                {
-                  "condition": "minecraft:block_state_property",
-                  "block": "thaumcraft:snow_slab",
-                  "properties": {
-                    "type": "double"
-                  }
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "thaumcraft:snow_slab",
+                "state": {
+                  "type": "double"
                 }
-              ]
+              }
             }
           ]
         }

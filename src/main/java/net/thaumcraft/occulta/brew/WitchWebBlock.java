@@ -26,7 +26,6 @@ import net.minecraft.world.phys.Vec3;
  * <p>Ela sai do cozimento de <b>teias</b>, e de mais lado nenhum: não se fabrica e não se apanha.
  */
 public class WitchWebBlock extends Block {
-    public static final MapCodec<WitchWebBlock> CODEC = simpleCodec(WitchWebBlock::new);
 
     /** O que ela faz à velocidade de quem entra: o mesmo da teia do jogo. */
     private static final Vec3 PRENDE = new Vec3(0.25, 0.05, 0.25);
@@ -38,10 +37,6 @@ public class WitchWebBlock extends Block {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     /** Não se esbarra nela — anda-se dentro dela, devagar. */
     @Override

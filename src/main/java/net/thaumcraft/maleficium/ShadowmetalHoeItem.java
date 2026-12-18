@@ -36,7 +36,7 @@ public class ShadowmetalHoeItem extends Item {
         }
         if (!level.isClientSide()) {
             level.setBlockAndUpdate(pos, turned);
-            level.playSound(null, pos, SoundEvents.GRAVEL_STEP, SoundSource.BLOCKS, 1.0f, 0.8f);
+            level.playSound(null, pos, SoundEvents.GRAVEL.stepSound().orElseThrow().value(), SoundSource.BLOCKS, 1.0f, 0.8f);
             if (context.getPlayer() != null) {
                 context.getItemInHand().hurtAndBreak(1, context.getPlayer(), net.minecraft.world.entity.EquipmentSlot.MAINHAND);
             }

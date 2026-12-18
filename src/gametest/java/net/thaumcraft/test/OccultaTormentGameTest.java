@@ -276,7 +276,7 @@ public class OccultaTormentGameTest {
         for (var peça : peças) {
             var feitio = peça.defaultBlockState();
             var caiu = net.minecraft.world.level.block.Block.getDrops(feitio, level,
-                    helper.absolutePos(BlockPos.ZERO), null);
+                    helper.absolutePos(BlockPos.ZERO), null, null, net.minecraft.world.item.ItemStack.EMPTY);
             if (!caiu.isEmpty()) helper.fail("o " + peça + " não deixa nada quando se quebra");
             if (feitio.getDestroySpeed(level, helper.absolutePos(BlockPos.ZERO)) >= 0.0f) {
                 helper.fail("e não se quebra: o " + peça + " tem dureza negativa");

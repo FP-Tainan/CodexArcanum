@@ -44,8 +44,8 @@ public class TearRenderer extends EntityRenderer<TearEntity, TearRenderer.State>
     public void submit(State state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
         pose.pushPose();
         pose.scale(0.5f, 0.5f, 0.5f);
-        pose.mulPose(Axis.YP.rotationDegrees(180.0f - camera.orientation.angle()));
-        pose.mulPose(camera.orientation);
+        pose.rotateDegrees(Axis.YP, 180.0f - camera.orientation.angle());
+        pose.rotate(camera.orientation);
         Identifier folha = state.blood ? TEAR_BLOOD : TEAR;
         int luz = state.lightCoords;
         collector.submitCustomGeometry(pose, RenderTypes.entityCutout(folha), (m, v) -> {

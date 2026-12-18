@@ -38,6 +38,7 @@
     "LivingEntityArcanaEffectsMixin",
     "LivingEntityCurseMixin",
     "MobEnslavedTargetMixin",
+    "LivingEntityDeathStampMixin",
     "LivingEntityNoDropsMixin",
     "ItemEntityWaystoneMixin",
     "ItemEntityPriorIncarnationMixin",

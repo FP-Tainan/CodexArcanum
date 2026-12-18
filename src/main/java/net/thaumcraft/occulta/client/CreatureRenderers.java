@@ -62,7 +62,7 @@ public final class CreatureRenderers {
         float passo = state.walkAnimationPos + 6.0f;
         float pende = (Math.abs(passo % SWAY_PERIOD - SWAY_PERIOD * 0.5f) - SWAY_PERIOD * 0.25f)
                 / (SWAY_PERIOD * 0.25f);
-        pose.mulPose(Axis.ZP.rotationDegrees(SWAY_DEGREES * pende));
+        pose.rotateDegrees(Axis.ZP, SWAY_DEGREES * pende);
     }
 
     // ------------------------------------------------------------- os modelos

@@ -11,8 +11,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.thaumcraft.registry.TCBlocks;
 
 /**
@@ -22,16 +20,20 @@ import net.thaumcraft.registry.TCBlocks;
  * deserto e as terras áridas —, com o {@code WorldGenCustomFlowers}: dezoito tentativas em volta, em cima de
  * grama ou areia.
  */
-public class CinderpearlFeature extends Feature<NoneFeatureConfiguration> {
-    public CinderpearlFeature(Codec<NoneFeatureConfiguration> codec) {
-        super(codec);
+public class CinderpearlFeature implements Feature {
+
+    private final com.mojang.serialization.MapCodec<? extends Feature> codec = com.mojang.serialization.MapCodec.unit(this);
+
+    @Override
+    public com.mojang.serialization.MapCodec<? extends Feature> codec() {
+        return codec;
+    }
+    public CinderpearlFeature() {
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        WorldGenLevel level = context.level();
-        BlockPos pos = context.origin();
-        RandomSource random = context.random();
+    public boolean place(net.minecraft.world.level.WorldGenLevel level, net.minecraft.world.level.chunk.ChunkGenerator generator, net.minecraft.util.RandomSource random, net.minecraft.core.BlockPos origin) {
+        BlockPos pos = origin;
         Holder<Biome> biome = level.getBiome(pos);
         if (!(biome.is(ConventionalBiomeTags.IS_DESERT) || biome.is(ConventionalBiomeTags.IS_BADLANDS))) return false;
         if (!(biome.value().getBaseTemperature() > 1.0f)) return false;

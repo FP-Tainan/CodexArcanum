@@ -226,7 +226,7 @@ public class SpellEffectEntity extends Entity {
                     ? ArcanaDamage.frost(level, this.caster == null ? quem : this.caster)
                     : ArcanaDamage.fire(level, this.caster == null ? quem : this.caster);
             if (quem.hurtServer(level, fonte, dano) && !(quem instanceof net.minecraft.world.entity.player.Player)) {
-                quem.invulnerableTime = gelo ? 15 : 10;
+                quem.setInvulnerableTime(gelo ? 15 : 10);
             }
             // desfaz o empurrão que a pancada deu
             quem.setDeltaMovement(antes);

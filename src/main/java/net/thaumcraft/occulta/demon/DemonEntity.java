@@ -140,7 +140,7 @@ public class DemonEntity extends AbstractGolem
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.0, true));
-        this.goalSelector.addGoal(2, new RangedAttackGoal(this, 1.0, FOGO_DE, FOGO_ATÉ, FOGO_A));
+        this.goalSelector.addGoal(2, new RangedAttackGoal(this, 1.0, () -> FOGO_DE, () -> FOGO_ATÉ, FOGO_A));
         this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 0.6));
         this.goalSelector.addGoal(9, new LookAtPlayerGoal(this, Player.class, 6.0f));
         this.goalSelector.addGoal(10, new RandomLookAroundGoal(this));

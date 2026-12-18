@@ -1,16 +1,13 @@
 package net.thaumcraft.client.render;
 
-import com.mojang.blaze3d.PrimitiveTopology;
-import com.mojang.blaze3d.pipeline.DepthStencilState;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import net.minecraft.client.renderer.BindGroupLayouts;
-import net.minecraft.client.renderer.RenderPipelines;
+import com.mojang.renderpearl.api.pipeline.ColorTargetState;
+import com.mojang.renderpearl.api.pipeline.DepthStencilState;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Util;
-import net.thaumcraft.Thaumcraft;
 
 import java.util.function.Function;
 
@@ -19,24 +16,17 @@ import java.util.function.Function;
  * desenha alguns modelos .obj, como as costas do arreio taumostático. A luz do lugar continua valendo.
  */
 public final class UnlitCutout {
-    public static final RenderPipeline PIPELINE = RenderPipelines.register(
-            RenderPipeline.builder(RenderPipelines.MATRICES_FOG_SNIPPET)
-                    .withLocation(Thaumcraft.id("pipeline/unlit_cutout"))
-                    .withBindGroupLayout(BindGroupLayouts.LIGHTING)
-                    .withVertexShader("core/entity")
-                    .withFragmentShader("core/entity")
-                    .withBindGroupLayout(BindGroupLayouts.SAMPLER0_SAMPLER2)
-                    .withBindGroupLayout(BindGroupLayouts.SAMPLER1)
-                    .withShaderDefine("ALPHA_CUTOUT", 0.1f)
-                    .withShaderDefine("NO_CARDINAL_LIGHTING")
-                    .withVertexBinding(0, DefaultVertexFormat.ENTITY)
-                    .withPrimitiveTopology(PrimitiveTopology.QUADS)
-                    .withDepthStencilState(DepthStencilState.DEFAULT)
-                    .withCull(false)
-                    .build());
+    /**
+     * A variante {@code cutout} do jogo sem a luz das faces e desenhando as duas faces. No 26.4 o jogo monta o
+     * pipeline a partir dela, com o mesmo sombreador {@code core/entity}.
+     */
+    private static final EntityRenderPipelineVariant VARIANT = new EntityRenderPipelineVariant("thaumcraft_unlit_cutout",
+            ColorTargetState.DEFAULT, DepthStencilState.DEFAULT, EntityRenderPipelineVariant.Lighting.NONE,
+            false, true, true, false, false, false, false, false, false);
 
     private static final Function<Identifier, RenderType> BY_TEXTURE = Util.memoize(texture ->
-            RenderType.create("thaumcraft_unlit_cutout", RenderSetup.builder(PIPELINE)
+            RenderType.create("thaumcraft_unlit_cutout", RenderSetup.nonOitBuilder(
+                    RenderPipelines.entity(new RenderPipelines.EntityParameters(VARIANT, null)))
                     .withTexture("Sampler0", texture)
                     .useLightmap()
                     .useOverlay()

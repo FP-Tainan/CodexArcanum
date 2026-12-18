@@ -1,0 +1,8 @@
+{
+  "break_sound": "thaumcraft:urn_break",
+  "fall_sound": "minecraft:block.stone.fall",
+  "hit_sound": "minecraft:block.stone.hit",
+  "place_sound": "thaumcraft:urn_break",
+  "step_sound": "minecraft:block.stone.step",
+  "pitch": 0.7
+}

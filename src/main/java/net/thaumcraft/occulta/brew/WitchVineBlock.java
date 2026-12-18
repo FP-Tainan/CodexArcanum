@@ -29,7 +29,6 @@ import java.util.Map;
  * <p>Sobe-se por ele, como pelo do jogo. Ele não larga nada, e não se apanha.
  */
 public class WitchVineBlock extends Block {
-    public static final MapCodec<WitchVineBlock> CODEC = simpleCodec(WitchVineBlock::new);
 
     /** Para que lado está a parede em que ele se agarra: o metadata dois a cinco do original. */
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
@@ -48,10 +47,6 @@ public class WitchVineBlock extends Block {
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

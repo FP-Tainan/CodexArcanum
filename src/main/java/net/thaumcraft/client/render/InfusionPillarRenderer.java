@@ -48,13 +48,13 @@ public class InfusionPillarRenderer implements BlockEntityRenderer<InfusionPilla
     public void submit(State state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
         pose.pushPose();
         pose.translate(0.5, 0.0, 0.5);
-        pose.mulPose(Axis.XN.rotationDegrees(90.0f));
+        pose.rotateDegrees(Axis.XN, 90.0f);
         if (state.orientation == 3) {
-            pose.mulPose(Axis.ZP.rotationDegrees(90.0f));
+            pose.rotateDegrees(Axis.ZP, 90.0f);
         } else if (state.orientation == 4) {
-            pose.mulPose(Axis.ZP.rotationDegrees(270.0f));
+            pose.rotateDegrees(Axis.ZP, 270.0f);
         } else if (state.orientation == 5) {
-            pose.mulPose(Axis.ZP.rotationDegrees(180.0f));
+            pose.rotateDegrees(Axis.ZP, 180.0f);
         }
         int light = state.lightCoords;
         collector.submitCustomGeometry(pose, RenderTypes.entityCutout(TEXTURE), (matrix, consumer) ->

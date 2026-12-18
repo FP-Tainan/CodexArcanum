@@ -46,9 +46,9 @@ public final class BlockWardFx implements ThaumFx.Effect {
         this.maxAge = 12 + random.nextInt(5);
         this.scale = (float) (1.4 + random.nextGaussian() * 0.3f);
         this.rotation = random.nextInt(360);
-        float ax = Mth.clamp(fx - 0.6f + random.nextFloat() * 0.2f, -0.4f, 0.4f);
-        float ay = Mth.clamp(fy - 0.6f + random.nextFloat() * 0.2f, -0.4f, 0.4f);
-        float az = Mth.clamp(fz - 0.6f + random.nextFloat() * 0.2f, -0.4f, 0.4f);
+        float ax = Math.clamp(fx - 0.6f + random.nextFloat() * 0.2f, -0.4f, 0.4f);
+        float ay = Math.clamp(fy - 0.6f + random.nextFloat() * 0.2f, -0.4f, 0.4f);
+        float az = Math.clamp(fz - 0.6f + random.nextFloat() * 0.2f, -0.4f, 0.4f);
         this.sx = side.getStepX() != 0 ? 0.0f : ax;
         this.sy = side.getStepY() != 0 ? 0.0f : ay;
         this.sz = side.getStepZ() != 0 ? 0.0f : az;
@@ -86,17 +86,17 @@ public final class BlockWardFx implements ThaumFx.Effect {
     public void submit(PoseStack pose, SubmitNodeCollector collector, ThaumFx.View view, float partial) {
         float fade = (this.age + partial) / this.maxAge;
         int frame = Math.min(15, (int) (15.0f * fade));
-        int colour = (int) (Mth.clamp(this.alpha / 2.0f, 0.0f, 1.0f) * 255) << 24 | 0xFFFFFF;
+        int colour = (int) (Math.clamp(this.alpha / 2.0f, 0.0f, 1.0f) * 255) << 24 | 0xFFFFFF;
         pose.pushPose();
         pose.translate(this.x - view.camera().x + this.sx, this.y - view.camera().y + this.sy,
                 this.z - view.camera().z + this.sz);
         // o glRotatef(90, offsetY, -offsetX, offsetZ) do original deita o quadro na face
-        pose.mulPose(Axis.of(new Vector3f(this.side.getStepY(), -this.side.getStepX(), this.side.getStepZ()))
+        pose.rotate(Axis.of(new Vector3f(this.side.getStepY(), -this.side.getStepX(), this.side.getStepZ()))
                 .rotationDegrees(90.0f));
-        pose.mulPose(Axis.ZP.rotationDegrees(this.rotation));
+        pose.rotateDegrees(Axis.ZP, this.rotation);
         if (this.side.getStepZ() > 0) {
             pose.translate(0.0, 0.0, 0.505);
-            pose.mulPose(Axis.YN.rotationDegrees(180.0f));
+            pose.rotateDegrees(Axis.YN, 180.0f);
         } else {
             pose.translate(0.0, 0.0, -0.505);
         }

@@ -78,12 +78,12 @@ public class NodeStabilizerRenderer implements BlockEntityRenderer<NodeStabilize
         float[] piston = ObjModel.part("node_stabilizer", "piston");
         pose.pushPose();
         pose.translate(0.5f, 0.0f, 0.5f);
-        pose.mulPose(Axis.XP.rotationDegrees(-90.0f));
+        pose.rotateDegrees(Axis.XP, -90.0f);
         collector.submitCustomGeometry(pose, RenderTypes.entityCutout(TEXTURE), (m, c) -> ObjMesh.draw(base, m, c, light, OverlayTexture.NO_OVERLAY, -1));
         for (int a = 0; a < 4; a++) {
             pose.pushPose();
-            pose.mulPose(Axis.ZP.rotationDegrees(90 * a));
-            pose.mulPose(Axis.YP.rotationDegrees(45.0f));
+            pose.rotateDegrees(Axis.ZP, 90 * a);
+            pose.rotateDegrees(Axis.YP, 45.0f);
             pose.translate(0.0f, 0.0f, count / 100.0f);
             collector.submitCustomGeometry(pose, RenderTypes.entityCutout(TEXTURE), (m, c) -> ObjMesh.draw(piston, m, c, light, OverlayTexture.NO_OVERLAY, -1));
             int glow = light;

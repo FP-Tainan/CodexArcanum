@@ -110,7 +110,8 @@ public class TaintFibreModel implements BlockStateModel {
         emitter.tintIndex(tint);
         emitter.chunkLayer(ChunkSectionLayer.TRANSLUCENT);
         emitter.ambientOcclusion(TriState.FALSE);
-        emitter.diffuseShade(false);
+        // no 26.4 o "sem sombreado" virou sombrear como a face de cima, que é a luz cheia
+        emitter.shadeDirectionOverride(Direction.UP);
         emitter.emissive(glow);
         emitter.emit();
     }
@@ -144,7 +145,8 @@ public class TaintFibreModel implements BlockStateModel {
             emitter.tintIndex(tint);
             emitter.chunkLayer(ChunkSectionLayer.CUTOUT);
             emitter.ambientOcclusion(TriState.FALSE);
-            emitter.diffuseShade(false);
+            // no 26.4 o "sem sombreado" virou sombrear como a face de cima, que é a luz cheia
+            emitter.shadeDirectionOverride(Direction.UP);
             emitter.emissive(false);
             emitter.emit();
         }

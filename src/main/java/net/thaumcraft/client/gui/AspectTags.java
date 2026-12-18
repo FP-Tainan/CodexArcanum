@@ -2,7 +2,7 @@ package net.thaumcraft.client.gui;
 
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.thaumcraft.Thaumcraft;
@@ -36,8 +36,8 @@ public final class AspectTags {
         if (aspect == null) return;
         int rgb = bw ? 0x1A1A1A : aspect.color();
         float a = bw ? alpha * 0.8f : alpha;
-        int colour = Mth.clamp((int) (a * 255.0f), 0, 255) << 24 | rgb;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, aspect.image(), x, y, 0, 0, 16, 16, 16, 16, 16, 16, colour);
+        int colour = Math.clamp((int) (a * 255.0f), 0, 255) << 24 | rgb;
+        graphics.blit(GuiPipeline.TEXTURED, aspect.image(), x, y, 0, 0, 16, 16, 16, 16, 16, 16, colour);
 
         Matrix3x2fStack pose = graphics.pose();
         if (amount > 0) {
@@ -52,7 +52,7 @@ public final class AspectTags {
         }
         if (bonus > 0) {
             int px = 16 * (ticks % 16);
-            graphics.blit(RenderPipelines.GUI_TEXTURED, PARTICLES, x - 4, y - 4, px, 80, 16, 16, 256, 256);
+            graphics.blit(GuiPipeline.TEXTURED, PARTICLES, x - 4, y - 4, px, 80, 16, 16, 256, 256);
             if (bonus > 1) {
                 String text = Integer.toString(bonus);
                 int sw = font.width(text) / 2;

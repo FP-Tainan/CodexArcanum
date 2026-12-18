@@ -1,6 +1,5 @@
 package net.thaumcraft.client;
 
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.thaumcraft.client.fx.SwarmFx;
@@ -39,28 +38,28 @@ public final class TaintClient {
         ModelLayerRegistry.registerModelLayer(TaintRenderers.TAINTACLE, () -> TaintOddModels.taintacle(10));
         ModelLayerRegistry.registerModelLayer(TaintRenderers.TAINTACLE_SMALL, () -> TaintOddModels.taintacle(6));
 
-        EntityRendererRegistry.register(TCEntities.TAINT_CHICKEN, TaintRenderers::chicken);
-        EntityRendererRegistry.register(TCEntities.TAINT_COW, TaintRenderers::cow);
-        EntityRendererRegistry.register(TCEntities.TAINT_PIG, TaintRenderers::pig);
-        EntityRendererRegistry.register(TCEntities.TAINT_SHEEP, TaintRenderers.Sheep::new);
-        EntityRendererRegistry.register(TCEntities.TAINT_CREEPER, TaintRenderers.Creeper::new);
-        EntityRendererRegistry.register(TCEntities.TAINT_VILLAGER, TaintRenderers.Villager::new);
-        EntityRendererRegistry.register(TCEntities.TAINT_SPIDER, TaintSpiderRenderer::new);
+        ClientRegistries.entity(TCEntities.TAINT_CHICKEN, TaintRenderers::chicken);
+        ClientRegistries.entity(TCEntities.TAINT_COW, TaintRenderers::cow);
+        ClientRegistries.entity(TCEntities.TAINT_PIG, TaintRenderers::pig);
+        ClientRegistries.entity(TCEntities.TAINT_SHEEP, TaintRenderers.Sheep::new);
+        ClientRegistries.entity(TCEntities.TAINT_CREEPER, TaintRenderers.Creeper::new);
+        ClientRegistries.entity(TCEntities.TAINT_VILLAGER, TaintRenderers.Villager::new);
+        ClientRegistries.entity(TCEntities.TAINT_SPIDER, TaintSpiderRenderer::new);
         // a aranha da mente (da distorção) usa a pele da aranha maculada
-        EntityRendererRegistry.register(TCEntities.MIND_SPIDER, net.thaumcraft.client.render.MindSpiderRenderer::new);
-        EntityRendererRegistry.register(TCEntities.THAUMIC_SLIME, TaintRenderers.Slime::new);
-        EntityRendererRegistry.register(TCEntities.TAINT_SPORE, TaintRenderers.Spore::new);
-        EntityRendererRegistry.register(TCEntities.TAINT_SPORE_SWARMER, TaintRenderers.Swarmer::new);
-        EntityRendererRegistry.register(TCEntities.TAINT_SWARM, TaintRenderers.Nothing::new);
-        EntityRendererRegistry.register(TCEntities.TAINTACLE,
+        ClientRegistries.entity(TCEntities.MIND_SPIDER, net.thaumcraft.client.render.MindSpiderRenderer::new);
+        ClientRegistries.entity(TCEntities.THAUMIC_SLIME, TaintRenderers.Slime::new);
+        ClientRegistries.entity(TCEntities.TAINT_SPORE, TaintRenderers.Spore::new);
+        ClientRegistries.entity(TCEntities.TAINT_SPORE_SWARMER, TaintRenderers.Swarmer::new);
+        ClientRegistries.entity(TCEntities.TAINT_SWARM, TaintRenderers.Nothing::new);
+        ClientRegistries.entity(TCEntities.TAINTACLE,
                 context -> new TaintRenderers.Taintacle(context, TaintRenderers.TAINTACLE, 10, 0.6f));
-        EntityRendererRegistry.register(TCEntities.TAINTACLE_SMALL,
+        ClientRegistries.entity(TCEntities.TAINTACLE_SMALL,
                 context -> new TaintRenderers.Taintacle(context, TaintRenderers.TAINTACLE_SMALL, 6, 0.2f));
-        EntityRendererRegistry.register(TCEntities.BOTTLE_TAINT, ThrownItemRenderer::new);
-        EntityRendererRegistry.register(TCEntities.SPECIAL_ITEM, net.minecraft.client.renderer.entity.ItemEntityRenderer::new);
-        EntityRendererRegistry.register(TCEntities.FOLLOWING_ITEM, net.minecraft.client.renderer.entity.ItemEntityRenderer::new);
-        EntityRendererRegistry.register(TCEntities.PERMANENT_ITEM, net.minecraft.client.renderer.entity.ItemEntityRenderer::new);
-        EntityRendererRegistry.register(TCEntities.PRIMAL_ARROW, net.thaumcraft.client.render.PrimalArrowRenderer::new);
+        ClientRegistries.entity(TCEntities.BOTTLE_TAINT, ThrownItemRenderer::new);
+        ClientRegistries.entity(TCEntities.SPECIAL_ITEM, net.minecraft.client.renderer.entity.ItemEntityRenderer::new);
+        ClientRegistries.entity(TCEntities.FOLLOWING_ITEM, net.minecraft.client.renderer.entity.ItemEntityRenderer::new);
+        ClientRegistries.entity(TCEntities.PERMANENT_ITEM, net.minecraft.client.renderer.entity.ItemEntityRenderer::new);
+        ClientRegistries.entity(TCEntities.PRIMAL_ARROW, net.thaumcraft.client.render.PrimalArrowRenderer::new);
         // o rastro do item que voa até quem o colheu: faíscas (o sparkle) ou, no tipo 10, bolhas azuis
         net.thaumcraft.entity.FollowingItemEntity.clientEffects = (level, x, y, z, type) -> {
             if (type == 10) net.thaumcraft.client.fx.Bubble.spawn(x, y, z, 0.33f, 0.33f, 1.0f, 1.0f, 1, level.getRandom());

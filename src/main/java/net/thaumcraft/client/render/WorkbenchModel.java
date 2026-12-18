@@ -40,7 +40,7 @@ public final class WorkbenchModel {
     public static void draw(PoseStack pose, SubmitNodeCollector collector, Identifier texture, int light, int overlay) {
         pose.pushPose();
         pose.translate(0.5f, 1.0f, 0.5f);
-        pose.mulPose(Axis.XP.rotationDegrees(180.0f));
+        pose.rotateDegrees(Axis.XP, 180.0f);
         pose.scale(UNIT, UNIT, UNIT);
         collector.submitCustomGeometry(pose, RenderTypes.entityCutout(texture),
                 (matrix, consumer) -> MeshDrawer.draw(MESH, matrix, consumer, light, overlay, 0xFFFFFFFF));

@@ -50,7 +50,7 @@ public class RidingCropItem extends Item {
         if (!(player.getVehicle() instanceof LivingEntity montaria)) return InteractionResult.PASS;
         ItemStack stack = player.getItemInHand(hand);
         stack.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
-        player.swing(hand);
+        player.swing(hand, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
         if (level instanceof net.minecraft.server.level.ServerLevel server) {
             montaria.hurtServer(server, player.damageSources().generic(), 1.0f);
         }

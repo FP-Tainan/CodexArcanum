@@ -90,7 +90,7 @@ public class GolemRenderer extends MobRenderer<GolemEntity, GolemRenderer.State,
             public void submit(PoseStack pose, SubmitNodeCollector collector, int light, State s, float yRot, float xRot) {
                 if (s.isInvisible || (s.decoration.isEmpty() && !s.advanced)) return;
                 collector.submitModel(accessories, s, pose, RenderTypes.entityTranslucent(DECORATION), light,
-                        LivingEntityRenderer.getOverlayCoords(s, 0.0f), -1, null, s.outlineColor, null);
+                        LivingEntityRenderer.getOverlayCoords(s, 0.0f), -1, null, s.outlineColor);
             }
         });
         // o passe 2: as rachaduras, com a transparência do que falta de vida
@@ -98,9 +98,9 @@ public class GolemRenderer extends MobRenderer<GolemEntity, GolemRenderer.State,
             @Override
             public void submit(PoseStack pose, SubmitNodeCollector collector, int light, State s, float yRot, float xRot) {
                 if (s.isInvisible || s.healthPct >= 1.0f) return;
-                int alpha = (int) (Mth.clamp(1.0f - s.healthPct, 0.0f, 1.0f) * 255.0f);
+                int alpha = (int) (Math.clamp(1.0f - s.healthPct, 0.0f, 1.0f) * 255.0f);
                 collector.submitModel(damage, s, pose, RenderTypes.entityTranslucent(DAMAGE_TEX), light,
-                        LivingEntityRenderer.getOverlayCoords(s, 0.0f), alpha << 24 | 0xFFFFFF, null, s.outlineColor, null);
+                        LivingEntityRenderer.getOverlayCoords(s, 0.0f), alpha << 24 | 0xFFFFFF, null, s.outlineColor);
             }
         });
         // e o renderEquippedItems: o que ele leva
@@ -171,7 +171,7 @@ public class GolemRenderer extends MobRenderer<GolemEntity, GolemRenderer.State,
             float var5 = 13.0f;
             float var6 = s.walkAnimationPos + 6.0f;
             float var7 = (Math.abs(var6 % var5 - var5 * 0.5f) - var5 * 0.25f) / (var5 * 0.25f);
-            pose.mulPose(Axis.ZP.rotationDegrees(6.5f * var7));
+            pose.rotateDegrees(Axis.ZP, 6.5f * var7);
         }
     }
 
@@ -183,7 +183,7 @@ public class GolemRenderer extends MobRenderer<GolemEntity, GolemRenderer.State,
         if (item.isEmpty()) return;
         pose.pushPose();
         pose.translate(0.5f, 0.5f, -thickness / 2.0f);
-        pose.mulPose(Axis.YP.rotationDegrees(180.0f));
+        pose.rotateDegrees(Axis.YP, 180.0f);
         pose.scale(1.0f, 1.0f, thickness * 16.0f);
         item.submit(pose, collector, light, OverlayTexture.NO_OVERLAY, 0);
         pose.popPose();
@@ -194,10 +194,10 @@ public class GolemRenderer extends MobRenderer<GolemEntity, GolemRenderer.State,
         if (s.isInvisible) return;
         if (s.core > -1) {
             pose.pushPose();
-            pose.mulPose(Axis.XP.rotationDegrees(180.0f));
+            pose.rotateDegrees(Axis.XP, 180.0f);
             pose.translate(0.0875f, -0.96f, 0.15f + (s.plated ? 0.03f : 0.0f));
             pose.scale(0.175f, 0.175f, 0.175f);
-            pose.mulPose(Axis.YP.rotationDegrees(180.0f));
+            pose.rotateDegrees(Axis.YP, 180.0f);
             in2D(pose, collector, s.coreItem, 0.2f, light);
             pose.popPose();
         }
@@ -205,7 +205,7 @@ public class GolemRenderer extends MobRenderer<GolemEntity, GolemRenderer.State,
         float shift = 0.08f;
         for (int a = 0; a < upgrades; a++) {
             pose.pushPose();
-            pose.mulPose(Axis.XP.rotationDegrees(180.0f));
+            pose.rotateDegrees(Axis.XP, 180.0f);
             pose.translate(-0.05f - shift * (upgrades - 1) / 2.0f + shift * a, -1.106f, 0.099f);
             pose.scale(0.1f, 0.1f, 0.1f);
             byte u = s.upgrades[a];
@@ -231,10 +231,10 @@ public class GolemRenderer extends MobRenderer<GolemEntity, GolemRenderer.State,
             // a vara de pescar presa ao braço direito
             this.model.setupAnim(s);
             pose.pushPose();
-            pose.mulPose(Axis.XP.rotationDegrees(5.0f + 90.0f * this.model.rightArm().xRot / (float) Math.PI));
+            pose.rotateDegrees(Axis.XP, 5.0f + 90.0f * this.model.rightArm().xRot / (float) Math.PI);
             pose.translate(-0.26875f, 1.6f, -0.53f);
-            pose.mulPose(Axis.YN.rotationDegrees(90.0f));
-            pose.mulPose(Axis.ZN.rotationDegrees(30.0f));
+            pose.rotateDegrees(Axis.YN, 90.0f);
+            pose.rotateDegrees(Axis.ZN, 30.0f);
             pose.scale(0.66f, -0.66f, 0.66f);
             in2D(pose, collector, s.rod, 0.0625f, light);
             pose.popPose();
@@ -250,24 +250,24 @@ public class GolemRenderer extends MobRenderer<GolemEntity, GolemRenderer.State,
                         pose.scale(sc, sc, sc);
                     }
                     pose.translate(-0.5f, 0.0f, -0.8f);
-                    pose.mulPose(Axis.XP.rotationDegrees(180.0f));
-                    pose.mulPose(Axis.YP.rotationDegrees(180.0f));
-                    pose.mulPose(Axis.ZN.rotationDegrees(335.0f));
-                    pose.mulPose(Axis.YN.rotationDegrees(50.0f));
+                    pose.rotateDegrees(Axis.XP, 180.0f);
+                    pose.rotateDegrees(Axis.YP, 180.0f);
+                    pose.rotateDegrees(Axis.ZN, 335.0f);
+                    pose.rotateDegrees(Axis.YN, 50.0f);
                     // o jarro do original é desenhado de 0 a 1, como um bloco
                     pose.translate(0.5f, 0.5f, 0.5f);
                     s.carried.submit(pose, collector, light, OverlayTexture.NO_OVERLAY, 0);
                 } else {
                     pose.translate(-0.5f, 2.5f, -1.25f);
-                    pose.mulPose(Axis.XP.rotationDegrees(180.0f));
-                    pose.mulPose(Axis.YP.rotationDegrees(180.0f));
-                    pose.mulPose(Axis.ZN.rotationDegrees(335.0f));
-                    pose.mulPose(Axis.YN.rotationDegrees(50.0f));
+                    pose.rotateDegrees(Axis.XP, 180.0f);
+                    pose.rotateDegrees(Axis.YP, 180.0f);
+                    pose.rotateDegrees(Axis.ZN, 335.0f);
+                    pose.rotateDegrees(Axis.YN, 50.0f);
                     in2D(pose, collector, s.carried, 0.0625f, light);
                 }
             } else {
                 pose.translate(0.0f, 2.5f, -1.25f);
-                pose.mulPose(Axis.XP.rotationDegrees(180.0f));
+                pose.rotateDegrees(Axis.XP, 180.0f);
                 s.carried.submit(pose, collector, light, OverlayTexture.NO_OVERLAY, 0);
             }
             pose.popPose();
@@ -275,7 +275,7 @@ public class GolemRenderer extends MobRenderer<GolemEntity, GolemRenderer.State,
             pose.pushPose();
             pose.scale(0.4f, 0.4f, 0.4f);
             pose.translate(0.0f, 3.0f, -1.1f);
-            pose.mulPose(Axis.XP.rotationDegrees(90.0f));
+            pose.rotateDegrees(Axis.XP, 90.0f);
             float[] bucket = ObjModel.part("bucket", "Bucket");
             collector.submitCustomGeometry(pose, RenderTypes.entityCutout(BUCKET),
                     (m, c) -> ObjMesh.draw(bucket, m, c, light, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF));

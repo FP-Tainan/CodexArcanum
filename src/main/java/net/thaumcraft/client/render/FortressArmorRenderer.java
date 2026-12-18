@@ -55,10 +55,9 @@ public class FortressArmorRenderer implements ArmorRenderer {
             default -> null;
         };
         if (model == null) return;
-        collector.submitModel(model, state, pose, RenderTypes.armorCutoutNoCull(this.texture), light, OverlayTexture.NO_OVERLAY, -1, null, 0, null);
-        if (stack.hasFoil()) {
-            collector.submitModel(model, state, pose, RenderTypes.armorEntityGlint(), light, OverlayTexture.NO_OVERLAY, -1, null, 0, null);
-        }
+        // no 26.4 o brilho de encantamento vem junto com a armadura, num tipo de desenho só
+        collector.submitModel(model, state, pose, stack.hasFoil() ? RenderTypes.armorCutoutNoCullGlint(this.texture)
+                : RenderTypes.armorCutoutNoCull(this.texture), light, OverlayTexture.NO_OVERLAY, -1, null, 0);
     }
 
     /** O modelo de uma peça: mostra o que é dela e esconde os enfeites conforme o conjunto que a pessoa veste. */

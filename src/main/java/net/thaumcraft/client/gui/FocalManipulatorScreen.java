@@ -4,7 +4,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundSource;
@@ -80,7 +80,7 @@ public class FocalManipulatorScreen extends AbstractContainerScreen<FocalManipul
     }
 
     private void blit(GuiGraphicsExtractor graphics, int x, int y, int u, int v, int w, int h, int colour) {
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, x, y, u, v, w, h, 256, 256, colour);
+        graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, x, y, u, v, w, h, 256, 256, colour);
     }
 
     private int playerLevel() {
@@ -88,8 +88,9 @@ public class FocalManipulatorScreen extends AbstractContainerScreen<FocalManipul
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mx, int my, float partial) {
-        super.extractBackground(graphics, mx, my, partial);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        int mx = graphics.mouseX(), my = graphics.mouseY(); float partial = graphics.partialTicks();
+        super.extractBackground(graphics);
         this.time = System.currentTimeMillis();
         int k = this.leftPos, l = this.topPos;
         this.blit(graphics, k, l, 0, 0, this.imageWidth, this.imageHeight, -1);
@@ -152,13 +153,13 @@ public class FocalManipulatorScreen extends AbstractContainerScreen<FocalManipul
                         0.5f + random.nextFloat() * 0.4f, 1.0f - random.nextFloat() * 0.4f, 1.0f - random.nextFloat() * 0.4f));
             }
             for (int a = 0; a < this.possibleUpgrades.size(); a++) {
-                graphics.blit(RenderPipelines.GUI_TEXTURED, icon(this.possibleUpgrades.get(a)), k + 48 + a * 16, l + 104, 0, 0, 16, 16, 16, 16);
+                graphics.blit(GuiPipeline.TEXTURED, icon(this.possibleUpgrades.get(a)), k + 48 + a * 16, l + 104, 0, 0, 16, 16, 16, 16);
             }
         } else if (this.rank == 0 && !focus.isEmpty()) {
             this.gatherInfo();
         }
         for (int a = 0; a < this.upgrades.size(); a++) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, icon(this.upgrades.get(a)), k + 56 + a * 16, l + 32, 0, 0, 16, 16, 16, 16);
+            graphics.blit(GuiPipeline.TEXTURED, icon(this.upgrades.get(a)), k + 56 + a * 16, l + 32, 0, 0, 16, 16, 16, 16);
         }
     }
 
@@ -190,7 +191,8 @@ public class FocalManipulatorScreen extends AbstractContainerScreen<FocalManipul
 
     /** As estrelinhas, por cima de tudo, somando luz: nove quadros da linha sete da {@code particles.png}. */
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
         for (Long key : this.sparkles.keySet().toArray(new Long[0])) {
             Spark s = this.sparkles.get(key);
             graphics.blit(ResearchTableScreen.GUI_ADDITIVE, Sparkle.PARTICLES, (int) (s.x - 4), (int) (s.y - 4), s.frame * 16.0f, 112.0f,
@@ -206,8 +208,9 @@ public class FocalManipulatorScreen extends AbstractContainerScreen<FocalManipul
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partial) {
-        super.extractRenderState(graphics, mouseX, mouseY, partial);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); float partial = graphics.partialTicks();
+        super.extractRenderState(graphics);
         FocalManipulatorBlockEntity table = this.menu.table;
         if (table == null) return;
         int baseX = this.leftPos, baseY = this.topPos;

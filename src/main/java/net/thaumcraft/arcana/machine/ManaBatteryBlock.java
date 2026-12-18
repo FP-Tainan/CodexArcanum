@@ -27,16 +27,11 @@ import net.thaumcraft.arcana.power.PowerType;
  * <p>Com a <b>Chave de Cristal</b> na mão ele não diz nada: a chave está a ligar e não a perguntar.
  */
 public class ManaBatteryBlock extends BaseEntityBlock {
-    public static final MapCodec<ManaBatteryBlock> CODEC = simpleCodec(ManaBatteryBlock::new);
 
     public ManaBatteryBlock(Properties properties) {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected net.minecraft.world.level.block.RenderShape getRenderShape(BlockState feitio) {

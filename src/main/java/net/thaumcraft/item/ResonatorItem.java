@@ -29,7 +29,7 @@ public class ResonatorItem extends Item {
         if (!player.getItemInHand(hand).is(TCItems.RESONATOR)) return InteractionResult.PASS;
         if (!(level.getBlockEntity(hit.getBlockPos()) instanceof EssentiaTransport et)) return InteractionResult.PASS;
         if (level.isClientSide()) {
-            player.swing(hand);
+            player.swing(hand, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
             return InteractionResult.SUCCESS;
         }
         Direction face = hit.getDirection();

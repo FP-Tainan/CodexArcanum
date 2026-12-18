@@ -47,9 +47,6 @@ import java.util.List;
  * quebrar, o espelho ligado cai lembrando o par (e o par deixa de estar ligado), para poder ser posto em outro lugar.
  */
 public class MirrorBlock extends BaseEntityBlock {
-    public static final MapCodec<MirrorBlock> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-            com.mojang.serialization.Codec.BOOL.fieldOf("essentia").forGetter(b -> b.essentia),
-            propertiesCodec()).apply(i, MirrorBlock::new));
     /** Para onde o vidro olha: a face do bloco de apoio em que ele foi posto. */
     public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
     private static final float W = 1.0f;
@@ -70,10 +67,6 @@ public class MirrorBlock extends BaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.UP));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

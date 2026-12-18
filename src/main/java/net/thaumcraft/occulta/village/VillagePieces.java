@@ -31,30 +31,12 @@ import java.util.List;
  * <p><b>Quando isto corre.</b> Ao servidor arrancar, antes de se gerar qualquer trecho — as piscinas já estão
  * carregadas do disco e ninguém ainda lhes perguntou nada. Mais cedo não há piscina; mais tarde a aldeia já
  * estaria desenhada.
+ *
+ * <p><b>O que ficou aqui</b> é o que é do ofício: o Boticário, a Livraria e a Cabana da Bruxa. A Torre de
+ * Vigia, o Forte e a Muralha — com o Guarda que os guarnece — mudaram-se para o mod <b>Villager
+ * Civilization</b>.
  */
 public final class VillagePieces {
-    /**
-     * A Torre de Vigia, com peso 20 — o do original.
-     *
-     * <p>Lá ela entra em <b>quatro grupos</b> de zero a um, que no gerador de então era o jeito de dizer "até
-     * quatro torres, e talvez nenhuma". Aqui o peso faz o mesmo trabalho: a profundidade do salto é que decide
-     * quantas peças cabem, e o peso decide quantas vezes esta é sorteada entre as candidatas.
-     */
-    private static final int PESO_TORRE = 20;
-
-    /**
-     * O Forte, com peso 5.
-     *
-     * <p><b>Desvio declarado, e é o maior desta fatia.</b> No original ele tem <b>peso 100 e no máximo um por
-     * aldeia</b> — o gerador de 2014 sabia limitar quantidade, e o salto-de-encaixe de hoje não sabe: peso aqui
-     * só diz quantas vezes a peça é sorteada entre as candidatas, e nada impede que saia duas vezes.
-     *
-     * <p>Peso 100 contra os 87 que a piscina de casas do jogo soma faria <b>quase toda</b> construção da aldeia
-     * ser um forte de dezessete por vinte e sete. O número escolhido é o que faz a conta dar <b>cerca de um</b>
-     * forte por aldeia, que é o que o original entrega. Não é o número dele; é o efeito dele.
-     */
-    private static final int PESO_FORTE = 5;
-
     /**
      * O Boticário, com peso 15.
      *
@@ -65,19 +47,6 @@ public final class VillagePieces {
 
     /** E a Livraria, também com peso 15: o handler dela é gêmeo do do Boticário. */
     private static final int PESO_LIVRARIA = 15;
-
-    /**
-     * O marcador da Muralha, com peso 12.
-     *
-     * <p>No original ele tem <b>peso 100 e no máximo um por aldeia</b>, como o Forte — e pela mesma razão o
-     * número não passa: o salto-de-encaixe não sabe limitar quantidade. Doze é o que faz sair <b>à volta de
-     * uma</b> muralha por aldeia.
-     *
-     * <p><b>E duas não estragam nada</b>, que é por isso que aqui se pode arriscar um número mais alto que o do
-     * Forte: desenhar a muralha outra vez é quase de graça — só se troca o que é trocável, e tijolo não é —, e
-     * a guarnição não dobra porque cada guarda confere se já há um ali.
-     */
-    private static final int PESO_MURALHA = 12;
 
     /**
      * A Cabana da Bruxa, com peso 10.
@@ -106,16 +75,10 @@ public final class VillagePieces {
 
         // um molde por variante: o material muda no deserto, e o encaixe aponta à rua da sua aldeia
         for (String variante : VARIANTES) {
-            acrescenta(piscinas, variante, Thaumcraft.id("village/watchtower_" + variante),
-                    PESO_TORRE, semRetoque);
-            acrescenta(piscinas, variante, Thaumcraft.id("village/keep_" + variante),
-                    PESO_FORTE, semRetoque);
             acrescenta(piscinas, variante, Thaumcraft.id("village/apothecary_" + variante),
                     PESO_BOTICARIO, semRetoque);
             acrescenta(piscinas, variante, Thaumcraft.id("village/bookshop_" + variante),
                     PESO_LIVRARIA, semRetoque);
-            acrescenta(piscinas, variante, Thaumcraft.id("village/wall_gen_" + variante),
-                    PESO_MURALHA, semRetoque);
             acrescenta(piscinas, variante, Thaumcraft.id("village/witch_hut_" + variante),
                     PESO_CABANA, semRetoque);
         }

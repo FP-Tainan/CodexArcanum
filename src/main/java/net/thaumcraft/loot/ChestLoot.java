@@ -2,10 +2,10 @@ package net.thaumcraft.loot;
 
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
-import net.minecraft.world.level.storage.loot.entries.LootPoolSingletonContainer;
+import net.minecraft.world.level.storage.loot.entries.UniformContainerBase;
 import net.minecraft.world.level.storage.loot.functions.SetComponentsFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.thaumcraft.registry.TCComponents;
 
 /**
@@ -34,10 +34,10 @@ public final class ChestLoot {
         });
     }
 
-    private static LootPoolSingletonContainer.Builder<?> entry(ThaumLoot.Chest chest) {
+    private static UniformContainerBase.Builder<?> entry(ThaumLoot.Chest chest) {
         var item = chest.item().get();
         var entry = LootItem.lootTableItem(item).setWeight(chest.weight());
-        if (chest.min() != 1 || chest.max() != 1) entry.apply(SetItemCountFunction.setCount(UniformGenerator.between(chest.min(), chest.max())));
+        if (chest.min() != 1 || chest.max() != 1) entry.apply(SetItemCountFunction.setCount(ContextIntProviders.between(chest.min(), chest.max())));
         if (item == net.thaumcraft.registry.TCItems.VIS_STONE) entry.apply(SetComponentsFunction.setComponent(TCComponents.WAND_VIS, ThaumLoot.visStoneVis()));
         return entry;
     }

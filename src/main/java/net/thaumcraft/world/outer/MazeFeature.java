@@ -6,8 +6,6 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.thaumcraft.block.eldritch.EldritchNothingBlock;
 import net.thaumcraft.registry.TCBlocks;
 
@@ -19,22 +17,27 @@ import net.thaumcraft.registry.TCBlocks;
  * <p>O original sabia quais blocos do nada davam para fora pelo aviso de vizinho que o 1.7 mandava na construção; aqui
  * isso é conferido no fim, no chunk e na beirada dos vizinhos (que as passagens tocam).
  */
-public class MazeFeature extends Feature<NoneFeatureConfiguration> {
+public class MazeFeature implements Feature {
+
+    private final com.mojang.serialization.MapCodec<? extends Feature> codec = com.mojang.serialization.MapCodec.unit(this);
+
+    @Override
+    public com.mojang.serialization.MapCodec<? extends Feature> codec() {
+        return codec;
+    }
     public static final int FLOOR = 50;
 
     public MazeFeature() {
-        super(NoneFeatureConfiguration.CODEC);
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        WorldGenLevel level = context.level();
+    public boolean place(net.minecraft.world.level.WorldGenLevel level, net.minecraft.world.level.chunk.ChunkGenerator generator, net.minecraft.util.RandomSource random, net.minecraft.core.BlockPos origin) {
         Labyrinth maze = Labyrinth.get(level.getServer());
         if (maze == null) return false;
-        int cx = context.origin().getX() >> 4, cz = context.origin().getZ() >> 4;
+        int cx = origin.getX() >> 4, cz = origin.getZ() >> 4;
         Cell cell = maze.cell(cx, cz);
         if (cell == null) return false;
-        generate(new MazeWorld(level, context.random()), cx, cz, cell);
+        generate(new MazeWorld(level, random), cx, cz, cell);
         return true;
     }
 

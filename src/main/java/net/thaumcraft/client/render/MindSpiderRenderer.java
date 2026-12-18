@@ -36,11 +36,11 @@ public class MindSpiderRenderer extends MobRenderer<MindSpiderEntity, LivingEnti
     }
 
     @Override
-    public boolean shouldRender(MindSpiderEntity spider, Frustum frustum, double x, double y, double z) {
+    public boolean shouldRender(MindSpiderEntity spider, Frustum frustum, double x, double y, double z, float partial) {
         String viewer = spider.getViewer();
         var player = Minecraft.getInstance().player;
         if (!viewer.isEmpty() && (player == null || !viewer.equals(player.getName().getString()))) return false;
-        return super.shouldRender(spider, frustum, x, y, z);
+        return super.shouldRender(spider, frustum, x, y, z, partial);
     }
 
     @Override

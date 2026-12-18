@@ -10,14 +10,9 @@ import net.minecraft.world.level.block.VegetationBlock;
  * nasce, se acende, o que faz — está em quem a registra ou em quem a herda.
  */
 public class ArcanaFlowerBlock extends VegetationBlock {
-    public static final MapCodec<ArcanaFlowerBlock> CODEC = simpleCodec(ArcanaFlowerBlock::new);
 
     public ArcanaFlowerBlock(Properties properties) {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends VegetationBlock> codec() {
-        return CODEC;
-    }
 }

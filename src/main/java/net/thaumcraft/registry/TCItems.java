@@ -85,7 +85,7 @@ public final class TCItems {
     public static final Item ELEMENTAL_SHOVEL = register("elemental_shovel", properties -> new net.thaumcraft.item.ElementalShovelItem(
             properties.shovel(net.thaumcraft.item.TCMaterials.ELEMENTAL, 1.5f, -3.0f).rarity(net.minecraft.world.item.Rarity.RARE)));
     public static final Item ELEMENTAL_HOE = register("elemental_hoe", properties -> new net.thaumcraft.item.ElementalHoeItem(
-            net.thaumcraft.item.TCMaterials.ELEMENTAL, -1.0f, -1.0f, properties.rarity(net.minecraft.world.item.Rarity.RARE)));
+            properties.hoe(net.thaumcraft.item.TCMaterials.ELEMENTAL, -1.0f, -1.0f).rarity(net.minecraft.world.item.Rarity.RARE)));
     public static final Item ELEMENTAL_SWORD = register("elemental_sword", properties -> new net.thaumcraft.item.ElementalSwordItem(
             properties.sword(net.thaumcraft.item.TCMaterials.ELEMENTAL, 3.0f, -2.4f).rarity(net.minecraft.world.item.Rarity.RARE)));
     /** O ressonador de essência, o verificador de sanidade e a pedra sinistra. */
@@ -317,41 +317,41 @@ public final class TCItems {
 
     /** Os ovos das criaturas, nas cores do ItemSpawnerEgg do original. */
     public static final Item BRAINY_ZOMBIE_SPAWN_EGG = register("brainy_zombie_spawn_egg", properties ->
-            new net.minecraft.world.item.SpawnEggItem(properties.spawnEgg(TCEntities.BRAINY_ZOMBIE)));
+            new net.minecraft.world.item.SpawnEggItem(properties.spawns(TCEntities.BRAINY_ZOMBIE)));
     public static final Item GIANT_BRAINY_ZOMBIE_SPAWN_EGG = register("giant_brainy_zombie_spawn_egg", properties ->
-            new net.minecraft.world.item.SpawnEggItem(properties.spawnEgg(TCEntities.GIANT_BRAINY_ZOMBIE)));
+            new net.minecraft.world.item.SpawnEggItem(properties.spawns(TCEntities.GIANT_BRAINY_ZOMBIE)));
     public static final Item WISP_SPAWN_EGG = register("wisp_spawn_egg", properties ->
-            new net.minecraft.world.item.SpawnEggItem(properties.spawnEgg(TCEntities.WISP)));
+            new net.minecraft.world.item.SpawnEggItem(properties.spawns(TCEntities.WISP)));
     public static final Item FIREBAT_SPAWN_EGG = register("firebat_spawn_egg", properties ->
-            new net.minecraft.world.item.SpawnEggItem(properties.spawnEgg(TCEntities.FIREBAT)));
+            new net.minecraft.world.item.SpawnEggItem(properties.spawns(TCEntities.FIREBAT)));
     public static final Item PECH_SPAWN_EGG = register("pech_spawn_egg", properties ->
-            new net.minecraft.world.item.SpawnEggItem(properties.spawnEgg(TCEntities.PECH)));
+            new net.minecraft.world.item.SpawnEggItem(properties.spawns(TCEntities.PECH)));
     public static final Item THAUMIC_SLIME_SPAWN_EGG = register("thaumic_slime_spawn_egg", properties ->
-            new net.minecraft.world.item.SpawnEggItem(properties.spawnEgg(TCEntities.THAUMIC_SLIME)));
+            new net.minecraft.world.item.SpawnEggItem(properties.spawns(TCEntities.THAUMIC_SLIME)));
     public static final Item TAINT_SPIDER_SPAWN_EGG = register("taint_spider_spawn_egg", properties ->
-            new net.minecraft.world.item.SpawnEggItem(properties.spawnEgg(TCEntities.TAINT_SPIDER)));
+            new net.minecraft.world.item.SpawnEggItem(properties.spawns(TCEntities.TAINT_SPIDER)));
     public static final Item TAINTACLE_SPAWN_EGG = register("taintacle_spawn_egg", properties ->
-            new net.minecraft.world.item.SpawnEggItem(properties.spawnEgg(TCEntities.TAINTACLE)));
+            new net.minecraft.world.item.SpawnEggItem(properties.spawns(TCEntities.TAINTACLE)));
     public static final Item TAINTACLE_SMALL_SPAWN_EGG = register("taintacle_small_spawn_egg", properties ->
-            new net.minecraft.world.item.SpawnEggItem(properties.spawnEgg(TCEntities.TAINTACLE_SMALL)));
+            new net.minecraft.world.item.SpawnEggItem(properties.spawns(TCEntities.TAINTACLE_SMALL)));
     public static final Item TAINT_SPORE_SPAWN_EGG = register("taint_spore_spawn_egg", properties ->
-            new net.minecraft.world.item.SpawnEggItem(properties.spawnEgg(TCEntities.TAINT_SPORE)));
+            new net.minecraft.world.item.SpawnEggItem(properties.spawns(TCEntities.TAINT_SPORE)));
     public static final Item TAINT_SPORE_SWARMER_SPAWN_EGG = register("taint_spore_swarmer_spawn_egg", properties ->
-            new net.minecraft.world.item.SpawnEggItem(properties.spawnEgg(TCEntities.TAINT_SPORE_SWARMER)));
+            new net.minecraft.world.item.SpawnEggItem(properties.spawns(TCEntities.TAINT_SPORE_SWARMER)));
     public static final Item TAINT_SWARM_SPAWN_EGG = register("taint_swarm_spawn_egg", properties ->
-            new net.minecraft.world.item.SpawnEggItem(properties.spawnEgg(TCEntities.TAINT_SWARM)));
+            new net.minecraft.world.item.SpawnEggItem(properties.spawns(TCEntities.TAINT_SWARM)));
     public static final Item TAINT_CHICKEN_SPAWN_EGG = register("taint_chicken_spawn_egg", properties ->
-            new net.minecraft.world.item.SpawnEggItem(properties.spawnEgg(TCEntities.TAINT_CHICKEN)));
+            new net.minecraft.world.item.SpawnEggItem(properties.spawns(TCEntities.TAINT_CHICKEN)));
     public static final Item TAINT_COW_SPAWN_EGG = register("taint_cow_spawn_egg", properties ->
-            new net.minecraft.world.item.SpawnEggItem(properties.spawnEgg(TCEntities.TAINT_COW)));
+            new net.minecraft.world.item.SpawnEggItem(properties.spawns(TCEntities.TAINT_COW)));
     public static final Item TAINT_CREEPER_SPAWN_EGG = register("taint_creeper_spawn_egg", properties ->
-            new net.minecraft.world.item.SpawnEggItem(properties.spawnEgg(TCEntities.TAINT_CREEPER)));
+            new net.minecraft.world.item.SpawnEggItem(properties.spawns(TCEntities.TAINT_CREEPER)));
     public static final Item TAINT_PIG_SPAWN_EGG = register("taint_pig_spawn_egg", properties ->
-            new net.minecraft.world.item.SpawnEggItem(properties.spawnEgg(TCEntities.TAINT_PIG)));
+            new net.minecraft.world.item.SpawnEggItem(properties.spawns(TCEntities.TAINT_PIG)));
     public static final Item TAINT_SHEEP_SPAWN_EGG = register("taint_sheep_spawn_egg", properties ->
-            new net.minecraft.world.item.SpawnEggItem(properties.spawnEgg(TCEntities.TAINT_SHEEP)));
+            new net.minecraft.world.item.SpawnEggItem(properties.spawns(TCEntities.TAINT_SHEEP)));
     public static final Item TAINT_VILLAGER_SPAWN_EGG = register("taint_villager_spawn_egg", properties ->
-            new net.minecraft.world.item.SpawnEggItem(properties.spawnEgg(TCEntities.TAINT_VILLAGER)));
+            new net.minecraft.world.item.SpawnEggItem(properties.spawns(TCEntities.TAINT_VILLAGER)));
 
     /** A garrafa de mácula, de oito em oito, que se arremessa. */
     public static final Item BOTTLE_TAINT = register("bottle_taint", properties ->
@@ -884,25 +884,25 @@ public final class TCItems {
             net.thaumcraft.item.CultistArmorItem.Kind.LEADER, properties.humanoidArmor(net.thaumcraft.item.TCMaterials.CULTIST_LEADER,
             net.minecraft.world.item.equipment.ArmorType.LEGGINGS).rarity(net.minecraft.world.item.Rarity.RARE)));
     public static final Item CULTIST_KNIGHT_SPAWN_EGG = register("cultist_knight_spawn_egg", properties ->
-            new net.minecraft.world.item.SpawnEggItem(properties.spawnEgg(TCEntities.CULTIST_KNIGHT)));
+            new net.minecraft.world.item.SpawnEggItem(properties.spawns(TCEntities.CULTIST_KNIGHT)));
     public static final Item CULTIST_CLERIC_SPAWN_EGG = register("cultist_cleric_spawn_egg", properties ->
-            new net.minecraft.world.item.SpawnEggItem(properties.spawnEgg(TCEntities.CULTIST_CLERIC)));
+            new net.minecraft.world.item.SpawnEggItem(properties.spawns(TCEntities.CULTIST_CLERIC)));
     public static final Item CULTIST_LEADER_SPAWN_EGG = register("cultist_leader_spawn_egg", properties ->
-            new net.minecraft.world.item.SpawnEggItem(properties.spawnEgg(TCEntities.CULTIST_LEADER)));
+            new net.minecraft.world.item.SpawnEggItem(properties.spawns(TCEntities.CULTIST_LEADER)));
     public static final Item CULTIST_PORTAL_SPAWN_EGG = register("cultist_portal_spawn_egg", properties ->
-            new net.minecraft.world.item.SpawnEggItem(properties.spawnEgg(TCEntities.CULTIST_PORTAL)));
+            new net.minecraft.world.item.SpawnEggItem(properties.spawns(TCEntities.CULTIST_PORTAL)));
     public static final Item ELDRITCH_CRAB_SPAWN_EGG = register("eldritch_crab_spawn_egg", properties ->
-            new net.minecraft.world.item.SpawnEggItem(properties.spawnEgg(TCEntities.ELDRITCH_CRAB)));
+            new net.minecraft.world.item.SpawnEggItem(properties.spawns(TCEntities.ELDRITCH_CRAB)));
     public static final Item INHABITED_ZOMBIE_SPAWN_EGG = register("inhabited_zombie_spawn_egg", properties ->
-            new net.minecraft.world.item.SpawnEggItem(properties.spawnEgg(TCEntities.INHABITED_ZOMBIE)));
+            new net.minecraft.world.item.SpawnEggItem(properties.spawns(TCEntities.INHABITED_ZOMBIE)));
     public static final Item ELDRITCH_GUARDIAN_SPAWN_EGG = register("eldritch_guardian_spawn_egg", properties ->
-            new net.minecraft.world.item.SpawnEggItem(properties.spawnEgg(TCEntities.ELDRITCH_GUARDIAN)));
+            new net.minecraft.world.item.SpawnEggItem(properties.spawns(TCEntities.ELDRITCH_GUARDIAN)));
     public static final Item ELDRITCH_GOLEM_SPAWN_EGG = register("eldritch_golem_spawn_egg", properties ->
-            new net.minecraft.world.item.SpawnEggItem(properties.spawnEgg(TCEntities.ELDRITCH_GOLEM)));
+            new net.minecraft.world.item.SpawnEggItem(properties.spawns(TCEntities.ELDRITCH_GOLEM)));
     public static final Item ELDRITCH_WARDEN_SPAWN_EGG = register("eldritch_warden_spawn_egg", properties ->
-            new net.minecraft.world.item.SpawnEggItem(properties.spawnEgg(TCEntities.ELDRITCH_WARDEN)));
+            new net.minecraft.world.item.SpawnEggItem(properties.spawns(TCEntities.ELDRITCH_WARDEN)));
     public static final Item TAINTACLE_GIANT_SPAWN_EGG = register("taintacle_giant_spawn_egg", properties ->
-            new net.minecraft.world.item.SpawnEggItem(properties.spawnEgg(TCEntities.TAINTACLE_GIANT)));
+            new net.minecraft.world.item.SpawnEggItem(properties.spawns(TCEntities.TAINTACLE_GIANT)));
     public static final Item CRUSTED_OPENING = register("crusted_opening", properties ->
             new net.minecraft.world.item.BlockItem(TCBlocks.CRUSTED_OPENING, properties.useBlockDescriptionPrefix()));
     public static final Item GLYPHED_STONE = registerHidden("glyphed_stone", properties ->

@@ -34,7 +34,6 @@ import net.minecraft.world.phys.BlockHitResult;
  * um só, com a marca {@code lit} — que é como o jogo de hoje faz.
  */
 public class WitchesOvenBlock extends BaseEntityBlock {
-    public static final MapCodec<WitchesOvenBlock> CODEC = simpleCodec(WitchesOvenBlock::new);
 
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
@@ -49,10 +48,6 @@ public class WitchesOvenBlock extends BaseEntityBlock {
                 .setValue(LIT, false));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

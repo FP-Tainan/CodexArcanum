@@ -12,7 +12,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.monster.EnderMan;
+import net.minecraft.world.entity.monster.Enderman;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -108,7 +108,7 @@ public class PrimalArrowEntity extends AbstractArrow {
         super.doPostHurtEffects(target);
         switch (this.arrowType()) {
             case 1 -> {
-                if (!(target instanceof EnderMan)) target.igniteForSeconds(this.isOnFire() ? 10.0f : 5.0f);
+                if (!(target instanceof Enderman)) target.igniteForSeconds(this.isOnFire() ? 10.0f : 5.0f);
             }
             case 2 -> target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 200, 4));
             case 4 -> target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 200, 4));

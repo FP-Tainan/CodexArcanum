@@ -80,15 +80,15 @@ public class BellowsRenderer implements BlockEntityRenderer<BellowsBlockEntity, 
         switch (orientation) {
             case 0 -> {
                 pose.translate(0.0f, 1.0f, -1.0f);
-                pose.mulPose(Axis.XP.rotationDegrees(90.0f));
+                pose.rotateDegrees(Axis.XP, 90.0f);
             }
             case 1 -> {
                 pose.translate(0.0f, 1.0f, 1.0f);
-                pose.mulPose(Axis.XP.rotationDegrees(270.0f));
+                pose.rotateDegrees(Axis.XP, 270.0f);
             }
-            case 2 -> pose.mulPose(Axis.YP.rotationDegrees(180.0f));
-            case 4 -> pose.mulPose(Axis.YP.rotationDegrees(270.0f));
-            case 5 -> pose.mulPose(Axis.YP.rotationDegrees(90.0f));
+            case 2 -> pose.rotateDegrees(Axis.YP, 180.0f);
+            case 4 -> pose.rotateDegrees(Axis.YP, 270.0f);
+            case 5 -> pose.rotateDegrees(Axis.YP, 90.0f);
             default -> {
             }
         }

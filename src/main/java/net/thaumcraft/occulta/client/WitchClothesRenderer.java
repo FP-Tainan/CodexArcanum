@@ -90,7 +90,7 @@ public class WitchClothesRenderer implements ArmorRenderer {
 
         int cor = cor(peça, roupa);
         coletor.submitModel(boneco, estado, pose, RenderTypes.armorCutoutNoCull(FOLHA), luz,
-                OverlayTexture.NO_OVERLAY, cor, null, 0, null);
+                OverlayTexture.NO_OVERLAY, cor, null, 0);
     }
 
     /**

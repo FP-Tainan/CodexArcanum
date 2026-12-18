@@ -180,10 +180,7 @@ public class EldritchCrabEntity extends Monster {
         }
     }
 
-    @Override
-    public boolean canBeAffected(MobEffectInstance effect) {
-        return !effect.is(MobEffects.POISON) && super.canBeAffected(effect);
-    }
+    // Não pega o veneno: no 26.4 isso é a etiqueta minecraft:immune_to_poison, em data/minecraft/tags/entity_type.
 
     @Override
     protected boolean considersEntityAsAlly(Entity other) {

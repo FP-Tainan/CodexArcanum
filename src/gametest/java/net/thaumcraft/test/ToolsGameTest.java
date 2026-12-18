@@ -110,7 +110,7 @@ public class ToolsGameTest {
         if (te.getAspect() == null || !te.getAspect().tag().equals("ignis")) helper.fail("o frasco devia pintar Ignis");
         if (!phial.isEmpty()) helper.fail("o frasco se gasta");
         var drops = net.minecraft.world.level.block.Block.getDrops(helper.getLevel().getBlockState(helper.absolutePos(at)), helper.getLevel(),
-                helper.absolutePos(at), te);
+                helper.absolutePos(at), te, null, net.minecraft.world.item.ItemStack.EMPTY);
         if (drops.isEmpty() || drops.getFirst().get(net.thaumcraft.registry.TCComponents.BANNER_COLOR) == null
                 || !"ignis".equals(drops.getFirst().get(net.thaumcraft.registry.TCComponents.BANNER_ASPECT))) {
             helper.fail("o estandarte quebrado leva a cor e o aspecto");

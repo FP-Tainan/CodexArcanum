@@ -55,9 +55,7 @@ public final class DynamicDimensions {
 
         var dados = new DerivedLevelData(server.getWorldData(), server.getWorldData().overworldData());
         ServerLevel mundo = new ServerLevel(server, acesso.thaumcraft$executor(), acesso.thaumcraft$storage(),
-                dados, key, new LevelStem(feitio, generator), false,
-                net.minecraft.world.level.biome.BiomeManager.obfuscateSeed(server.overworld().getSeed()),
-                List.of(), false);
+                dados, key, new LevelStem(feitio, generator), List.of(), false);
 
         Map<ResourceKey<Level>, ServerLevel> lista = acesso.thaumcraft$levels();
         lista.put(key, mundo);

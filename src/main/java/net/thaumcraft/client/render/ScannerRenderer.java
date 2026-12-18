@@ -36,13 +36,13 @@ public class ScannerRenderer implements SpecialModelRenderer<Void> {
         pose.pushPose();
         // o modelo do original foi feito deitado no chão: aqui ele fica de pé, virado para quem olha
         pose.translate(0.5, 0.5, 0.5);
-        pose.mulPose(Axis.XP.rotationDegrees(90.0f));
+        pose.rotateDegrees(Axis.XP, 90.0f);
         pose.scale(SCALE, SCALE, SCALE);
         collector.submitCustomGeometry(pose, RenderTypes.entityCutout(BRASS), (matrix, consumer) ->
                 MeshDrawer.draw(ScannerMesh.QUADS, matrix, consumer, light, overlay, 0xFFFFFFFF));
         // o vidro é um hexágono como o aro, mas desenhado de lado: um sexto de volta o encaixa
         pose.pushPose();
-        pose.mulPose(Axis.YP.rotationDegrees(30.0f));
+        pose.rotateDegrees(Axis.YP, 30.0f);
         collector.submitCustomGeometry(pose, RenderTypes.entityTranslucentEmissive(LENS), (matrix, consumer) -> {
             lens(matrix, consumer, overlay, -0.01f);
             lens(matrix, consumer, overlay, 0.01f);

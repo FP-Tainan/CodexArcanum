@@ -54,16 +54,16 @@ public class StrangeCrystalRenderer implements BlockEntityRenderer<StrangeCrysta
         pose.pushPose();
         pose.translate(0.5f, 0.5f, 0.5f);
         switch (state.facing) {
-            case DOWN -> pose.mulPose(Axis.XP.rotationDegrees(90.0f));
-            case UP -> pose.mulPose(Axis.XP.rotationDegrees(-90.0f));
-            case NORTH -> pose.mulPose(Axis.YP.rotationDegrees(180.0f));
-            case WEST -> pose.mulPose(Axis.YP.rotationDegrees(-90.0f));
-            case EAST -> pose.mulPose(Axis.YP.rotationDegrees(90.0f));
+            case DOWN -> pose.rotateDegrees(Axis.XP, 90.0f);
+            case UP -> pose.rotateDegrees(Axis.XP, -90.0f);
+            case NORTH -> pose.rotateDegrees(Axis.YP, 180.0f);
+            case WEST -> pose.rotateDegrees(Axis.YP, -90.0f);
+            case EAST -> pose.rotateDegrees(Axis.YP, 90.0f);
             default -> {
             }
         }
         pose.translate(0.0f, 0.0f, -0.5f);
-        pose.mulPose(Axis.ZP.rotationDegrees(90.0f * state.turn));
+        pose.rotateDegrees(Axis.ZP, 90.0f * state.turn);
         int light = state.lightCoords;
         float[] base = ObjModel.part("vcrystal", "Base");
         collector.submitCustomGeometry(pose, RenderTypes.entityCutout(CRUST),

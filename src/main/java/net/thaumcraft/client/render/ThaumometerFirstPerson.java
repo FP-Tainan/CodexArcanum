@@ -9,12 +9,14 @@ import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
+import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.state.level.FirstPersonHandsAndItemsRenderState;
+import net.minecraft.client.renderer.state.level.PlayerRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.player.PlayerModelPart;
 import net.minecraft.world.item.ItemStack;
 import net.thaumcraft.Thaumcraft;
 import net.thaumcraft.api.aspects.Aspect;
@@ -42,9 +44,13 @@ public final class ThaumometerFirstPerson {
     private ThaumometerFirstPerson() {
     }
 
-    public static void submit(AbstractClientPlayer player, float partial, float attack, float inverseArmHeight,
-                              PoseStack pose, SubmitNodeCollector collector, int light) {
+    public static void submit(PlayerRenderState playerState, FirstPersonHandsAndItemsRenderState hands, float partial,
+                              float attack, float inverseArmHeight, PoseStack pose, SubmitNodeCollector collector, int light) {
         Minecraft mc = Minecraft.getInstance();
+        // em primeira pessoa é sempre o jogador desta máquina; o desenho do braço vem do estado extraído dele
+        LocalPlayer player = mc.player;
+        AvatarRenderState avatar = playerState.avatarRenderState;
+        if (player == null || avatar == null) return;
         float var7 = 0.8f;
         pose.pushPose();
         // o ItemRenderer.renderItemInFirstPerson de então, para qualquer item
@@ -52,48 +58,45 @@ public final class ThaumometerFirstPerson {
         float f7 = Mth.sin(Mth.sqrt(attack) * (float) Math.PI);
         pose.translate(-f7 * 0.4f, Mth.sin(Mth.sqrt(attack) * (float) Math.PI * 2.0f) * 0.2f, -f6 * 0.2f);
         pose.translate(0.7f * var7, -0.65f * var7 - inverseArmHeight * 0.6f, -0.9f * var7);
-        pose.mulPose(Axis.YP.rotationDegrees(45.0f));
+        pose.rotateDegrees(Axis.YP, 45.0f);
         float g6 = Mth.sin(attack * attack * (float) Math.PI);
-        pose.mulPose(Axis.YP.rotationDegrees(-g6 * 20.0f));
-        pose.mulPose(Axis.ZP.rotationDegrees(-f7 * 20.0f));
-        pose.mulPose(Axis.XP.rotationDegrees(-f7 * 80.0f));
+        pose.rotateDegrees(Axis.YP, -g6 * 20.0f);
+        pose.rotateDegrees(Axis.ZP, -f7 * 20.0f);
+        pose.rotateDegrees(Axis.XP, -f7 * 80.0f);
         pose.scale(0.4f, 0.4f, 0.4f);
         // o ForgeHooksClient.renderEquippedItem com o ajudante de bloco
         pose.translate(-0.5f, -0.5f, -0.5f);
 
         // o ItemThaumometerRenderer, EQUIPPED_FIRST_PERSON
         pose.translate(1.0f, 0.75f, -1.0f);
-        pose.mulPose(Axis.YN.rotationDegrees(135.0f));
-        if (player instanceof LocalPlayer local) {
-            float f3 = local.xBobO + (local.xBob - local.xBobO) * partial;
-            float f4 = local.yBobO + (local.yBob - local.yBobO) * partial;
-            pose.mulPose(Axis.XP.rotationDegrees((player.getXRot() - f3) * 0.1f));
-            pose.mulPose(Axis.YP.rotationDegrees((player.getYRot() - f4) * 0.1f));
-        }
+        pose.rotateDegrees(Axis.YN, 135.0f);
+        // o balanço da vista, já interpolado na extração do estado
+        pose.rotateDegrees(Axis.XP, (hands.viewXRot - hands.xBob) * 0.1f);
+        pose.rotateDegrees(Axis.YP, (hands.viewYRot - hands.yBob) * 0.1f);
         pose.translate(-0.7f * var7, -(-0.65f * var7) + inverseArmHeight * 1.5f, 0.9f * var7);
-        pose.mulPose(Axis.YP.rotationDegrees(90.0f));
+        pose.rotateDegrees(Axis.YP, 90.0f);
         pose.translate(0.0f, 0.0f, -0.9f * var7);
-        pose.mulPose(Axis.YP.rotationDegrees(90.0f));
+        pose.rotateDegrees(Axis.YP, 90.0f);
 
-        if (!player.isInvisible()) {
+        if (!avatar.isInvisible) {
             pose.pushPose();
             pose.scale(5.0f, 5.0f, 5.0f);
-            AvatarRenderer<AbstractClientPlayer> renderer = mc.getEntityRenderDispatcher().getPlayerRenderer(player);
-            Identifier skin = player.getSkin().body().texturePath();
+            AvatarRenderer<?> renderer = mc.getEntityRenderDispatcher().getRenderer(avatar);
+            Identifier skin = avatar.skin.body().texturePath();
             for (int var9 = 0; var9 < 2; var9++) {
                 int var22 = var9 * 2 - 1;
                 pose.pushPose();
                 pose.translate(-0.0f, -0.6f, 1.1f * var22);
-                pose.mulPose(Axis.XP.rotationDegrees(-45 * var22));
-                pose.mulPose(Axis.ZP.rotationDegrees(-90.0f));
-                pose.mulPose(Axis.ZP.rotationDegrees(59.0f));
-                pose.mulPose(Axis.YP.rotationDegrees(-65 * var22));
-                renderer.renderRightHand(pose, collector, light, skin, player.isModelPartShown(PlayerModelPart.RIGHT_SLEEVE));
+                pose.rotateDegrees(Axis.XP, -45 * var22);
+                pose.rotateDegrees(Axis.ZP, -90.0f);
+                pose.rotateDegrees(Axis.ZP, 59.0f);
+                pose.rotateDegrees(Axis.YP, -65 * var22);
+                renderer.submitRightHand(pose, collector, light, skin, avatar.showRightSleeve);
                 pose.popPose();
             }
             pose.popPose();
         }
-        pose.mulPose(Axis.ZP.rotationDegrees(90.0f));
+        pose.rotateDegrees(Axis.ZP, 90.0f);
         pose.translate(0.4f, -0.4f, 0.0f);
         pose.scale(2.0f, 2.0f, 2.0f);
 
@@ -102,8 +105,8 @@ public final class ThaumometerFirstPerson {
 
         pose.pushPose();
         pose.translate(0.0f, 0.11f, 0.0f);
-        pose.mulPose(Axis.XP.rotationDegrees(90.0f));
-        pose.mulPose(Axis.ZP.rotationDegrees(90.0f));
+        pose.rotateDegrees(Axis.XP, 90.0f);
+        pose.rotateDegrees(Axis.ZP, 90.0f);
         int flicker = (int) (190.0f + Mth.sin(player.tickCount - player.getRandom().nextInt(2)) * 10.0f + 10.0f);
         pose.scale(2.5f, 2.5f, 2.5f);
         collector.submitCustomGeometry(pose, RenderTypes.entityTranslucent(LENS), (matrix, consumer) -> {

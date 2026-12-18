@@ -33,7 +33,6 @@ import org.jetbrains.annotations.Nullable;
  * segundo de sinal forte. O instrumento é o do bloco de baixo, como no bloco musical.
  */
 public class ArcaneEarBlock extends BaseEntityBlock {
-    public static final MapCodec<ArcaneEarBlock> CODEC = simpleCodec(ArcaneEarBlock::new);
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
 
     public ArcaneEarBlock(Properties properties) {
@@ -41,10 +40,6 @@ public class ArcaneEarBlock extends BaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(POWERED, false));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

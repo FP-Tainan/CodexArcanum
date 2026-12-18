@@ -11,7 +11,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.PlaceOnWaterBlockItem;
+import net.minecraft.world.item.PlaceOnFluidBlockItem;
 import net.thaumcraft.Thaumcraft;
 
 import java.util.ArrayList;
@@ -43,10 +43,10 @@ public final class OccultaItems {
 
     /**
      * A semente da alcachofra-d'água, que se planta na água: o {@code ItemWitchSeeds} com {@code waterPlant} olha
-     * o que está debaixo da água ao clicar, e é isso que o {@code PlaceOnWaterBlockItem} do jogo de hoje faz.
+     * o que está debaixo da água ao clicar, e é isso que o {@code PlaceOnFluidBlockItem} do jogo de hoje faz.
      */
     public static final Item WATER_ARTICHOKE_SEEDS = register("water_artichoke_seeds", properties ->
-            new PlaceOnWaterBlockItem(OccultaBlocks.WATER_ARTICHOKE, properties.useItemDescriptionPrefix()));
+            new PlaceOnFluidBlockItem(OccultaBlocks.WATER_ARTICHOKE, properties.useItemDescriptionPrefix()));
 
     public static final Item SNOWBELL_SEEDS = seeds("snowbell_seeds", OccultaBlocks.SNOWBELL);
     public static final Item WORMWOOD_SEEDS = seeds("wormwood_seeds", OccultaBlocks.WORMWOOD);
@@ -145,9 +145,8 @@ public final class OccultaItems {
                     .usingConvertsTo(net.minecraft.world.item.Items.GLASS_BOTTLE)
                     // a cor vai no componente de tinta só para o desenho: não é para se ler "tingido" no frasco
                     .component(net.minecraft.core.component.DataComponents.TOOLTIP_DISPLAY,
-                            new net.minecraft.world.item.component.TooltipDisplay(false,
-                                    new java.util.LinkedHashSet<>(java.util.List.of(
-                                            net.minecraft.core.component.DataComponents.DYED_COLOR))))));
+                            net.minecraft.world.item.component.TooltipDisplay.DEFAULT.withHidden(
+                                    net.minecraft.core.component.DataComponents.DYED_COLOR, true))));
 
     /** A Gota de Sorte, que o caldeirão faz e as bonecas pedem. */
     public static final Item DROP_OF_LUCK = register("drop_of_luck", Item::new);
@@ -556,7 +555,7 @@ public final class OccultaItems {
             new BlockItem(OccultaBlocks.VOID_BRAMBLE, properties.useBlockDescriptionPrefix()));
 
     public static final Item LEAPING_LILY = register("leaping_lily", properties ->
-            new net.minecraft.world.item.PlaceOnWaterBlockItem(OccultaBlocks.LEAPING_LILY,
+            new net.minecraft.world.item.PlaceOnFluidBlockItem(OccultaBlocks.LEAPING_LILY,
                     properties.useBlockDescriptionPrefix()));
 
     /** A <b>Porta de Amieiro</b>, que é só uma porta. */
@@ -1152,13 +1151,13 @@ public final class OccultaItems {
      * metadado, e por isso são quatro itens. O que se vê é o mesmo: quatro frascos da mesma forma, cada um
      * de um laranja mais fundo que o anterior.
      */
-    public static final Item FUEL_BREW = frascoQueimável("fuel_brew");
+    public static final Item FUEL_BREW = frascoQueimável("fuel_brew", 2400);
 
-    public static final Item FUEL_BREW_II = frascoQueimável("fuel_brew_ii");
+    public static final Item FUEL_BREW_II = frascoQueimável("fuel_brew_ii", 5000);
 
-    public static final Item FUEL_BREW_III = frascoQueimável("fuel_brew_iii");
+    public static final Item FUEL_BREW_III = frascoQueimável("fuel_brew_iii", 10000);
 
-    public static final Item FUEL_BREW_IV = frascoQueimável("fuel_brew_iv");
+    public static final Item FUEL_BREW_IV = frascoQueimável("fuel_brew_iv", 50000);
 
     /** Quanto cada grau queima, na conta do original. */
     public static final java.util.List<Integer> FUEL_BREW_TICKS = java.util.List.of(2400, 5000, 10000, 50000);
@@ -1298,10 +1297,15 @@ public final class OccultaItems {
             new net.thaumcraft.occulta.brew.BrewBagItem(
                     net.thaumcraft.occulta.brew.BrewBagItem.feitio(properties)));
 
-    /** Um frasco que só serve para arder, e que brilha como o original o faz brilhar. */
-    private static Item frascoQueimável(String name) {
+    /**
+     * Um frasco que só serve para arder, e que brilha como o original o faz brilhar. Arde {@code batidas} na
+     * fornalha: o {@code IFuelHandler} do original, que no 26.4 é o componente de combustível do próprio item.
+     */
+    private static Item frascoQueimável(String name, int batidas) {
         return register(name, properties -> new Item(properties.stacksTo(64)
-                .component(net.minecraft.core.component.DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)));
+                .component(net.minecraft.core.component.DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)
+                .component(net.minecraft.core.component.DataComponents.COOKING_FUEL,
+                        net.thaumcraft.crafting.Fuel.burning(batidas))));
     }
 
     /** Um frasco do Caldeirão de Pote: atira-se, e vai até dezesseis por casa como as poções do jogo. */

@@ -52,16 +52,16 @@ public class AlchemicalFurnaceMenu extends AbstractContainerMenu {
         this.addDataSlots(data);
         furnace.startOpen(inventory.player);
 
-        this.addSlot(new Slot(furnace, AlchemicalFurnaceBlockEntity.INPUT_SLOT, 80, 8));
-        this.addSlot(new Slot(furnace, AlchemicalFurnaceBlockEntity.FUEL_SLOT, 80, 48));
+        this.addSlot(new Slot(furnace, AlchemicalFurnaceBlockEntity.INPUT_SLOT, 80, 8, Slot.Section.CONTAINER));
+        this.addSlot(new Slot(furnace, AlchemicalFurnaceBlockEntity.FUEL_SLOT, 80, 48, Slot.Section.CONTAINER));
 
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                this.addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18));
+                this.addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18, Slot.Section.INVENTORY));
             }
         }
         for (int col = 0; col < 9; col++) {
-            this.addSlot(new Slot(inventory, col, 8 + col * 18, 142));
+            this.addSlot(new Slot(inventory, col, 8 + col * 18, 142, Slot.Section.HOTBAR));
         }
     }
 

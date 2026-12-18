@@ -49,7 +49,7 @@ public class PurifierShovelItem extends Item {
         if (limpos == 0) return super.useOn(context);
 
         context.getItemInHand().hurtAndBreak(Math.min(limpos, 15), player, net.minecraft.world.entity.EquipmentSlot.MAINHAND);
-        player.swing(context.getHand());
+        player.swing(context.getHand(), net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
         level.playSound(null, alvo, TCSounds.WAND_FAIL.value(), SoundSource.PLAYERS, 0.2f,
                 0.2f + level.getRandom().nextFloat() * 0.2f);
         return InteractionResult.SUCCESS;

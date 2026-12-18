@@ -28,7 +28,6 @@ import org.jetbrains.annotations.Nullable;
  * Semente do Vazio, e quinze segundos depois vem buscá-la um dos três.
  */
 public class AncientAltarBlock extends BaseEntityBlock {
-    public static final MapCodec<AncientAltarBlock> CODEC = simpleCodec(AncientAltarBlock::new);
 
     /** As três caixas do original: o pé, o fuste e a mesa. */
     private static final VoxelShape SHAPE = Shapes.or(
@@ -40,10 +39,6 @@ public class AncientAltarBlock extends BaseEntityBlock {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
@@ -85,7 +80,7 @@ public class AncientAltarBlock extends BaseEntityBlock {
         if (altar.hasSeed()) {
             // devolve a semente a quem a quiser de volta antes da hora
             ItemStack devolvida = altar.take();
-            if (!player.getInventory().add(devolvida)) player.drop(devolvida, false);
+            if (!player.getInventory().add(devolvida)) player.drop(devolvida, false, net.minecraft.util.Prediction.SERVER_ONLY);
             return InteractionResult.SUCCESS;
         }
         if (!AncientAltarBlockEntity.isSeed(held)) return InteractionResult.PASS;

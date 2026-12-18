@@ -40,8 +40,9 @@ public class InscriptionScreen extends AbstractContainerScreen<InscriptionMenu> 
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float partial) {
-        super.extractBackground(g, mouseX, mouseY, partial);
+    public void extractBackground(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX(), mouseY = g.mouseY(); float partial = g.partialTicks();
+        super.extractBackground(g);
         int x = this.leftPos;
         int y = this.topPos;
 
@@ -72,8 +73,9 @@ public class InscriptionScreen extends AbstractContainerScreen<InscriptionMenu> 
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor g, int mouseX, int mouseY) {
-        super.extractLabels(g, mouseX, mouseY);
+    protected void extractLabels(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX(), mouseY = g.mouseY();
+        super.extractLabels(g);
 
         SpellValidator.Result leitura = this.menu.reading();
         Component fala;

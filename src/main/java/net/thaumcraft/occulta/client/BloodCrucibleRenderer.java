@@ -78,7 +78,7 @@ public class BloodCrucibleRenderer
         // o caminho do original: meio do bloco, meia casa abaixo, e de cabeça para baixo
         pose.translate(0.5f, 0.5f, 0.5f);
         pose.translate(0.0f, -0.5f, 0.0f);
-        pose.mulPose(Axis.ZP.rotationDegrees(180.0f));
+        pose.rotateDegrees(Axis.ZP, 180.0f);
 
         pose.pushPose();
         pose.scale(1.0f / 16.0f, 1.0f / 16.0f, 1.0f / 16.0f);

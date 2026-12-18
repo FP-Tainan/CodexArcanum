@@ -200,8 +200,8 @@ public class FishGoal extends GolemGoal {
                 for (int depth = 1; depth <= 3; depth++) if (water(level, n.below(depth))) f2 += 0.001f;
             }
         }
-        f1 = Mth.clamp(f1, 0.0f, 1.0f);
-        f2 = Mth.clamp(f2, 0.0f, 1.0f);
+        f1 = Math.clamp(f1, 0.0f, 1.0f);
+        f2 = Math.clamp(f2, 0.0f, 1.0f);
         if (f < f1) return pick(LOOTCRAP, rand).make(level, rand);
         f -= f1;
         if (f < f2) return pick(LOOTRARE, rand).make(level, rand);

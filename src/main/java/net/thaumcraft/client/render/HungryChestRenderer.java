@@ -75,7 +75,7 @@ public class HungryChestRenderer implements BlockEntityRenderer<HungryChestBlock
             case EAST -> -90.0f;
             default -> 0.0f;
         };
-        pose.mulPose(Axis.YP.rotationDegrees(angle));
+        pose.rotateDegrees(Axis.YP, angle);
         pose.translate(-0.5f, -0.5f, -0.5f);
         float lid = 1.0f - open;
         lid = 1.0f - lid * lid * lid;
@@ -91,7 +91,7 @@ public class HungryChestRenderer implements BlockEntityRenderer<HungryChestBlock
                              float rotX, int light) {
         pose.pushPose();
         pose.translate(px / 16.0f, py / 16.0f, pz / 16.0f);
-        if (rotX != 0.0f) pose.mulPose(Axis.XP.rotation(rotX));
+        if (rotX != 0.0f) pose.rotate(Axis.XP, rotX);
         pose.scale(1.0f / 16.0f, 1.0f / 16.0f, 1.0f / 16.0f);
         collector.submitCustomGeometry(pose, RenderTypes.entityCutout(TEXTURE),
                 (m, v) -> MeshDrawer.draw(mesh, m, v, light, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF));

@@ -106,7 +106,7 @@ public class OccultaGhostGameTest {
         vestido.setItemSlot(EquipmentSlot.LEGS, new ItemStack(Items.NETHERITE_LEGGINGS));
         vestido.setItemSlot(EquipmentSlot.FEET, new ItemStack(Items.NETHERITE_BOOTS));
         vestido.setHealth(vestido.getMaxHealth());
-        vestido.invulnerableTime = 0;
+        vestido.setInvulnerableTime(0);
         tinha = vestido.getHealth();
         if (!espectro.doHurtTarget(level, vestido)) helper.fail("e devia pegar no de netherita também");
         float perdeuVestido = tinha - vestido.getHealth();
@@ -154,7 +154,7 @@ public class OccultaGhostGameTest {
         piso(helper);
         ServerLevel level = helper.getLevel();
         var bicho = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(3, 2, 3));
-        bicho.setInvulnerable(true);
+        bicho.setPermanentlyInvulnerable(true);
         if (TouchOfDeath.toca(level, null, bicho, 10.0f)) helper.fail("não devia pegar");
         bicho.discard();
         helper.succeed();
@@ -214,7 +214,7 @@ public class OccultaGhostGameTest {
         // e longe, nada
         bicho.setPos(meio.getX() + 0.5, meio.getY(), meio.getZ() + 10.5);
         bicho.setHealth(bicho.getMaxHealth());
-        bicho.invulnerableTime = 0;
+        bicho.setInvulnerableTime(0);
         tinha = bicho.getHealth();
         banshee.grita(level);
         if (bicho.getHealth() != tinha) helper.fail("a dez blocos, o grito não pega");

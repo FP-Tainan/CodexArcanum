@@ -5,7 +5,7 @@ import net.fabricmc.fabric.api.transfer.v1.client.fluid.FluidVariantRendering;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -32,12 +32,13 @@ public class ArcaneSpaScreen extends AbstractContainerScreen<ArcaneSpaMenu> {
     }
 
     private void blit(GuiGraphicsExtractor graphics, int x, int y, int u, int v, int w, int h) {
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, x, y, u, v, w, h, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, x, y, u, v, w, h, 256, 256);
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mx, int my, float partial) {
-        super.extractBackground(graphics, mx, my, partial);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        int mx = graphics.mouseX(), my = graphics.mouseY(); float partial = graphics.partialTicks();
+        super.extractBackground(graphics);
         int k = this.leftPos, l = this.topPos;
         this.blit(graphics, k, l, 0, 0, this.imageWidth, this.imageHeight);
         ArcaneSpaBlockEntity spa = this.menu.spa;
@@ -50,15 +51,16 @@ public class ArcaneSpaScreen extends AbstractContainerScreen<ArcaneSpaMenu> {
             int colour = 0xFF000000 | FluidVariantRendering.getColor(spa.tank.variant);
             float bar = (float) spa.tank.amount / ArcaneSpaBlockEntity.CAPACITY;
             // o renderFluid do original: seis quadros de oito, de cima para baixo, na coluna do tanque
-            for (int a = 0; a < 6; a++) graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, k + 107, l + 15 + a * 8, 8, 8, colour);
+            for (int a = 0; a < 6; a++) graphics.blitSprite(GuiPipeline.TEXTURED, sprite, k + 107, l + 15 + a * 8, 8, 8, colour);
             this.blit(graphics, k + 107, l + 15, 107, 15, 10, (int) (48.0f - 48.0f * bar));
         }
         this.blit(graphics, k + 106, l + 11, 232, 0, 10, 55);
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partial) {
-        super.extractRenderState(graphics, mouseX, mouseY, partial);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); float partial = graphics.partialTicks();
+        super.extractRenderState(graphics);
         ArcaneSpaBlockEntity spa = this.menu.spa;
         if (spa == null) return;
         int x = mouseX - (this.leftPos + 104), y = mouseY - (this.topPos + 10);

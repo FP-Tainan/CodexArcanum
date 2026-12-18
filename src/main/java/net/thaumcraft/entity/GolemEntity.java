@@ -876,12 +876,12 @@ public class GolemEntity extends PathfinderMob implements net.minecraft.world.en
         }
         if (stack.getItem() instanceof GolemDecorationItem deco) {
             this.addDecoration(deco.decoChar(), stack);
-            player.swing(hand);
+            player.swing(hand, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
             return InteractionResult.SUCCESS;
         }
         if (stack.is(Items.COOKIE)) {
             stack.shrink(1);
-            player.swing(hand);
+            player.swing(hand, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
             for (int i = 0; i < 3; i++) {
                 double vx = this.random.nextGaussian() * 0.02, vy = this.random.nextGaussian() * 0.02, vz = this.random.nextGaussian() * 0.02;
                 this.level().addParticle(ParticleTypes.HEART,

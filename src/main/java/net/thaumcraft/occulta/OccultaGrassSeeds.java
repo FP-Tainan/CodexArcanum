@@ -7,7 +7,7 @@ import net.minecraft.world.level.storage.loot.entries.EmptyLootItem;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.predicates.ExplosionCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -59,7 +59,7 @@ public final class OccultaGrassSeeds {
             if (!source.isBuiltin() || !key.identifier().getNamespace().equals("minecraft")) return;
             if (!GRASS.contains(key.identifier().getPath())) return;
             LootPool.Builder sorteio = LootPool.lootPool()
-                    .setRolls(ConstantValue.exactly(1.0f))
+                    .setRolls(ContextIntProviders.exactly(1))
                     .when(LootItemRandomChanceCondition.randomChance(CHANCE))
                     .when(ExplosionCondition.survivesExplosion())
                     // o lugar do trigo na lista do original: quando sai, não sai nada daqui

@@ -199,7 +199,7 @@ public final class ResearchNotes {
                 break;
             }
         }
-        if (!player.getInventory().add(note)) player.drop(note, false);
+        if (!player.getInventory().add(note)) player.drop(note, false, net.minecraft.util.Prediction.SERVER_ONLY);
         player.inventoryMenu.broadcastChanges();
         return true;
     }

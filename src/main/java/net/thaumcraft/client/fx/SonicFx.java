@@ -74,8 +74,8 @@ public final class SonicFx implements ThaumFx.Effect {
         pose.pushPose();
         pose.translate(Mth.lerp(partial, this.px, this.x) - view.camera().x, Mth.lerp(partial, this.py, this.y) - view.camera().y,
                 Mth.lerp(partial, this.pz, this.z) - view.camera().z);
-        pose.mulPose(Axis.YP.rotationDegrees(-this.yaw));
-        pose.mulPose(Axis.XP.rotationDegrees(this.pitch));
+        pose.rotateDegrees(Axis.YP, -this.yaw);
+        pose.rotateDegrees(Axis.XP, this.pitch);
         pose.translate(0.0f, 0.0f, 2.0f * h + this.target.getBbWidth() / 2.0f);
         pose.scale(0.25f * h, 0.25f * h, -1.0f * h);
         float[] mesh = ObjModel.part("hemis", null);

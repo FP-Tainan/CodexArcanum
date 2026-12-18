@@ -37,9 +37,6 @@ import org.jetbrains.annotations.Nullable;
 public class ArcaneLampBlock extends BaseEntityBlock {
     public enum Kind { ARCANE, GROWTH, FERTILITY }
 
-    public static final MapCodec<ArcaneLampBlock> CODEC = simpleCodec(properties -> new ArcaneLampBlock(Kind.ARCANE, properties));
-    public static final MapCodec<ArcaneLampBlock> GROWTH_CODEC = simpleCodec(properties -> new ArcaneLampBlock(Kind.GROWTH, properties));
-    public static final MapCodec<ArcaneLampBlock> FERTILITY_CODEC = simpleCodec(properties -> new ArcaneLampBlock(Kind.FERTILITY, properties));
     /** O lado em que a lâmpada está presa: o {@code facing} dos tiles de lâmpada. */
     public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
     /** Com essência (as de crescimento e de fertilidade): o {@code charges > 0} do original. */
@@ -67,14 +64,6 @@ public class ArcaneLampBlock extends BaseEntityBlock {
         return state.getValue(LIT) ? 15 : 8;
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return switch (this.kind) {
-            case ARCANE -> CODEC;
-            case GROWTH -> GROWTH_CODEC;
-            case FERTILITY -> FERTILITY_CODEC;
-        };
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

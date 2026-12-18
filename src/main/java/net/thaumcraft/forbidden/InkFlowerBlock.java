@@ -13,16 +13,11 @@ import net.minecraft.world.level.block.Block;
  * por cinco — dela sai a tinta preta.
  */
 public class InkFlowerBlock extends net.minecraft.world.level.block.VegetationBlock {
-    public static final MapCodec<InkFlowerBlock> CODEC = simpleCodec(InkFlowerBlock::new);
 
     public InkFlowerBlock(Properties properties) {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends net.minecraft.world.level.block.VegetationBlock> codec() {
-        return CODEC;
-    }
 
     /**
      * O {@code spreadFlowers}: com dez flores já perto, ela para; senão procura um lugar vago em volta, oito

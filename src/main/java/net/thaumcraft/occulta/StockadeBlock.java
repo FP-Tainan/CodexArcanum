@@ -41,7 +41,6 @@ import org.jetbrains.annotations.Nullable;
  * blocos diferentes e cada um só reconhece o seu.
  */
 public class StockadeBlock extends Block {
-    public static final MapCodec<StockadeBlock> CODEC = simpleCodec(StockadeBlock::new);
 
     public static final BooleanProperty NORTH = BlockStateProperties.NORTH;
     public static final BooleanProperty EAST = BlockStateProperties.EAST;
@@ -61,10 +60,6 @@ public class StockadeBlock extends Block {
                 .setValue(SOUTH, false).setValue(WEST, false).setValue(UP, false));
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -192,18 +187,12 @@ public class StockadeBlock extends Block {
      * paliçada de gelo encostada numa de madeira fica de pé sozinha, sem se ligar a ela.
      */
     public static class Wooden extends StockadeBlock {
-        public static final MapCodec<Wooden> CODEC = simpleCodec(Wooden::new);
 
         public Wooden(Properties properties) {
             super(properties);
             this.registerDefaultState(this.stateDefinition.any()
                     .setValue(NORTH, false).setValue(EAST, false).setValue(SOUTH, false)
                     .setValue(WEST, false).setValue(UP, false).setValue(MADEIRA, Wood.OAK));
-        }
-
-        @Override
-        protected MapCodec<? extends Block> codec() {
-            return CODEC;
         }
 
         @Override

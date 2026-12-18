@@ -102,7 +102,7 @@ public final class DeathClothesRenderer implements ArmorRenderer {
                        HumanoidModel<HumanoidRenderState> contexto) {
         this.modelo.acende(casa);
         coletor.submitModel(this.modelo, estado, pose, RenderTypes.armorCutoutNoCull(FOLHA), luz,
-                OverlayTexture.NO_OVERLAY, -1, null, 0, null);
+                OverlayTexture.NO_OVERLAY, -1, null, 0);
     }
 
     /** O bípede da roupa, que acende só o que a casa pede. */

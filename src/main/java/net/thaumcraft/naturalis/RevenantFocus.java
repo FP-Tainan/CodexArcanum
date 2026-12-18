@@ -43,7 +43,7 @@ public final class RevenantFocus {
     }
 
     private static boolean cast(Level level, Player player, ItemStack wand, FocusItem focus) {
-        player.swing(net.minecraft.world.InteractionHand.MAIN_HAND, true);
+        player.swing(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
         if (!(level instanceof ServerLevel server)) return true;
         // o original não levanta revenante contra outro revenante
         Entity mirado = Focuses.pointedEntity(level, player, RANGE, RevenantEntity.class);

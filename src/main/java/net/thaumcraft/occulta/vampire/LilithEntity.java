@@ -141,7 +141,7 @@ public class LilithEntity extends Monster implements RangedAttackMob {
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(1, new FloatGoal(this));
-        this.goalSelector.addGoal(2, new RangedAttackGoal(this, 1.0, 20, 60, 30.0f));
+        this.goalSelector.addGoal(2, new RangedAttackGoal(this, 1.0, () -> 20, () -> 60, 30.0f));
         this.goalSelector.addGoal(3, new RandomStrollGoal(this, 1.0));
         this.goalSelector.addGoal(4, new LookAtPlayerGoal(this, Player.class, 6.0f));
         this.goalSelector.addGoal(5, new RandomLookAroundGoal(this));
@@ -415,7 +415,7 @@ public class LilithEntity extends Monster implements RangedAttackMob {
             quem.setItemInHand(mão, ItemStack.EMPTY);
             ItemStack cheio = new ItemStack(net.thaumcraft.occulta.OccultaItems.GOBLET);
             GobletItem.enche(cheio, GobletBlood.LILITH);
-            quem.drop(cheio, false);
+            quem.drop(cheio, false, net.minecraft.util.Prediction.SERVER_ONLY);
             Blood.põe(quem, 0);
             diz(quem, "life");
             return true;
@@ -456,7 +456,7 @@ public class LilithEntity extends Monster implements RangedAttackMob {
         }
         if (encantado.isDamageableItem()) encantado.setDamageValue(0);
         quem.setItemInHand(mão, ItemStack.EMPTY);
-        quem.drop(encantado, false);
+        quem.drop(encantado, false, net.minecraft.util.Prediction.SERVER_ONLY);
         diz(quem, "magic");
         return true;
     }
@@ -483,10 +483,7 @@ public class LilithEntity extends Monster implements RangedAttackMob {
         return 1.0f;
     }
 
-    @Override
-    public boolean canBeAffected(MobEffectInstance qual) {
-        return qual.getEffect() != MobEffects.WITHER && super.canBeAffected(qual);
-    }
+    // Não pega o Wither: no 26.4 isso é a etiqueta minecraft:immune_to_wither, em data/minecraft/tags/entity_type.
 
     @Override
     protected void dropCustomDeathLoot(ServerLevel level, DamageSource fonte, boolean matouGente) {

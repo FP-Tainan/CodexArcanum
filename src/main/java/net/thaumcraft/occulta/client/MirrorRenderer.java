@@ -99,9 +99,9 @@ public class MirrorRenderer implements BlockEntityRenderer<MirrorBlockEntity, Mi
         pose.pushPose();
         // o caminho do original: meio do bloco, de cabeça para baixo, o giro da marca, e a meia-volta da metade
         pose.translate(0.5f, 0.5f, 0.5f);
-        pose.mulPose(Axis.ZP.rotationDegrees(180.0f));
-        pose.mulPose(Axis.YP.rotationDegrees(angle(state.facing)));
-        if (!state.upper) pose.mulPose(Axis.ZP.rotationDegrees(180.0f));
+        pose.rotateDegrees(Axis.ZP, 180.0f);
+        pose.rotateDegrees(Axis.YP, angle(state.facing));
+        if (!state.upper) pose.rotateDegrees(Axis.ZP, 180.0f);
         pose.translate(0.0f, 0.1f, 0.42f);
         pose.translate(0.0f, -0.1f, 0.02f);
         pose.scale(1.0f / 16.0f, 1.0f / 16.0f, 1.0f / 16.0f);

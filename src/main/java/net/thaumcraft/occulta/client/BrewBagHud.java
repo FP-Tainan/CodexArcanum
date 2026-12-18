@@ -3,7 +3,7 @@ package net.thaumcraft.occulta.client;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.entity.player.Player;
@@ -51,7 +51,7 @@ public final class BrewBagHud {
     }
 
     public static void init() {
-        HudElementRegistry.addLast(Thaumcraft.id("brew_bag_wheel"), (graphics, tracker) -> desenha(graphics));
+        HudElementRegistry.addLast(Thaumcraft.id("brew_bag_wheel"), graphics -> desenha(graphics));
     }
 
     private static void desenha(GuiGraphicsExtractor graphics) {
@@ -75,7 +75,7 @@ public final class BrewBagHud {
             pose.pushMatrix();
             pose.translate(x - 42.0f + 5.0f, y - 42.0f + 5.0f);
             pose.scale(TERÇO, TERÇO);
-            graphics.blit(RenderPipelines.GUI_TEXTURED, ANEL, 8, 8, 0.0f, 0.0f, FOLHA, FOLHA,
+            graphics.blit(GuiPipeline.TEXTURED, ANEL, 8, 8, 0.0f, 0.0f, FOLHA, FOLHA,
                     FOLHA, FOLHA, ARGB.opaque(BrewBagItem.cor(bolsa)));
             pose.popMatrix();
         }

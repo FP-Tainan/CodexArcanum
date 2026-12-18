@@ -9,7 +9,7 @@ import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.monster.EnderMan;
+import net.minecraft.world.entity.monster.Enderman;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -49,7 +49,7 @@ public final class RiftWalkers {
 
     public static void init() {
         ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
-            if (!(entity instanceof EnderMan)) return;
+            if (!(entity instanceof Enderman)) return;
             if (!(entity.level() instanceof ServerLevel level)) return;
             // como no resto do mod, o que morre sozinho não deixa nada: é preciso ter sido às mãos de alguém
             if (entity.getLastHurtByPlayerMemoryTime() <= 0) return;
@@ -84,9 +84,9 @@ public final class RiftWalkers {
         if (level.getRandom().nextInt(EMERGE_CHANCE) != 0) return;
 
         AABB perto = new AABB(onde).inflate(CROWD_RANGE);
-        if (level.getEntitiesOfClass(EnderMan.class, perto).size() >= CROWD) return;
+        if (level.getEntitiesOfClass(Enderman.class, perto).size() >= CROWD) return;
 
-        EnderMan quem = EntityTypes.ENDERMAN.create(level, EntitySpawnReason.EVENT);
+        Enderman quem = EntityTypes.ENDERMAN.create(level, EntitySpawnReason.EVENT);
         if (quem == null) return;
         quem.snapTo(onde.getX() + 0.5, onde.getY(), onde.getZ() + 0.5, level.getRandom().nextFloat() * 360.0f, 0.0f);
         if (!level.addFreshEntity(quem)) return;
@@ -98,7 +98,7 @@ public final class RiftWalkers {
         if (bolsos.getDifficulty() == Difficulty.PEACEFUL) return;
         int quantos = 1 + bolsos.getRandom().nextInt(2);
         for (int i = 0; i < quantos; i++) {
-            EnderMan quem = EntityTypes.ENDERMAN.create(bolsos, EntitySpawnReason.STRUCTURE);
+            Enderman quem = EntityTypes.ENDERMAN.create(bolsos, EntitySpawnReason.STRUCTURE);
             if (quem == null) continue;
             BlockPos onde = canto.offset(2 + bolsos.getRandom().nextInt(Math.max(1, largura - 4)), 1,
                     2 + bolsos.getRandom().nextInt(Math.max(1, comprimento - 4)));

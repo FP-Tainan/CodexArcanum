@@ -18,6 +18,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.display.SlotDisplayContext;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -126,13 +127,16 @@ public class ArcaneDeconstructorBlockEntity extends PoweredBlockEntity implement
         if (dentro.isEmpty()) return null;
         for (RecipeHolder<?> qual : level.recipeAccess().getRecipes()) {
             if (qual.value().getType() != RecipeType.CRAFTING) continue;
-            ItemStack sai = qual.value().getResultItem(level.registryAccess());
+            // no 26.4 a receita não diz mais o que faz; o que ela mostra no livro de receitas diz
+            var mostra = qual.value().display();
+            ItemStack sai = mostra.isEmpty() ? ItemStack.EMPTY
+                    : mostra.getFirst().result().resolveForFirstStack(SlotDisplayContext.fromLevel(level));
             if (sai.isEmpty() || !sai.is(dentro.getItem())) continue;
             List<ItemStack> pedaços = new ArrayList<>();
             for (var ingrediente : qual.value().placementInfo().ingredients()) {
-                var itens = ingrediente.items();
-                if (itens.isEmpty()) continue;
-                pedaços.add(new ItemStack(itens.getFirst()));
+                var primeiro = ingrediente.items().findFirst();
+                if (primeiro.isEmpty()) continue;
+                pedaços.add(new ItemStack(primeiro.get()));
             }
             if (!pedaços.isEmpty()) return pedaços;
         }
@@ -311,7 +315,7 @@ public class ArcaneDeconstructorBlockEntity extends PoweredBlockEntity implement
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registos) {
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registos) {
         return this.saveWithoutMetadata(registos);
     }
 

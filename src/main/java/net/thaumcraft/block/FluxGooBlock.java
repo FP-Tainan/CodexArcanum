@@ -25,15 +25,9 @@ import net.thaumcraft.world.TCBiomes;
  * e vira fibra, e às vezes evapora um quantum — que pode subir como gás.
  */
 public class FluxGooBlock extends FluxBlock {
-    public static final MapCodec<FluxGooBlock> CODEC = simpleCodec(FluxGooBlock::new);
 
     public FluxGooBlock(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
     }
 
     @Override

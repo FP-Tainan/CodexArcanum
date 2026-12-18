@@ -30,7 +30,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * <p>Tocado com um rito andando, ele <b>desiste</b> dele.
  */
 public class CircleHeartBlock extends BaseEntityBlock {
-    public static final MapCodec<CircleHeartBlock> CODEC = simpleCodec(CircleHeartBlock::new);
 
     private static final VoxelShape SHAPE = Block.column(16.0, 0.0, 0.25);
 
@@ -38,10 +37,6 @@ public class CircleHeartBlock extends BaseEntityBlock {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {

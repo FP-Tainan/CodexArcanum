@@ -56,12 +56,12 @@ public class PrimalOrbRenderer extends EntityRenderer<PrimalOrbEntity, PrimalOrb
         pose.pushPose();
         Random rays = new Random(state.id);
         for (int i = 0; i < 12; i++) {
-            pose.mulPose(Axis.XP.rotationDegrees(rays.nextFloat() * 360.0f));
-            pose.mulPose(Axis.YP.rotationDegrees(rays.nextFloat() * 360.0f));
-            pose.mulPose(Axis.ZP.rotationDegrees(rays.nextFloat() * 360.0f));
-            pose.mulPose(Axis.XP.rotationDegrees(rays.nextFloat() * 360.0f));
-            pose.mulPose(Axis.YP.rotationDegrees(rays.nextFloat() * 360.0f));
-            pose.mulPose(Axis.ZP.rotationDegrees(rays.nextFloat() * 360.0f + spin * 360.0f));
+            pose.rotateDegrees(Axis.XP, rays.nextFloat() * 360.0f);
+            pose.rotateDegrees(Axis.YP, rays.nextFloat() * 360.0f);
+            pose.rotateDegrees(Axis.ZP, rays.nextFloat() * 360.0f);
+            pose.rotateDegrees(Axis.XP, rays.nextFloat() * 360.0f);
+            pose.rotateDegrees(Axis.YP, rays.nextFloat() * 360.0f);
+            pose.rotateDegrees(Axis.ZP, rays.nextFloat() * 360.0f + spin * 360.0f);
             float length = (rays.nextFloat() * 20.0f + 5.0f) / (30.0f / grow);
             float width = (rays.nextFloat() * 2.0f + 1.0f) / (30.0f / grow);
             int outer = COLORS[i / 2 + 1];
@@ -81,7 +81,7 @@ public class PrimalOrbRenderer extends EntityRenderer<PrimalOrbEntity, PrimalOrb
         float u0 = state.age % 13 / 16.0f, u1 = u0 + 0.0624375f;
         float v0 = 0.125f, v1 = v0 + 0.0624375f;
         pose.pushPose();
-        pose.mulPose(camera.orientation);
+        pose.rotate(camera.orientation);
         pose.scale(0.5f, 0.5f, 0.5f);
         collector.submitCustomGeometry(pose, AdditiveGlow.of(Sparkle.PARTICLES), (matrix, consumer) -> {
             int colour = 0xCCFFFFFF;

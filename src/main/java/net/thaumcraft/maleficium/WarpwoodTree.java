@@ -57,7 +57,7 @@ public final class WarpwoodTree {
         int start = y + height - 5;
         int end = y + height + 3 + random.nextInt(3);
         for (int iy = start; iy <= end; iy++) {
-            int centre = Mth.clamp(iy, y + height - 3, y + height);
+            int centre = Math.clamp(iy, y + height - 3, y + height);
             for (int ix = x - 5; ix <= x + 5; ix++) {
                 for (int iz = z - 5; iz <= z + 5; iz++) {
                     double dx = ix - x, dy = iy - centre, dz = iz - z;

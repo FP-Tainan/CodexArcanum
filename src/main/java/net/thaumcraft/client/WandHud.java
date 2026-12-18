@@ -3,7 +3,7 @@ package net.thaumcraft.client;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -46,7 +46,7 @@ public final class WandHud {
     }
 
     public static void init() {
-        HudElementRegistry.addLast(Thaumcraft.id("wand_vis"), (graphics, tracker) -> draw(graphics));
+        HudElementRegistry.addLast(Thaumcraft.id("wand_vis"), graphics -> draw(graphics));
     }
 
     private static void draw(GuiGraphicsExtractor graphics) {
@@ -77,7 +77,7 @@ public final class WandHud {
         // o anel
         pose.pushMatrix();
         pose.scale(0.5f, 0.5f);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, HUD, 0, 0, 0, 0, 64, 64, SHEET, SHEET);
+        graphics.blit(GuiPipeline.TEXTURED, HUD, 0, 0, 0, 0, 64, 64, SHEET, SHEET);
         pose.popMatrix();
         pose.translate(16.0f, 16.0f);
 
@@ -94,22 +94,22 @@ public final class WandHud {
             // o que o frasco tem, na cor do aspecto
             int level = (int) (30.0f * amount / max);
             if (level > 0) {
-                graphics.blit(RenderPipelines.GUI_TEXTURED, HUD, -4, 35 - level, 104, 0, 8, level, SHEET, SHEET,
+                graphics.blit(GuiPipeline.TEXTURED, HUD, -4, 35 - level, 104, 0, 8, level, SHEET, SHEET,
                         0xCC000000 | aspect.color());
             }
             // o vidro por cima
-            graphics.blit(RenderPipelines.GUI_TEXTURED, HUD, -8, -3, 72, 0, 16, 42, SHEET, SHEET);
+            graphics.blit(GuiPipeline.TEXTURED, HUD, -8, -3, 72, 0, 16, 42, SHEET, SHEET);
 
             int shift = 0;
             if (focus != null && focus.cost(WandItem.focusStack(stack)).getAmount(aspect) > 0) {
-                graphics.blit(RenderPipelines.GUI_TEXTURED, HUD, -4, -8, 136, 0, 8, 8, SHEET, SHEET);
+                graphics.blit(GuiPipeline.TEXTURED, HUD, -4, -8, 136, 0, 8, 8, SHEET, SHEET);
                 shift = 8;
             }
             int earlier = before.getAmount(aspect);
             if (earlier > amount) {
-                graphics.blit(RenderPipelines.GUI_TEXTURED, HUD, -4, -8 - shift, 128, 0, 8, 8, SHEET, SHEET);
+                graphics.blit(GuiPipeline.TEXTURED, HUD, -4, -8 - shift, 128, 0, 8, 8, SHEET, SHEET);
             } else if (earlier < amount) {
-                graphics.blit(RenderPipelines.GUI_TEXTURED, HUD, -4, -8 - shift, 120, 0, 8, 8, SHEET, SHEET);
+                graphics.blit(GuiPipeline.TEXTURED, HUD, -4, -8 - shift, 120, 0, 8, 8, SHEET, SHEET);
             }
 
             if (player.isShiftKeyDown()) {

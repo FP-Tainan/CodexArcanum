@@ -115,7 +115,7 @@ public class SpellProjectileRenderer
         RenderType porta = AdditiveGlow.blended(TEXTURES.get(state.affinity));
 
         pose.pushPose();
-        pose.mulPose(camera.orientation);
+        pose.rotate(camera.orientation);
         collector.submitCustomGeometry(pose, porta, (matrix, buffer) -> {
             corner(matrix, buffer, -HALF, -HALF, 0.0f, v1, cor);
             corner(matrix, buffer, HALF, -HALF, 1.0f, v1, cor);

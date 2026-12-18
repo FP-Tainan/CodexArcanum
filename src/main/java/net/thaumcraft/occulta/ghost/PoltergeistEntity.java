@@ -224,7 +224,7 @@ public class PoltergeistEntity extends SummonedUndeadEntity {
                 largado.setDeltaMovement(-0.3 + this.random.nextDouble() * 0.6,
                         0.1 + this.random.nextDouble() * 0.2,
                         -0.3 + this.random.nextDouble() * 0.6);
-                largado.hurtMarked = true;
+                largado.needsSync = true;
                 this.mexeu(level);
             } else {
                 this.getNavigation().moveTo(largado.getX(), largado.getY(), largado.getZ(), 1.0);

@@ -161,7 +161,7 @@ public class WitchesOvenBlockEntity extends BaseContainerBlockEntity {
 
         if (forno.burnTime == 0 && forno.canSmelt()) {
             ItemStack lenha = forno.items.get(FUEL);
-            forno.burnTimeTotal = forno.burnTime = burnTimeOf(level, lenha);
+            forno.burnTimeTotal = forno.burnTime = net.thaumcraft.crafting.Fuel.burnTime(level, forno, lenha);
             if (forno.burnTime > 0) {
                 mudou = true;
                 if (!lenha.isEmpty()) {
@@ -190,14 +190,9 @@ public class WitchesOvenBlockEntity extends BaseContainerBlockEntity {
         if (mudou) forno.setChanged();
     }
 
-    /** Se aquilo queima: o jogo de hoje guarda os tempos de queima no próprio mundo. */
+    /** Se aquilo queima: no 26.4 o tempo de queima é um componente do próprio item. */
     public static boolean isFuel(Level level, ItemStack stack) {
-        return level != null && burnTimeOf(level, stack) > 0;
-    }
-
-    private static int burnTimeOf(Level level, ItemStack lenha) {
-        if (lenha.isEmpty()) return 0;
-        return level.fuelValues().burnDuration(lenha);
+        return net.thaumcraft.crafting.Fuel.isFuel(stack);
     }
 
     /** O que a fornalha do jogo faria com o que está na primeira casa. */

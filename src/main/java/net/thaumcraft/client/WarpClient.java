@@ -6,7 +6,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.fog.FogData;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -90,10 +90,10 @@ public final class WarpClient {
             player.playSound(TCSounds.LEARN.value(), 0.2f, 1.0f + player.getRandom().nextFloat() * 0.1f);
         }));
         // o verificador de sanidade na mão: o medidor da distorção no canto de cima
-        HudElementRegistry.addLast(Thaumcraft.id("sanity_checker"), (graphics, tracker) -> sanity(graphics));
+        HudElementRegistry.addLast(Thaumcraft.id("sanity_checker"), graphics -> sanity(graphics));
         // a vinheta vai junto da do jogo, debaixo do resto da tela
         HudElementRegistry.attachElementAfter(VanillaHudElements.MISC_OVERLAYS, Thaumcraft.id("warp_vignette"),
-                (graphics, tracker) -> vignette(graphics));
+                graphics -> vignette(graphics));
     }
 
     /** O pedaço do {@code playerTick} do cliente: os filtros, a vinheta e a névoa. */
@@ -160,12 +160,12 @@ public final class WarpClient {
         int gap = (int) ((100.0f - tw) / 100.0f * 48.0f);
         int wt = (int) (t / 100.0f * 48.0f * mod);
         int ws = (int) (s / 100.0f * 48.0f * mod);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, HUD, 1, 1, 152, 0, 20, 76, 256, 256);
-        if (t > 0) graphics.blit(RenderPipelines.GUI_TEXTURED, HUD, 7, 21 + gap, 200, gap, 8, wt + gap, 256, 256, ARGB.colorFromFloat(1.0f, 1.0f, 0.5f, 1.0f));
-        if (s > 0) graphics.blit(RenderPipelines.GUI_TEXTURED, HUD, 7, 21 + wt + gap, 200, wt + gap, 8, wt + ws + gap, 256, 256, ARGB.colorFromFloat(1.0f, 0.75f, 0.0f, 0.75f));
-        if (p > 0) graphics.blit(RenderPipelines.GUI_TEXTURED, HUD, 7, 21 + wt + ws + gap, 200, wt + ws + gap, 8, 48, 256, 256, ARGB.colorFromFloat(1.0f, 0.5f, 0.0f, 0.5f));
-        graphics.blit(RenderPipelines.GUI_TEXTURED, HUD, 1, 1, 176, 0, 20, 76, 256, 256);
-        if (tw >= 100.0f) graphics.blit(RenderPipelines.GUI_TEXTURED, HUD, 1, 1, 216, 0, 20, 16, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, HUD, 1, 1, 152, 0, 20, 76, 256, 256);
+        if (t > 0) graphics.blit(GuiPipeline.TEXTURED, HUD, 7, 21 + gap, 200, gap, 8, wt + gap, 256, 256, ARGB.colorFromFloat(1.0f, 1.0f, 0.5f, 1.0f));
+        if (s > 0) graphics.blit(GuiPipeline.TEXTURED, HUD, 7, 21 + wt + gap, 200, wt + gap, 8, wt + ws + gap, 256, 256, ARGB.colorFromFloat(1.0f, 0.75f, 0.0f, 0.75f));
+        if (p > 0) graphics.blit(GuiPipeline.TEXTURED, HUD, 7, 21 + wt + ws + gap, 200, wt + ws + gap, 8, 48, 256, 256, ARGB.colorFromFloat(1.0f, 0.5f, 0.0f, 0.5f));
+        graphics.blit(GuiPipeline.TEXTURED, HUD, 1, 1, 176, 0, 20, 76, 256, 256);
+        if (tw >= 100.0f) graphics.blit(GuiPipeline.TEXTURED, HUD, 1, 1, 216, 0, 20, 16, 256, 256);
     }
 
     /** O {@code renderVignette}: escurece as bordas (como a vinheta do jogo), pulsando um pouco. */
@@ -175,8 +175,8 @@ public final class WarpClient {
         float brightness = 1.0f - targetBrightness;
         prevVignetteBrightness = (float) (prevVignetteBrightness + (brightness - prevVignetteBrightness) * 0.01);
         if (prevVignetteBrightness <= 0.0f) return;
-        float b = Mth.clamp(prevVignetteBrightness * (1.0f + Mth.sin(player.tickCount / 2.0f) * 0.1f), 0.0f, 1.0f);
+        float b = Math.clamp(prevVignetteBrightness * (1.0f + Mth.sin(player.tickCount / 2.0f) * 0.1f), 0.0f, 1.0f);
         int w = graphics.guiWidth(), h = graphics.guiHeight();
-        graphics.blit(RenderPipelines.VIGNETTE, VIGNETTE, 0, 0, 0.0f, 0.0f, w, h, w, h, ARGB.colorFromFloat(1.0f, b, b, b));
+        graphics.blit(GuiPipeline.VIGNETTE, VIGNETTE, 0, 0, 0.0f, 0.0f, w, h, w, h, ARGB.colorFromFloat(1.0f, b, b, b));
     }
 }

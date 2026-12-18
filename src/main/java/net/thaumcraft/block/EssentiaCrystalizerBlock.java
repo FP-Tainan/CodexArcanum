@@ -25,7 +25,6 @@ import org.jetbrains.annotations.Nullable;
  * pelo lado oposto.
  */
 public class EssentiaCrystalizerBlock extends BaseEntityBlock {
-    public static final MapCodec<EssentiaCrystalizerBlock> CODEC = simpleCodec(EssentiaCrystalizerBlock::new);
     /** Para onde a boca aponta: o {@code facing} do {@code TileEssentiaCrystalizer}. */
     public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
 
@@ -34,10 +33,6 @@ public class EssentiaCrystalizerBlock extends BaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.DOWN));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

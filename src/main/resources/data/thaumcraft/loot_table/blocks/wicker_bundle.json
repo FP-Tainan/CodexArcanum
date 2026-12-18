@@ -7,9 +7,9 @@
         {
           "type": "minecraft:item",
           "name": "thaumcraft:wicker_bundle",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:copy_state",
+              "type": "minecraft:copy_state",
               "block": "thaumcraft:wicker_bundle",
               "properties": [
                 "bloodied"

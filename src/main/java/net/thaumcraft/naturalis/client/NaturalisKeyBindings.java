@@ -16,7 +16,7 @@ import net.thaumcraft.item.FocusItem;
 import net.thaumcraft.item.Focuses;
 import net.thaumcraft.item.WandItem;
 import net.thaumcraft.naturalis.NaturalisKeys;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 /**
  * As quatro teclas do Magia Naturalis 0.5.0 ({@code MNKeyBindings}), com as letras do original: N aumenta a área,
@@ -27,11 +27,11 @@ public final class NaturalisKeyBindings {
     private static final KeyMapping.Category CATEGORY =
             KeyMapping.Category.register(Thaumcraft.id("naturalis"));
 
-    public static final KeyMapping INCREASE = key("increase_size", GLFW.GLFW_KEY_N);
-    public static final KeyMapping DECREASE = key("decrease_size", GLFW.GLFW_KEY_J);
-    public static final KeyMapping MISC = key("misc", GLFW.GLFW_KEY_B);
+    public static final KeyMapping INCREASE = key("increase_size", com.mojang.blaze3d.platform.InputConstants.KEY_N);
+    public static final KeyMapping DECREASE = key("decrease_size", com.mojang.blaze3d.platform.InputConstants.KEY_J);
+    public static final KeyMapping MISC = key("misc", com.mojang.blaze3d.platform.InputConstants.KEY_B);
     public static final KeyMapping PICK = new KeyMapping("key.thaumcraft.naturalis.pick_block",
-            InputConstants.Type.MOUSE, GLFW.GLFW_MOUSE_BUTTON_MIDDLE, CATEGORY);
+            InputConstants.Type.MOUSE, com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_MIDDLE, CATEGORY);
 
     private static boolean increasePressed;
     private static boolean decreasePressed;
@@ -42,7 +42,7 @@ public final class NaturalisKeyBindings {
     }
 
     private static KeyMapping key(String name, int code) {
-        return new KeyMapping("key.thaumcraft.naturalis." + name, InputConstants.Type.KEYSYM, code, CATEGORY);
+        return new KeyMapping("key.thaumcraft.naturalis." + name, code, CATEGORY);
     }
 
     public static void init() {
@@ -76,8 +76,8 @@ public final class NaturalisKeyBindings {
         }
         if (MISC.isDown()) {
             if (!miscPressed && vale) {
-                boolean jeito = InputConstants.isKeyDown(minecraft.getWindow(), GLFW.GLFW_KEY_LEFT_CONTROL)
-                        || InputConstants.isKeyDown(minecraft.getWindow(), GLFW.GLFW_KEY_RIGHT_CONTROL);
+                boolean jeito = InputConstants.isKeyDown(com.mojang.blaze3d.platform.InputConstants.KEY_LCONTROL)
+                        || InputConstants.isKeyDown(com.mojang.blaze3d.platform.InputConstants.KEY_RCONTROL);
                 ClientPlayNetworking.send(new NaturalisKeys.Key(jeito ? NaturalisKeys.MODE : NaturalisKeys.SHAPE));
             }
             miscPressed = true;

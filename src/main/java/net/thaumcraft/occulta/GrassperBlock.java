@@ -36,7 +36,6 @@ import org.jetbrains.annotations.Nullable;
  * um desenhista de alma, com dez caixas de folha e caule e a coisa que ele segura girando devagar por cima.
  */
 public class GrassperBlock extends HorizontalDirectionalBlock implements EntityBlock {
-    public static final MapCodec<GrassperBlock> CODEC = simpleCodec(GrassperBlock::new);
 
     /** Ele é raso: meia casa de alto, e sem nada que estorve a passagem. */
     private static final VoxelShape FORMA = Block.box(0.0, 0.0, 0.0, 16.0, 8.0, 16.0);
@@ -46,10 +45,6 @@ public class GrassperBlock extends HorizontalDirectionalBlock implements EntityB
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

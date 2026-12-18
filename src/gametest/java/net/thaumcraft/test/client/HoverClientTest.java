@@ -49,7 +49,7 @@ public class HoverClientTest implements FabricClientGameTest {
             context.runOnClient(c -> c.options.setCameraType(CameraType.FIRST_PERSON));
             context.getInput().pressKey(net.thaumcraft.client.HoverClient.KEY);
             context.waitTicks(40);
-            context.getInput().pressMouse(org.lwjgl.glfw.GLFW.GLFW_MOUSE_BUTTON_RIGHT);
+            context.getInput().pressMouse(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_RIGHT);
             context.waitTicks(20);
             context.takeScreenshot("arreio_tela_jarro");
         }

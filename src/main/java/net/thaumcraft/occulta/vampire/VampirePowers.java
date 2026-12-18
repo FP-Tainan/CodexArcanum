@@ -342,8 +342,10 @@ public final class VampirePowers {
      */
     public static void testemunhas(ServerLevel level, Player quem, LivingEntity vítima) {
         var roda = vítima.getBoundingBox().inflate(TESTEMUNHAS, TESTEMUNHAS / 2.0, TESTEMUNHAS);
+        // o guarda mora no Villager Civilization: procura-se pelo nome do tipo, e sem esse mod não há testemunha
         for (var guarda : level.getEntitiesOfClass(
-                net.thaumcraft.occulta.village.VillageGuardEntity.class, roda)) {
+                net.minecraft.world.entity.Mob.class, roda,
+                net.thaumcraft.occulta.village.VillageGuards::isGuard)) {
             if (guarda.hasEffect(net.thaumcraft.occulta.OccultaEffects.PARALYSIS)) continue;
             if (!guarda.getSensing().hasLineOfSight(vítima)) continue;
             guarda.setTarget(quem);
@@ -548,7 +550,7 @@ public final class VampirePowers {
         if (quem instanceof net.thaumcraft.occulta.wolf.WereVillagerEntity) return false;
         return quem instanceof Villager
                 || quem instanceof Player
-                || quem instanceof net.thaumcraft.occulta.village.VillageGuardEntity;
+                || net.thaumcraft.occulta.village.VillageGuards.isGuard(quem);
     }
 
     // ------------------------------------------------------------------ e os três Supremos

@@ -40,7 +40,6 @@ import org.jetbrains.annotations.Nullable;
  * <p>É o único bloco do ofício que se <b>come</b>: quebrado, ele volta a ser o item, e o item come-se.
  */
 public class DemonHeartBlock extends HorizontalDirectionalBlock implements EntityBlock {
-    public static final MapCodec<DemonHeartBlock> CODEC = simpleCodec(DemonHeartBlock::new);
 
     /** A batida, de vinte e cinco em vinte e cinco. */
     public static final int BATE_DE = 25;
@@ -56,10 +55,6 @@ public class DemonHeartBlock extends HorizontalDirectionalBlock implements Entit
                 .setValue(FACING, net.minecraft.core.Direction.NORTH));
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

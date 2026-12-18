@@ -34,16 +34,8 @@ public class Thaumcraft implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        /*
-         * Os quatro graus do <b>Cozimento de Combustão</b> ardem na fornalha, cada um com o seu tempo: o
-         * {@code IFuelHandler} do original, que aqui é o gancho do Fabric.
-         */
-        net.fabricmc.fabric.api.registry.FuelValueEvents.BUILD.register((builder, contexto) -> {
-            var quais = net.thaumcraft.occulta.OccultaItems.fuelBrews();
-            for (int i = 0; i < quais.size(); i++) {
-                builder.add(quais.get(i), net.thaumcraft.occulta.OccultaItems.FUEL_BREW_TICKS.get(i));
-            }
-        });
+        // os quatro graus do Cozimento de Combustão ardem pelo componente de combustível que cada frasco traz
+        // (OccultaItems.frascoQueimável): no 26.4 o tempo de queima é do item, não mais de um registro à parte
         Aspects.init();
         Knowledges.init();
         net.thaumcraft.registry.TCFluids.init();

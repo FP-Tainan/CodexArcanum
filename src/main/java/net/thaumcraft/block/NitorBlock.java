@@ -24,7 +24,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * o {@link net.thaumcraft.client.render.NitorRenderer} desenha.
  */
 public class NitorBlock extends BaseEntityBlock {
-    public static final MapCodec<NitorBlock> CODEC = simpleCodec(NitorBlock::new);
     /** Ele é só a chama: um miolinho no meio do bloco, para a mira ter onde pegar. */
     private static final VoxelShape SHAPE = Block.box(5.0, 5.0, 5.0, 11.0, 11.0, 11.0);
 
@@ -32,10 +31,6 @@ public class NitorBlock extends BaseEntityBlock {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {

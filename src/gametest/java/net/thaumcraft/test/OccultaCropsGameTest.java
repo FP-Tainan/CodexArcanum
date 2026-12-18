@@ -8,7 +8,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.PlaceOnWaterBlockItem;
+import net.minecraft.world.item.PlaceOnFluidBlockItem;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -60,7 +60,7 @@ public class OccultaCropsGameTest {
         confereSemente(helper, OccultaItems.MINDRAKE_BULB, OccultaBlocks.MINDRAKE);
         confereSemente(helper, OccultaItems.WOLFSBANE_SEEDS, OccultaBlocks.WOLFSBANE);
         confereSemente(helper, OccultaItems.GARLIC, OccultaBlocks.GARLIC);
-        if (!(OccultaItems.WATER_ARTICHOKE_SEEDS instanceof PlaceOnWaterBlockItem)) {
+        if (!(OccultaItems.WATER_ARTICHOKE_SEEDS instanceof PlaceOnFluidBlockItem)) {
             helper.fail("a semente da alcachofra tem de poder ser usada sobre a água");
         }
         helper.succeed();
@@ -294,7 +294,7 @@ public class OccultaCropsGameTest {
                 BlockPos absoluto = helper.absolutePos(onde);
                 helper.getLevel().setBlockAndUpdate(absoluto, crop.getStateForAge(0));
                 crop.performBonemeal(helper.getLevel(), helper.getLevel().getRandom(), absoluto,
-                        helper.getLevel().getBlockState(absoluto));
+                        helper.getLevel().getBlockState(absoluto), net.minecraft.world.level.block.BonemealSource.INTERACTION);
                 int idade = crop.getAge(helper.getLevel().getBlockState(absoluto));
                 if (devagar && idade != 1) {
                     helper.fail(planta + " não aceita adiantar mais de uma idade; foi para " + idade);

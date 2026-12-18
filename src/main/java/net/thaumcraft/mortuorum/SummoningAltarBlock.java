@@ -32,7 +32,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * lacaio que estiver montado nelas.
  */
 public class SummoningAltarBlock extends BaseEntityBlock {
-    public static final MapCodec<SummoningAltarBlock> CODEC = simpleCodec(SummoningAltarBlock::new);
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 
     /** A coluna: o modelo tem dezesseis por vinte e quatro de altura nesta casa. */
@@ -43,10 +42,6 @@ public class SummoningAltarBlock extends BaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder) {

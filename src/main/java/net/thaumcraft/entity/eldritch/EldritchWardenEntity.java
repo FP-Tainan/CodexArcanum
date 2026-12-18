@@ -204,7 +204,8 @@ public class EldritchWardenEntity extends ThaumcraftBossEntity implements Eldrit
         if (this.level().hasChunkAt(new BlockPos(i, j, k))) {
             for (int tries = 20; tries > 0 && !found; ) {
                 BlockPos floor = new BlockPos(i, j - 1, k);
-                if (this.level().getBlockState(floor).blocksMotion() && !this.level().getBlockState(floor.above()).blocksMotion()) {
+                // o blocksMotion que o 26.4 tirou: sólido, tirando a teia e o broto de bambu
+                if (blocksMotion(this.level().getBlockState(floor)) && !blocksMotion(this.level().getBlockState(floor.above()))) {
                     found = true;
                 } else {
                     i = home.getX() + this.random.nextInt(8) - this.random.nextInt(8);
@@ -308,5 +309,10 @@ public class EldritchWardenEntity extends ThaumcraftBossEntity implements Eldrit
     @Override
     public int getAmbientSoundInterval() {
         return 500;
+    }
+
+    private static boolean blocksMotion(net.minecraft.world.level.block.state.BlockState state) {
+        return state.isSolid() && !state.is(net.minecraft.world.level.block.Blocks.COBWEB)
+                && !state.is(net.minecraft.world.level.block.Blocks.BAMBOO_SAPLING);
     }
 }

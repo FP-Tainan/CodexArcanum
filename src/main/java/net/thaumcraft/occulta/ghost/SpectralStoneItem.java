@@ -208,7 +208,7 @@ public class SpectralStoneItem extends Item {
         }
         pedra.shrink(1);
         ItemStack branca = new ItemStack(net.thaumcraft.occulta.OccultaItems.SPECTRAL_STONE);
-        if (!quem.getInventory().add(branca)) quem.drop(branca, false);
+        if (!quem.getInventory().add(branca)) quem.drop(branca, false, net.minecraft.util.Prediction.SERVER_ONLY);
     }
 
     /** Para onde ela aponta: o bloco à frente do que ela bate, a dezesseis. */

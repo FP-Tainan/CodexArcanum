@@ -27,7 +27,7 @@ public class HoverHarnessMenu extends AbstractContainerMenu {
 
     public HoverHarnessMenu(int id, Inventory inventory, ItemStack armor) {
         super(TCMenus.HOVER_HARNESS, id);
-        this.addSlot(new Slot(this.input, 0, 80, 32) {
+        this.addSlot(new Slot(this.input, 0, 80, 32, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return Hover.isFuel(stack);
@@ -39,9 +39,9 @@ public class HoverHarnessMenu extends AbstractContainerMenu {
             }
         });
         for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 9; j++) this.addSlot(new Slot(inventory, j + i * 9 + 9, 8 + j * 18, 84 + i * 18));
+            for (int j = 0; j < 9; j++) this.addSlot(new Slot(inventory, j + i * 9 + 9, 8 + j * 18, 84 + i * 18, Slot.Section.INVENTORY));
         }
-        for (int i = 0; i < 9; i++) this.addSlot(new Slot(inventory, i, 8 + i * 18, 142));
+        for (int i = 0; i < 9; i++) this.addSlot(new Slot(inventory, i, 8 + i * 18, 142, Slot.Section.HOTBAR));
         this.blockSlot = 28 + inventory.getSelectedSlot();
         if (!armor.isEmpty()) this.input.setItem(0, armor.getOrDefault(TCComponents.HARNESS_JAR, ItemStack.EMPTY).copy());
     }
@@ -88,7 +88,7 @@ public class HoverHarnessMenu extends AbstractContainerMenu {
         ItemStack jar = this.input.removeItemNoUpdate(0);
         ItemStack inHand = player.getInventory().getItem(this.blockedHotbarSlot());
         if (!(inHand.getItem() instanceof HoverHarnessItem)) {
-            if (!jar.isEmpty()) player.getInventory().placeItemBackInInventory(jar);
+            if (!jar.isEmpty()) player.getInventory().placeItemBackInInventory(jar, net.minecraft.util.Prediction.SERVER_ONLY);
             return;
         }
         if (jar.isEmpty()) inHand.remove(TCComponents.HARNESS_JAR);

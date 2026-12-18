@@ -393,7 +393,7 @@ public class NodeBlockEntity extends BlockEntity {
             if (pull > 0.0) {
                 pull *= pull;
                 entity.setDeltaMovement(entity.getDeltaMovement().add(dx / d * pull * 0.15, dy / d * pull * 0.25, dz / d * pull * 0.15));
-                entity.hurtMarked = true;
+                entity.needsSync = true;
             }
         }
         return change;
@@ -596,7 +596,7 @@ public class NodeBlockEntity extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
         return this.saveWithoutMetadata(registries);
     }
 

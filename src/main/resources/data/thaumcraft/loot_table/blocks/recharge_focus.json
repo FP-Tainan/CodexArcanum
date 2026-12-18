@@ -9,11 +9,9 @@
           "name": "thaumcraft:recharge_focus"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ],
   "random_sequence": "thaumcraft:blocks/recharge_focus"

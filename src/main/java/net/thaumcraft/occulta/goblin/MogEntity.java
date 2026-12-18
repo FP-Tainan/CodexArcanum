@@ -73,7 +73,7 @@ public class MogEntity extends GoblinGodEntity implements RangedAttackMob {
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(1, new FloatGoal(this));
-        this.goalSelector.addGoal(4, new RangedAttackGoal(this, 1.0, ENTRE_FLECHAS,
+        this.goalSelector.addGoal(4, new RangedAttackGoal(this, 1.0, () -> ENTRE_FLECHAS, () ->
                 ENTRE_FLECHAS_NO_MÁXIMO, ALCANCE));
         this.goalSelector.addGoal(5, new RandomStrollGoal(this, 1.0));
         this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 6.0f));
@@ -164,7 +164,7 @@ public class MogEntity extends GoblinGodEntity implements RangedAttackMob {
                 MURRO + this.random.nextInt(MURRO_VARIA));
         if (pegou) {
             noquê.setDeltaMovement(noquê.getDeltaMovement().add(0.0, LEVANTA, 0.0));
-            noquê.hurtMarked = true;
+            noquê.needsSync = true;
         }
         this.playSound(SoundEvents.IRON_GOLEM_ATTACK, 1.0f, 1.0f);
         return pegou;

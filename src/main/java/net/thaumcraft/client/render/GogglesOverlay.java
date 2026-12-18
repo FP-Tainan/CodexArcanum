@@ -1,18 +1,20 @@
 package net.thaumcraft.client.render;
 
-import com.mojang.blaze3d.PrimitiveTopology;
-import com.mojang.blaze3d.pipeline.BlendFunction;
-import com.mojang.blaze3d.pipeline.ColorTargetState;
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
+import com.mojang.renderpearl.api.pipeline.BlendFunction;
+import com.mojang.renderpearl.api.pipeline.ColorTargetState;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.BindGroupLayouts;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
@@ -58,26 +60,17 @@ public final class GogglesOverlay {
      * profundidade dele. Sem gravar, o vidro do jarro, que o jogo pinta depois, passava por cima do
      * rótulo e o manchava.
      */
-    private static final RenderPipeline SEE_THROUGH = RenderPipelines.register(
-            RenderPipeline.builder(RenderPipelines.MATRICES_FOG_SNIPPET)
-                    .withLocation(Thaumcraft.id("pipeline/goggles_tag"))
-                    .withVertexShader("core/entity")
-                    .withFragmentShader("core/entity")
-                    .withShaderDefine("EMISSIVE")
-                    .withShaderDefine("NO_OVERLAY")
-                    .withShaderDefine("NO_CARDINAL_LIGHTING")
-                    // o fundo vazado do símbolo é jogado fora, senão ele gravaria profundidade num quadrado
-                    // inteiro e abriria um buraco no vidro atrás
-                    .withShaderDefine("ALPHA_CUTOUT", 0.1f)
-                    .withBindGroupLayout(BindGroupLayouts.SAMPLER0)
-                    .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
-                    .withVertexBinding(0, DefaultVertexFormat.ENTITY)
-                    .withPrimitiveTopology(PrimitiveTopology.QUADS)
-                    .withDepthStencilState(new com.mojang.blaze3d.pipeline.DepthStencilState(
-                            com.mojang.blaze3d.platform.CompareOp.ALWAYS_PASS, true))
-                    .build());
+    private static final EntityRenderPipelineVariant SEE_THROUGH = new EntityRenderPipelineVariant(
+            // no 26.4 o jogo monta o pipeline desta variante, com o mesmo sombreador core/entity: emissivo, sem
+            // sobreposição e sem luz de face; e o fundo vazado do símbolo é jogado fora (o corte de alfa), senão ele
+            // gravaria profundidade num quadrado inteiro e abriria um buraco no vidro atrás
+            "thaumcraft_goggles_tag", new ColorTargetState(BlendFunction.TRANSLUCENT),
+            new com.mojang.renderpearl.api.pipeline.DepthStencilState(
+                    com.mojang.renderpearl.api.pipeline.CompareOp.ALWAYS_PASS, true),
+            EntityRenderPipelineVariant.Lighting.NONE, true, false, true, true, false, true, false, false, false);
     private static final Function<Identifier, RenderType> TAG = Util.memoize(texture ->
-            RenderType.create("thaumcraft_goggles_tag", RenderSetup.builder(SEE_THROUGH)
+            RenderType.create("thaumcraft_goggles_tag", RenderSetup.builder(
+                            oit -> RenderPipelines.entity(new RenderPipelines.EntityParameters(SEE_THROUGH, oit)))
                     .withTexture("Sampler0", texture)
                     .sortOnUpload()
                     .createRenderSetup()));
@@ -108,7 +101,7 @@ public final class GogglesOverlay {
      * <p>Vale para qualquer recipiente de aspecto, como no original — jarro, alambique, forno, tubo —,
      * sem cada peça precisar saber dos óculos.
      */
-    private static void update(LevelRenderContext context) {
+    private static void update(LevelSubmitContext context) {
         Minecraft minecraft = Minecraft.getInstance();
         Player player = minecraft.player;
         if (player == null || minecraft.level == null || !Revealing.can(player)) {
@@ -194,7 +187,7 @@ public final class GogglesOverlay {
             // o que deixa a figura certa mas de costas. No 1.7.10 isso não importava; no 26.2 o texto de
             // costas é descartado. Girando só para o jogador e espelhando o eixo de cima, a figura sai
             // idêntica — mesmo lado para a direita, mesmo lado para cima — e de frente
-            pose.mulPose(Axis.YP.rotationDegrees(tag.yaw()));
+            pose.rotateDegrees(Axis.YP, tag.yaw());
             pose.translate(-shift, 0.0f, 0.0f);
             pose.scale(scale, -scale, scale);
 

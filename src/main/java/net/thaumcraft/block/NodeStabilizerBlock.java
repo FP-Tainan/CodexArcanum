@@ -20,7 +20,6 @@ import org.jetbrains.annotations.Nullable;
  * Desenhado por inteiro pelo {@link net.thaumcraft.client.render.NodeStabilizerRenderer}.
  */
 public class NodeStabilizerBlock extends BaseEntityBlock {
-    public static final MapCodec<NodeStabilizerBlock> CODEC = simpleCodec(properties -> new NodeStabilizerBlock(false, properties));
     private final boolean advanced;
 
     public NodeStabilizerBlock(boolean advanced, Properties properties) {
@@ -33,10 +32,6 @@ public class NodeStabilizerBlock extends BaseEntityBlock {
         return this.advanced ? 2 : 1;
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {

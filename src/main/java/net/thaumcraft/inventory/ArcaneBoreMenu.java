@@ -25,22 +25,22 @@ public class ArcaneBoreMenu extends AbstractContainerMenu {
         super(TCMenus.ARCANE_BORE, id);
         this.bore = bore;
         Container source = bore != null ? bore : new SimpleContainer(2);
-        this.addSlot(new Slot(source, 0, 26, 18) {
+        this.addSlot(new Slot(source, 0, 26, 18, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return ArcaneBoreBlockEntity.isExcavationFocus(stack);
             }
         });
-        this.addSlot(new Slot(source, 1, 74, 18) {
+        this.addSlot(new Slot(source, 1, 74, 18, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return ArcaneBoreBlockEntity.isPickaxe(stack);
             }
         });
         for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 9; j++) this.addSlot(new Slot(inventory, j + i * 9 + 9, 8 + j * 18, 59 + i * 18));
+            for (int j = 0; j < 9; j++) this.addSlot(new Slot(inventory, j + i * 9 + 9, 8 + j * 18, 59 + i * 18, Slot.Section.INVENTORY));
         }
-        for (int i = 0; i < 9; i++) this.addSlot(new Slot(inventory, i, 8 + i * 18, 117));
+        for (int i = 0; i < 9; i++) this.addSlot(new Slot(inventory, i, 8 + i * 18, 117, Slot.Section.HOTBAR));
     }
 
     @Override

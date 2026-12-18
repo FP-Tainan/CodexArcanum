@@ -55,7 +55,6 @@ import org.jetbrains.annotations.Nullable;
  * aparecer a própria bola. No <b>criativo</b> qualquer um lê.
  */
 public class CrystalBallBlock extends Block implements EntityBlock {
-    public static final MapCodec<CrystalBallBlock> CODEC = simpleCodec(CrystalBallBlock::new);
 
     /** O que ela ocupa, nos números do original. */
     private static final VoxelShape FORMA = Block.box(4.8, 0.0, 4.8, 11.2, 9.6, 11.2);
@@ -68,10 +67,6 @@ public class CrystalBallBlock extends Block implements EntityBlock {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     /** Ela se desenha sozinha, pelo {@link net.thaumcraft.occulta.client.CrystalBallRenderer}. */
     @Override

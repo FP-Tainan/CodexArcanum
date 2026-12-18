@@ -18,15 +18,9 @@ import org.jetbrains.annotations.Nullable;
  * foi posto, e a varinha no miolo o gira; três anéis azulados mostram o sentido.
  */
 public class TubeOnewayBlock extends TubeBlock {
-    public static final MapCodec<TubeOnewayBlock> CODEC = simpleCodec(TubeOnewayBlock::new);
 
     public TubeOnewayBlock(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override

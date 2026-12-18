@@ -6,7 +6,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.thaumcraft.Thaumcraft;
@@ -45,7 +45,7 @@ public final class NaturalisBlocks {
     /** O Bicho num Jarro: guarda uma criatura viva inteira. */
     public static final Block PRISON_JAR = register("prison_jar", properties -> new PrisonJarBlock(properties
             .mapColor(net.minecraft.world.level.material.MapColor.NONE)
-            .strength(0.3f).sound(SoundType.GLASS).lightLevel(state -> 10).noOcclusion()));
+            .strength(0.3f).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.GLASS).lightLevel(state -> 10).noOcclusion()));
 
     /** A entidade de bloco do jarro. */
     public static final net.minecraft.world.level.block.entity.BlockEntityType<PrisonJarBlockEntity> PRISON_JAR_ENTITY =
@@ -56,7 +56,7 @@ public final class NaturalisBlocks {
     public static final Block BANNER = register("naturalis_banner", properties ->
             new net.thaumcraft.block.BannerBlock(properties
                     .mapColor(net.minecraft.world.level.material.MapColor.WOOD)
-                    .strength(2.5f, 10.0f).sound(SoundType.WOOD).noOcclusion()));
+                    .strength(2.5f, 10.0f).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD).noOcclusion()));
 
     public static final net.minecraft.world.level.block.entity.BlockEntityType<net.thaumcraft.block.entity.BannerBlockEntity> BANNER_ENTITY =
             Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Thaumcraft.id("naturalis_banner"),
@@ -66,7 +66,7 @@ public final class NaturalisBlocks {
     /** O Geo-Pilone: reescreve a terra num círculo de oito blocos em volta. */
     public static final Block GEO_PYLON = register("geo_pylon", properties ->
             new GeoPylonBlock(properties.mapColor(net.minecraft.world.level.material.MapColor.STONE)
-                    .strength(2.5f, 10.0f).sound(SoundType.STONE).noOcclusion()));
+                    .strength(2.5f, 10.0f).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE).noOcclusion()));
 
     public static final net.minecraft.world.level.block.entity.BlockEntityType<GeoPylonBlockEntity> GEO_PYLON_ENTITY =
             Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Thaumcraft.id("geo_pylon"),
@@ -76,7 +76,7 @@ public final class NaturalisBlocks {
     /** A Mesa de Transcrição: a mesa arcana que copia o que as mesas de decomposição em volta tiram. */
     public static final Block TRANSCRIBING_TABLE = register("transcribing_table", properties ->
             new TranscribingTableBlock(properties.mapColor(net.minecraft.world.level.material.MapColor.WOOD)
-                    .strength(2.5f, 10.0f).sound(SoundType.WOOD).noOcclusion()));
+                    .strength(2.5f, 10.0f).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD).noOcclusion()));
 
     public static final net.minecraft.world.level.block.entity.BlockEntityType<TranscribingTableBlockEntity> TRANSCRIBING_TABLE_ENTITY =
             Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Thaumcraft.id("transcribing_table"),
@@ -86,10 +86,10 @@ public final class NaturalisBlocks {
     /** Os dois Baús Arcanos: o de madeira-grande e o de prateada. */
     public static final Block ARCANE_CHEST_GREATWOOD = register("arcane_chest_greatwood", properties ->
             new ArcaneChestBlock(properties.mapColor(net.minecraft.world.level.material.MapColor.WOOD)
-                    .strength(3.0f, 15.0f).sound(SoundType.WOOD).noOcclusion(), ArcaneChestBlock.Kind.GREATWOOD));
+                    .strength(3.0f, 15.0f).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD).noOcclusion(), ArcaneChestBlock.Kind.GREATWOOD));
     public static final Block ARCANE_CHEST_SILVERWOOD = register("arcane_chest_silverwood", properties ->
             new ArcaneChestBlock(properties.mapColor(net.minecraft.world.level.material.MapColor.WOOD)
-                    .strength(3.0f, 15.0f).sound(SoundType.WOOD).noOcclusion(), ArcaneChestBlock.Kind.SILVERWOOD));
+                    .strength(3.0f, 15.0f).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD).noOcclusion(), ArcaneChestBlock.Kind.SILVERWOOD));
 
     public static final net.minecraft.world.level.block.entity.BlockEntityType<ArcaneChestBlockEntity> ARCANE_CHEST_ENTITY =
             Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Thaumcraft.id("arcane_chest"),
@@ -111,7 +111,7 @@ public final class NaturalisBlocks {
         return register(name, properties -> new Block(properties
                 .mapColor(MapColor.WOOD)
                 .strength(2.0f, 5.0f)
-                .sound(SoundType.WOOD)
+                .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD)
                 .ignitedByLava()));
     }
 

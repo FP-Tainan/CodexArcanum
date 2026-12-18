@@ -28,17 +28,12 @@ import org.jetbrains.annotations.Nullable;
  * a varinha dela com o vis da rede. Desenhado pelo {@link net.thaumcraft.client.render.VisRelayRenderer}.
  */
 public class WorkbenchChargerBlock extends BaseEntityBlock {
-    public static final MapCodec<WorkbenchChargerBlock> CODEC = simpleCodec(WorkbenchChargerBlock::new);
     private static final VoxelShape SHAPE = Block.box(5.0, 8.0, 5.0, 11.0, 16.0, 11.0);
 
     public WorkbenchChargerBlock(Properties properties) {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {

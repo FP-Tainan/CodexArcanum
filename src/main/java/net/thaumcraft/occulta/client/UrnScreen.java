@@ -2,7 +2,7 @@ package net.thaumcraft.occulta.client;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -35,13 +35,14 @@ public class UrnScreen extends AbstractContainerScreen<UrnMenu> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor desenha, int rato, int ratoY, float parcial) {
-        super.extractBackground(desenha, rato, ratoY, parcial);
-        desenha.blit(RenderPipelines.GUI_TEXTURED, FOLHA, this.leftPos, this.topPos, 0, 0,
+    public void extractBackground(GuiGraphicsExtractor desenha) {
+        int rato = desenha.mouseX(), ratoY = desenha.mouseY(); float parcial = desenha.partialTicks();
+        super.extractBackground(desenha);
+        desenha.blit(GuiPipeline.TEXTURED, FOLHA, this.leftPos, this.topPos, 0, 0,
                 this.imageWidth, this.imageHeight, 256, 256);
 
         for (int casa = 0; casa < this.menu.casas(); casa++) {
-            desenha.blit(RenderPipelines.GUI_TEXTURED, FOLHA,
+            desenha.blit(GuiPipeline.TEXTURED, FOLHA,
                     this.leftPos + UrnMenu.LOSANGO[casa][0] - 1, this.topPos + UrnMenu.LOSANGO[casa][1] - 1,
                     LARGURA, 0, CASA, CASA, 256, 256);
         }

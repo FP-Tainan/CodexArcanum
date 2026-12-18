@@ -12,7 +12,7 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemKilledByPlayerCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 import java.util.List;
 import java.util.Optional;
@@ -88,18 +88,18 @@ public final class OccultaDrops {
             // a Cabeça de Lobo, que é a única queda que a Pilhagem melhora
             if (key.identifier().getPath().equals("entities/wolf")) {
                 table.withPool(LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(1.0f))
+                        .setRolls(ContextIntProviders.exactly(1))
                         .when(LootItemKilledByPlayerCondition.killedByPlayer())
                         .when(net.minecraft.world.level.storage.loot.predicates
                                 .LootItemRandomChanceWithEnchantedBonusCondition
-                                .randomChanceAndLootingBoost(registries, WOLF_HEAD, WOLF_HEAD_POR_GRAU))
+                                .randomChanceAndLootingBoost(registries.lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT), WOLF_HEAD, WOLF_HEAD_POR_GRAU))
                         .add(LootItem.lootTableItem(OccultaItems.WOLF_HEAD)));
             }
 
             for (var queda : QUEDAS) {
                 if (!key.identifier().getPath().equals("entities/" + queda.bicho())) continue;
                 var pilha = LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(1.0f))
+                        .setRolls(ContextIntProviders.exactly(1))
                         .when(LootItemKilledByPlayerCondition.killedByPlayer())
                         .when(LootItemRandomChanceCondition.randomChance(queda.chance()))
                         .add(LootItem.lootTableItem(queda.deixa()));

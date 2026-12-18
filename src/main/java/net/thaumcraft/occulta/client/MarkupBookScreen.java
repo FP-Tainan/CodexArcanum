@@ -3,7 +3,7 @@ package net.thaumcraft.occulta.client;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
@@ -406,12 +406,13 @@ public class MarkupBookScreen extends Screen {
     // ------------------------------------------------------------------ e o desenho
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int rato, int ratoY, float parcial) {
-        super.extractRenderState(graphics, rato, ratoY, parcial);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int rato = graphics.mouseX(), ratoY = graphics.mouseY(); float parcial = graphics.partialTicks();
+        super.extractRenderState(graphics);
 
         int x = (this.width - LARGURA) / 2;
         int y = 2;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, FOLHA, x, y, 0.0f, 0.0f, LARGURA, ALTURA, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, FOLHA, x, y, 0.0f, 0.0f, LARGURA, ALTURA, 256, 256);
 
         /*
          * O capítulo mais cheio deste livro é o que traz uma figura no meio, e nem sempre cabe na folha. O
@@ -427,7 +428,7 @@ public class MarkupBookScreen extends Screen {
 
         for (Peça peça : this.peças) {
             if (peça.figura() != null) {
-                graphics.blit(RenderPipelines.GUI_TEXTURED, peça.figura(), peça.x(), peça.y(),
+                graphics.blit(GuiPipeline.TEXTURED, peça.figura(), peça.x(), peça.y(),
                         0.0f, 0.0f, peça.largura(), peça.altura(), peça.largura(), peça.altura());
                 continue;
             }
@@ -499,11 +500,11 @@ public class MarkupBookScreen extends Screen {
 
     @Override
     public boolean keyPressed(net.minecraft.client.input.KeyEvent tecla) {
-        if (tecla.key() == org.lwjgl.glfw.GLFW.GLFW_KEY_RIGHT) {
+        if (tecla.key() == com.mojang.blaze3d.platform.InputConstants.KEY_RIGHT) {
             this.vaiAoSeguinte();
             return true;
         }
-        if (tecla.key() == org.lwjgl.glfw.GLFW.GLFW_KEY_LEFT) {
+        if (tecla.key() == com.mojang.blaze3d.platform.InputConstants.KEY_LEFT) {
             this.volta();
             return true;
         }

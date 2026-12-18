@@ -46,7 +46,7 @@ public class ArcaneWorkbenchMenu extends AbstractContainerMenu {
         // o resultado, que só sai se a varinha puder pagar
         this.addSlot(new ArcaneResultSlot(this, inventory.player, this.result, 0, 160, 64));
         // a varinha, que fica de lado
-        this.addSlot(new Slot(bench, ArcaneWorkbenchBlockEntity.WAND_SLOT, 160, 24) {
+        this.addSlot(new Slot(bench, ArcaneWorkbenchBlockEntity.WAND_SLOT, 160, 24, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return stack.getItem() instanceof WandItem;
@@ -60,17 +60,17 @@ public class ArcaneWorkbenchMenu extends AbstractContainerMenu {
         // a grade
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 3; col++) {
-                this.addSlot(new Slot(bench, col + row * 3, 40 + col * 24, 40 + row * 24));
+                this.addSlot(new Slot(bench, col + row * 3, 40 + col * 24, 40 + row * 24, Slot.Section.CONTAINER));
             }
         }
         // o inventário de quem joga
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                this.addSlot(new Slot(inventory, col + row * 9 + 9, 16 + col * 18, 151 + row * 18));
+                this.addSlot(new Slot(inventory, col + row * 9 + 9, 16 + col * 18, 151 + row * 18, Slot.Section.INVENTORY));
             }
         }
         for (int col = 0; col < 9; col++) {
-            this.addSlot(new Slot(inventory, col, 16 + col * 18, 209));
+            this.addSlot(new Slot(inventory, col, 16 + col * 18, 209, Slot.Section.HOTBAR));
         }
         this.refresh();
     }

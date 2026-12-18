@@ -8,7 +8,8 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.CommandPermissionLevels;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -37,9 +38,9 @@ public final class ThaumcraftCommand {
     private static final int DEFAULT_POINTS = 64;
 
     private static final SuggestionProvider<CommandSourceStack> RESEARCH_KEYS =
-            (context, builder) -> SharedSuggestionProvider.suggest(Researches.ALL.keySet(), builder);
+            (context, builder) -> SuggestionContext.suggest(Researches.ALL.keySet(), builder);
     private static final SuggestionProvider<CommandSourceStack> ASPECT_TAGS =
-            (context, builder) -> SharedSuggestionProvider.suggest(
+            (context, builder) -> SuggestionContext.suggest(
                     Aspects.all().stream().map(Aspect::tag).toList(), builder);
 
     private ThaumcraftCommand() {
@@ -47,7 +48,7 @@ public final class ThaumcraftCommand {
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("thaumcraft")
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS));
 
         // tudo de uma vez: aspectos descobertos, pontos no bolso e todas as pesquisas sabidas
         root.then(Commands.literal("tudo")
@@ -95,10 +96,10 @@ public final class ThaumcraftCommand {
                 .executes(ThaumcraftCommand::fillWand));
 
         // um nó de aura bem na frente, para testar a varinha sem ter de sair procurando
-        SuggestionProvider<CommandSourceStack> types = (context, builder) -> SharedSuggestionProvider.suggest(
+        SuggestionProvider<CommandSourceStack> types = (context, builder) -> SuggestionContext.suggest(
                 java.util.Arrays.stream(net.thaumcraft.api.nodes.NodeType.values())
                         .map(t -> t.name().toLowerCase(java.util.Locale.ROOT)), builder);
-        SuggestionProvider<CommandSourceStack> modifiers = (context, builder) -> SharedSuggestionProvider.suggest(
+        SuggestionProvider<CommandSourceStack> modifiers = (context, builder) -> SuggestionContext.suggest(
                 java.util.stream.Stream.concat(java.util.stream.Stream.of("nenhum"),
                         java.util.Arrays.stream(net.thaumcraft.api.nodes.NodeModifier.values())
                                 .map(m -> m.name().toLowerCase(java.util.Locale.ROOT))), builder);

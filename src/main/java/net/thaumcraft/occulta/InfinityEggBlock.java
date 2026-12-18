@@ -36,7 +36,6 @@ import net.minecraft.world.phys.BlockHitResult;
  * na aba do criativo e mais nada. É um objeto de quem constrói mundos, e não de quem joga neles.
  */
 public class InfinityEggBlock extends FallingBlock {
-    public static final MapCodec<InfinityEggBlock> CODEC = simpleCodec(InfinityEggBlock::new);
 
     /** Por quanto ele multiplica o altar. */
     public static final int VEZES = 10;
@@ -77,10 +76,6 @@ public class InfinityEggBlock extends FallingBlock {
         return false;
     }
 
-    @Override
-    public MapCodec<? extends FallingBlock> codec() {
-        return CODEC;
-    }
 
     /** Clicando nele não acontece nada: as duas funções vazias do original. */
     @Override

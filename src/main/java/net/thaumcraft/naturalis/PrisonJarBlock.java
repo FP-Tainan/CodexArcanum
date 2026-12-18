@@ -22,7 +22,6 @@ import org.jetbrains.annotations.Nullable;
  * viva inteira — ela sai de lá do mesmo jeito que entrou, e vem junto quando o jarro é quebrado.
  */
 public class PrisonJarBlock extends BaseEntityBlock {
-    public static final MapCodec<PrisonJarBlock> CODEC = simpleCodec(PrisonJarBlock::new);
     /** O feitio do jarro do Thaumcraft: doze de largura por catorze de altura. */
     private static final VoxelShape SHAPE = Block.box(2.0, 0.0, 2.0, 14.0, 14.0, 14.0);
 
@@ -30,10 +29,6 @@ public class PrisonJarBlock extends BaseEntityBlock {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {

@@ -163,9 +163,9 @@ public final class Wisp implements ThaumFx.Effect {
             double dz = this.target.getZ() - this.z;
             double d = Math.sqrt(dx * dx + dy * dy + dz * dz);
             if (d > 0) {
-                this.motionX = Mth.clamp(this.motionX + dx / d * 0.2, -0.2, 0.2);
-                this.motionY = Mth.clamp(this.motionY + dy / d * 0.2, -0.2, 0.2);
-                this.motionZ = Mth.clamp(this.motionZ + dz / d * 0.2, -0.2, 0.2);
+                this.motionX = Math.clamp(this.motionX + dx / d * 0.2, -0.2, 0.2);
+                this.motionY = Math.clamp(this.motionY + dy / d * 0.2, -0.2, 0.2);
+                this.motionZ = Math.clamp(this.motionZ + dz / d * 0.2, -0.2, 0.2);
             }
         } else {
             this.motionX *= 0.98;
@@ -189,8 +189,8 @@ public final class Wisp implements ThaumFx.Effect {
         float px = (float) (this.prevX + (this.x - this.prevX) * partial - view.camera().x);
         float py = (float) (this.prevY + (this.y - this.prevY) * partial - view.camera().y);
         float pz = (float) (this.prevZ + (this.z - this.prevZ) * partial - view.camera().z);
-        int colour = 0x80000000 | (int) (Mth.clamp(this.red, 0, 1) * 255) << 16
-                | (int) (Mth.clamp(this.green, 0, 1) * 255) << 8 | (int) (Mth.clamp(this.blue, 0, 1) * 255);
+        int colour = 0x80000000 | (int) (Math.clamp(this.red, 0, 1) * 255) << 16
+                | (int) (Math.clamp(this.green, 0, 1) * 255) << 8 | (int) (Math.clamp(this.blue, 0, 1) * 255);
         collector.submitCustomGeometry(pose, AdditiveGlow.of(Sparkle.PARTICLES),
                 (matrix, consumer) -> Sparkle.billboard(matrix, consumer, view, px, py, pz, size,
                         0.0f, 0.125f, 0.875f, 1.0f, colour));

@@ -38,9 +38,9 @@ public class NodeJarBlockEntity extends NodeBlockEntity implements Wandable {
             level.setBlock(pos, TCBlocks.NODE.defaultBlockState(), Block.UPDATE_ALL);
             if (level.getBlockEntity(pos) instanceof NodeBlockEntity node) node.setup(aspects, type, modifier);
             level.levelEvent(2001, pos, Block.getId(TCBlocks.NODE_JAR.defaultBlockState()));
-            level.playSound(null, pos, SoundEvents.GLASS_BREAK, SoundSource.BLOCKS, 1.0f, 0.9f + level.getRandom().nextFloat() * 0.2f);
+            level.playSound(null, pos, SoundEvents.GLASS.breakSound().orElseThrow().value(), SoundSource.BLOCKS, 1.0f, 0.9f + level.getRandom().nextFloat() * 0.2f);
         }
-        player.swing(InteractionHand.MAIN_HAND);
+        player.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
         return true;
     }
 

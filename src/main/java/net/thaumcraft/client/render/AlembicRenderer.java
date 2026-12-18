@@ -79,7 +79,7 @@ public class AlembicRenderer implements BlockEntityRenderer<AlembicBlockEntity, 
         pose.pushPose();
         // o original poe a origem do modelo no meio do bloco, mas rente ao chao dele
         pose.translate(0.5f, 0.0f, 0.5f);
-        if (state.turn != 0.0f) pose.mulPose(Axis.YP.rotationDegrees(state.turn));
+        if (state.turn != 0.0f) pose.rotateDegrees(Axis.YP, state.turn);
         collector.submitCustomGeometry(pose, RenderTypes.entityCutout(TEXTURE), (matrix, consumer) -> {
             if (state.aboveFurnace) {
                 draw(AlembicModel.TUBEMAIN, matrix, consumer, light);

@@ -113,7 +113,7 @@ public class BoundToolItem extends Item {
         }
         // não estando na mochila, some e o feitiço cai no chão
         coisa.setCount(0);
-        quem.drop(volta, false);
+        quem.drop(volta, false, net.minecraft.util.Prediction.SERVER_ONLY);
     }
 
     /** Ela conta o que custa e que feitiço leva dentro. */

@@ -16,8 +16,6 @@ import net.minecraft.world.level.block.entity.SpawnerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -43,20 +41,23 @@ import java.util.Set;
  * escrever, então o canto dele sorteia até a décima terceira casa do pedaço em vez da décima quinta. O nó solto do
  * mundo nasce noutra etapa ({@link NodeFeature}), e por isso não segura o totem como no original.
  */
-public class RuinsFeature extends Feature<NoneFeatureConfiguration> {
+public class RuinsFeature implements Feature {
+
+    private final com.mojang.serialization.MapCodec<? extends Feature> codec = com.mojang.serialization.MapCodec.unit(this);
+
+    @Override
+    public com.mojang.serialization.MapCodec<? extends Feature> codec() {
+        return codec;
+    }
     private static final int NODE_RARITY = 36;
 
-    public RuinsFeature(Codec<NoneFeatureConfiguration> codec) {
-        super(codec);
+    public RuinsFeature() {
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        WorldGenLevel level = context.level();
-        RandomSource random = context.random();
+    public boolean place(net.minecraft.world.level.WorldGenLevel level, net.minecraft.world.level.chunk.ChunkGenerator generator, net.minecraft.util.RandomSource random, net.minecraft.core.BlockPos origin) {
         // o original não põe nada no mundo plano
-        if (context.chunkGenerator() instanceof net.minecraft.world.level.levelgen.FlatLevelSource) return false;
-        BlockPos origin = context.origin();
+        if (generator instanceof net.minecraft.world.level.levelgen.FlatLevelSource) return false;
         int chunkX = origin.getX() >> 4, chunkZ = origin.getZ() >> 4;
         boolean aura = false;
         int lx = random.nextInt(16), lz = random.nextInt(16);

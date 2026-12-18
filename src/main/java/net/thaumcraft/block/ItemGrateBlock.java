@@ -31,7 +31,6 @@ import org.jetbrains.annotations.Nullable;
  * redstone abre e fecha. Um funil em cima joga por ela o que tiver, que cai do outro lado.
  */
 public class ItemGrateBlock extends BaseEntityBlock {
-    public static final MapCodec<ItemGrateBlock> CODEC = simpleCodec(ItemGrateBlock::new);
     /** Fechada: o número 6. */
     public static final BooleanProperty CLOSED = BooleanProperty.create("closed");
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
@@ -42,10 +41,6 @@ public class ItemGrateBlock extends BaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(CLOSED, false).setValue(POWERED, false));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

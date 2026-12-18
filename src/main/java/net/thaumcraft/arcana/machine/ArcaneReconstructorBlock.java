@@ -28,7 +28,6 @@ import net.thaumcraft.arcana.ArcanaItems;
  * se mira é só a do pé.
  */
 public class ArcaneReconstructorBlock extends BaseEntityBlock {
-    public static final MapCodec<ArcaneReconstructorBlock> CODEC = simpleCodec(ArcaneReconstructorBlock::new);
 
     private static final VoxelShape FORMA = Block.box(2.0, 0.0, 2.0, 14.0, 8.0, 14.0);
 
@@ -36,10 +35,6 @@ public class ArcaneReconstructorBlock extends BaseEntityBlock {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected VoxelShape getShape(BlockState feitio, BlockGetter nível, BlockPos onde, CollisionContext quem) {

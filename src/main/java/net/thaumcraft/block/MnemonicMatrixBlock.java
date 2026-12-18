@@ -23,7 +23,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * a que está presa sumir.
  */
 public class MnemonicMatrixBlock extends Block {
-    public static final MapCodec<MnemonicMatrixBlock> CODEC = simpleCodec(MnemonicMatrixBlock::new);
     /** O {@code facing}: para onde vai o pino, o lado do bloco em que ela se apoia. */
     public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
     private static final VoxelShape BOX = Block.box(3, 3, 3, 13, 13, 13);
@@ -48,10 +47,6 @@ public class MnemonicMatrixBlock extends Block {
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.DOWN));
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

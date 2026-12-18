@@ -104,7 +104,7 @@ public final class BarkBelt {
         if (tem >= teto) return;
 
         carga(cinto, Math.min(tem + 1, teto));
-        level.playSound(null, quem.blockPosition(), SoundEvents.WOOD_PLACE, SoundSource.PLAYERS,
+        level.playSound(null, quem.blockPosition(), SoundEvents.WOOD.placeSound().orElseThrow().value(), SoundSource.PLAYERS,
                 0.5f, 0.8f + level.getRandom().nextFloat() * 0.4f);
     }
 

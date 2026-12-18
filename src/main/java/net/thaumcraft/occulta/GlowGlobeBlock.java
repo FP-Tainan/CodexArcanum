@@ -28,7 +28,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * a mão, e ela não deixa nada.
  */
 public class GlowGlobeBlock extends Block {
-    public static final MapCodec<GlowGlobeBlock> CODEC = simpleCodec(GlowGlobeBlock::new);
 
     /** O quanto ela acende: os quinze décimos e meio do original, que dão quinze. */
     public static final int ACENDE = 15;
@@ -43,10 +42,6 @@ public class GlowGlobeBlock extends Block {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     @Override
     protected VoxelShape getShape(BlockState feitio, BlockGetter level, BlockPos onde,

@@ -30,9 +30,9 @@ public final class BiomePainter {
         if (!level.hasChunkAt(pos)) return;
         LevelChunk chunk = level.getChunkAt(pos);
         int qx = QuartPos.fromBlock(pos.getX()), qz = QuartPos.fromBlock(pos.getZ());
-        if (chunk.getNoiseBiome(qx, QuartPos.fromBlock(pos.getY()), qz).is(biome)) return;
-        chunk.fillBiomesFromNoise((x, y, z, sampler) -> x == qx && z == qz ? biome : chunk.getNoiseBiome(x, y, z),
-                level.getChunkSource().randomState().sampler());
+        if (chunk.getBiome(pos.getX(), pos.getY(), pos.getZ()).is(biome)) return;
+        // no 26.4 o bioma é guardado por bloco; pinta-se a mesma coluna de 4x4 blocos que antes era uma casa de bioma
+        chunk.fillBiomes((x, y, z) -> QuartPos.fromBlock(x) == qx && QuartPos.fromBlock(z) == qz ? biome : chunk.getBiome(x, y, z));
         chunk.markUnsaved();
         level.getChunkSource().chunkMap.resendBiomesForChunks(List.<ChunkAccess>of(chunk));
     }

@@ -30,7 +30,6 @@ import net.thaumcraft.registry.TCSounds;
  * um rótulo na mão, ele passa a pedir só aquele aspecto ao forno.
  */
 public class AlembicBlock extends BaseEntityBlock {
-    public static final MapCodec<AlembicBlock> CODEC = simpleCodec(AlembicBlock::new);
     /**
      * Para que lado ele está virado.
      *
@@ -65,10 +64,6 @@ public class AlembicBlock extends BaseEntityBlock {
                 context.getHorizontalDirection().getOpposite());
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     /**
      * Quem desenha o alambique no mundo e o {@link net.thaumcraft.client.render.AlembicRenderer}, e nao um
@@ -108,7 +103,7 @@ public class AlembicBlock extends BaseEntityBlock {
             if (!level.isClientSide()) {
                 alembic.setLabel(null);
                 if (!player.getAbilities().instabuild) {
-                    player.getInventory().placeItemBackInInventory(new ItemStack(TCResources.get("jar_label")));
+                    player.getInventory().placeItemBackInInventory(new ItemStack(TCResources.get("jar_label")), net.minecraft.util.Prediction.SERVER_ONLY);
                 }
                 level.playSound(null, pos, TCSounds.JAR.value(), SoundSource.BLOCKS, 0.6f, 1.2f);
             }

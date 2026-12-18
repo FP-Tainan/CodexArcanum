@@ -29,16 +29,11 @@ import org.jetbrains.annotations.Nullable;
  * de baixo ou a de cima.
  */
 public class EldritchPortalBlock extends BaseEntityBlock {
-    public static final MapCodec<EldritchPortalBlock> CODEC = simpleCodec(EldritchPortalBlock::new);
 
     public EldritchPortalBlock(Properties properties) {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {

@@ -226,7 +226,7 @@ public final class AffinityEffects {
         if (level.getRandom().nextInt(100) >= 10) return;
         var sorte = level.getRandom();
         quem.push(sorte.nextDouble() - 0.5, sorte.nextDouble() - 0.5, sorte.nextDouble() - 0.5);
-        quem.hurtMarked = true;
+        quem.needsSync = true;
     }
 
     /**
@@ -371,7 +371,7 @@ public final class AffinityEffects {
 
         // a Água afoga um enderman que encoste
         if (conta.depth(Affinity.WATER) > 0.9f
-                && fonte.getEntity() instanceof net.minecraft.world.entity.monster.EnderMan bicho) {
+                && fonte.getEntity() instanceof net.minecraft.world.entity.monster.Enderman bicho) {
             bicho.hurtServer(level, level.damageSources().drown(), 2.0f);
         }
 
@@ -433,7 +433,7 @@ public final class AffinityEffects {
 
     /** Um enderman não encara quem chegou ao fim do Ender: o começo do {@code onEntityLivingBase}. */
     public static boolean endermanIgnores(LivingEntity bicho, LivingEntity alvo) {
-        if (!(bicho instanceof net.minecraft.world.entity.monster.EnderMan)) return false;
+        if (!(bicho instanceof net.minecraft.world.entity.monster.Enderman)) return false;
         if (!(alvo instanceof Player quem)) return false;
         return AffinityData.of(quem).depth(Affinity.ENDER) >= 1.0f;
     }

@@ -34,17 +34,12 @@ import net.thaumcraft.registry.TCBlocks;
  * planta de caverna do Forge, pega em qualquer chão firme.
  */
 public class EtherealBloomBlock extends VegetationBlock implements EntityBlock {
-    public static final MapCodec<EtherealBloomBlock> CODEC = simpleCodec(EtherealBloomBlock::new);
     private static final VoxelShape SHAPE = Block.box(1.6, 0.0, 1.6, 14.4, 12.8, 14.4);
 
     public EtherealBloomBlock(Properties properties) {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends VegetationBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {

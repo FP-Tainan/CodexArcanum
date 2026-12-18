@@ -54,16 +54,16 @@ public final class SpecialJarRenderers {
     static void drawBrain(PoseStack pose, SubmitNodeCollector collector, float rot, float bob, int light) {
         pose.pushPose();
         pose.translate(0.5f, 0.01f, 0.5f);
-        pose.mulPose(Axis.XP.rotationDegrees(180.0f));
+        pose.rotateDegrees(Axis.XP, 180.0f);
         pose.pushPose();
         pose.translate(0.0f, -0.8f + bob, 0.0f);
-        pose.mulPose(Axis.YP.rotation(rot));
-        pose.mulPose(Axis.YP.rotationDegrees(-90.0f));
+        pose.rotate(Axis.YP, rot);
+        pose.rotateDegrees(Axis.YP, -90.0f);
         pose.scale(0.4f / 16.0f, 0.4f / 16.0f, 0.4f / 16.0f);
         collector.submitCustomGeometry(pose, RenderTypes.entityCutout(BRAIN),
                 (m, v) -> MeshDrawer.draw(BRAIN_BOXES, m, v, light, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF));
         pose.translate(-1.0f, 18.0f, -2.0f);
-        pose.mulPose(Axis.XP.rotation(0.4089647f));
+        pose.rotate(Axis.XP, 0.4089647f);
         collector.submitCustomGeometry(pose, RenderTypes.entityCutout(BRAIN),
                 (m, v) -> MeshDrawer.draw(BRAIN_NERVE, m, v, light, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF));
         pose.popPose();
@@ -109,7 +109,7 @@ public final class SpecialJarRenderers {
         public void submit(@Nullable JarredNode node, PoseStack pose, SubmitNodeCollector collector, int light, int overlay, boolean foil, int tint) {
             if (this.brain) {
                 pose.pushPose();
-                pose.mulPose(Axis.YP.rotationDegrees(90.0f));
+                pose.rotateDegrees(Axis.YP, 90.0f);
                 pose.translate(-1.0f, 0.0f, 0.0f);
                 drawBrain(pose, collector, 0.0f, 0.03f, light);
                 pose.popPose();

@@ -7,9 +7,9 @@
         {
           "type": "minecraft:item",
           "name": "thaumcraft:jar",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:copy_components",
+              "type": "minecraft:copy_components",
               "source": "block_entity",
               "include": [
                 "thaumcraft:jar_contents",

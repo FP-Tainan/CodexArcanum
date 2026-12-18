@@ -83,7 +83,7 @@ public final class MaleficiumEvents {
                 Vec3 look = Vec3.directionFromRotation(0.0f, player.getYHeadRot());
                 player.setDeltaMovement(player.getDeltaMovement().x + look.x * 0.1, -0.1,
                         player.getDeltaMovement().z + look.z * 0.1);
-                player.hurtMarked = true;
+                player.needsSync = true;
             }
             return;
         }

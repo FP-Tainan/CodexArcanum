@@ -231,7 +231,7 @@ public class WandPedestalBlockEntity extends BaseContainerBlockEntity implements
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
         return this.saveWithoutMetadata(registries);
     }
 

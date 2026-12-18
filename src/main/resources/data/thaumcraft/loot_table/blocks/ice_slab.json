@@ -7,19 +7,17 @@
         {
           "type": "minecraft:item",
           "name": "thaumcraft:ice_slab",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": 2,
-              "conditions": [
-                {
-                  "condition": "minecraft:block_state_property",
-                  "block": "thaumcraft:ice_slab",
-                  "properties": {
-                    "type": "double"
-                  }
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "thaumcraft:ice_slab",
+                "state": {
+                  "type": "double"
                 }
-              ]
+              }
             }
           ]
         }

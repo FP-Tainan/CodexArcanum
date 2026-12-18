@@ -105,7 +105,7 @@ public final class CultistGoals {
             }
             if (d0 <= d1 && this.attackTick <= 0) {
                 this.attackTick = 10;
-                if (!this.attacker.getMainHandItem().isEmpty()) this.attacker.swing(InteractionHand.MAIN_HAND);
+                if (!this.attacker.getMainHandItem().isEmpty()) this.attacker.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
                 if (this.attacker.level() instanceof net.minecraft.server.level.ServerLevel server) this.attacker.doHurtTarget(server, target);
             }
         }
@@ -117,7 +117,7 @@ public final class CultistGoals {
         private final double minDistance;
 
         public <T extends PathfinderMob & RangedAttackMob> LongRangeAttack(T mob, double min, double speed, int minInterval, int maxInterval, float range) {
-            super(mob, speed, minInterval, maxInterval, range);
+            super(mob, speed, () -> minInterval, () -> maxInterval, range);
             this.wielder = mob;
             this.minDistance = min;
         }

@@ -1,20 +1,21 @@
 package net.thaumcraft.client.render;
 
-import com.mojang.blaze3d.PrimitiveTopology;
-import com.mojang.blaze3d.pipeline.BlendFunction;
-import com.mojang.blaze3d.pipeline.ColorTargetState;
-import com.mojang.blaze3d.pipeline.DepthStencilState;
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
+import com.mojang.renderpearl.api.pipeline.BlendFunction;
+import com.mojang.renderpearl.api.pipeline.ColorTargetState;
+import com.mojang.renderpearl.api.pipeline.DepthStencilState;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
-import com.mojang.blaze3d.platform.CompareOp;
+import com.mojang.renderpearl.api.pipeline.CompareOp;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BindGroupLayouts;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
@@ -50,7 +51,9 @@ public final class ArchitectOverlay {
         var builder = RenderPipeline.builder()
                 .withLocation(Thaumcraft.id("pipeline/" + name))
                 .withBindGroupLayout(BindGroupLayouts.GLOBALS)
-                .withBindGroupLayout(BindGroupLayouts.MATRICES_PROJECTION)
+                // no 26.4 as matrizes vêm em dois grupos, a projeção e as transformações
+                .withBindGroupLayout(BindGroupLayouts.PROJECTION)
+                .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
                 .withVertexShader(Thaumcraft.id("core/architect"))
                 .withFragmentShader(Thaumcraft.id("core/architect"))
                 .withBindGroupLayout(BindGroupLayouts.SAMPLER0)
@@ -60,16 +63,16 @@ public final class ArchitectOverlay {
                 .withCull(false)
                 .withDepthStencilState(new DepthStencilState(CompareOp.ALWAYS_PASS, false));
         if (add) builder = builder.withShaderDefine("ADD");
-        return RenderPipelines.register(builder.build());
+        return builder.build();
     }
 
     private static final RenderPipeline FACES = pipeline("architect_faces", true);
     private static final RenderPipeline AXES = pipeline("architect_axes", false);
-    private static final RenderType FACES_TYPE = RenderType.create("thaumcraft_architect_faces", RenderSetup.builder(FACES)
+    private static final RenderType FACES_TYPE = RenderType.create("thaumcraft_architect_faces", RenderSetup.nonOitBuilder(FACES)
             .withTexture("Sampler0", net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadAtlas.BLOCK.getTextureLocation())
             .sortOnUpload()
             .createRenderSetup());
-    private static final RenderType AXES_TYPE = RenderType.create("thaumcraft_architect_axes", RenderSetup.builder(AXES)
+    private static final RenderType AXES_TYPE = RenderType.create("thaumcraft_architect_axes", RenderSetup.nonOitBuilder(AXES)
             .withTexture("Sampler0", ARROWS)
             .sortOnUpload()
             .createRenderSetup());
@@ -87,11 +90,14 @@ public final class ArchitectOverlay {
         LevelRenderEvents.BEFORE_BLOCK_OUTLINE.register((context, outline) -> !drawing);
     }
 
-    private static void draw(LevelRenderContext context) {
+    private static void draw(LevelSubmitContext context) {
         drawing = false;
         Minecraft minecraft = Minecraft.getInstance();
         Player player = minecraft.player;
         if (player == null || minecraft.level == null) return;
+        // Com a transparência melhorada (OIT) do 26.4 ligada, tudo o que mistura cor passa pelas etapas da OIT, que
+        // pedem um sombreador próprio; o do arquiteto não tem, então ali a prévia não aparece (e o contorno comum fica)
+        if (minecraft.gameRenderer.useImprovedTransparency()) return;
         ItemStack wand = player.getMainHandItem();
         // a pá elemental também mostra onde os blocos vão (o IArchitect dela), sem os eixos
         boolean shovel = wand.getItem() instanceof net.thaumcraft.item.ElementalShovelItem;
@@ -199,26 +205,26 @@ public final class ArchitectOverlay {
         int colour = 0xFF000000 | (int) (r * 255) << 16 | (int) (g * 255) << 8 | (int) (b * 255);
         pose.pushPose();
         pose.translate(c.getX() + 0.5 - camera.x, c.getY() + 0.5 - camera.y, c.getZ() + 0.5 - camera.z);
-        pose.mulPose(Axis.XP.rotationDegrees(90.0f));
+        pose.rotateDegrees(Axis.XP, 90.0f);
         if (dx) {
             pose.pushPose();
             arrow(pose, collector, colour);
-            pose.mulPose(Axis.XP.rotationDegrees(90.0f));
+            pose.rotateDegrees(Axis.XP, 90.0f);
             arrow(pose, collector, colour);
             pose.popPose();
         }
         if (dz) {
             pose.pushPose();
-            pose.mulPose(Axis.ZP.rotationDegrees(90.0f));
+            pose.rotateDegrees(Axis.ZP, 90.0f);
             arrow(pose, collector, colour);
-            pose.mulPose(Axis.XP.rotationDegrees(90.0f));
+            pose.rotateDegrees(Axis.XP, 90.0f);
             arrow(pose, collector, colour);
             pose.popPose();
         }
         if (dy) {
-            pose.mulPose(Axis.YP.rotationDegrees(90.0f));
+            pose.rotateDegrees(Axis.YP, 90.0f);
             arrow(pose, collector, colour);
-            pose.mulPose(Axis.XP.rotationDegrees(90.0f));
+            pose.rotateDegrees(Axis.XP, 90.0f);
             arrow(pose, collector, colour);
         }
         pose.popPose();

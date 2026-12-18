@@ -298,7 +298,10 @@ public class DeathEntity extends Monster {
 
         boolean achouChão = false;
         while (!achouChão && onde.getY() > level.getMinY()) {
-            if (level.getBlockState(onde.below()).blocksMotion()) achouChão = true;
+            // o blocksMotion que o 26.4 tirou: sólido, tirando a teia e o broto de bambu
+            net.minecraft.world.level.block.state.BlockState chão = level.getBlockState(onde.below());
+            if (chão.isSolid() && !chão.is(net.minecraft.world.level.block.Blocks.COBWEB)
+                    && !chão.is(net.minecraft.world.level.block.Blocks.BAMBOO_SAPLING)) achouChão = true;
             else onde = onde.below();
         }
         if (!achouChão) return false;

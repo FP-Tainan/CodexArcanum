@@ -33,7 +33,6 @@ import org.jetbrains.annotations.Nullable;
  * encanar que aceita a ligação.
  */
 public class TubeBlock extends BaseEntityBlock {
-    public static final MapCodec<TubeBlock> CODEC = simpleCodec(TubeBlock::new);
 
     /**
      * Se ele mostra a junta de latão.
@@ -70,10 +69,6 @@ public class TubeBlock extends BaseEntityBlock {
         this.registerDefaultState(state);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

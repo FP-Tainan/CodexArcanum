@@ -30,7 +30,6 @@ import org.jetbrains.annotations.Nullable;
  * em que se clicou; a varinha o vira para a face batida (ou para a oposta, agachado). Quebrado cheio, estoura.
  */
 public class EssentiaReservoirBlock extends BaseEntityBlock {
-    public static final MapCodec<EssentiaReservoirBlock> CODEC = simpleCodec(EssentiaReservoirBlock::new);
     /** O {@code facing} do original: o lado do bocal. */
     public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
     private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 16, 16);
@@ -40,10 +39,6 @@ public class EssentiaReservoirBlock extends BaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.DOWN));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

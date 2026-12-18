@@ -17,7 +17,6 @@ import org.jetbrains.annotations.Nullable;
  * redstone ela acende, e o golem que estiver em cima dela para de pensar até o sinal sumir.
  */
 public class GolemFetterBlock extends Block {
-    public static final MapCodec<GolemFetterBlock> CODEC = simpleCodec(GolemFetterBlock::new);
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
 
     public GolemFetterBlock(Properties properties) {
@@ -25,10 +24,6 @@ public class GolemFetterBlock extends Block {
         this.registerDefaultState(this.stateDefinition.any().setValue(POWERED, false));
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

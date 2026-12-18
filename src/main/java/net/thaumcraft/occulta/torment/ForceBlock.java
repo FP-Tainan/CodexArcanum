@@ -25,16 +25,11 @@ import java.util.List;
  * classe: é bloco comum e indestrutível, e fica no {@code OccultaBlocks} como tal.
  */
 public class ForceBlock extends Block {
-    public static final MapCodec<ForceBlock> CODEC = simpleCodec(ForceBlock::new);
 
     public ForceBlock(Properties properties) {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     /** Não se vê: é o {@code getRenderType} devolvendo menos um. */
     @Override

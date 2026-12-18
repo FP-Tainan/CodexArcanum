@@ -192,7 +192,7 @@ public class OccultaLilithGameTest {
          */
         Player quem = helper.makeMockServerPlayerInLevel();
         quem.snapTo(lilith.getX() + 1.0, lilith.getY(), lilith.getZ(), 0.0f, 0.0f);
-        lilith.invulnerableTime = 0;
+        lilith.setInvulnerableTime(0);
         lilith.setHealth(1.0f);
         lilith.hurtServer(level, level.damageSources().playerAttack(
                 (net.minecraft.server.level.ServerPlayer) quem), 1000.0f);
@@ -256,7 +256,7 @@ public class OccultaLilithGameTest {
         var lilith = helper.spawn(net.thaumcraft.occulta.OccultaEntities.LILITH, onde);
         Player quem = helper.makeMockServerPlayerInLevel();
         quem.snapTo(lilith.getX() + 1.0, lilith.getY(), lilith.getZ(), 0.0f, 0.0f);
-        lilith.invulnerableTime = 0;
+        lilith.setInvulnerableTime(0);
         lilith.setHealth(1.0f);
         lilith.hurtServer(level, level.damageSources().playerAttack(
                 (net.minecraft.server.level.ServerPlayer) quem), 1000.0f);

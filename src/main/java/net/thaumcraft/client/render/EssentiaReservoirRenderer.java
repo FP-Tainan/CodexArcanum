@@ -75,11 +75,11 @@ public class EssentiaReservoirRenderer implements BlockEntityRenderer<EssentiaRe
         pose.pushPose();
         pose.translate(0.5f, 0.5f, 0.5f);
         switch (facing) {
-            case DOWN -> pose.mulPose(Axis.XP.rotationDegrees(-90.0f));
-            case UP -> pose.mulPose(Axis.XP.rotationDegrees(90.0f));
-            case SOUTH -> pose.mulPose(Axis.YP.rotationDegrees(180.0f));
-            case WEST -> pose.mulPose(Axis.YP.rotationDegrees(90.0f));
-            case EAST -> pose.mulPose(Axis.YP.rotationDegrees(-90.0f));
+            case DOWN -> pose.rotateDegrees(Axis.XP, -90.0f);
+            case UP -> pose.rotateDegrees(Axis.XP, 90.0f);
+            case SOUTH -> pose.rotateDegrees(Axis.YP, 180.0f);
+            case WEST -> pose.rotateDegrees(Axis.YP, 90.0f);
+            case EAST -> pose.rotateDegrees(Axis.YP, -90.0f);
             default -> {
             }
         }

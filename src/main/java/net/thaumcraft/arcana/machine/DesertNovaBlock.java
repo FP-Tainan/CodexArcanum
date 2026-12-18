@@ -27,16 +27,11 @@ public class DesertNovaBlock extends VegetationBlock {
     /** E de quantos em quantos graus nasce uma faísca: é o {@code gfxLevel × 15} do original, no nível dois. */
     public static final int STEP = 30;
 
-    public static final com.mojang.serialization.MapCodec<DesertNovaBlock> CODEC = simpleCodec(DesertNovaBlock::new);
 
     public DesertNovaBlock(Properties properties) {
         super(properties);
     }
 
-    @Override
-    protected com.mojang.serialization.MapCodec<? extends VegetationBlock> codec() {
-        return CODEC;
-    }
 
     /** Só em areia: é o {@code EnumPlantType.Desert} e o {@code canPlaceBlockOn} do original. */
     @Override

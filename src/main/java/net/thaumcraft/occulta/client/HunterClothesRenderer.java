@@ -146,9 +146,9 @@ public final class HunterClothesRenderer implements ArmorRenderer {
         Identifier porCima = emCima ? FOLHA_POR_CIMA : FOLHA_PERNAS_POR_CIMA;
 
         coletor.submitModel(modelo, estado, pose, RenderTypes.armorCutoutNoCull(folha), luz,
-                OverlayTexture.NO_OVERLAY, tinta(peça), null, 0, null);
+                OverlayTexture.NO_OVERLAY, tinta(peça), null, 0);
         coletor.submitModel(modelo, estado, pose, RenderTypes.armorCutoutNoCull(porCima), luz,
-                OverlayTexture.NO_OVERLAY, -1, null, 0, null);
+                OverlayTexture.NO_OVERLAY, -1, null, 0);
     }
 
     /** A tinta desta peça: a de quem a pintou, ou a de fábrica. */

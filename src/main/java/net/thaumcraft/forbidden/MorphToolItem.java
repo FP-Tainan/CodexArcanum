@@ -48,7 +48,7 @@ public class MorphToolItem extends Item {
         cycle(stack);
         stack.hurtAndBreak(COST, player, hand == InteractionHand.MAIN_HAND
                 ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
-        player.swing(hand);
+        player.swing(hand, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
         level.playSound(null, player, TCSounds.WAND_FAIL.value(), SoundSource.PLAYERS, 0.2f,
                 0.2f + level.getRandom().nextFloat() * 0.2f);
         return InteractionResult.SUCCESS;

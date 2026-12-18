@@ -28,16 +28,11 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * <p><b>E ele não se põe sozinho:</b> no original ele sai de uma receita de caldeirão, e aqui também.
  */
 public class PitBlock extends Block {
-    public static final MapCodec<PitBlock> CODEC = simpleCodec(PitBlock::new);
 
     public PitBlock(Properties properties) {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     /** <b>Nada esbarra nele.</b> É tudo o que ele é. */
     @Override

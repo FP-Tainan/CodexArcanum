@@ -81,21 +81,31 @@ public class OccultaWitchHunterGameTest {
         helper.succeed();
     }
 
-    /** E a mão de um guarda ou de outro caçador não lhe tira nada: são do mesmo lado. */
+    /**
+     * E a mão de um guarda ou de outro caçador não lhe tira nada: são do mesmo lado.
+     *
+     * <p>O guarda mora hoje no mod Villager Civilization, e a prova dele só corre <b>se esse mod estiver
+     * instalado</b>: procura-se o tipo pelo nome, e sem ele fica a prova do outro caçador e a do zumbi.
+     */
     @GameTest(maxTicks = 40)
     public void hisOwnSideCannotHurtHim(GameTestHelper helper) {
         piso(helper);
         ServerLevel level = helper.getLevel();
         var um = helper.spawn(OccultaEntities.WITCH_HUNTER, new BlockPos(2, 2, 2));
         var outro = helper.spawn(OccultaEntities.WITCH_HUNTER, new BlockPos(5, 2, 5));
-        var guarda = helper.spawn(OccultaEntities.VILLAGE_GUARD, new BlockPos(2, 2, 5));
+        var guarda = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE
+                .getOptional(net.thaumcraft.occulta.village.VillageGuards.GUARDA)
+                .map(tipo -> helper.spawn(tipo, new BlockPos(2, 2, 5)))
+                .orElse(null);
         float tinha = um.getHealth();
 
         um.hurtServer(level, level.damageSources().mobAttack(outro), 5.0f);
         if (um.getHealth() != tinha) helper.fail("outro caçador não o fere");
 
-        um.hurtServer(level, level.damageSources().mobAttack(guarda), 5.0f);
-        if (um.getHealth() != tinha) helper.fail("nem um guarda de aldeia");
+        if (guarda instanceof net.minecraft.world.entity.LivingEntity vivo) {
+            um.hurtServer(level, level.damageSources().mobAttack(vivo), 5.0f);
+            if (um.getHealth() != tinha) helper.fail("nem um guarda de aldeia");
+        }
 
         var zumbi = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(5, 2, 2));
         um.hurtServer(level, level.damageSources().mobAttack(zumbi), 5.0f);
@@ -103,7 +113,7 @@ public class OccultaWitchHunterGameTest {
 
         um.discard();
         outro.discard();
-        guarda.discard();
+        if (guarda != null) guarda.discard();
         zumbi.discard();
         helper.succeed();
     }

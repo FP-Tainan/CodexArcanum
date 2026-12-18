@@ -50,7 +50,6 @@ import org.jetbrains.annotations.Nullable;
  * <b>ídolo</b>. Os goblins não adoram a estátua — adoram <b>você</b>.
  */
 public class StatueOfWorshipBlock extends HorizontalDirectionalBlock implements EntityBlock {
-    public static final MapCodec<StatueOfWorshipBlock> CODEC = simpleCodec(StatueOfWorshipBlock::new);
 
     /** O feitio dela, que é o de um bloco inteiro menos um pedaço de cada lado. */
     private static final VoxelShape FORMA = Block.box(2.0, 0.0, 2.0, 14.0, 16.0, 14.0);
@@ -61,10 +60,6 @@ public class StatueOfWorshipBlock extends HorizontalDirectionalBlock implements 
                 .setValue(FACING, net.minecraft.core.Direction.NORTH));
     }
 
-    @Override
-    public MapCodec<StatueOfWorshipBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> construtor) {

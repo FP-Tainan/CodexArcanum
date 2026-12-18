@@ -7,9 +7,9 @@
         {
           "type": "minecraft:item",
           "name": "thaumcraft:critter_snare",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:copy_state",
+              "type": "minecraft:copy_state",
               "block": "thaumcraft:critter_snare",
               "properties": [
                 "caught"

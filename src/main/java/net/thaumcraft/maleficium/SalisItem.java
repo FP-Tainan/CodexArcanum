@@ -59,7 +59,7 @@ public class SalisItem extends Item {
                                     : net.minecraft.world.clock.ClockTimeMarkers.DAY));
         }
         level.playSound(null, entity.getX(), entity.getY(), entity.getZ(),
-                net.minecraft.sounds.SoundEvents.GLASS_BREAK, SoundSource.NEUTRAL,
+                net.minecraft.sounds.SoundEvents.GLASS.breakSound().orElseThrow().value(), SoundSource.NEUTRAL,
                 0.3f, 1.0f + level.getRandom().nextFloat() * 0.25f);
         entity.discard();
     }

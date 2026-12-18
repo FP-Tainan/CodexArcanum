@@ -70,7 +70,7 @@ public class PrimalBladeItem extends Item implements WarpEvents.WarpingGear {
             force *= force;
             entity.setDeltaMovement(entity.getDeltaMovement().add(
                     pull.x / length * force * 0.2, pull.y / length * force * 0.3, pull.z / length * force * 0.2));
-            entity.hurtMarked = true;
+            entity.needsSync = true;
         }
     }
 

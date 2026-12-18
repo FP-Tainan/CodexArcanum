@@ -373,7 +373,7 @@ public class FetishBlockEntity extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registros) {
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registros) {
         return this.saveWithoutMetadata(registros);
     }
 

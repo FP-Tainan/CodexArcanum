@@ -420,7 +420,7 @@ public class EvilTrunkEntity extends Mob {
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return SoundEvents.WOOD_STEP;
+        return SoundEvents.WOOD.stepSound().orElseThrow().value();
     }
 
     @Override

@@ -1,6 +1,5 @@
 package net.thaumcraft.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -141,9 +140,6 @@ public abstract class FluxBlock extends Block {
     protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighbor, @Nullable Orientation orientation, boolean moved) {
         level.scheduleTick(pos, this, this.tickRate());
     }
-
-    @Override
-    protected abstract MapCodec<? extends Block> codec();
 
     /** Quão cheio este bloco está, de zero a um (o {@code getQuantaPercentage}). */
     public static float fullness(BlockState state) {

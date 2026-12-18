@@ -3,7 +3,7 @@ package net.thaumcraft.test.client;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 /** O menu radial da tecla de trocar foco, com focos no inventário e numa bolsa, e a tela da bolsa aberta. */
 public class FocusRadialClientTest implements FabricClientGameTest {
@@ -30,7 +30,7 @@ public class FocusRadialClientTest implements FabricClientGameTest {
             // a bolsa aberta
             context.runOnClient(client -> client.player.getInventory().setSelectedSlot(1));
             context.waitTicks(5);
-            context.getInput().pressMouse(GLFW.GLFW_MOUSE_BUTTON_RIGHT);
+            context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_RIGHT);
             context.waitTicks(20);
             context.takeScreenshot("bolsa_de_focos");
         }

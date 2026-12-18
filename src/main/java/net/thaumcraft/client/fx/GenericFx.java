@@ -106,8 +106,8 @@ public final class GenericFx implements ThaumFx.Effect {
         float px = (float) (this.prevX + (this.x - this.prevX) * partial - view.camera().x);
         float py = (float) (this.prevY + (this.y - this.prevY) * partial - view.camera().y);
         float pz = (float) (this.prevZ + (this.z - this.prevZ) * partial - view.camera().z);
-        int colour = Mth.clamp((int) (a * 255), 0, 255) << 24 | (int) (Mth.clamp(this.red, 0, 1) * 255) << 16
-                | (int) (Mth.clamp(this.green, 0, 1) * 255) << 8 | (int) (Mth.clamp(this.blue, 0, 1) * 255);
+        int colour = Math.clamp((int) (a * 255), 0, 255) << 24 | (int) (Math.clamp(this.red, 0, 1) * 255) << 16
+                | (int) (Math.clamp(this.green, 0, 1) * 255) << 8 | (int) (Math.clamp(this.blue, 0, 1) * 255);
         collector.submitCustomGeometry(pose, AdditiveGlow.of(Sparkle.PARTICLES),
                 (matrix, consumer) -> Sparkle.billboard(matrix, consumer, view, px, py, pz, size, u0, u1, v0, v1, colour));
     }

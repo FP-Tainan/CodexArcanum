@@ -41,7 +41,6 @@ import org.jetbrains.annotations.Nullable;
  * jogo de hoje pergunta às tochas e dá o mesmo resultado nos blocos todos que existiam em 2014.
  */
 public class CandelabraBlock extends Block implements EntityBlock {
-    public static final MapCodec<CandelabraBlock> CODEC = simpleCodec(CandelabraBlock::new);
 
     /** O que ele ocupa: do décimo ao nono décimo, de alto a baixo. */
     private static final VoxelShape FORMA = Block.box(1.6, 0.0, 1.6, 14.4, 16.0, 14.4);
@@ -53,10 +52,6 @@ public class CandelabraBlock extends Block implements EntityBlock {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     /** Ele se desenha sozinho, pelo {@link net.thaumcraft.occulta.client.CandelabraRenderer}. */
     @Override

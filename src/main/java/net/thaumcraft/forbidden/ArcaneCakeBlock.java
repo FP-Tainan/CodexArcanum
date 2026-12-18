@@ -25,7 +25,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * torna. Cada garfada enche dois de fome com um de saturação, como a do bolo comum.
  */
 public class ArcaneCakeBlock extends Block {
-    public static final MapCodec<ArcaneCakeBlock> CODEC = simpleCodec(ArcaneCakeBlock::new);
 
     /** Quantas fatias já saíram: de zero (inteiro) a onze (a última). */
     public static final IntegerProperty BITES = IntegerProperty.create("bites", 0, 11);
@@ -45,10 +44,6 @@ public class ArcaneCakeBlock extends Block {
         this.registerDefaultState(this.stateDefinition.any().setValue(BITES, 0));
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

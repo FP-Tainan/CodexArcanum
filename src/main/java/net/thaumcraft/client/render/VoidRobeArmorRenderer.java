@@ -35,10 +35,9 @@ public class VoidRobeArmorRenderer extends CultistArmorRenderer {
         model.slot = slot;
         DyedItemColor dyed = stack.get(DataComponents.DYED_COLOR);
         int colour = 0xFF000000 | (dyed != null ? dyed.rgb() : VoidRobeItem.UNDYED);
-        collector.submitModel(model, state, pose, RenderTypes.armorCutoutNoCull(CLOTH), light, OverlayTexture.NO_OVERLAY, colour, null, 0, null);
-        collector.submitModel(model, state, pose, RenderTypes.armorCutoutNoCull(this.texture), light, OverlayTexture.NO_OVERLAY, -1, null, 0, null);
-        if (stack.hasFoil()) {
-            collector.submitModel(model, state, pose, RenderTypes.armorEntityGlint(), light, OverlayTexture.NO_OVERLAY, -1, null, 0, null);
-        }
+        collector.submitModel(model, state, pose, RenderTypes.armorCutoutNoCull(CLOTH), light, OverlayTexture.NO_OVERLAY, colour, null, 0);
+        // no 26.4 o brilho de encantamento vem junto com a armadura, num tipo de desenho só
+        collector.submitModel(model, state, pose, stack.hasFoil() ? RenderTypes.armorCutoutNoCullGlint(this.texture)
+                : RenderTypes.armorCutoutNoCull(this.texture), light, OverlayTexture.NO_OVERLAY, -1, null, 0);
     }
 }

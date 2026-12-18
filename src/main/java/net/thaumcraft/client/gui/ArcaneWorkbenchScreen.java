@@ -2,7 +2,7 @@ package net.thaumcraft.client.gui;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -47,13 +47,15 @@ public class ArcaneWorkbenchScreen extends AbstractContainerScreen<ArcaneWorkben
 
     /** O original não escreve nada por cima da folha: nem o nome da bancada, nem o do inventário. */
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partial) {
-        super.extractBackground(graphics, mouseX, mouseY, partial);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, this.leftPos, this.topPos, 0, 0,
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); float partial = graphics.partialTicks();
+        super.extractBackground(graphics);
+        graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, this.leftPos, this.topPos, 0, 0,
                 this.imageWidth, this.imageHeight, 256, 256);
 
         ArcaneRecipe recipe = this.menu.pending();
@@ -100,8 +102,8 @@ public class ArcaneWorkbenchScreen extends AbstractContainerScreen<ArcaneWorkben
      * número em letra de metade do tamanho encostado no canto de baixo à direita, com contorno preto.
      */
     static void tag(GuiGraphicsExtractor graphics, int x, int y, Aspect aspect, float amount, float alpha) {
-        int a = Mth.clamp((int) (alpha * 255.0f), 0, 255) << 24;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, aspect.image(), x, y, 0, 0, 16, 16, 16, 16, 16, 16,
+        int a = Math.clamp((int) (alpha * 255.0f), 0, 255) << 24;
+        graphics.blit(GuiPipeline.TEXTURED, aspect.image(), x, y, 0, 0, 16, 16, 16, 16, 16, 16,
                 a | aspect.color());
         if (amount <= 0) return;
         var font = net.minecraft.client.Minecraft.getInstance().font;

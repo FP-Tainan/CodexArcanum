@@ -63,7 +63,7 @@ public class WispRenderer extends EntityRenderer<WispEntity, WispRenderer.State>
                 : 0xFF000000 | r << 16 | g << 8 | b;
         pose.pushPose();
         pose.translate(0.0f, 0.45f, 0.0f);
-        pose.mulPose(camera.orientation);
+        pose.rotate(camera.orientation);
         quad(pose, collector, WISP, 1.0f, x1, x0, y1, y0, colour);
         int q = state.age % 16;
         float pulse = 0.4f + Mth.sin(state.ticks / 10.0f) * 0.1f;

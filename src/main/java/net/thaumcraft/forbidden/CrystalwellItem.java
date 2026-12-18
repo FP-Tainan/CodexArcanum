@@ -34,7 +34,7 @@ public class CrystalwellItem extends ScribingToolsItem {
             }
             Knowledges.save(player, conhecimento);
         }
-        player.swing(hand);
+        player.swing(hand, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
         player.setItemInHand(hand, new ItemStack(TCItems.SCRIBING_TOOLS));
         return InteractionResult.SUCCESS;
     }

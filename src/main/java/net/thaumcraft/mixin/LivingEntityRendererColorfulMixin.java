@@ -38,7 +38,7 @@ public abstract class LivingEntityRendererColorfulMixin {
         if (grau == null) return;
         var cores = DyeColor.values();
         DyeColor qual = cores[Math.clamp(grau, 0, cores.length - 1)];
-        estado.setData(THAUMCRAFT$COR, 0xFF000000 | qual.getTextureDiffuseColor());
+        estado.setData(THAUMCRAFT$COR, 0xFF000000 | net.minecraft.util.CommonColors.TEXTURE_TINT_COLORS.pick(qual));
     }
 
     @Inject(method = "getModelTint", at = @At("RETURN"), cancellable = true)

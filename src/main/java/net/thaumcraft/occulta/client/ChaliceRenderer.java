@@ -64,7 +64,7 @@ public class ChaliceRenderer implements BlockEntityRenderer<ChaliceBlockEntity, 
         RenderType tipo = RenderTypes.entityCutout(FOLHA);
         pose.pushPose();
         pose.translate(0.5f, 0.5f, 0.5f);
-        pose.mulPose(Axis.ZP.rotationDegrees(180.0f));
+        pose.rotateDegrees(Axis.ZP, 180.0f);
         pose.translate(0.0f, -1.0f, 0.0f);
         coletor.submitModelPart(raiz.getChild("chalice"), pose, tipo, luz, OverlayTexture.NO_OVERLAY, null);
         if (cheio) {

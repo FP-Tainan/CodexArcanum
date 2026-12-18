@@ -29,7 +29,6 @@ import org.jetbrains.annotations.Nullable;
  * escolhido na hora de pôr a válvula — ela nasce virada para quem a pôs — e nunca conecta.
  */
 public class TubeValveBlock extends TubeBlock {
-    public static final MapCodec<TubeValveBlock> CODEC = simpleCodec(TubeValveBlock::new);
 
     /** Para onde o manípulo aponta. */
     public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
@@ -37,11 +36,6 @@ public class TubeValveBlock extends TubeBlock {
     public TubeValveBlock(Properties properties) {
         super(properties);
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.UP));
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override

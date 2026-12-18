@@ -41,7 +41,7 @@ public class BrewBagMenu extends AbstractContainerMenu {
         super(TCMenus.BREW_BAG, id);
 
         for (int casa = 0; casa < BrewBagItem.CASAS; casa++) {
-            this.addSlot(new Slot(this.bolsa, casa, CASAS_EM_X + casa * 18, CASAS_EM_Y) {
+            this.addSlot(new Slot(this.bolsa, casa, CASAS_EM_X + casa * 18, CASAS_EM_Y, Slot.Section.CONTAINER) {
                 @Override
                 public boolean mayPlace(ItemStack oquê) {
                     return BrewBagItem.cabe(oquê);
@@ -51,11 +51,11 @@ public class BrewBagMenu extends AbstractContainerMenu {
         for (int fila = 0; fila < 3; fila++) {
             for (int casa = 0; casa < 9; casa++) {
                 this.addSlot(new Slot(inventário, casa + fila * 9 + 9,
-                        8 + casa * 18, INVENTÁRIO_EM + fila * 18));
+                        8 + casa * 18, INVENTÁRIO_EM + fila * 18, Slot.Section.CONTAINER));
             }
         }
         for (int casa = 0; casa < 9; casa++) {
-            this.addSlot(new Slot(inventário, casa, 8 + casa * 18, INVENTÁRIO_EM + 58));
+            this.addSlot(new Slot(inventário, casa, 8 + casa * 18, INVENTÁRIO_EM + 58, Slot.Section.CONTAINER));
         }
         this.casaTrancada = BrewBagItem.CASAS + 27 + inventário.getSelectedSlot();
     }

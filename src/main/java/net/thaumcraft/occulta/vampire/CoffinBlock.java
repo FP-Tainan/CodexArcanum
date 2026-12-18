@@ -55,7 +55,6 @@ import org.jetbrains.annotations.Nullable;
  * e a Guirlanda de Alho vierem; por agora ele dorme como qualquer cama dorme.
  */
 public class CoffinBlock extends BedBlock implements EntityBlock {
-    public static final MapCodec<CoffinBlock> CODEC = simpleCodec(CoffinBlock::new);
 
     /** Se a tampa está aberta. */
     public static final BooleanProperty ABERTO = BooleanProperty.create("aberto");
@@ -75,12 +74,6 @@ public class CoffinBlock extends BedBlock implements EntityBlock {
                 .setValue(ABERTO, false));
     }
 
-    @Override
-    public MapCodec<BedBlock> codec() {
-        @SuppressWarnings("unchecked")
-        MapCodec<BedBlock> meu = (MapCodec<BedBlock>) (MapCodec<?>) CODEC;
-        return meu;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

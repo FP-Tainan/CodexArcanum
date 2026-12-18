@@ -7,9 +7,9 @@
         {
           "type": "minecraft:item",
           "name": "thaumcraft:shaded_glass",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:copy_state",
+              "type": "minecraft:copy_state",
               "block": "thaumcraft:shaded_glass",
               "properties": [
                 "color"

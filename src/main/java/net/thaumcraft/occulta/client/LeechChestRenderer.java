@@ -94,7 +94,7 @@ public class LeechChestRenderer implements BlockEntityRenderer<LeechChestBlockEn
         pose.translate(0.0f, 1.0f, 1.0f);
         pose.scale(1.0f, -1.0f, -1.0f);
         pose.translate(0.5f, 0.5f, 0.5f);
-        if (para != null) pose.mulPose(Axis.YP.rotationDegrees(giro(para)));
+        if (para != null) pose.rotateDegrees(Axis.YP, giro(para));
         pose.translate(-0.5f, -0.5f, -0.5f);
 
         /*
@@ -141,7 +141,7 @@ public class LeechChestRenderer implements BlockEntityRenderer<LeechChestBlockEn
         }
         pose.pushPose();
         pose.translate(peça.x / 16.0f, peça.y / 16.0f, peça.z / 16.0f);
-        pose.mulPose(new Quaternionf().rotationZYX(zRot, yRot, xRot));
+        pose.rotate(new Quaternionf().rotationZYX(zRot, yRot, xRot));
         pose.translate(-peça.x / 16.0f, -peça.y / 16.0f, -peça.z / 16.0f);
         coletor.submitModelPart(peça, pose, tipo, luz, OverlayTexture.NO_OVERLAY, null);
         pose.popPose();

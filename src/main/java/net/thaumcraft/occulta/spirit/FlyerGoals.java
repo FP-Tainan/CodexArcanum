@@ -796,7 +796,7 @@ public final class FlyerGoals {
 
             this.recarga = RECARGA;
             if (!this.quem.getMainHandItem().isEmpty()) {
-                this.quem.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+                this.quem.swing(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
             }
             if (this.quem.level() instanceof net.minecraft.server.level.ServerLevel level) {
                 this.quem.doHurtTarget(level, this.alvo);

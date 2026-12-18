@@ -177,7 +177,7 @@ public class CrossbowPistolItem extends Item {
 
             come(gente, seguinte);
             ItemStack devolve = new ItemStack(dentro);
-            if (!gente.getInventory().add(devolve)) gente.drop(devolve, false);
+            if (!gente.getInventory().add(devolve)) gente.drop(devolve, false, net.minecraft.util.Prediction.SERVER_ONLY);
             return;
         }
 

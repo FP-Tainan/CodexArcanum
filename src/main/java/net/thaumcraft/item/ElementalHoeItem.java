@@ -5,10 +5,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.HoeItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
@@ -21,9 +20,10 @@ import net.thaumcraft.registry.TCSounds;
  * vezes de farinha de osso (um de uso); numa muda de árvore-grande (vinte de uso) ou de árvore-prata (cento e cinquenta)
  * faz a árvore crescer na hora.
  */
-public class ElementalHoeItem extends HoeItem {
-    public ElementalHoeItem(ToolMaterial material, float attackDamage, float attackSpeed, Properties properties) {
-        super(material, attackDamage, attackSpeed, properties);
+public class ElementalHoeItem extends Item {
+    /** No 26.4 a enxada é um item comum: o arar vem do componente {@code block_transformer} que {@code Properties.hoe} põe. */
+    public ElementalHoeItem(Properties properties) {
+        super(properties);
     }
 
     @Override

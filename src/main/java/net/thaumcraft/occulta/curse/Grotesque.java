@@ -105,6 +105,6 @@ public final class Grotesque {
             quão = Math.max(rumo.horizontalDistance(), 1.0e-4);
         }
         bicho.push(rumo.x / quão * EMPURRÃO, 0.1, rumo.z / quão * EMPURRÃO);
-        bicho.hurtMarked = true;
+        bicho.needsSync = true;
     }
 }

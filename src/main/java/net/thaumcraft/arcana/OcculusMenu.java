@@ -47,7 +47,7 @@ public class OcculusMenu extends AbstractContainerMenu {
         // saber é receber: a peça vai para a mão de quem aprendeu
         var item = ArcanaItems.itemOf(perícia.part());
         if (item != null && !quem.getInventory().add(new ItemStack(item))) {
-            quem.drop(new ItemStack(item), false);
+            quem.drop(new ItemStack(item), false, net.minecraft.util.Prediction.SERVER_ONLY);
         }
         return true;
     }

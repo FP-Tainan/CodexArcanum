@@ -15,7 +15,6 @@ import net.minecraft.world.level.block.state.BlockState;
  * — de uma a cinco. Quem o quebra ouve o estalo do trabalho malfeito e vê fogos-fátuos saindo dele.
  */
 public class WarpwoodKnotBlock extends RotatedPillarBlock {
-    public static final MapCodec<WarpwoodKnotBlock> CODEC = simpleCodec(WarpwoodKnotBlock::new);
 
     /** Os efeitos do lado de quem vê, que o cliente pendura aqui ao abrir. */
     public interface ClientEffects {
@@ -29,10 +28,6 @@ public class WarpwoodKnotBlock extends RotatedPillarBlock {
         super(properties);
     }
 
-    @Override
-    public MapCodec<WarpwoodKnotBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     public net.minecraft.world.level.block.state.BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {

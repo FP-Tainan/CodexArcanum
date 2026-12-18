@@ -8,15 +8,14 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.thaumcraft.item.Architect;
 import net.thaumcraft.item.WandItem;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 /**
  * A tecla G, o {@code keyG} ("Misc Wand Toggle") do {@code KeyHandler} da 4.2.3.5: com a varinha na mão, manda ao
  * servidor o número 1 do {@code PacketItemKeyToServer}, uma vez por aperto.
  */
 public final class ArchitectKey {
-    public static final KeyMapping KEY_G = new KeyMapping("key.thaumcraft.misc", InputConstants.Type.KEYSYM,
-            GLFW.GLFW_KEY_G, KeyMapping.Category.MISC);
+    public static final KeyMapping KEY_G = new KeyMapping("key.thaumcraft.misc", com.mojang.blaze3d.platform.InputConstants.KEY_G, KeyMapping.Category.MISC);
     private static boolean pressed;
 
     private ArchitectKey() {

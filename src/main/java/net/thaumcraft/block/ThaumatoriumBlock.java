@@ -37,7 +37,6 @@ import java.util.List;
  * inteiro sai do de baixo.
  */
 public class ThaumatoriumBlock extends BaseEntityBlock {
-    public static final MapCodec<ThaumatoriumBlock> CODEC = simpleCodec(ThaumatoriumBlock::new);
     public static final BooleanProperty TOP = BooleanProperty.create("top");
     /** O {@code facing}: a face em que a varinha bateu; por ela sai o que se fabrica. */
     public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
@@ -47,10 +46,6 @@ public class ThaumatoriumBlock extends BaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(TOP, false).setValue(FACING, Direction.NORTH));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

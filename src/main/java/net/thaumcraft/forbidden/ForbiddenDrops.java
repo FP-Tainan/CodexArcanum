@@ -124,7 +124,7 @@ public final class ForbiddenDrops {
         if (!(player.level() instanceof ServerLevel level) || !inTheNether(level)) return;
         if (food.is(ForbiddenItems.GLUTTONY_SHARD) || food.get(DataComponents.FOOD) == null) return;
         if (level.getRandom().nextInt(10) >= 2) return;
-        player.drop(new ItemStack(ForbiddenItems.GLUTTONY_SHARD), false);
+        player.drop(new ItemStack(ForbiddenItems.GLUTTONY_SHARD), false, net.minecraft.util.Prediction.SERVER_ONLY);
     }
 
     /** O quanto a arma de quem matou soma à chance da Ira. */

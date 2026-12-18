@@ -65,11 +65,11 @@ public final class TornPage {
             return true;
         }
         if (quem instanceof net.minecraft.world.entity.monster.zombie.ZombifiedPiglin
-                || quem instanceof net.minecraft.world.entity.monster.EnderMan) {
+                || quem instanceof net.minecraft.world.entity.monster.Enderman) {
             return sorte.nextDouble() < DE_ENTRE_MUNDOS;
         }
         if (quem instanceof net.minecraft.world.entity.npc.villager.Villager
-                || quem instanceof net.thaumcraft.occulta.village.VillageGuardEntity) {
+                || net.thaumcraft.occulta.village.VillageGuards.isGuard(quem)) {
             return sorte.nextDouble() < DE_ALDEÃO;
         }
         if (quem.getType().builtInRegistryHolder().is(EntityTypeTags.UNDEAD)) {

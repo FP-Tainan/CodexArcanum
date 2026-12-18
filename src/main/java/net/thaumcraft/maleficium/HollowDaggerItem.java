@@ -27,7 +27,7 @@ public class HollowDaggerItem extends Item {
             if (!found.is(TCItems.PHIAL)) continue;
             found.shrink(1);
             ItemStack blood = new ItemStack(MaleficiumItems.CRIMSON_BLOOD);
-            if (!player.getInventory().add(blood)) player.drop(blood, false);
+            if (!player.getInventory().add(blood)) player.drop(blood, false, net.minecraft.util.Prediction.SERVER_ONLY);
             return;
         }
     }

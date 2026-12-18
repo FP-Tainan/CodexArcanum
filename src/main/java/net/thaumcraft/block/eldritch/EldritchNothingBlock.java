@@ -32,7 +32,6 @@ import org.jetbrains.annotations.Nullable;
  * estrelas; e quem encosta nele (tirando quem está no criativo) leva oito de dano do vazio a cada tique.
  */
 public class EldritchNothingBlock extends BaseEntityBlock {
-    public static final MapCodec<EldritchNothingBlock> CODEC = simpleCodec(EldritchNothingBlock::new);
     public static final BooleanProperty EXPOSED = BooleanProperty.create("exposed");
     private static final VoxelShape COLLISION = Block.box(2.0, 2.0, 2.0, 14.0, 14.0, 14.0);
 
@@ -41,10 +40,6 @@ public class EldritchNothingBlock extends BaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(EXPOSED, false));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

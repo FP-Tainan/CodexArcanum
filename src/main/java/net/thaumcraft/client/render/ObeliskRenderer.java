@@ -82,7 +82,7 @@ public class ObeliskRenderer implements BlockEntityRenderer<ObeliskBlockEntity, 
         Identifier pele = estado.highPower ? FORTE : estado.active ? ACESO : APAGADO;
         pose.pushPose();
         pose.translate(0.5f, 0.0f, 0.5f);
-        pose.mulPose(Axis.YP.rotationDegrees(estado.angle));
+        pose.rotateDegrees(Axis.YP, estado.angle);
         coletor.submitCustomGeometry(pose, RenderTypes.entityTranslucent(pele),
                 (m, v) -> ObjMesh.draw(malha, m, v, estado.lightCoords, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF));
 

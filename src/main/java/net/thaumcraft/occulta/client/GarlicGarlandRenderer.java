@@ -65,8 +65,8 @@ public class GarlicGarlandRenderer
     public void submit(State estado, PoseStack pose, SubmitNodeCollector coletor, CameraRenderState câmara) {
         pose.pushPose();
         pose.translate(0.5f, ALTO, 0.5f);
-        pose.mulPose(Axis.ZP.rotationDegrees(180.0f));
-        pose.mulPose(Axis.YP.rotationDegrees(SpinningWheelRenderer.angle(estado.facing)));
+        pose.rotateDegrees(Axis.ZP, 180.0f);
+        pose.rotateDegrees(Axis.YP, SpinningWheelRenderer.angle(estado.facing));
         pose.translate(0.0f, DESCE, DA_PAREDE);
 
         RenderType tipo = RenderTypes.entityCutout(FOLHA);

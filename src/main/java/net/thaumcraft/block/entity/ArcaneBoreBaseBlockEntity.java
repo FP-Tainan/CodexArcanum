@@ -37,7 +37,7 @@ public class ArcaneBoreBaseBlockEntity extends BlockEntity implements EssentiaTr
             level.setBlock(pos, this.getBlockState().setValue(ArcaneBoreBaseBlock.FACING, face), Block.UPDATE_ALL);
             level.playSound(null, pos, TCSounds.TOOL.value(), SoundSource.BLOCKS, 0.3f, 1.9f + level.getRandom().nextFloat() * 0.2f);
         }
-        player.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+        player.swing(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
         return true;
     }
 

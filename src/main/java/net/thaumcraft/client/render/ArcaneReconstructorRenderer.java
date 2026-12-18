@@ -130,9 +130,9 @@ public class ArcaneReconstructorRenderer
         float[] malha = ObjModel.part("arcane_reconstructor", qual);
         if (malha.length == 0) return;
         pose.pushPose();
-        pose.mulPose(Axis.XP.rotationDegrees(giro.x));
-        pose.mulPose(Axis.YP.rotationDegrees(giro.y));
-        pose.mulPose(Axis.ZP.rotationDegrees(giro.z));
+        pose.rotateDegrees(Axis.XP, giro.x);
+        pose.rotateDegrees(Axis.YP, giro.y);
+        pose.rotateDegrees(Axis.ZP, giro.z);
         coletor.submitCustomGeometry(pose, RenderTypes.entityTranslucent(PELE),
                 (m, v) -> ObjMesh.draw(malha, m, v, estado.lightCoords, OverlayTexture.NO_OVERLAY, cor));
         pose.popPose();

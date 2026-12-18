@@ -57,17 +57,16 @@ public class HoverHarnessRenderer implements ArmorRenderer {
     public void render(PoseStack pose, SubmitNodeCollector collector, ItemStack stack, HumanoidRenderState state,
                        EquipmentSlot slot, int light, HumanoidModel<HumanoidRenderState> context) {
         if (slot != EquipmentSlot.CHEST) return;
-        collector.submitModel(this.model, state, pose, RenderTypes.armorCutoutNoCull(TEXTURE), light, OverlayTexture.NO_OVERLAY, -1, null, 0, null);
-        if (stack.hasFoil()) {
-            collector.submitModel(this.model, state, pose, RenderTypes.armorEntityGlint(), light, OverlayTexture.NO_OVERLAY, -1, null, 0, null);
-        }
+        // no 26.4 o brilho de encantamento vem junto com a armadura, num tipo de desenho só
+        collector.submitModel(this.model, state, pose, stack.hasFoil() ? RenderTypes.armorCutoutNoCullGlint(TEXTURE)
+                : RenderTypes.armorCutoutNoCull(TEXTURE), light, OverlayTexture.NO_OVERLAY, -1, null, 0);
         // o aparelho das costas segue o tronco, que no 26.2 desce um pouco ao agachar
         float down = state.isCrouching ? 3.2f / 16.0f : 0.0f;
         pose.pushPose();
         pose.translate(0.0f, down, 0.0f);
         pose.scale(0.1f, 0.1f, 0.1f);
-        pose.mulPose(Axis.XP.rotationDegrees(-90.0f));
-        if (state.isCrouching) pose.mulPose(Axis.XP.rotationDegrees(SNEAK));
+        pose.rotateDegrees(Axis.XP, -90.0f);
+        if (state.isCrouching) pose.rotateDegrees(Axis.XP, SNEAK);
         pose.translate(0.0f, 0.33f, -3.7f);
         float[] mesh = ObjModel.part("hoverharness", null);
         collector.submitCustomGeometry(pose, UnlitCutout.of(BACK), (m, c) -> ObjMesh.draw(mesh, m, c, light, OverlayTexture.NO_OVERLAY, -1));
@@ -79,13 +78,13 @@ public class HoverHarnessRenderer implements ArmorRenderer {
         pose.pushPose();
         pose.translate(0.0f, down, 0.0f);
         if (state.isCrouching) {
-            pose.mulPose(Axis.XP.rotationDegrees(SNEAK));
+            pose.rotateDegrees(Axis.XP, SNEAK);
             pose.translate(0.0f, 0.075f, -0.05f);
         }
         pose.translate(0.0f, 0.2f, 0.55f);
         ring(pose, collector, frame, 2.5f, 0xFFFFFFFF);
         pose.pushPose();
-        pose.mulPose(Axis.YP.rotationDegrees(180.0f));
+        pose.rotateDegrees(Axis.YP, 180.0f);
         pose.translate(0.0f, 0.0f, 0.03f);
         ring(pose, collector, frame, 1.5f, 0xFFFF80FF);
         pose.popPose();

@@ -62,7 +62,7 @@ public class FocalManipulatorRenderer implements BlockEntityRenderer<FocalManipu
         if (state.hasHeld) {
             pose.pushPose();
             pose.translate(0.5f, 1.0f, 0.5f);
-            pose.mulPose(Axis.YP.rotationDegrees(state.ticks % 360.0f));
+            pose.rotateDegrees(Axis.YP, state.ticks % 360.0f);
             // o sobe-e-desce do item solto do jogo antigo, com o começo que o original lhe dá
             pose.translate(0.0f, Mth.sin(state.ticks / 10.0f + Mth.sin(state.ticks / 14.0f) * 0.2f + 0.2f) * 0.1f + 0.1f, 0.0f);
             state.held.submit(pose, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);

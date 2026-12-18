@@ -26,7 +26,6 @@ import org.jetbrains.annotations.Nullable;
  * meia casa, para que a mira do thaumômetro e a da varinha possam pegá-lo.
  */
 public class NodeBlock extends BaseEntityBlock {
-    public static final MapCodec<NodeBlock> CODEC = simpleCodec(NodeBlock::new);
     /** O miolo que a mira pega: meia casa no meio do bloco. */
     private static final VoxelShape CORE = Block.box(4.0, 4.0, 4.0, 12.0, 12.0, 12.0);
 
@@ -34,10 +33,6 @@ public class NodeBlock extends BaseEntityBlock {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {

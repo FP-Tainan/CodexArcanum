@@ -4,11 +4,17 @@
     {
       "rolls": 1,
       "bonus_rolls": 0,
-      "conditions": [
-        { "condition": "minecraft:match_tool", "predicate": { "items": "#minecraft:pickaxes" } }
-      ],
+      "condition": {
+        "type": "minecraft:match_tool",
+        "predicate": {
+          "items": "#minecraft:pickaxes"
+        }
+      },
       "entries": [
-        { "type": "minecraft:item", "name": "thaumcraft:chimerite_block" }
+        {
+          "type": "minecraft:item",
+          "name": "thaumcraft:chimerite_block"
+        }
       ]
     }
   ]

@@ -88,8 +88,8 @@ public class PechEntity extends Monster implements RangedAttackMob {
     public float mumble;
     private int chargeCount;
 
-    private final RangedAttackGoal arrowAttack = new RangedAttackGoal(this, 0.6, 20, 50, 15.0f);
-    private final RangedAttackGoal blastAttack = new RangedAttackGoal(this, 0.6, 20, 30, 15.0f);
+    private final RangedAttackGoal arrowAttack = new RangedAttackGoal(this, 0.6, () -> 20, () -> 50, 15.0f);
+    private final RangedAttackGoal blastAttack = new RangedAttackGoal(this, 0.6, () -> 20, () -> 30, 15.0f);
     private final MeleeAttackGoal meleeAttack = new MeleeAttackGoal(this, 0.6, false);
     private final AvoidEntityGoal<Player> avoidPlayer = new AvoidEntityGoal<>(this, Player.class, 8.0f, 0.5, 0.6);
 
@@ -401,7 +401,7 @@ public class PechEntity extends Monster implements RangedAttackMob {
             this.playSound(TCSounds.ICE.value(), 0.4f, 1.0f + this.random.nextFloat() * 0.1f);
             level.addFreshEntity(blast);
         }
-        this.swing(InteractionHand.MAIN_HAND);
+        this.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
     }
 
     /** O {@code becomeAngryAt}: bravo de 400 a 800 tiques, e deixa de ser manso. */
@@ -586,7 +586,7 @@ public class PechEntity extends Monster implements RangedAttackMob {
 
         @Override
         public boolean canUse() {
-            return this.pech.isAlive() && !this.pech.isInWater() && this.pech.isTamed() && this.pech.onGround() && !this.pech.hurtMarked
+            return this.pech.isAlive() && !this.pech.isInWater() && this.pech.isTamed() && this.pech.onGround() && !this.pech.needsSync
                     && this.pech.trading;
         }
 

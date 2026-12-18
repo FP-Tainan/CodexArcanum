@@ -36,7 +36,6 @@ import org.jetbrains.annotations.Nullable;
  * não podem ter o mesmo nome. Esta é a <b>empalhada</b>, a que se prega na parede, e é o que ela diz no jogo.
  */
 public class WolfHeadBlock extends BaseEntityBlock {
-    public static final MapCodec<WolfHeadBlock> CODEC = simpleCodec(WolfHeadBlock::new);
 
     /** Os dezesseis passos de giro do crânio. */
     public static final IntegerProperty ROTATION = BlockStateProperties.ROTATION_16;
@@ -48,10 +47,6 @@ public class WolfHeadBlock extends BaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(ROTATION, 0));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

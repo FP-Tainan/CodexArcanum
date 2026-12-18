@@ -179,6 +179,6 @@ public class AspectOrbEntity extends Entity {
 
     /** Que fração da vida já passou: o desenho encolhe com ela. */
     public float life(float partial) {
-        return Mth.clamp((this.orbAge + partial) / MAX_AGE, 0.0f, 1.0f);
+        return Math.clamp((this.orbAge + partial) / MAX_AGE, 0.0f, 1.0f);
     }
 }

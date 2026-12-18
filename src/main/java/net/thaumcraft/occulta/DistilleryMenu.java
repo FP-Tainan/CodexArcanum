@@ -35,9 +35,9 @@ public class DistilleryMenu extends AbstractContainerMenu {
         this.data = data;
         this.addDataSlots(data);
 
-        this.addSlot(new Slot(distillery, DistilleryBlockEntity.INPUT_A, 48, 16));
-        this.addSlot(new Slot(distillery, DistilleryBlockEntity.INPUT_B, 48, 34));
-        this.addSlot(new Slot(distillery, DistilleryBlockEntity.JARS, 48, 54) {
+        this.addSlot(new Slot(distillery, DistilleryBlockEntity.INPUT_A, 48, 16, Slot.Section.CONTAINER));
+        this.addSlot(new Slot(distillery, DistilleryBlockEntity.INPUT_B, 48, 34, Slot.Section.CONTAINER));
+        this.addSlot(new Slot(distillery, DistilleryBlockEntity.JARS, 48, 54, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return stack.is(OccultaItems.CLAY_JAR);
@@ -51,11 +51,11 @@ public class DistilleryMenu extends AbstractContainerMenu {
 
         for (int linha = 0; linha < 3; linha++) {
             for (int coluna = 0; coluna < 9; coluna++) {
-                this.addSlot(new Slot(inventory, coluna + linha * 9 + 9, 8 + coluna * 18, 84 + linha * 18));
+                this.addSlot(new Slot(inventory, coluna + linha * 9 + 9, 8 + coluna * 18, 84 + linha * 18, Slot.Section.INVENTORY));
             }
         }
         for (int coluna = 0; coluna < 9; coluna++) {
-            this.addSlot(new Slot(inventory, coluna, 8 + coluna * 18, 142));
+            this.addSlot(new Slot(inventory, coluna, 8 + coluna * 18, 142, Slot.Section.HOTBAR));
         }
     }
 

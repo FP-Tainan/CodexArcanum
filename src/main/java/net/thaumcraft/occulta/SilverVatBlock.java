@@ -33,7 +33,6 @@ import org.jetbrains.annotations.Nullable;
  * e quanto já juntou, e não é preciso abrir nada.
  */
 public class SilverVatBlock extends Block implements EntityBlock {
-    public static final MapCodec<SilverVatBlock> CODEC = simpleCodec(SilverVatBlock::new);
 
     /** A altura dela: os sessenta e quatro centésimos do original. */
     public static final double ALTA = 10.24;
@@ -44,10 +43,6 @@ public class SilverVatBlock extends Block implements EntityBlock {
         super(properties);
     }
 
-    @Override
-    public MapCodec<SilverVatBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected VoxelShape getShape(BlockState feitio, BlockGetter mundo, BlockPos onde,

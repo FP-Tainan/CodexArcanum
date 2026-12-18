@@ -88,9 +88,9 @@ public class StatueOfWorshipRenderer implements BlockEntityRenderer<StatueOfWors
                                @Nullable TaglockItem.Taglock dono) {
         pose.pushPose();
         pose.translate(0.5f, 0.5f, 0.5f);
-        pose.mulPose(Axis.ZP.rotationDegrees(180.0f));
+        pose.rotateDegrees(Axis.ZP, 180.0f);
         pose.translate(0.0f, -1.0f, 0.0f);
-        pose.mulPose(Axis.YP.rotationDegrees(rumo.toYRot() + 180.0f));
+        pose.rotateDegrees(Axis.YP, rumo.toYRot() + 180.0f);
 
         boneco(pose, coletor, pele, RenderTypes.entityTranslucent(aPeleDe(dono)), luz, CINZA);
         boneco(pose, coletor, pedra,
@@ -110,7 +110,7 @@ public class StatueOfWorshipRenderer implements BlockEntityRenderer<StatueOfWors
         pose.scale(CABEÇA, CABEÇA, CABEÇA);
         pose.translate(0.0f, CABEÇA_DESCE, 0.0f);
         coletor.submitModelPart(raiz.getChild("head"), pose, tipo, luz, OverlayTexture.NO_OVERLAY,
-                null, cor, null);
+                null, cor);
         pose.popPose();
 
         pose.pushPose();
@@ -119,7 +119,7 @@ public class StatueOfWorshipRenderer implements BlockEntityRenderer<StatueOfWors
         for (String qual : new String[]{"body", "right_arm", "left_arm", "right_leg", "left_leg",
                 "headwear"}) {
             coletor.submitModelPart(raiz.getChild(qual), pose, tipo, luz, OverlayTexture.NO_OVERLAY,
-                    null, cor, null);
+                    null, cor, 0);
         }
         pose.popPose();
     }

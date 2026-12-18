@@ -37,7 +37,7 @@ public class OccultaTormentLordGameTest {
 
         float cheio = ele.getMaxHealth();
         ele.setHealth(cheio);
-        ele.invulnerableTime = 0;
+        ele.setInvulnerableTime(0);
         ele.hurtServer(level, level.damageSources().magic(), 100.0f);
         float tirou = cheio - ele.getHealth();
         if (tirou > LordOfTormentEntity.TETO + 0.001f) {
@@ -45,7 +45,7 @@ public class OccultaTormentLordGameTest {
         }
 
         ele.setHealth(cheio);
-        ele.invulnerableTime = 0;
+        ele.setInvulnerableTime(0);
         ele.hurtServer(level, Demonic.fonte(level, null), 100.0f);
         float demoníaco = cheio - ele.getHealth();
         if (demoníaco <= tirou) helper.fail("e o demoníaco tira mais do que o comum");
@@ -55,7 +55,7 @@ public class OccultaTormentLordGameTest {
 
         // e estouro nenhum lhe faz cócegas
         ele.setHealth(cheio);
-        ele.invulnerableTime = 0;
+        ele.setInvulnerableTime(0);
         ele.hurtServer(level, level.damageSources().explosion(null, null), 100.0f);
         if (ele.getHealth() < cheio) helper.fail("estouro nenhum lhe tira nada");
 
@@ -75,7 +75,7 @@ public class OccultaTormentLordGameTest {
 
         ServerPlayer quem = helper.makeMockServerPlayerInLevel();
         ele.setHealth(ele.getMaxHealth() * LordOfTormentEntity.METADE);
-        ele.invulnerableTime = 0;
+        ele.setInvulnerableTime(0);
         ele.hurtServer(level, level.damageSources().playerAttack(quem), 1.0f);
 
         if (!ele.isRemoved()) helper.fail("a metade da vida é onde ele foge");
@@ -128,13 +128,13 @@ public class OccultaTormentLordGameTest {
 
             // a metade da vida, que cá fora o faria fugir, não o move
             ele.setHealth(ele.getMaxHealth() * LordOfTormentEntity.METADE);
-            ele.invulnerableTime = 0;
+            ele.setInvulnerableTime(0);
             ele.hurtServer(lá, lá.damageSources().magic(), 1.0f);
             if (ele.isRemoved()) helper.fail("no Tormento ele não tem para onde fugir");
 
             // e aqui ele morre
             ele.setHealth(1.0f);
-            ele.invulnerableTime = 0;
+            ele.setInvulnerableTime(0);
             ele.kill(lá);
             if (!ele.isDeadOrDying()) helper.fail("e morre");
 
@@ -235,12 +235,12 @@ public class OccultaTormentLordGameTest {
 
         float cheio = couraçado.getMaxHealth();
         couraçado.setHealth(cheio);
-        couraçado.invulnerableTime = 0;
+        couraçado.setInvulnerableTime(0);
         couraçado.hurtServer(level, level.damageSources().mobAttack(couraçado), 6.0f);
         float comArmadura = cheio - couraçado.getHealth();
 
         couraçado.setHealth(cheio);
-        couraçado.invulnerableTime = 0;
+        couraçado.setInvulnerableTime(0);
         Demonic.bate(level, null, couraçado, 6.0f);
         float demoníaco = cheio - couraçado.getHealth();
 

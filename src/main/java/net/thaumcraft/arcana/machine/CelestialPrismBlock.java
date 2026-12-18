@@ -22,7 +22,6 @@ import net.thaumcraft.arcana.ArcanaBlocks;
  * faz não depende de ninguém lhe pôr nada dentro.
  */
 public class CelestialPrismBlock extends BaseEntityBlock {
-    public static final MapCodec<CelestialPrismBlock> CODEC = simpleCodec(CelestialPrismBlock::new);
 
     private static final VoxelShape FORMA = Block.box(0.0, 0.0, 0.0, 16.0, 32.0, 16.0);
 
@@ -30,10 +29,6 @@ public class CelestialPrismBlock extends BaseEntityBlock {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected VoxelShape getShape(BlockState feitio, BlockGetter nível, BlockPos onde, CollisionContext quem) {

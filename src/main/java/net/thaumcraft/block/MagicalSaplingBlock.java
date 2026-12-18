@@ -27,8 +27,6 @@ import net.thaumcraft.world.SilverwoodTree;
  * Se a árvore não couber, a muda volta para o lugar.
  */
 public class MagicalSaplingBlock extends VegetationBlock implements BonemealableBlock {
-    public static final MapCodec<MagicalSaplingBlock> CODEC = simpleCodec(properties -> new MagicalSaplingBlock(false, properties));
-    public static final MapCodec<MagicalSaplingBlock> SILVER_CODEC = simpleCodec(properties -> new MagicalSaplingBlock(true, properties));
     /** A caixa do {@code BlockCustomPlant}: quatro décimos para cada lado do meio, oito décimos de altura. */
     private static final VoxelShape SHAPE = Block.box(1.6, 0.0, 1.6, 14.4, 12.8, 14.4);
 
@@ -39,10 +37,6 @@ public class MagicalSaplingBlock extends VegetationBlock implements Bonemealable
         this.silverwood = silverwood;
     }
 
-    @Override
-    protected MapCodec<? extends VegetationBlock> codec() {
-        return this.silverwood ? SILVER_CODEC : CODEC;
-    }
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
@@ -67,17 +61,17 @@ public class MagicalSaplingBlock extends VegetationBlock implements Bonemealable
     }
 
     @Override
-    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
+    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, net.minecraft.world.level.block.BonemealSource source) {
         return true;
     }
 
     @Override
-    public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state) {
+    public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state, net.minecraft.world.level.block.BonemealSource source) {
         return random.nextFloat() < 0.45f;
     }
 
     @Override
-    public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state) {
+    public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state, net.minecraft.world.level.block.BonemealSource source) {
         this.grow(level, pos, state, random);
     }
 }

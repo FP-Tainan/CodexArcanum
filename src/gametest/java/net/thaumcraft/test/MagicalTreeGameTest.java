@@ -89,7 +89,7 @@ public class MagicalTreeGameTest {
     public void boneMealWorksOnTheSaplings(GameTestHelper helper) {
         for (var sapling : java.util.List.of(TCBlocks.GREATWOOD_SAPLING, TCBlocks.SILVERWOOD_SAPLING)) {
             if (!(sapling instanceof net.minecraft.world.level.block.BonemealableBlock bonemealable)
-                    || !bonemealable.isValidBonemealTarget(helper.getLevel(), BlockPos.ZERO, sapling.defaultBlockState())) {
+                    || !bonemealable.isValidBonemealTarget(helper.getLevel(), BlockPos.ZERO, sapling.defaultBlockState(), net.minecraft.world.level.block.BonemealSource.INTERACTION)) {
                 helper.fail("a farinha de osso tem de valer nas mudas mágicas");
             }
         }

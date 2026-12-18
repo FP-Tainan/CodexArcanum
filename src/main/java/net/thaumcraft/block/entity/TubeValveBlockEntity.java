@@ -101,7 +101,7 @@ public class TubeValveBlockEntity extends TubeBlockEntity implements Wandable {
             level.setBlock(pos, this.getBlockState().setValue(TubeValveBlock.FACING, next), 3);
             level.playSound(null, pos, TCSounds.TOOL.value(), SoundSource.BLOCKS,
                     0.5f, 0.9f + level.getRandom().nextFloat() * 0.2f);
-            player.swing(player.getUsedItemHand());
+            player.swing(player.getUsedItemHand(), net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
             break;
         }
         return true;

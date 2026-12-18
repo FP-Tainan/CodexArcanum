@@ -68,14 +68,14 @@ public final class BlockRunes implements ThaumFx.Effect {
         float u0 = this.rune % 16 / 16.0f, u1 = u0 + 0.0624375f;
         float v0 = 0.375f, v1 = v0 + 0.0624375f;
         float h = 0.3f * this.scale * 0.5f;
-        int colour = (int) (Mth.clamp(this.alpha / 2.0f, 0.0f, 1.0f) * 255) << 24
-                | (int) (Mth.clamp(this.red, 0, 1) * 255) << 16 | (int) (Mth.clamp(this.green, 0, 1) * 255) << 8
-                | (int) (Mth.clamp(this.blue, 0, 1) * 255);
+        int colour = (int) (Math.clamp(this.alpha / 2.0f, 0.0f, 1.0f) * 255) << 24
+                | (int) (Math.clamp(this.red, 0, 1) * 255) << 16 | (int) (Math.clamp(this.green, 0, 1) * 255) << 8
+                | (int) (Math.clamp(this.blue, 0, 1) * 255);
         pose.pushPose();
         pose.translate(this.x - view.camera().x, this.prevY + (this.y - this.prevY) * partial - view.camera().y,
                 this.z - view.camera().z);
-        pose.mulPose(Axis.YP.rotationDegrees(this.rotation));
-        pose.mulPose(Axis.ZP.rotationDegrees(90.0f));
+        pose.rotateDegrees(Axis.YP, this.rotation);
+        pose.rotateDegrees(Axis.ZP, 90.0f);
         pose.translate(this.ofx, this.ofy, -0.51);
         collector.submitCustomGeometry(pose, AdditiveGlow.of(Sparkle.PARTICLES), (m, c) -> {
             float[][] k = {{-h, h, u1, v1}, {h, h, u1, v0}, {h, -h, u0, v0}, {-h, -h, u0, v1}};

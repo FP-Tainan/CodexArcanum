@@ -37,7 +37,7 @@ public final class FocusOrbRenderers {
     private static void quad(PoseStack pose, SubmitNodeCollector collector, RenderType type, float u0, float u1, float v0, float v1,
                              float scale, int colour, CameraRenderState camera) {
         pose.pushPose();
-        pose.mulPose(camera.orientation);
+        pose.rotate(camera.orientation);
         pose.scale(scale, scale, scale);
         collector.submitCustomGeometry(pose, type, (m, c) -> {
             corner(m, c, -0.5f, -0.5f, u0, v1, colour);

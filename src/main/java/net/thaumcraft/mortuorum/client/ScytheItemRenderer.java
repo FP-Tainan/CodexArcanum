@@ -126,14 +126,14 @@ public record ScytheItemRenderer(boolean bone) implements SpecialModelRenderer<U
         //
         // A meia-volta é o que põe a lâmina do lado certo do cabo: sem ela a foice saía com a lâmina caída para
         // trás de quem a segura, e quem manda marcou de vermelho que ela vai para a frente.
-        pose.mulPose(Axis.YP.rotation((float) Math.PI / 2.0f - 0.30f));
+        pose.rotate(Axis.YP, (float) Math.PI / 2.0f - 0.30f);
         // e caída um tanto na direção do cabo, que é como a lâmina de uma foice de verdade fica
-        pose.mulPose(Axis.XP.rotation(BLADE_DROP));
+        pose.rotate(Axis.XP, BLADE_DROP);
         for (int i = 0; i < BLADE_PARTS; i++) {
             flat(pose, collector, BLADE[i], folha, light, overlay);
             flat(pose, collector, EDGE[i], folha, light, overlay);
             pose.translate(0.0f, 0.0f, BLADE_STEP / 16.0f);
-            pose.mulPose(Axis.YP.rotation(BLADE_TURN));
+            pose.rotate(Axis.YP, BLADE_TURN);
         }
         pose.popPose();
     }
@@ -152,9 +152,9 @@ public record ScytheItemRenderer(boolean bone) implements SpecialModelRenderer<U
                              float px, float py, float pz, float rotX, float rotY, float rotZ, int light, int overlay) {
         pose.pushPose();
         pose.translate(px / 16.0f, py / 16.0f, pz / 16.0f);
-        if (rotZ != 0.0f) pose.mulPose(Axis.ZP.rotation(rotZ));
-        if (rotY != 0.0f) pose.mulPose(Axis.YP.rotation(rotY));
-        if (rotX != 0.0f) pose.mulPose(Axis.XP.rotation(rotX));
+        if (rotZ != 0.0f) pose.rotate(Axis.ZP, rotZ);
+        if (rotY != 0.0f) pose.rotate(Axis.YP, rotY);
+        if (rotX != 0.0f) pose.rotate(Axis.XP, rotX);
         pose.scale(1.0f / 16.0f, 1.0f / 16.0f, 1.0f / 16.0f);
         collector.submitCustomGeometry(pose, RenderTypes.entityCutout(folha),
                 (m, v) -> MeshDrawer.draw(caixa, m, v, light, overlay, 0xFFFFFFFF));

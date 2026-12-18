@@ -5,7 +5,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
@@ -186,14 +186,16 @@ public class ResearchPageScreen extends Screen {
 
     /** O fundo escurecido de sempre, sem o borrão de hoje. */
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partial) {
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); float partial = graphics.partialTicks();
         this.extractTransparentBackground(graphics);
     }
 
     // ------------------------------------------------------------------------------------------------ desenho
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partial) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); float partial = graphics.partialTicks();
         if (this.minecraft != null && this.minecraft.player != null) this.knowledge = Knowledges.of(this.minecraft.player);
         int sw = (this.width - PANE_WIDTH) / 2;
         int sh = (this.height - PANE_HEIGHT) / 2;
@@ -201,7 +203,7 @@ public class ResearchPageScreen extends Screen {
         pose.pushMatrix();
         pose.translate((this.width - PANE_WIDTH * 1.3f) / 2.0f, (this.height - PANE_HEIGHT * 1.3f) / 2.0f);
         pose.scale(1.3f, 1.3f);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, TEX1, 0, 0, 0, 0, PANE_WIDTH, PANE_HEIGHT, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, TEX1, 0, 0, 0, 0, PANE_WIDTH, PANE_HEIGHT, 256, 256);
         pose.popMatrix();
 
         this.referenceAt.clear();
@@ -234,7 +236,7 @@ public class ResearchPageScreen extends Screen {
         pose.translate(x + w / 2.0f, y + h / 2.0f);
         pose.scale(1.0f + scale, 1.0f + scale);
         pose.translate(-w / 2.0f, -h / 2.0f);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, texture, 0, 0, u, v, w, h, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, texture, 0, 0, u, v, w, h, 256, 256);
         pose.popMatrix();
     }
 
@@ -244,7 +246,7 @@ public class ResearchPageScreen extends Screen {
         pose.pushMatrix();
         pose.translate(x, y);
         pose.scale(2.0f, 2.0f);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, TEX2, dx, dy, u, v, w, h, 256, 256, color);
+        graphics.blit(GuiPipeline.TEXTURED, TEX2, dx, dy, u, v, w, h, 256, 256, color);
         pose.popMatrix();
     }
 
@@ -314,8 +316,8 @@ public class ResearchPageScreen extends Screen {
             this.lastCycle = System.currentTimeMillis() + 1000L;
         }
         if (this.page == 0 && side == 0) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, TEX1, x + 4, y - 13, 24, 184, 96, 4, 256, 256);
-            graphics.blit(RenderPipelines.GUI_TEXTURED, TEX1, x + 4, y + 4, 24, 184, 96, 4, 256, 256);
+            graphics.blit(GuiPipeline.TEXTURED, TEX1, x + 4, y - 13, 24, 184, 96, 4, 256, 256);
+            graphics.blit(GuiPipeline.TEXTURED, TEX1, x + 4, y + 4, 24, 184, 96, 4, 256, 256);
             Component name = this.research.name();
             int offset = this.font.width(name);
             if (offset <= 130) {
@@ -410,13 +412,13 @@ public class ResearchPageScreen extends Screen {
         int px = x - 15 + side * 152;
         int py = y;
         for (FormattedText line : text.lines()) {
-            String plain = line.getString();
+            String plain = line.getString(Integer.MAX_VALUE);
             Matcher insert = INSERT.matcher(plain);
             if (insert.find()) {
                 int index = Integer.parseInt(insert.group(1));
                 String what = index < text.inserts().size() ? text.inserts().get(index) : null;
                 if ("<LINE>".equals(what)) {
-                    graphics.blit(RenderPipelines.GUI_TEXTURED, TEX1, px + 139 / 2 - 48, py + 2, 24, 184, 96, 4, 256, 256);
+                    graphics.blit(GuiPipeline.TEXTURED, TEX1, px + 139 / 2 - 48, py + 2, 24, 184, 96, 4, 256, 256);
                 } else if (what != null) {
                     py = this.drawImage(graphics, what, px, py);
                 }
@@ -444,7 +446,7 @@ public class ResearchPageScreen extends Screen {
         pose.pushMatrix();
         pose.translate(px - 3 + 139 / 2 - w / 2 * scale, py);
         pose.scale(scale, scale);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, texture, 0, 0, u, v, w, h, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, texture, 0, 0, u, v, w, h, 256, 256);
         pose.popMatrix();
         return (int) (py + (h * scale - FONT_HEIGHT));
     }
@@ -473,7 +475,7 @@ public class ResearchPageScreen extends Screen {
                 pose.pushMatrix();
                 pose.translate(x + start - 5, y + count * 50 - 5);
                 pose.scale(2.5f, 2.5f);
-                graphics.blit(RenderPipelines.GUI_TEXTURED, ASPECT_BACK, 0, 0, 0, 0, 16, 16, 16, 16);
+                graphics.blit(GuiPipeline.TEXTURED, ASPECT_BACK, 0, 0, 0, 0, 16, 16, 16, 16);
                 pose.popMatrix();
             }
             pose.pushMatrix();
@@ -813,7 +815,7 @@ public class ResearchPageScreen extends Screen {
         pose.pushMatrix();
         pose.translate(-8 - xoff, -119 + Math.max(3 - dx, 3 - dz) * 8 + dx * 4 + dz * 4 + dy * 50);
         pose.scale(2.0f, 2.0f);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, TEX2, 0, 0, 0, 72, 64, 44, 256, 256, 0x80FFFFFF);
+        graphics.blit(GuiPipeline.TEXTURED, TEX2, 0, 0, 0, 72, 64, 44, 256, 256, 0x80FFFFFF);
         pose.popMatrix();
         List<ItemStack> stacks = new ArrayList<>();
         for (var supplier : recipe.blocks()) stacks.add(supplier.get());

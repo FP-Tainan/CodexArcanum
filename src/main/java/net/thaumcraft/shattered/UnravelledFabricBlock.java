@@ -14,16 +14,11 @@ import net.minecraft.world.level.block.state.BlockState;
  * desce cada um um degrau. Fora do Limbo, fica quieto.
  */
 public class UnravelledFabricBlock extends Block {
-    public static final MapCodec<UnravelledFabricBlock> CODEC = simpleCodec(UnravelledFabricBlock::new);
 
     public UnravelledFabricBlock(Properties properties) {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     @Override
     protected boolean isRandomlyTicking(BlockState state) {

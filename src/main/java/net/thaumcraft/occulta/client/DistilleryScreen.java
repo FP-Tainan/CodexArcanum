@@ -2,7 +2,7 @@ package net.thaumcraft.occulta.client;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -35,26 +35,27 @@ public class DistilleryScreen extends AbstractContainerScreen<DistilleryMenu> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partial) {
-        super.extractBackground(graphics, mouseX, mouseY, partial);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, this.leftPos, this.topPos, 0, 0,
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); float partial = graphics.partialTicks();
+        super.extractBackground(graphics);
+        graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, this.leftPos, this.topPos, 0, 0,
                 this.imageWidth, this.imageHeight, 256, 256);
 
         if (!this.menu.powered()) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND,
+            graphics.blit(GuiPipeline.TEXTURED, BACKGROUND,
                     this.leftPos + WARN_X, this.topPos + WARN_Y, WARN_U, WARN_V, WARN_W, WARN_H, 256, 256);
         }
 
         int andou = this.menu.cookScaled(ARROW_W);
         if (andou <= 0) return;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND,
+        graphics.blit(GuiPipeline.TEXTURED, BACKGROUND,
                 this.leftPos + ARROW_X, this.topPos + ARROW_Y, ARROW_U, ARROW_V, andou, ARROW_H, 256, 256);
 
         // a gota: o passo sai do tempo que falta, de dois em dois tiques, em sete
         int passo = (DistilleryBlockEntity.COOK_TIME - this.menu.cookTime()) / 2 % DROP.length;
         int altura = DROP[passo];
         if (altura <= 0) return;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND,
+        graphics.blit(GuiPipeline.TEXTURED, BACKGROUND,
                 this.leftPos + DROP_X, this.topPos + DROP_Y + 29 - altura,
                 DROP_U, DROP_V - altura, DROP_W, altura, 256, 256);
     }

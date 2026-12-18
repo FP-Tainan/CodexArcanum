@@ -81,19 +81,19 @@ public class BroomRenderer extends EntityRenderer<BroomEntity, BroomRenderer.Est
         // a ordem é a do original, e a altura também: um bloco para cima ANTES de virar, senão a
         // vassoura fica enterrada — que foi exatamente o que a primeira foto desta fatia mostrou
         pilha.translate(0.0f, 1.0f, 0.0f);
-        pilha.mulPose(Axis.YP.rotationDegrees(-estado.rumo + 90.0f));
+        pilha.rotateDegrees(Axis.YP, -estado.rumo + 90.0f);
         // e a sacudidela de quem levou pancada, que o original faz com um seno
         if (estado.desdeAPancada > 0.0f) {
-            pilha.mulPose(Axis.XP.rotationDegrees(
-                    Mth.sin(estado.desdeAPancada) * estado.desdeAPancada * estado.apanhado / 10.0f));
+            pilha.rotateDegrees(Axis.XP, 
+                    Mth.sin(estado.desdeAPancada) * estado.desdeAPancada * estado.apanhado / 10.0f);
         }
         // e só então o de cabeça para baixo, que é o glScalef(-1, -1, 1) dele
-        pilha.mulPose(Axis.ZP.rotationDegrees(180.0f));
+        pilha.rotateDegrees(Axis.ZP, 180.0f);
 
         RenderType tipo = RenderTypes.entityCutout(PELE);
         coletor.submitModelPart(this.cabo, pilha, tipo, estado.lightCoords, OverlayTexture.NO_OVERLAY, null);
         coletor.submitModelPart(this.cerdas, pilha, tipo, estado.lightCoords, OverlayTexture.NO_OVERLAY,
-                null, CORES[estado.cor], null);
+                null, CORES[estado.cor]);
         pilha.popPose();
 
         super.submit(estado, pilha, coletor, câmara);

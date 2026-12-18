@@ -4,7 +4,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FontDescription;
 import net.minecraft.network.chat.Style;
@@ -125,7 +125,7 @@ public class ThaumonomiconScreen extends Screen {
             this.minecraft.setScreenAndShow(null);
             return true;
         }
-        if (event.key() == org.lwjgl.glfw.GLFW.GLFW_KEY_ESCAPE) HIGHLIGHTED.clear();
+        if (event.key() == com.mojang.blaze3d.platform.InputConstants.KEY_ESCAPE) HIGHLIGHTED.clear();
         return super.keyPressed(event);
     }
 
@@ -145,7 +145,8 @@ public class ThaumonomiconScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partial) {
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); float partial = graphics.partialTicks();
         this.extractTransparentBackground(graphics);
     }
 
@@ -176,7 +177,8 @@ public class ThaumonomiconScreen extends Screen {
     // ------------------------------------------------------------------------------------------------ desenho
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mx, int my, float partial) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mx = graphics.mouseX(), my = graphics.mouseY(); float partial = graphics.partialTicks();
         if (this.minecraft != null && this.minecraft.player != null) this.knowledge = Knowledges.of(this.minecraft.player);
         int var4 = this.left();
         int var5 = this.top();
@@ -220,7 +222,7 @@ public class ThaumonomiconScreen extends Screen {
         ResearchCategories.Category chosen = ResearchCategories.get(selectedCategory);
         int vx = (int) ((float) (var4 - this.mapTop) / Math.abs(this.mapTop - this.mapBottom) * 288.0f);
         int vy = (int) ((float) (var5 - this.mapLeft) / Math.abs(this.mapLeft - this.mapRight) * 316.0f);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, chosen.background(), var10, var11, vx / 2 * 2, vy / 2 * 2, MAP_WIDTH, MAP_HEIGHT, 512, 512);
+        graphics.blit(GuiPipeline.TEXTURED, chosen.background(), var10, var11, vx / 2 * 2, vy / 2 * 2, MAP_WIDTH, MAP_HEIGHT, 512, 512);
 
         float ticks = this.ticks(partial);
         for (Research child : this.research) {
@@ -299,20 +301,20 @@ public class ThaumonomiconScreen extends Screen {
             } else {
                 frame = secondaryFrame ? 110 : 0;
             }
-            graphics.blit(RenderPipelines.GUI_TEXTURED, BOOK, var42 - 2, var41 - 2, frame, 230, 26, 26, 256, 256, tint);
+            graphics.blit(GuiPipeline.TEXTURED, BOOK, var42 - 2, var41 - 2, frame, 230, 26, 26, 256, 256, tint);
             if (node.is(Research.Mark.SPECIAL)) {
-                graphics.blit(RenderPipelines.GUI_TEXTURED, BOOK, var42 - 2, var41 - 2, 26, 230, 26, 26, 256, 256, tint);
+                graphics.blit(GuiPipeline.TEXTURED, BOOK, var42 - 2, var41 - 2, 26, 230, 26, 26, 256, 256, tint);
             }
             boolean locked = !this.canUnlock(node);
             if (HIGHLIGHTED.contains(node.key())) {
                 int px = (int) (t % 16L) * 16;
-                graphics.blit(RenderPipelines.GUI_TEXTURED, PARTICLES, var42 - 5, var41 - 5, px, 80, 16, 16, 256, 256);
+                graphics.blit(GuiPipeline.TEXTURED, PARTICLES, var42 - 5, var41 - 5, px, 80, 16, 16, 256, 256);
             }
             if (node.iconStack() != null) {
                 ItemStack icon = node.iconStack().get();
                 TintedItems.item(graphics, icon, var42 + 3, var41 + 3, locked ? grey(0.1f) : -1);
             } else if (node.icon() != null) {
-                graphics.blit(RenderPipelines.GUI_TEXTURED, node.icon(), var42 + 3, var41 + 3, 0, 0, 16, 16, 16, 16, locked ? grey(0.2f) : tint);
+                graphics.blit(GuiPipeline.TEXTURED, node.icon(), var42 + 3, var41 + 3, 0, 0, 16, 16, 16, 16, locked ? grey(0.2f) : tint);
             }
             if (mx >= var10 && my >= var11 && mx < var10 + 224 && my < var11 + 196
                     && mx >= var42 && mx <= var42 + 22 && my >= var41 && my <= var41 + 22) {
@@ -333,22 +335,22 @@ public class ThaumonomiconScreen extends Screen {
 
             // o pergaminho vai espelhado nas da direita, para a ponta dele apontar para fora do livro
             if (mirrored) blitFlipped(graphics, tabX, tabY, 152 + s1, 232, 24, 24);
-            else graphics.blit(RenderPipelines.GUI_TEXTURED, BOOK, tabX, tabY, 152 + s1, 232, 24, 24, 256, 256);
+            else graphics.blit(GuiPipeline.TEXTURED, BOOK, tabX, tabY, 152 + s1, 232, 24, 24, 256, 256);
 
             // o desenho da aba e a faísca não se espelham: seriam lidos ao contrário
             int iconX = mirrored ? tabX + 3 - s2 : tabX + 5 + s2;
             if (HIGHLIGHTED.contains(category.key())) {
                 int px = (int) (16L * (t % 16L));
-                graphics.blit(RenderPipelines.GUI_TEXTURED, PARTICLES, iconX - 8, tabY - 4, px, 80, 16, 16, 256, 256);
+                graphics.blit(GuiPipeline.TEXTURED, PARTICLES, iconX - 8, tabY - 4, px, 80, 16, 16, 256, 256);
             }
-            graphics.blit(RenderPipelines.GUI_TEXTURED, category.icon(), iconX, tabY + 4, 0, 0, 16, 16, 16, 16);
+            graphics.blit(GuiPipeline.TEXTURED, category.icon(), iconX, tabY + 4, 0, 0, 16, 16, 16, 16);
             if (!selected) {
                 if (mirrored) blitFlipped(graphics, tabX, tabY, 200, 232, 24, 24);
-                else graphics.blit(RenderPipelines.GUI_TEXTURED, BOOK, tabX, tabY, 200, 232, 24, 24, 256, 256);
+                else graphics.blit(GuiPipeline.TEXTURED, BOOK, tabX, tabY, 200, 232, 24, 24, 256, 256);
             }
             count++;
         }
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BOOK, var8, var9, 0, 0, PANE_WIDTH, PANE_HEIGHT, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, BOOK, var8, var9, 0, 0, PANE_WIDTH, PANE_HEIGHT, 256, 256);
 
         if (this.currentHighlight != null) this.drawHighlight(graphics, mx, my);
     }
@@ -387,7 +389,7 @@ public class ThaumonomiconScreen extends Screen {
     }
 
     private static int grey(float level) {
-        int v = Mth.clamp((int) (level * 255.0f), 0, 255);
+        int v = Math.clamp((int) (level * 255.0f), 0, 255);
         return 0xFF000000 | v << 16 | v << 8 | v;
     }
 
@@ -477,7 +479,7 @@ public class ThaumonomiconScreen extends Screen {
                         AspectTags.draw(graphics, this.font, var26 + cc * 16, var27 + var41 + 8, aspect, highlight.tags().getAmount(aspect), 0, alpha, false, 0);
                     } else {
                         enough = false;
-                        graphics.blit(RenderPipelines.GUI_TEXTURED, UNKNOWN, var26 + cc * 16, var27 + var41 + 8, 0, 0, 16, 16, 16, 16, 0x80808080);
+                        graphics.blit(GuiPipeline.TEXTURED, UNKNOWN, var26 + cc * 16, var27 + var41 + 8, 0, 0, 16, 16, 16, 16, 0x80808080);
                     }
                     cc++;
                 }
@@ -532,7 +534,7 @@ public class ThaumonomiconScreen extends Screen {
             }
             float px = x - dx * a + mx;
             float py = y - dy * a + my;
-            int color = Mth.clamp((int) (op * 255), 0, 255) << 24 | (int) (r2 * 255) << 16 | (int) (g2 * 255) << 8 | (int) (b2 * 255);
+            int color = Math.clamp((int) (op * 255), 0, 255) << 24 | (int) (r2 * 255) << 16 | (int) (g2 * 255) << 8 | (int) (b2 * 255);
             if (a > 0) segment(graphics, lastX, lastY, px, py, width, lastColor);
             lastX = px;
             lastY = py;
@@ -566,7 +568,7 @@ public class ThaumonomiconScreen extends Screen {
         int part = count % frames;
         int cframe = frames - 1 - part;
         // a folha dos nós é de 2048: cada quadro, 64
-        graphics.blit(RenderPipelines.GUI_TEXTURED, NODES, x - 40, y - 40, cframe * 64, 5 * 64, 80, 80, 64, 64, 2048, 2048,
+        graphics.blit(GuiPipeline.TEXTURED, NODES, x - 40, y - 40, cframe * 64, 5 * 64, 80, 80, 64, 64, 2048, 2048,
                 (int) (0.66f * 255) << 24 | 4456533);
     }
 

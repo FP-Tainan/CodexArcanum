@@ -25,16 +25,11 @@ import org.jetbrains.annotations.Nullable;
  * FOCALMANIPULATION.
  */
 public class FocalManipulatorBlock extends BaseEntityBlock {
-    public static final MapCodec<FocalManipulatorBlock> CODEC = simpleCodec(FocalManipulatorBlock::new);
 
     public FocalManipulatorBlock(Properties properties) {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {

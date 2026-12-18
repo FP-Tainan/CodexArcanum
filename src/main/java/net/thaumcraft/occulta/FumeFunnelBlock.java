@@ -47,10 +47,6 @@ public class FumeFunnelBlock extends net.minecraft.world.level.block.BaseEntityB
         return new FumeFunnelBlockEntity(pos, state);
     }
 
-    @Override
-    protected MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
-        throw new UnsupportedOperationException("o funil não vai em estrutura nem em comando");
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

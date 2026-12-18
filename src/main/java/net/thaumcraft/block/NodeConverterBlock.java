@@ -22,16 +22,11 @@ import org.jetbrains.annotations.Nullable;
  * {@link net.thaumcraft.client.render.NodeConverterRenderer}.
  */
 public class NodeConverterBlock extends BaseEntityBlock {
-    public static final MapCodec<NodeConverterBlock> CODEC = simpleCodec(NodeConverterBlock::new);
 
     public NodeConverterBlock(Properties properties) {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {

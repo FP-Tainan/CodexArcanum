@@ -57,7 +57,7 @@ public class MobCrystalItem extends Item {
                 mochila.setItem(casa, marcado);
             } else {
                 stack.shrink(1);
-                if (!mochila.add(marcado)) killer.drop(marcado, false);
+                if (!mochila.add(marcado)) killer.drop(marcado, false, net.minecraft.util.Prediction.SERVER_ONLY);
             }
             return true;
         }

@@ -459,7 +459,8 @@ public final class Mutations {
         var registro = level.registryAccess()
                 .lookupOrThrow(net.minecraft.core.registries.Registries.WOLF_SOUND_VARIANT);
         return registro.getOrThrow(net.minecraft.world.entity.animal.wolf.WolfSoundVariants.CLASSIC)
-                .value().adultSounds().deathSound().value();
+                .value().adultSounds().deathSound().map(net.minecraft.core.Holder::value)
+                .orElse(net.minecraft.sounds.SoundEvents.GENERIC_DEATH);
     }
 
     /**

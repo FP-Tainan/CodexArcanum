@@ -32,7 +32,6 @@ import org.jetbrains.annotations.Nullable;
  * solta essências de fogo-fátuo dos aspectos que o nó guardava (uma a cada dez, dos que tinham pelo menos cinco).
  */
 public class ChargedObsidianTotemBlock extends BaseEntityBlock {
-    public static final MapCodec<ChargedObsidianTotemBlock> CODEC = simpleCodec(ChargedObsidianTotemBlock::new);
 
     public ChargedObsidianTotemBlock(Properties properties) {
         super(properties);
@@ -40,10 +39,6 @@ public class ChargedObsidianTotemBlock extends BaseEntityBlock {
                 .setValue(ObsidianTotemBlock.SUM, 9));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

@@ -16,7 +16,7 @@ public class BaubleSlot extends Slot {
     private final Player owner;
 
     public BaubleSlot(Container container, BaubleType type, int index, int x, int y, Player owner) {
-        super(container, index, x, y);
+        super(container, index, x, y, Slot.Section.CONTAINER);
         this.type = type;
         this.owner = owner;
     }

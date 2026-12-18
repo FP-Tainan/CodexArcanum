@@ -44,7 +44,7 @@ public class PrisonJarItem extends BlockItem {
             ItemStack cheio = stack.copyWithCount(1);
             cheio.set(TCComponents.JARRED_MOB, guardado);
             stack.shrink(1);
-            if (!player.getInventory().add(cheio)) player.drop(cheio, false);
+            if (!player.getInventory().add(cheio)) player.drop(cheio, false, net.minecraft.util.Prediction.SERVER_ONLY);
             mob.discard();
         }
         return InteractionResult.SUCCESS;

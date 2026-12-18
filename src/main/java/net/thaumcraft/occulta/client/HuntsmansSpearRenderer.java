@@ -72,7 +72,7 @@ public record HuntsmansSpearRenderer(ModelPart raiz) implements SpecialModelRend
         pose.pushPose();
         // o de cabeça para baixo do Techne, e a haste a apontar para a frente da mão
         pose.translate(0.5f, 0.5f, 0.5f);
-        pose.mulPose(Axis.ZP.rotationDegrees(180.0f));
+        pose.rotateDegrees(Axis.ZP, 180.0f);
         var tipo = RenderTypes.entityCutout(FOLHA);
         for (String nome : new String[]{"shaft", "head_front", "head_side"}) {
             coletor.submitModelPart(this.raiz.getChild(nome), pose, tipo, luz,

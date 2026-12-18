@@ -57,12 +57,12 @@ public class EldritchOrbRenderer extends EntityRenderer<EldritchOrbEntity, Eldri
         pose.pushPose();
         Random rays = new Random(id);
         for (int i = 0; i < 12; i++) {
-            pose.mulPose(Axis.XP.rotationDegrees(rays.nextFloat() * 360.0f));
-            pose.mulPose(Axis.YP.rotationDegrees(rays.nextFloat() * 360.0f));
-            pose.mulPose(Axis.ZP.rotationDegrees(rays.nextFloat() * 360.0f));
-            pose.mulPose(Axis.XP.rotationDegrees(rays.nextFloat() * 360.0f));
-            pose.mulPose(Axis.YP.rotationDegrees(rays.nextFloat() * 360.0f));
-            pose.mulPose(Axis.ZP.rotationDegrees(rays.nextFloat() * 360.0f + spin * 360.0f));
+            pose.rotateDegrees(Axis.XP, rays.nextFloat() * 360.0f);
+            pose.rotateDegrees(Axis.YP, rays.nextFloat() * 360.0f);
+            pose.rotateDegrees(Axis.ZP, rays.nextFloat() * 360.0f);
+            pose.rotateDegrees(Axis.XP, rays.nextFloat() * 360.0f);
+            pose.rotateDegrees(Axis.YP, rays.nextFloat() * 360.0f);
+            pose.rotateDegrees(Axis.ZP, rays.nextFloat() * 360.0f + spin * 360.0f);
             float length = (rays.nextFloat() * 20.0f + 5.0f) / (30.0f / grow);
             float width = (rays.nextFloat() * 2.0f + 1.0f) / (30.0f / grow);
             collector.submitCustomGeometry(pose, RenderTypes.dragonRays(), (matrix, buffer) -> {
@@ -80,7 +80,7 @@ public class EldritchOrbRenderer extends EntityRenderer<EldritchOrbEntity, Eldri
         float v0 = 0.1875f, v1 = v0 + 0.0624375f;
         pose.pushPose();
         pose.pushPose();
-        pose.mulPose(camera.orientation);
+        pose.rotate(camera.orientation);
         collector.submitCustomGeometry(pose, AdditiveGlow.blended(Sparkle.PARTICLES), (matrix, consumer) -> {
             corner(matrix, consumer, -0.5f, -0.5f, u0, v1);
             corner(matrix, consumer, 0.5f, -0.5f, u1, v1);

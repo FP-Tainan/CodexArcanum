@@ -214,7 +214,7 @@ public class VisRelayBlockEntity extends VisNodeBlockEntity implements Wandable 
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
         return this.saveWithoutMetadata(registries);
     }
 

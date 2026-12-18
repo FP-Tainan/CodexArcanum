@@ -22,6 +22,6 @@ public final class FluidSprites {
 
     /** A água é cinza na textura e ganha o azul da tinta; o resto vem com a cor própria. */
     public static int tint(Fluid fluid) {
-        return fluid.isSame(Fluids.WATER) ? 0xFF3F76E4 : 0xFFFFFFFF;
+        return fluid == Fluids.WATER ? 0xFF3F76E4 : 0xFFFFFFFF;
     }
 }

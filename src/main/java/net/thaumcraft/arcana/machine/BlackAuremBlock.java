@@ -24,7 +24,6 @@ import net.thaumcraft.arcana.ArcanaBlocks;
  * começa a meio bloco do chão e sobe dois.
  */
 public class BlackAuremBlock extends BaseEntityBlock {
-    public static final MapCodec<BlackAuremBlock> CODEC = simpleCodec(BlackAuremBlock::new);
 
     /** O {@code setBlockBounds(0, 0.5, 0, 1, 2, 1)} do original. */
     private static final VoxelShape FORMA = Block.box(0.0, 8.0, 0.0, 16.0, 32.0, 16.0);
@@ -33,10 +32,6 @@ public class BlackAuremBlock extends BaseEntityBlock {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected VoxelShape getShape(BlockState feitio, BlockGetter nível, BlockPos onde, CollisionContext quem) {

@@ -29,7 +29,6 @@ import org.jetbrains.annotations.Nullable;
  * <b>altar</b>, que é o que faz dela coisa de bruxa e não de tecelão.
  */
 public class SpinningWheelBlock extends BaseEntityBlock {
-    public static final MapCodec<SpinningWheelBlock> CODEC = simpleCodec(SpinningWheelBlock::new);
 
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 
@@ -40,10 +39,6 @@ public class SpinningWheelBlock extends BaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

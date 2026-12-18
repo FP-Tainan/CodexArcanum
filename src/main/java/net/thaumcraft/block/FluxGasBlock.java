@@ -19,15 +19,9 @@ import net.thaumcraft.registry.TCEffects;
  * nem morto-vivo e ainda não está exausto nem enjoado) pega exaustão de vis ou náusea, e o gás gasta um quantum.
  */
 public class FluxGasBlock extends FluxBlock {
-    public static final MapCodec<FluxGasBlock> CODEC = simpleCodec(FluxGasBlock::new);
 
     public FluxGasBlock(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
     }
 
     @Override

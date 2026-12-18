@@ -40,7 +40,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * código e em mais lado nenhum.
  */
 public class BrambleBlock extends VegetationBlock {
-    public static final MapCodec<BrambleBlock> CODEC = simpleCodec(p -> new BrambleBlock(p, false));
 
     /** O quanto a selvagem espinha, que é o do cato. */
     public static final float ESPINHO = 1.0f;
@@ -63,10 +62,6 @@ public class BrambleBlock extends VegetationBlock {
         this.doFim = doFim;
     }
 
-    @Override
-    protected MapCodec<? extends VegetationBlock> codec() {
-        return CODEC;
-    }
 
     /** Se esta é a que atira para longe. */
     public boolean doFim() {

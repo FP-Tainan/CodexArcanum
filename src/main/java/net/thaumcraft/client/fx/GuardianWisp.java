@@ -96,7 +96,7 @@ public final class GuardianWisp implements ThaumFx.Effect {
         float py = (float) (this.prevY + (this.y - this.prevY) * partial - view.camera().y);
         float pz = (float) (this.prevZ + (this.z - this.prevZ) * partial - view.camera().z);
         float u0 = this.age % 13 / 16.0f, u1 = u0 + 0.0624375f;
-        int colour = (int) (Mth.clamp(alpha, 0, 1) * 255) << 24 | (int) (this.red * 255) << 16 | (int) (this.green * 255) << 8
+        int colour = (int) (Math.clamp(alpha, 0, 1) * 255) << 24 | (int) (this.red * 255) << 16 | (int) (this.green * 255) << 8
                 | (int) (this.blue * 255);
         collector.submitCustomGeometry(pose, AdditiveGlow.blended(Sparkle.PARTICLES),
                 (matrix, consumer) -> Sparkle.billboard(matrix, consumer, view, px, py, pz, size, u0, u1, 0.1875f, 0.1875f + 0.0624375f, colour));

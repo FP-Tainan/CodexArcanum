@@ -71,11 +71,11 @@ public class KeyItem extends Item {
                 written.putString("location", loc);
                 written.putByte("type", kind);
                 made.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA, CustomData.of(written));
-                if (!player.getInventory().add(made)) player.drop(made, false);
+                if (!player.getInventory().add(made)) player.drop(made, false, net.minecraft.util.Prediction.SERVER_ONLY);
                 if (!player.getAbilities().instabuild) stack.shrink(1);
                 player.sendSystemMessage(Component.translatable(kind == 0 ? "tc.key1" : "tc.key2").withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC));
                 level.playSound(null, pos, TCSounds.KEY.value(), SoundSource.PLAYERS, 1.0f, 0.9f);
-                player.swing(InteractionHand.MAIN_HAND, true);
+                player.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
             }
             return InteractionResult.SUCCESS;
         }
@@ -94,7 +94,7 @@ public class KeyItem extends Item {
             player.sendSystemMessage(message.copy().withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC));
             level.playSound(null, pos, TCSounds.KEY.value(), SoundSource.PLAYERS, 1.0f, 1.1f);
             if (!player.getAbilities().instabuild) stack.shrink(1);
-            player.swing(InteractionHand.MAIN_HAND, true);
+            player.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
         } else if (!loc.equals(tag.getStringOr("location", ""))) {
             player.sendSystemMessage(Component.translatable("tc.key7").withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC));
         } else {

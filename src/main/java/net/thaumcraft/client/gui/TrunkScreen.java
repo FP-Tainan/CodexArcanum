@@ -3,7 +3,7 @@ package net.thaumcraft.client.gui;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
@@ -27,7 +27,8 @@ public class TrunkScreen extends AbstractContainerScreen<TrunkMenu> {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX(), mouseY = g.mouseY();
         TravelingTrunkEntity trunk = this.menu.trunk;
         if (trunk == null) return;
         Matrix3x2fStack pose = g.pose();
@@ -38,17 +39,18 @@ public class TrunkScreen extends AbstractContainerScreen<TrunkMenu> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float partial) {
-        super.extractBackground(g, mouseX, mouseY, partial);
+    public void extractBackground(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX(), mouseY = g.mouseY(); float partial = g.partialTicks();
+        super.extractBackground(g);
         TravelingTrunkEntity trunk = this.menu.trunk;
         if (trunk != null && trunk.isRemoved()) this.onClose();
         int j = this.leftPos, k = this.topPos;
-        g.blit(RenderPipelines.GUI_TEXTURED, GUI, j, k, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
+        g.blit(GuiPipeline.TEXTURED, GUI, j, k, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
         if (trunk == null) return;
         int hp = Math.round(trunk.getHealth() / trunk.getMaxHealth() * 39.0f);
-        g.blit(RenderPipelines.GUI_TEXTURED, GUI, j + 134, k + 2, 176, 16, hp, 6, 256, 256);
-        if (trunk.getUpgrade() == 1) g.blit(RenderPipelines.GUI_TEXTURED, GUI, j, k + 80, 0, 206, this.imageWidth, 27, 256, 256);
-        if (trunk.getStay()) g.blit(RenderPipelines.GUI_TEXTURED, GUI, j + 112, k, 176, 0, 10, 10, 256, 256);
+        g.blit(GuiPipeline.TEXTURED, GUI, j + 134, k + 2, 176, 16, hp, 6, 256, 256);
+        if (trunk.getUpgrade() == 1) g.blit(GuiPipeline.TEXTURED, GUI, j, k + 80, 0, 206, this.imageWidth, 27, 256, 256);
+        if (trunk.getStay()) g.blit(GuiPipeline.TEXTURED, GUI, j + 112, k, 176, 0, 10, 10, 256, 256);
     }
 
     @Override

@@ -33,7 +33,6 @@ import net.thaumcraft.arcana.ArcanaItems;
  * de chaves-mestras. Até lá qualquer um o abre, que é o que o original faz a um Calefator sem runas.
  */
 public class CalefactorBlock extends BaseEntityBlock {
-    public static final MapCodec<CalefactorBlock> CODEC = simpleCodec(CalefactorBlock::new);
 
     /** A face em que ele está colado. */
     public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
@@ -43,10 +42,6 @@ public class CalefactorBlock extends BaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.UP));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder) {

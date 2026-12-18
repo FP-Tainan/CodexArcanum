@@ -51,7 +51,7 @@ public class AspectOrbRenderer extends EntityRenderer<AspectOrbEntity, AspectOrb
         float scale = 0.1f + 0.3f * (1.0f - state.life);
         int colour = 0x80 << 24 | state.colour & 0xFFFFFF;
         pose.pushPose();
-        pose.mulPose(camera.orientation);
+        pose.rotate(camera.orientation);
         pose.scale(scale, scale, scale);
         collector.submitCustomGeometry(pose, state.additive ? AdditiveGlow.of(Sparkle.PARTICLES) : AdditiveGlow.blended(Sparkle.PARTICLES),
                 (matrix, consumer) -> {

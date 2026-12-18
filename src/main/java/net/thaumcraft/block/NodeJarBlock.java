@@ -17,17 +17,12 @@ import net.thaumcraft.block.entity.NodeJarBlockEntity;
  * ilumina com força 11. O nó não se refaz nem faz nada enquanto estiver preso.
  */
 public class NodeJarBlock extends BaseEntityBlock {
-    public static final MapCodec<NodeJarBlock> CODEC = simpleCodec(NodeJarBlock::new);
     private static final VoxelShape SHAPE = Block.box(3.0, 0.0, 3.0, 13.0, 12.0, 13.0);
 
     public NodeJarBlock(Properties properties) {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {

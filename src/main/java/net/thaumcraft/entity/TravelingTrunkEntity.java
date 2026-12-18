@@ -419,7 +419,7 @@ public class TravelingTrunkEntity extends Mob {
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return SoundEvents.WOOD_STEP;
+        return SoundEvents.WOOD.stepSound().orElseThrow().value();
     }
 
     @Override
@@ -453,7 +453,7 @@ public class TravelingTrunkEntity extends Mob {
                 stack.shrink(1);
                 this.playSound(TCSounds.UPGRADE.value(), 0.5f, 1.0f);
             }
-            player.swing(hand);
+            player.swing(hand, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
             return InteractionResult.SUCCESS;
         }
         var food = stack.get(net.minecraft.core.component.DataComponents.FOOD);

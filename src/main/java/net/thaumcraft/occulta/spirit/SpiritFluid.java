@@ -1,13 +1,9 @@
 package net.thaumcraft.occulta.spirit;
 
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.material.Fluid;
-import net.minecraft.world.level.material.FluidState;
 import net.thaumcraft.fluid.ThaumFluid;
 import net.thaumcraft.occulta.OccultaBlocks;
-import net.thaumcraft.occulta.OccultaItems;
 
 /**
  * Os dois líquidos do outro lado: o {@code BlockFlowingSpirit} do Witchery, que serve aos dois.
@@ -42,111 +38,31 @@ public abstract class SpiritFluid extends ThaumFluid {
         return 5;
     }
 
+    protected SpiritFluid(Properties properties) {
+        super(properties);
+    }
+
     /** O Espírito Fluente. */
-    public abstract static class Spirit extends SpiritFluid {
-        @Override
-        protected Fluid source() {
-            return SpiritFluids.FLOWING_SPIRIT;
-        }
-
-        @Override
-        protected Fluid flowing() {
-            return SpiritFluids.FLOWING_SPIRIT_FLOWING;
-        }
-
-        @Override
-        protected Item bucket() {
-            return OccultaItems.BUCKET_FLOWING_SPIRIT;
+    public static class Spirit extends SpiritFluid {
+        public Spirit(Properties properties) {
+            super(properties);
         }
 
         @Override
         protected Block block() {
             return OccultaBlocks.FLOWING_SPIRIT;
         }
-
-        public static class Source extends Spirit {
-            @Override
-            public int getAmount(FluidState state) {
-                return 8;
-            }
-
-            @Override
-            public boolean isSource(FluidState state) {
-                return true;
-            }
-        }
-
-        public static class Flowing extends Spirit {
-            @Override
-            protected void createFluidStateDefinition(
-                    net.minecraft.world.level.block.state.StateDefinition.Builder<Fluid, FluidState> builder) {
-                super.createFluidStateDefinition(builder);
-                builder.add(LEVEL);
-            }
-
-            @Override
-            public int getAmount(FluidState state) {
-                return state.getValue(LEVEL);
-            }
-
-            @Override
-            public boolean isSource(FluidState state) {
-                return false;
-            }
-        }
     }
 
     /** E as Lágrimas Ocas. */
-    public abstract static class Tears extends SpiritFluid {
-        @Override
-        protected Fluid source() {
-            return SpiritFluids.HOLLOW_TEARS;
-        }
-
-        @Override
-        protected Fluid flowing() {
-            return SpiritFluids.HOLLOW_TEARS_FLOWING;
-        }
-
-        @Override
-        protected Item bucket() {
-            return OccultaItems.BUCKET_HOLLOW_TEARS;
+    public static class Tears extends SpiritFluid {
+        public Tears(Properties properties) {
+            super(properties);
         }
 
         @Override
         protected Block block() {
             return OccultaBlocks.HOLLOW_TEARS;
-        }
-
-        public static class Source extends Tears {
-            @Override
-            public int getAmount(FluidState state) {
-                return 8;
-            }
-
-            @Override
-            public boolean isSource(FluidState state) {
-                return true;
-            }
-        }
-
-        public static class Flowing extends Tears {
-            @Override
-            protected void createFluidStateDefinition(
-                    net.minecraft.world.level.block.state.StateDefinition.Builder<Fluid, FluidState> builder) {
-                super.createFluidStateDefinition(builder);
-                builder.add(LEVEL);
-            }
-
-            @Override
-            public int getAmount(FluidState state) {
-                return state.getValue(LEVEL);
-            }
-
-            @Override
-            public boolean isSource(FluidState state) {
-                return false;
-            }
         }
     }
 }

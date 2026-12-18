@@ -45,7 +45,6 @@ import org.jetbrains.annotations.Nullable;
  * pô-lo noutro lugar põe o bicho com ele. É assim que se leva um morcego para longe.
  */
 public class CritterSnareBlock extends VegetationBlock {
-    public static final MapCodec<CritterSnareBlock> CODEC = simpleCodec(CritterSnareBlock::new);
 
     /** O que ela tem dentro. */
     public static final EnumProperty<Caught> APANHADO = EnumProperty.create("caught", Caught.class);
@@ -80,10 +79,6 @@ public class CritterSnareBlock extends VegetationBlock {
                 .setValue(LOJADO, false));
     }
 
-    @Override
-    protected MapCodec<? extends VegetationBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

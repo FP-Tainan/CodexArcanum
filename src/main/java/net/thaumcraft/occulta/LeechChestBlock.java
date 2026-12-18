@@ -37,7 +37,6 @@ import org.jetbrains.annotations.Nullable;
  * lê neles quantas pessoas já caíram.
  */
 public class LeechChestBlock extends HorizontalDirectionalBlock implements EntityBlock {
-    public static final MapCodec<LeechChestBlock> CODEC = simpleCodec(LeechChestBlock::new);
 
     /** Ele é um pouco menor do que a casa, como o baú do jogo. */
     private static final VoxelShape FORMA = Block.box(1.0, 0.0, 1.0, 15.0, 14.0, 15.0);
@@ -47,10 +46,6 @@ public class LeechChestBlock extends HorizontalDirectionalBlock implements Entit
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

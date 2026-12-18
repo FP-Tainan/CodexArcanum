@@ -221,7 +221,7 @@ public final class GoblinClothes {
     /** E o que ele faz: cinco de dano fixo e um bloco de voo. */
     public static float aCinta(LivingEntity noquê) {
         noquê.setDeltaMovement(noquê.getDeltaMovement().x, VOA, noquê.getDeltaMovement().z);
-        noquê.hurtMarked = true;
+        noquê.needsSync = true;
         return MURRO;
     }
 

@@ -53,7 +53,6 @@ import org.jetbrains.annotations.Nullable;
  * devolve nada, porque a prata se gastou no que ela fez. Veja {@link BeartrapBlockEntity}.
  */
 public class BeartrapBlock extends HorizontalDirectionalBlock implements EntityBlock {
-    public static final MapCodec<BeartrapBlock> CODEC = simpleCodec(BeartrapBlock::new);
 
     /**
      * A forma dela, que é a conta do original: de três a treze em largura e <b>pouco mais de um pixel</b> de
@@ -85,10 +84,6 @@ public class BeartrapBlock extends HorizontalDirectionalBlock implements EntityB
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

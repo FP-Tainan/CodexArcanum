@@ -131,20 +131,20 @@ public final class ArcaneBoreRenderers {
         static void draw(PoseStack pose, SubmitNodeCollector collector, BoreState state, int light) {
             pose.pushPose();
             pose.translate(0.5f, 0.5f, 0.5f);
-            pose.mulPose(Axis.YP.rotationDegrees(state.yaw));
+            pose.rotateDegrees(Axis.YP, state.yaw);
             pose.pushPose();
-            if (!state.baseBelow) pose.mulPose(Axis.ZP.rotationDegrees(180.0f));
+            if (!state.baseBelow) pose.rotateDegrees(Axis.ZP, 180.0f);
             pose.translate(0.0f, -0.5f, 0.0f);
             mesh(pose, collector, BORE_BASE, light);
             pose.popPose();
-            pose.mulPose(Axis.ZP.rotationDegrees(state.tilt));
+            pose.rotateDegrees(Axis.ZP, state.tilt);
             pose.pushPose();
-            pose.mulPose(Axis.ZP.rotationDegrees(90.0f));
+            pose.rotateDegrees(Axis.ZP, 90.0f);
             pose.translate(0.0f, -0.5f, 0.0f);
             mesh(pose, collector, BORE_NOZZLE, light);
             pose.popPose();
             pose.pushPose();
-            pose.mulPose(Axis.YP.rotationDegrees(state.top));
+            pose.rotateDegrees(Axis.YP, state.top);
             pose.translate(0.0f, 0.5f, 0.0f);
             mesh(pose, collector, state.focus ? BoxMesh.join(EMIT, EMIT_KNOB) : EMIT, light);
             pose.popPose();
@@ -154,14 +154,14 @@ public final class ArcaneBoreRenderers {
                 float[] vo = vortices[i];
                 pose.pushPose();
                 pose.translate(0.0f, vo[0], 0.0f);
-                pose.mulPose(Axis.XP.rotationDegrees(-90.0f));
-                pose.mulPose(Axis.ZP.rotationDegrees(vo[1] * state.ticks * 8.0f));
-                pose.mulPose(Axis.YP.rotationDegrees(tilts[i]));
+                pose.rotateDegrees(Axis.XP, -90.0f);
+                pose.rotateDegrees(Axis.ZP, vo[1] * state.ticks * 8.0f);
+                pose.rotateDegrees(Axis.YP, tilts[i]);
                 vortex(pose, collector, vo[3], vo[4]);
                 pose.popPose();
             }
             pose.pushPose();
-            pose.mulPose(Axis.ZP.rotationDegrees(180.0f));
+            pose.rotateDegrees(Axis.ZP, 180.0f);
             pose.translate(0.0f, 0.3f, 0.0f);
             pose.scale(0.6f / 16.0f, 0.6f / 16.0f, 0.6f / 16.0f);
             collector.submitCustomGeometry(pose, RenderTypes.entityTranslucent(JAR),
@@ -203,9 +203,9 @@ public final class ArcaneBoreRenderers {
             pose.translate(0.5f, 0.0f, 0.5f);
             mesh(pose, collector, BASE, light);
             switch (facing) {
-                case NORTH -> pose.mulPose(Axis.YP.rotationDegrees(90.0f));
-                case SOUTH -> pose.mulPose(Axis.YP.rotationDegrees(270.0f));
-                case WEST -> pose.mulPose(Axis.YP.rotationDegrees(180.0f));
+                case NORTH -> pose.rotateDegrees(Axis.YP, 90.0f);
+                case SOUTH -> pose.rotateDegrees(Axis.YP, 270.0f);
+                case WEST -> pose.rotateDegrees(Axis.YP, 180.0f);
                 default -> {
                 }
             }

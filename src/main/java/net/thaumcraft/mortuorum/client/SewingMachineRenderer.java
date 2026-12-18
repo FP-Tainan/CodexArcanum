@@ -51,7 +51,7 @@ public class SewingMachineRenderer implements BlockEntityRenderer<SewingMachineB
         // o translate(x, y+2, z+1) com o scale(1,-1,-1) e o translate(0.5,0.5,0.5) do original, já resolvidos,
         // e o giro de 270 graus da marca zero — que no quadro virado dá noventa
         pose.translate(0.5f, 1.5f, 0.5f);
-        pose.mulPose(Axis.YP.rotationDegrees(90.0f));
+        pose.rotateDegrees(Axis.YP, 90.0f);
         pose.scale(1.0f, -1.0f, -1.0f);
         boxes(pose, collector, state.lightCoords);
         pose.popPose();

@@ -22,16 +22,11 @@ import net.minecraft.world.phys.BlockHitResult;
  * constrói depois da Mesa de Inscrição. Aqui é o mesmo, e pela mesma razão: sem ele, os pontos ficam parados.
  */
 public class OcculusBlock extends Block {
-    public static final MapCodec<OcculusBlock> CODEC = simpleCodec(OcculusBlock::new);
 
     public OcculusBlock(Properties properties) {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos onde, Player quem,

@@ -31,14 +31,14 @@ public class TranscribingTableMenu extends AbstractContainerMenu {
         this.table = table;
         this.data = data;
         this.addDataSlots(data);
-        this.addSlot(new Slot(table, 0, 64, 16) {
+        this.addSlot(new Slot(table, 0, 64, 16, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return stack.getItem() instanceof ResearchLogItem;
             }
         });
         // a casa de baixo é o SlotInvalid do original: o diário pronto sai dela, mas nada entra
-        this.addSlot(new Slot(table, 1, 64, 48) {
+        this.addSlot(new Slot(table, 1, 64, 48, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return false;
@@ -46,11 +46,11 @@ public class TranscribingTableMenu extends AbstractContainerMenu {
         });
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                this.addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18));
+                this.addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18, Slot.Section.INVENTORY));
             }
         }
         for (int col = 0; col < 9; col++) {
-            this.addSlot(new Slot(inventory, col, 8 + col * 18, 142));
+            this.addSlot(new Slot(inventory, col, 8 + col * 18, 142, Slot.Section.HOTBAR));
         }
     }
 

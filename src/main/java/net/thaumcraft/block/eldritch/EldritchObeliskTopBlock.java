@@ -17,16 +17,11 @@ import net.minecraft.world.level.block.RenderShape;
  * leva o anel junto, como as outras peças.
  */
 public class EldritchObeliskTopBlock extends Block implements EldritchRingPiece {
-    public static final MapCodec<EldritchObeliskTopBlock> CODEC = simpleCodec(EldritchObeliskTopBlock::new);
 
     public EldritchObeliskTopBlock(Properties properties) {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {

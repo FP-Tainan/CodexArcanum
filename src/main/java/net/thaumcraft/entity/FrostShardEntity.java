@@ -137,9 +137,9 @@ public class FrostShardEntity extends ThrowableProjectile {
                 }
                 if (this.isFragile()) {
                     // o estilhaço se parte, e o alvo nem fica invulnerável nem é empurrado de verdade
-                    target.invulnerableTime = 0;
+                    target.setInvulnerableTime(0);
                     this.discard();
-                    level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.GLASS_BREAK, SoundSource.NEUTRAL, 0.3f,
+                    level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.GLASS.breakSound().orElseThrow().value(), SoundSource.NEUTRAL, 0.3f,
                             1.2f / (this.random.nextFloat() * 0.2f + 0.9f));
                     Vec3 after = target.getDeltaMovement();
                     target.setDeltaMovement(before.add(after.subtract(before).scale(0.1)));
@@ -152,7 +152,7 @@ public class FrostShardEntity extends ThrowableProjectile {
             if (face.getStepY() != 0) my *= -0.9;
             BlockState state = level.getBlockState(blockHit.getBlockPos());
             if (!level.isClientSide()) {
-                level.playSound(null, this.getX(), this.getY(), this.getZ(), state.getSoundType().getBreakSound(),
+                level.playSound(null, this.getX(), this.getY(), this.getZ(), net.thaumcraft.registry.TCSoundSets.quebra(state, level),
                         SoundSource.NEUTRAL, 0.3f, 1.2f / (this.random.nextFloat() * 0.2f + 0.9f));
             }
             this.shatter(level, new BlockParticleOption(ParticleTypes.BLOCK, state), (int) this.getDamage());
@@ -169,7 +169,7 @@ public class FrostShardEntity extends ThrowableProjectile {
 
         if (this.bounceLimit-- <= 0) {
             if (!level.isClientSide()) {
-                level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.GLASS_BREAK,
+                level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.GLASS.breakSound().orElseThrow().value(),
                         SoundSource.NEUTRAL, 0.3f, 1.2f / (this.random.nextFloat() * 0.2f + 0.9f));
                 this.discard();
             }

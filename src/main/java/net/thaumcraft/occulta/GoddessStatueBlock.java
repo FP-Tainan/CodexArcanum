@@ -56,7 +56,6 @@ import org.jetbrains.annotations.Nullable;
  * porte, e quebrá-la já a tira inteira — de modo que não sobrou nada para o nome fazer.
  */
 public class GoddessStatueBlock extends BaseEntityBlock {
-    public static final MapCodec<GoddessStatueBlock> CODEC = simpleCodec(GoddessStatueBlock::new);
 
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 
@@ -68,10 +67,6 @@ public class GoddessStatueBlock extends BaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> construtor) {

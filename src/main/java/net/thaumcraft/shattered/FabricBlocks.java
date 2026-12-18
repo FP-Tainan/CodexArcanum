@@ -7,7 +7,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.thaumcraft.Thaumcraft;
@@ -33,22 +33,22 @@ public final class FabricBlocks {
     /** O chão do Limbo. */
     public static final Block ETERNAL = register("eternal_fabric", properties ->
             new EternalFabricBlock(properties.mapColor(MapColor.COLOR_LIGHT_GRAY).strength(-1.0f, 6000000.0f)
-                    .lightLevel(state -> 15).sound(SoundType.STONE).noLootTable()));
+                    .lightLevel(state -> 15).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE).noLootTable()));
 
     /** E o que o Limbo vai comendo. */
     public static final Block UNRAVELLED = register("unravelled_fabric", properties ->
             new UnravelledFabricBlock(properties.mapColor(MapColor.COLOR_GRAY).strength(0.1f)
-                    .sound(SoundType.STONE).noLootTable().randomTicks()));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE).noLootTable().randomTicks()));
 
     static {
         for (DyeColor cor : DyeColor.values()) {
             String nome = cor.getSerializedName();
             FABRIC.put(cor, register("fabric_" + nome, properties ->
-                    new FabricBlock(properties.mapColor(cor.getMapColor()).strength(0.1f)
-                            .lightLevel(state -> 15).sound(SoundType.STONE).noLootTable())));
+                    new FabricBlock(properties.mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(cor)).strength(0.1f)
+                            .lightLevel(state -> 15).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE).noLootTable())));
             ANCIENT.put(cor, register("ancient_fabric_" + nome, properties ->
-                    new Block(properties.mapColor(cor.getMapColor()).strength(-1.0f, 6000000.0f)
-                            .lightLevel(state -> 15).sound(SoundType.STONE).noLootTable())));
+                    new Block(properties.mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(cor)).strength(-1.0f, 6000000.0f)
+                            .lightLevel(state -> 15).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE).noLootTable())));
         }
     }
 

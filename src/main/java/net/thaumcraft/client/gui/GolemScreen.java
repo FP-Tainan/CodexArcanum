@@ -3,14 +3,17 @@ package net.thaumcraft.client.gui;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariantAttributes;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
 import net.thaumcraft.Thaumcraft;
@@ -22,6 +25,9 @@ import net.thaumcraft.item.GolemCoreItem;
 import org.joml.Matrix3x2fStack;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * A tela do golem: o {@code GuiGolem} da 4.2.3.5 — a fala do golem (ou, no avançado, de vez em quando, uma ameaça), as
@@ -41,15 +47,16 @@ public class GolemScreen extends AbstractContainerScreen<GolemMenu> {
     }
 
     private void blit(GuiGraphicsExtractor g, int x, int y, int u, int v, int w, int h) {
-        g.blit(RenderPipelines.GUI_TEXTURED, GUI, x, y, u, v, w, h, 256, 256);
+        g.blit(GuiPipeline.TEXTURED, GUI, x, y, u, v, w, h, 256, 256);
     }
 
     private void blitTinted(GuiGraphicsExtractor g, int x, int y, int u, int v, int w, int h, int argb) {
-        g.blit(RenderPipelines.GUI_TEXTURED, GUI, x, y, u, v, w, h, 256, 256, argb);
+        g.blit(GuiPipeline.TEXTURED, GUI, x, y, u, v, w, h, 256, 256, argb);
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX(), mouseY = g.mouseY();
         GolemEntity golem = this.menu.golem;
         if (golem == null) return;
         Matrix3x2fStack pose = g.pose();
@@ -65,8 +72,9 @@ public class GolemScreen extends AbstractContainerScreen<GolemMenu> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float partial) {
-        super.extractBackground(g, mouseX, mouseY, partial);
+    public void extractBackground(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX(), mouseY = g.mouseY(); float partial = g.partialTicks();
+        super.extractBackground(g);
         GolemEntity golem = this.menu.golem;
         int baseX = this.leftPos, baseY = this.topPos;
         this.blit(g, baseX, baseY, 0, 0, this.imageWidth, this.imageHeight);
@@ -90,7 +98,7 @@ public class GolemScreen extends AbstractContainerScreen<GolemMenu> {
                         TextureAtlasSprite sprite = net.thaumcraft.client.render.FluidSprites.still(fluid);
                         if (sprite != null) {
                             int tint = net.thaumcraft.client.render.FluidSprites.tint(fluid);
-                            g.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, baseX + 100 + a / 2 * 28, baseY + 16 + a % 2 * 31, 16, 16, tint);
+                            g.blitSprite(GuiPipeline.TEXTURED, sprite, baseX + 100 + a / 2 * 28, baseY + 16 + a % 2 * 31, 16, 16, tint);
                         }
                     }
                 }
@@ -176,8 +184,9 @@ public class GolemScreen extends AbstractContainerScreen<GolemMenu> {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partial) {
-        super.extractRenderState(g, mouseX, mouseY, partial);
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX(), mouseY = g.mouseY(); float partial = g.partialTicks();
+        super.extractRenderState(g);
         GolemEntity golem = this.menu.golem;
         if (golem == null) return;
         int baseX = this.leftPos, baseY = this.topPos;
@@ -277,16 +286,33 @@ public class GolemScreen extends AbstractContainerScreen<GolemMenu> {
         return handled;
     }
 
-    /** Na casa de líquido, a dica é o nome do líquido (o {@code renderToolTip} do original). */
+    /**
+     * Na casa de líquido, a dica é o nome do líquido (o {@code renderToolTip} do original). No 26.4 cada casa é um
+     * widget com a própria dica, e por isso a troca vai no fornecedor de dicas das casas.
+     */
     @Override
-    protected void extractTooltip(GuiGraphicsExtractor g, int mouseX, int mouseY) {
-        if (this.hoveredSlot instanceof GolemMenu.Ghost ghost && ghost.isFluid() && ghost.hasItem()) {
-            Fluid fluid = GolemHelper.fluidInItem(ghost.getItem());
-            if (fluid != null) {
-                g.setTooltipForNextFrame(this.font, FluidVariantAttributes.getName(FluidVariant.of(fluid)), mouseX, mouseY);
+    protected void updateSlotWidgets() {
+        SlotWidget.TooltipProvider padrao = SlotWidget.defaultTooltip(this.minecraft);
+        SlotWidget.TooltipProvider dica = new SlotWidget.TooltipProvider() {
+            @Override
+            public Tooltip forFilledSlot(Slot slot, ItemStack stack) {
+                if (slot instanceof GolemMenu.Ghost ghost && ghost.isFluid()) {
+                    Fluid fluid = GolemHelper.fluidInItem(stack);
+                    // sem líquido reconhecido, nada (como no original, que só calava a dica)
+                    return fluid == null ? null : Tooltip.create(FluidVariantAttributes.getName(FluidVariant.of(fluid)));
+                }
+                return padrao.forFilledSlot(slot, stack);
             }
-            return;
+
+            @Override
+            public Tooltip forEmptySlot(Slot slot) {
+                return padrao.forEmptySlot(slot);
+            }
+        };
+        List<SlotWidget> casas = new ArrayList<>();
+        for (Slot slot : this.menu.slots) {
+            casas.add(new SlotWidget(slot, this.minecraft, this.imageWidth, this.leftPos, this.topPos, dica));
         }
-        super.extractTooltip(g, mouseX, mouseY);
+        this.setSlotWidgets(casas);
     }
 }

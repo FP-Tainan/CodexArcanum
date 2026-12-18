@@ -60,9 +60,9 @@ public class MirrorItem extends BlockItem {
                 tag.putString("dimname", LinkedMirrorBlockEntity.dimensionName(level.dimension()));
                 st.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
                 level.playSound(null, pos, TCSounds.JAR.value(), SoundSource.BLOCKS, 1.0f, 2.0f);
-                if (!player.getInventory().add(st)) player.drop(st, false);
+                if (!player.getInventory().add(st)) player.drop(st, false, net.minecraft.util.Prediction.SERVER_ONLY);
                 if (!player.getAbilities().instabuild) stack.shrink(1);
-                player.swing(InteractionHand.MAIN_HAND, true);
+                player.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
             } else {
                 player.sendSystemMessage(Component.translatable("tc.mirror.already_linked").withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC));
             }
@@ -70,17 +70,24 @@ public class MirrorItem extends BlockItem {
         return InteractionResult.SUCCESS;
     }
 
-    /** O {@code placeBlockAt}: o espelho ligado, posto, procura o par. */
+    /**
+     * O {@code placeBlockAt}: o espelho ligado, posto, procura o par. No 26.4 o {@code BlockItem} não tem mais o
+     * {@code updateCustomBlockEntityTag} de instância, e a ligação vem logo depois de o bloco ser posto.
+     */
     @Override
-    protected boolean updateCustomBlockEntityTag(BlockPos pos, Level level, @Nullable Player player, ItemStack stack, BlockState state) {
-        boolean changed = super.updateCustomBlockEntityTag(pos, level, player, stack, state);
-        CompoundTag tag = data(stack);
-        if (!level.isClientSide() && tag != null && level.getBlockEntity(pos) instanceof LinkedMirrorBlockEntity te) {
+    public InteractionResult place(net.minecraft.world.item.context.BlockPlaceContext context) {
+        // lido antes, que pôr o bloco gasta o item
+        CompoundTag tag = data(context.getItemInHand());
+        InteractionResult result = super.place(context);
+        Level level = context.getLevel();
+        BlockPos pos = context.getClickedPos();
+        if (result.consumesAction() && !level.isClientSide() && tag != null
+                && level.getBlockEntity(pos) instanceof LinkedMirrorBlockEntity te) {
             te.setLink(new BlockPos(tag.getIntOr("linkX", 0), tag.getIntOr("linkY", 0), tag.getIntOr("linkZ", 0)),
                     LinkedMirrorBlockEntity.dimensionOf(tag.getStringOr("linkDim", "minecraft:overworld")));
             te.restoreLink();
         }
-        return changed;
+        return result;
     }
 
     @Override

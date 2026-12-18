@@ -178,7 +178,7 @@ public class SunGrenadeEntity extends ThrowableItemProjectile {
         this.desdeQueParou = 0;
         this.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
         if (this.level() instanceof ServerLevel level) {
-            level.playSound(null, this.blockPosition(), SoundEvents.GLASS_PLACE,
+            level.playSound(null, this.blockPosition(), SoundEvents.GLASS.placeSound().orElseThrow().value(),
                     SoundSource.NEUTRAL, 0.6f, 1.6f);
         }
     }

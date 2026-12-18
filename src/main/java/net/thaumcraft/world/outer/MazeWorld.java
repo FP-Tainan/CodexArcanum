@@ -123,7 +123,8 @@ public final class MazeWorld {
     public void biome(int x, int z, Holder<Biome> biome) {
         var chunk = this.level.getChunk(new BlockPos(x, 0, z));
         int qx = QuartPos.fromBlock(x), qz = QuartPos.fromBlock(z);
-        chunk.fillBiomesFromNoise((bx, by, bz, sampler) -> bx == qx && bz == qz ? biome : chunk.getNoiseBiome(bx, by, bz), Climate.empty());
+        // no 26.4 o bioma é guardado por bloco; pinta-se a mesma coluna de 4x4 blocos que antes era uma casa de bioma
+        chunk.fillBiomes((bx, by, bz) -> QuartPos.fromBlock(bx) == qx && QuartPos.fromBlock(bz) == qz ? biome : chunk.getBiome(bx, by, bz));
     }
 
     // os blocos do original, pelo número

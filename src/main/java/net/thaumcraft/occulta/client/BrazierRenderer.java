@@ -69,7 +69,7 @@ public class BrazierRenderer implements BlockEntityRenderer<BrazierBlockEntity, 
     static void draw(PoseStack pose, SubmitNodeCollector collector, int light, boolean aceso) {
         pose.pushPose();
         pose.translate(0.5f, 0.5f, 0.5f);
-        pose.mulPose(Axis.ZP.rotationDegrees(180.0f));
+        pose.rotateDegrees(Axis.ZP, 180.0f);
         pose.translate(0.0f, -1.0f, 0.0f);
 
         for (float[] perna : LEGS) {

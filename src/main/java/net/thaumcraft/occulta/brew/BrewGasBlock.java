@@ -37,7 +37,6 @@ import net.minecraft.world.phys.shapes.Shapes;
  * quarto da força e metade do tempo. Uma nuvem não é um frasco na cara.
  */
 public class BrewGasBlock extends BaseEntityBlock {
-    public static final MapCodec<BrewGasBlock> CODEC = simpleCodec(BrewGasBlock::new);
 
     /** O estágio em que a nuvem está, que no original é o metadata: quanto maior, mais longe ela já foi. */
     public static final IntegerProperty STAGE = IntegerProperty.create("stage", 0, 10);
@@ -60,10 +59,6 @@ public class BrewGasBlock extends BaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(STAGE, 0));
     }
 
-    @Override
-    public MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

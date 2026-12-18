@@ -341,7 +341,7 @@ public class OccultaFetishGameTest {
         alma.knownPlayers().add("Ninguém");
 
         var caiu = net.minecraft.world.level.block.Block.getDrops(
-                level.getBlockState(onde), level, onde, alma);
+                level.getBlockState(onde), level, onde, alma, null, net.minecraft.world.item.ItemStack.EMPTY);
         if (caiu.size() != 1) {
             helper.fail("devia largar uma coisa só; largou " + caiu.size());
             return;

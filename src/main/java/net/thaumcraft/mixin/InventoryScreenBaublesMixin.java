@@ -3,7 +3,7 @@ package net.thaumcraft.mixin;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.inventory.Slot;
 import net.thaumcraft.Thaumcraft;
@@ -38,7 +38,7 @@ public abstract class InventoryScreenBaublesMixin {
                 case RING -> 25;
                 case BELT -> 61;
             };
-            graphics.blit(RenderPipelines.GUI_TEXTURED, THAUMCRAFT$SHEET, left + slot.x - 1, top + slot.y - 1,
+            graphics.blit(GuiPipeline.TEXTURED, THAUMCRAFT$SHEET, left + slot.x - 1, top + slot.y - 1,
                     79, v, 18, 18, 256, 256);
         }
     }

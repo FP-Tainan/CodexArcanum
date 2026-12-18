@@ -9,11 +9,9 @@
           "name": "thaumcraft:arcane_bore_base"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ],
   "random_sequence": "thaumcraft:blocks/arcane_bore_base"

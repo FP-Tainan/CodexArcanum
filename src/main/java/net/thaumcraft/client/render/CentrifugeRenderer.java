@@ -70,7 +70,7 @@ public class CentrifugeRenderer implements BlockEntityRenderer<CentrifugeBlockEn
         pose.scale(1.0f / 16.0f, 1.0f / 16.0f, 1.0f / 16.0f);
         collector.submitCustomGeometry(pose, RenderTypes.entityCutout(TEXTURE),
                 (m, v) -> MeshDrawer.draw(BOXES, m, v, light, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF));
-        pose.mulPose(Axis.YP.rotationDegrees(rotation));
+        pose.rotateDegrees(Axis.YP, rotation);
         collector.submitCustomGeometry(pose, RenderTypes.entityCutout(TEXTURE),
                 (m, v) -> MeshDrawer.draw(SPINNY, m, v, light, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF));
         pose.popPose();

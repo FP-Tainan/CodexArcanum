@@ -111,9 +111,9 @@ public class FetishRenderer implements BlockEntityRenderer<FetishBlockEntity, Fe
                                boolean ídolo, int luz, Direction rumo, int cor, boolean espectral) {
         pose.pushPose();
         pose.translate(0.5f, 0.5f, 0.5f);
-        pose.mulPose(Axis.ZP.rotationDegrees(180.0f));
+        pose.rotateDegrees(Axis.ZP, 180.0f);
         pose.translate(0.0f, -1.0f, 0.0f);
-        pose.mulPose(Axis.YP.rotationDegrees(rumo.toYRot() + 180.0f));
+        pose.rotateDegrees(Axis.YP, rumo.toYRot() + 180.0f);
 
         var tipo = RenderTypes.entityTranslucent(ídolo ? FOLHA_IDOLO : FOLHA_ESPANTALHO);
         int limpo = espectral ? ESPECTRAL : 0xFFFFFFFF;
@@ -122,11 +122,11 @@ public class FetishRenderer implements BlockEntityRenderer<FetishBlockEntity, Fe
 
         for (String qual : ídolo ? SEM_TINTA_IDOLO : SEM_TINTA_ESPANTALHO) {
             coletor.submitModelPart(raiz.getChild(qual), pose, tipo, luz, OverlayTexture.NO_OVERLAY,
-                    null, limpo, null);
+                    null, limpo);
         }
         for (String qual : ídolo ? COM_TINTA_IDOLO : COM_TINTA_ESPANTALHO) {
             coletor.submitModelPart(raiz.getChild(qual), pose, tipo, luz, OverlayTexture.NO_OVERLAY,
-                    null, pintado, null);
+                    null, pintado, 0);
         }
         pose.popPose();
     }

@@ -44,7 +44,6 @@ import org.jetbrains.annotations.Nullable;
  * vezes. Não há nenhuma linha de texto em lado nenhum do jogo a explicar isto.
  */
 public class DaylightCollectorBlock extends Block {
-    public static final MapCodec<DaylightCollectorBlock> CODEC = simpleCodec(DaylightCollectorBlock::new);
 
     /** Quanto sol a esfera já tem: zero é sem esfera, quinze é cheia. */
     public static final IntegerProperty SOL = IntegerProperty.create("sol", 0, 15);
@@ -59,10 +58,6 @@ public class DaylightCollectorBlock extends Block {
         this.registerDefaultState(this.stateDefinition.any().setValue(SOL, 0));
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -119,14 +114,14 @@ public class DaylightCollectorBlock extends Block {
             }
             naMão.consume(1, quem);
             mundo.setBlock(onde, state.setValue(SOL, 1), 3);
-            mundo.playSound(null, onde, SoundEvents.AMETHYST_BLOCK_PLACE, SoundSource.BLOCKS, 0.7f, 1.4f);
+            mundo.playSound(null, onde, SoundEvents.AMETHYST_BLOCK.placeSound().orElseThrow().value(), SoundSource.BLOCKS, 0.7f, 1.4f);
             return InteractionResult.SUCCESS;
         }
 
         ItemStack dá = sol >= CHEIA
                 ? new ItemStack(net.thaumcraft.occulta.OccultaItems.SUN_GRENADE)
                 : new ItemStack(net.thaumcraft.occulta.OccultaItems.QUARTZ_SPHERE);
-        if (!quem.getInventory().add(dá)) quem.drop(dá, false);
+        if (!quem.getInventory().add(dá)) quem.drop(dá, false, net.minecraft.util.Prediction.SERVER_ONLY);
         mundo.setBlock(onde, state.setValue(SOL, 0), 3);
         mundo.playSound(null, onde, sol >= CHEIA ? SoundEvents.BEACON_ACTIVATE : SoundEvents.ITEM_PICKUP,
                 SoundSource.BLOCKS, 0.7f, 1.2f);

@@ -2,7 +2,7 @@ package net.thaumcraft.occulta.client;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -39,11 +39,12 @@ public class BrewBagScreen extends AbstractContainerScreen<BrewBagMenu> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor desenha, int rato, int ratoY, float parcial) {
-        super.extractBackground(desenha, rato, ratoY, parcial);
-        desenha.blit(RenderPipelines.GUI_TEXTURED, FOLHA, this.leftPos, this.topPos, 0, 0,
+    public void extractBackground(GuiGraphicsExtractor desenha) {
+        int rato = desenha.mouseX(), ratoY = desenha.mouseY(); float parcial = desenha.partialTicks();
+        super.extractBackground(desenha);
+        desenha.blit(GuiPipeline.TEXTURED, FOLHA, this.leftPos, this.topPos, 0, 0,
                 LARGURA, ALTO_DE_CIMA, 256, 256);
-        desenha.blit(RenderPipelines.GUI_TEXTURED, FOLHA, this.leftPos, this.topPos + ALTO_DE_CIMA,
+        desenha.blit(GuiPipeline.TEXTURED, FOLHA, this.leftPos, this.topPos + ALTO_DE_CIMA,
                 0, EM_BAIXO, LARGURA, ALTO_DE_BAIXO, 256, 256);
     }
 }

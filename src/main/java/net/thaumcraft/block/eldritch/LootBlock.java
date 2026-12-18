@@ -21,7 +21,6 @@ import java.util.List;
  * tesouro ({@code Utils.generateLoot}).
  */
 public class LootBlock extends Block {
-    public static final MapCodec<LootBlock> CODEC = simpleCodec(p -> new LootBlock(0, true, p));
     /** As três peças do {@code BlockLootUrnRenderer}: o pé, o bojo e a boca. */
     private static final VoxelShape URN = Shapes.or(Block.box(3, 0, 3, 13, 1, 13), Block.box(2, 1, 2, 14, 13, 14), Block.box(4, 13, 4, 12, 16, 12));
     private static final VoxelShape URN_BODY = Block.box(2, 1, 2, 14, 13, 14);
@@ -36,10 +35,6 @@ public class LootBlock extends Block {
         this.urn = urn;
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {

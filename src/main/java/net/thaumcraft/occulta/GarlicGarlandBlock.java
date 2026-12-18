@@ -43,7 +43,6 @@ import org.jetbrains.annotations.Nullable;
  * <p>No <b>criativo</b> ela não faz nada: nem empurra, nem queima.
  */
 public class GarlicGarlandBlock extends HorizontalDirectionalBlock implements EntityBlock {
-    public static final MapCodec<GarlicGarlandBlock> CODEC = simpleCodec(GarlicGarlandBlock::new);
 
     /** Quanto tempo um vampiro arde ao tentar arrancá-la. */
     public static final int ARDE = 1;
@@ -59,10 +58,6 @@ public class GarlicGarlandBlock extends HorizontalDirectionalBlock implements En
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

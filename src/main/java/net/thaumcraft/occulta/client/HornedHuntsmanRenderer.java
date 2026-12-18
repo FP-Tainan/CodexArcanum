@@ -62,7 +62,7 @@ public class HornedHuntsmanRenderer
         super.setupRotations(estado, pose, giro, escala);
         if (estado.walkAnimationSpeed < ANDANDO) return;
         float onda = HornedHuntsmanModel.onda(estado.walkAnimationPos + ADIANTA, COMPASSO);
-        pose.mulPose(Axis.ZP.rotationDegrees(BALANÇO * onda));
+        pose.rotateDegrees(Axis.ZP, BALANÇO * onda);
     }
 
     @Override

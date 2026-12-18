@@ -10,8 +10,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.thaumcraft.block.ManaPodBlock;
 import net.thaumcraft.block.entity.ManaPodBlockEntity;
 import net.thaumcraft.registry.TCBlocks;
@@ -25,16 +23,20 @@ public final class MagicalForestFeatures {
     }
 
     /** O {@code WorldGenManaPods}: da altura 64 para cima, a primeira tora com dois vãos embaixo ganha uma vagem. */
-    public static class ManaPods extends Feature<NoneFeatureConfiguration> {
-        public ManaPods(Codec<NoneFeatureConfiguration> codec) {
-            super(codec);
+    public static class ManaPods implements Feature {
+
+    private final com.mojang.serialization.MapCodec<? extends Feature> codec = com.mojang.serialization.MapCodec.unit(this);
+
+    @Override
+    public com.mojang.serialization.MapCodec<? extends Feature> codec() {
+        return codec;
+    }
+        public ManaPods() {
         }
 
         @Override
-        public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-            WorldGenLevel level = context.level();
-            RandomSource random = context.random();
-            int x0 = context.origin().getX(), z0 = context.origin().getZ();
+        public boolean place(net.minecraft.world.level.WorldGenLevel level, net.minecraft.world.level.chunk.ChunkGenerator generator, net.minecraft.util.RandomSource random, net.minecraft.core.BlockPos origin) {
+            int x0 = origin.getX(), z0 = origin.getZ();
             int x = x0, z = z0;
             int top = Math.min(128, level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z));
             for (int y = 64; y < top; y++) {
@@ -55,15 +57,20 @@ public final class MagicalForestFeatures {
     }
 
     /** O cogumelo-vis: na grama, descendo até a altura 50, ao lado de alguma tora. */
-    public static class Vishrooms extends Feature<NoneFeatureConfiguration> {
-        public Vishrooms(Codec<NoneFeatureConfiguration> codec) {
-            super(codec);
+    public static class Vishrooms implements Feature {
+
+    private final com.mojang.serialization.MapCodec<? extends Feature> codec = com.mojang.serialization.MapCodec.unit(this);
+
+    @Override
+    public com.mojang.serialization.MapCodec<? extends Feature> codec() {
+        return codec;
+    }
+        public Vishrooms() {
         }
 
         @Override
-        public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-            WorldGenLevel level = context.level();
-            int x = context.origin().getX(), z = context.origin().getZ();
+        public boolean place(net.minecraft.world.level.WorldGenLevel level, net.minecraft.world.level.chunk.ChunkGenerator generator, net.minecraft.util.RandomSource random, net.minecraft.core.BlockPos origin) {
+            int x = origin.getX(), z = origin.getZ();
             int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z);
             while (y > 50 && !level.getBlockState(new BlockPos(x, y, z)).is(Blocks.GRASS_BLOCK)) y--;
             BlockPos grass = new BlockPos(x, y, z);
@@ -83,26 +90,38 @@ public final class MagicalForestFeatures {
     }
 
     /** O {@code WorldGenSilverwoodTrees(false, 8, 5)} da Floresta Mágica: um tanto mais alto que o de fora. */
-    public static class TallSilverwood extends Feature<NoneFeatureConfiguration> {
-        public TallSilverwood(Codec<NoneFeatureConfiguration> codec) {
-            super(codec);
+    public static class TallSilverwood implements Feature {
+
+    private final com.mojang.serialization.MapCodec<? extends Feature> codec = com.mojang.serialization.MapCodec.unit(this);
+
+    @Override
+    public com.mojang.serialization.MapCodec<? extends Feature> codec() {
+        return codec;
+    }
+        public TallSilverwood() {
         }
 
         @Override
-        public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-            return SilverwoodTree.generate(context.level(), context.random(), context.origin(), 8, 5, true);
+        public boolean place(net.minecraft.world.level.WorldGenLevel level, net.minecraft.world.level.chunk.ChunkGenerator generator, net.minecraft.util.RandomSource random, net.minecraft.core.BlockPos origin) {
+            return SilverwoodTree.generate(level, random, origin, 8, 5, true);
         }
     }
 
     /** A grande-madeira da Floresta Mágica, sem tirar a sorte do bioma. */
-    public static class ForestGreatwood extends Feature<NoneFeatureConfiguration> {
-        public ForestGreatwood(Codec<NoneFeatureConfiguration> codec) {
-            super(codec);
+    public static class ForestGreatwood implements Feature {
+
+    private final com.mojang.serialization.MapCodec<? extends Feature> codec = com.mojang.serialization.MapCodec.unit(this);
+
+    @Override
+    public com.mojang.serialization.MapCodec<? extends Feature> codec() {
+        return codec;
+    }
+        public ForestGreatwood() {
         }
 
         @Override
-        public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-            return GreatwoodTree.generate(context.level(), context.random(), context.origin(), true, context.random().nextInt(8) == 0);
+        public boolean place(net.minecraft.world.level.WorldGenLevel level, net.minecraft.world.level.chunk.ChunkGenerator generator, net.minecraft.util.RandomSource random, net.minecraft.core.BlockPos origin) {
+            return GreatwoodTree.generate(level, random, origin, true, random.nextInt(8) == 0);
         }
     }
 
@@ -110,16 +129,20 @@ public final class MagicalForestFeatures {
      * O {@code decorateSpecial} da Terra Maculada: dez tentativas de fibras em cima da grama (ou no lugar do mato em
      * cima dela) e oito de fibras em qualquer vão encostado em algo firme.
      */
-    public static class TaintFibres extends Feature<NoneFeatureConfiguration> {
-        public TaintFibres(Codec<NoneFeatureConfiguration> codec) {
-            super(codec);
+    public static class TaintFibres implements Feature {
+
+    private final com.mojang.serialization.MapCodec<? extends Feature> codec = com.mojang.serialization.MapCodec.unit(this);
+
+    @Override
+    public com.mojang.serialization.MapCodec<? extends Feature> codec() {
+        return codec;
+    }
+        public TaintFibres() {
         }
 
         @Override
-        public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-            WorldGenLevel level = context.level();
-            RandomSource random = context.random();
-            int cx = context.origin().getX() & ~15, cz = context.origin().getZ() & ~15;
+        public boolean place(net.minecraft.world.level.WorldGenLevel level, net.minecraft.world.level.chunk.ChunkGenerator generator, net.minecraft.util.RandomSource random, net.minecraft.core.BlockPos origin) {
+            int cx = origin.getX() & ~15, cz = origin.getZ() & ~15;
             BlockState fibres = TCBlocks.TAINT_FIBRES.defaultBlockState();
             for (int a = 0; a < 10; a++) {
                 int x = cx + random.nextInt(16), z = cz + random.nextInt(16);

@@ -38,7 +38,6 @@ import org.jetbrains.annotations.Nullable;
  * guarda muito mais que um baú comum, não liga para explosões e só abre para quem ele deixa.
  */
 public class ArcaneChestBlock extends BaseEntityBlock {
-    public static final MapCodec<ArcaneChestBlock> CODEC = simpleCodec(properties -> new ArcaneChestBlock(properties, Kind.GREATWOOD));
 
     /** O corpo do baú: um dedo para dentro de cada lado e um palmo abaixo do teto, como no original. */
     private static final VoxelShape SHAPE = Block.box(1.0, 0.0, 1.0, 15.0, 14.0, 15.0);
@@ -87,10 +86,6 @@ public class ArcaneChestBlock extends BaseEntityBlock {
         return this.kind;
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -170,7 +165,7 @@ public class ArcaneChestBlock extends BaseEntityBlock {
             written.putByte("type", (byte) -1);
             made.set(DataComponents.CUSTOM_DATA, CustomData.of(written));
             if (!player.getAbilities().instabuild) held.shrink(1);
-            if (!player.getInventory().add(made)) player.drop(made, false);
+            if (!player.getInventory().add(made)) player.drop(made, false, net.minecraft.util.Prediction.SERVER_ONLY);
             level.playSound(null, pos, TCSounds.KEY.value(), SoundSource.BLOCKS, 1.0f, 0.9f);
             return;
         }

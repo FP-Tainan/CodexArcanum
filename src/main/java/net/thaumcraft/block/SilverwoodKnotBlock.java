@@ -21,16 +21,11 @@ import org.jetbrains.annotations.Nullable;
  * tronco volta a ser tora comum de pinheiro-de-prata e o nó se perde.
  */
 public class SilverwoodKnotBlock extends BaseEntityBlock {
-    public static final MapCodec<SilverwoodKnotBlock> CODEC = simpleCodec(SilverwoodKnotBlock::new);
 
     public SilverwoodKnotBlock(Properties properties) {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {

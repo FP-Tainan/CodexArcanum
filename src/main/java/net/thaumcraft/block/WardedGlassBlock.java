@@ -19,16 +19,11 @@ import org.jetbrains.annotations.Nullable;
  * explosão e chefão não quebram, e que se emenda com o vizinho (o {@code WardedGlassModel}); batido, mostra o escudo.
  */
 public class WardedGlassBlock extends TransparentBlock implements EntityBlock {
-    public static final MapCodec<WardedGlassBlock> CODEC = simpleCodec(WardedGlassBlock::new);
 
     public WardedGlassBlock(Properties properties) {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends TransparentBlock> codec() {
-        return CODEC;
-    }
 
     @Nullable
     @Override

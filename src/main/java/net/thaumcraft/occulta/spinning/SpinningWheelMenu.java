@@ -33,19 +33,19 @@ public class SpinningWheelMenu extends AbstractContainerMenu {
         this.data = data;
         this.addDataSlots(data);
 
-        this.addSlot(new Slot(wheel, SpinningWheelBlockEntity.FIBRE, 56, 20));
-        this.addSlot(new Slot(wheel, SpinningWheelBlockEntity.MOD_A, 56, 53));
+        this.addSlot(new Slot(wheel, SpinningWheelBlockEntity.FIBRE, 56, 20, Slot.Section.CONTAINER));
+        this.addSlot(new Slot(wheel, SpinningWheelBlockEntity.MOD_A, 56, 53, Slot.Section.CONTAINER));
         this.addSlot(new FurnaceResultSlot(inventory.player, wheel, SpinningWheelBlockEntity.RESULT, 118, 21));
-        this.addSlot(new Slot(wheel, SpinningWheelBlockEntity.MOD_B, 74, 53));
-        this.addSlot(new Slot(wheel, SpinningWheelBlockEntity.MOD_C, 92, 53));
+        this.addSlot(new Slot(wheel, SpinningWheelBlockEntity.MOD_B, 74, 53, Slot.Section.CONTAINER));
+        this.addSlot(new Slot(wheel, SpinningWheelBlockEntity.MOD_C, 92, 53, Slot.Section.CONTAINER));
 
         for (int linha = 0; linha < 3; linha++) {
             for (int coluna = 0; coluna < 9; coluna++) {
-                this.addSlot(new Slot(inventory, coluna + linha * 9 + 9, 8 + coluna * 18, 84 + linha * 18));
+                this.addSlot(new Slot(inventory, coluna + linha * 9 + 9, 8 + coluna * 18, 84 + linha * 18, Slot.Section.INVENTORY));
             }
         }
         for (int coluna = 0; coluna < 9; coluna++) {
-            this.addSlot(new Slot(inventory, coluna, 8 + coluna * 18, 142));
+            this.addSlot(new Slot(inventory, coluna, 8 + coluna * 18, 142, Slot.Section.HOTBAR));
         }
     }
 

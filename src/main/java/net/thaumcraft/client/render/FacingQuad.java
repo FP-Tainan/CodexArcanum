@@ -22,11 +22,11 @@ public final class FacingQuad {
      */
     public static void draw(PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera, RenderType type, Vec3 at,
                             float scale, float alpha, int frames, int frame, int colour) {
-        int argb = (int) (Mth.clamp(alpha, 0.0f, 1.0f) * 255.0f) << 24 | colour & 0xFFFFFF;
+        int argb = (int) (Math.clamp(alpha, 0.0f, 1.0f) * 255.0f) << 24 | colour & 0xFFFFFF;
         float u0 = (float) frame / frames, u1 = (float) (frame + 1) / frames;
         pose.pushPose();
         pose.translate(at.x, at.y, at.z);
-        pose.mulPose(camera.orientation);
+        pose.rotate(camera.orientation);
         pose.scale(scale, scale, scale);
         collector.submitCustomGeometry(pose, type, (m, c) -> {
             corner(m, c, -1.0f, -1.0f, u0, 1.0f, argb);

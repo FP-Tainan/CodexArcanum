@@ -44,7 +44,7 @@ public final class TaintFx {
         }
 
         private float fade(float partial) {
-            return Mth.clamp(1.0f - (this.age + partial) / this.lifetime, 0.0f, 1.0f);
+            return Math.clamp(1.0f - (this.age + partial) / this.lifetime, 0.0f, 1.0f);
         }
 
         @Override

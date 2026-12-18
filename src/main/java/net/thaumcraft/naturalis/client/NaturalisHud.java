@@ -24,8 +24,8 @@ public final class NaturalisHud {
     }
 
     public static void init() {
-        HudElementRegistry.addLast(Thaumcraft.id("spectacles"), (graphics, tracker) -> draw(graphics));
-        HudElementRegistry.addLast(Thaumcraft.id("builder_focus"), (graphics, tracker) -> builder(graphics));
+        HudElementRegistry.addLast(Thaumcraft.id("spectacles"), graphics -> draw(graphics));
+        HudElementRegistry.addLast(Thaumcraft.id("builder_focus"), graphics -> builder(graphics));
     }
 
     private static void draw(GuiGraphicsExtractor graphics) {

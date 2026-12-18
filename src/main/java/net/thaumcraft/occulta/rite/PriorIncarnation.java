@@ -100,6 +100,9 @@ public final class PriorIncarnation {
      *
      * @return se há o que carimbar: com o {@code keepInventory} ligado, não cai nada e não há rito
      */
+    /** Quem está largando as coisas da morte agora (só no fio do servidor, só enquanto dura o {@code dropEquipment}). */
+    public static @Nullable Player morrendo;
+
     public static boolean morreu(Player quem) {
         if (!(quem.level() instanceof ServerLevel level)) return false;
         if (level.getGameRules().get(GameRules.KEEP_INVENTORY)) return false;

@@ -240,7 +240,7 @@ public record Werewolf(int grau, Forma forma) {
             ItemStack tinha = quem.getItemBySlot(casa);
             if (tinha.isEmpty() || tinha.is(OccultaItems.MOON_CHARM)) continue;
             quem.setItemSlot(casa, ItemStack.EMPTY);
-            quem.drop(tinha, false);
+            quem.drop(tinha, false, net.minecraft.util.Prediction.SERVER_ONLY);
         }
     }
 }

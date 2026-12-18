@@ -46,9 +46,9 @@ public class EtherealBloomBlockEntity extends BlockEntity {
                 && !here.is(net.thaumcraft.world.TCBiomes.MAGICAL_FOREST)) return;
         if (at.distToCenterSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) > 81.0) return;
         var source = level.getChunkSource();
-        var natural = source.getGenerator().getBiomeSource().getNoiseBiome(net.minecraft.core.QuartPos.fromBlock(at.getX()),
-                net.minecraft.core.QuartPos.fromBlock(at.getY()), net.minecraft.core.QuartPos.fromBlock(at.getZ()),
-                source.randomState().sampler());
+        var natural = source.getGenerator().getBiomeSource().createUncachedResolver(source.randomState())
+                .getNoiseBiome(net.minecraft.core.QuartPos.fromBlock(at.getX()),
+                        net.minecraft.core.QuartPos.fromBlock(at.getY()), net.minecraft.core.QuartPos.fromBlock(at.getZ()));
         if (natural.is(net.thaumcraft.world.TCBiomes.TAINTED_LAND)) {
             net.thaumcraft.world.BiomePainter.paint(level, at, net.minecraft.world.level.biome.Biomes.PLAINS);
         } else {

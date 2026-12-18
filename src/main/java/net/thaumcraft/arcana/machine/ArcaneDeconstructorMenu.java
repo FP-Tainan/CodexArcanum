@@ -48,9 +48,9 @@ public class ArcaneDeconstructorMenu extends AbstractContainerMenu {
         this.addDataSlots(dados);
         máquina.startOpen(mochila.player);
 
-        this.addSlot(new Slot(máquina, ArcaneDeconstructorBlockEntity.SLOT_INPUT, 80, 48));
+        this.addSlot(new Slot(máquina, ArcaneDeconstructorBlockEntity.SLOT_INPUT, 80, 48, Slot.Section.CONTAINER));
         for (int i = 0; i < 9; i++) {
-            this.addSlot(new Slot(máquina, ArcaneDeconstructorBlockEntity.SLOT_OUTPUT_FIRST + i, 8 + i * 18, 84) {
+            this.addSlot(new Slot(máquina, ArcaneDeconstructorBlockEntity.SLOT_OUTPUT_FIRST + i, 8 + i * 18, 84, Slot.Section.CONTAINER) {
                 @Override
                 public boolean mayPlace(ItemStack pilha) {
                     return false;
@@ -58,7 +58,7 @@ public class ArcaneDeconstructorMenu extends AbstractContainerMenu {
             });
         }
         for (int i = 0; i < 3; i++) {
-            this.addSlot(new Slot(máquina, ArcaneDeconstructorBlockEntity.SLOT_FOCUS_FIRST + i, 62 + i * 18, 28) {
+            this.addSlot(new Slot(máquina, ArcaneDeconstructorBlockEntity.SLOT_FOCUS_FIRST + i, 62 + i * 18, 28, Slot.Section.CONTAINER) {
                 @Override
                 public boolean mayPlace(ItemStack pilha) {
                     return pilha.is(ArcanaItems.FOCI.get("focus_charge"));
@@ -68,11 +68,11 @@ public class ArcaneDeconstructorMenu extends AbstractContainerMenu {
 
         for (int linha = 0; linha < 3; linha++) {
             for (int coluna = 0; coluna < 9; coluna++) {
-                this.addSlot(new Slot(mochila, coluna + linha * 9 + 9, 8 + coluna * 18, 116 + linha * 18));
+                this.addSlot(new Slot(mochila, coluna + linha * 9 + 9, 8 + coluna * 18, 116 + linha * 18, Slot.Section.CONTAINER));
             }
         }
         for (int coluna = 0; coluna < 9; coluna++) {
-            this.addSlot(new Slot(mochila, coluna, 8 + coluna * 18, 174));
+            this.addSlot(new Slot(mochila, coluna, 8 + coluna * 18, 174, Slot.Section.CONTAINER));
         }
     }
 

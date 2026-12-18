@@ -6,7 +6,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -23,8 +23,8 @@ public final class TCBlocks {
             .noOcclusion()
             .noCollision()
             .lightLevel(state -> 7)
-            .sound(SoundType.AMETHYST)
-            .pushReaction(PushReaction.BLOCK)));
+            .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.AMETHYST_BLOCK)
+            .pushReaction(PushReaction.IMMOVEABLE)));
 
     /** O crisol: um caldeirão que a varinha benzeu. */
     public static final Block CRUCIBLE = register("crucible", properties -> new net.thaumcraft.block.CrucibleBlock(properties
@@ -32,7 +32,7 @@ public final class TCBlocks {
             .strength(2.0f)
             .requiresCorrectToolForDrops()
             .noOcclusion()
-            .sound(SoundType.METAL)));
+            .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.METAL)));
 
     /** O minério infundido: a pedra de onde os fragmentos de aspecto saem. */
     public static final java.util.Map<String, Block> INFUSED_STONE = new java.util.LinkedHashMap<>();
@@ -45,26 +45,25 @@ public final class TCBlocks {
                     .mapColor(MapColor.STONE)
                     .strength(1.5f, 5.0f)
                     .requiresCorrectToolForDrops()
-                    .sound(SoundType.STONE))));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE))));
         }
     }
 
     /** O minério de cinábrio: dá a si mesmo, e fundido vira mercúrio. */
     public static final Block CINNABAR_ORE = register("cinnabar_ore", properties -> new Block(properties
-            .mapColor(MapColor.STONE).strength(1.5f, 5.0f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+            .mapColor(MapColor.STONE).strength(1.5f, 5.0f).requiresCorrectToolForDrops().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE)));
 
     /** O âmbar preso em pedra: dá âmbar e de um a quatro de experiência. */
     public static final Block AMBER_ORE = register("amber_ore", properties -> new net.minecraft.world.level.block.DropExperienceBlock(
             net.minecraft.util.valueproviders.UniformInt.of(1, 4), properties
-            .mapColor(MapColor.STONE).strength(1.5f, 5.0f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+            .mapColor(MapColor.STONE).strength(1.5f, 5.0f).requiresCorrectToolForDrops().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE)));
 
     /** Os aglomerados de cristal: um por primordial e o misto. */
     public static final java.util.Map<String, Block> CRYSTAL_CLUSTERS = new java.util.LinkedHashMap<>();
 
     static {
         String[] kinds = {"air", "fire", "water", "earth", "order", "entropy", "balanced"};
-        SoundType crystal = new SoundType(1.0f, 1.0f, TCSounds.CRYSTAL.value(), TCSounds.CRYSTAL.value(), TCSounds.CRYSTAL.value(),
-                TCSounds.CRYSTAL.value(), TCSounds.CRYSTAL.value());
+        var crystal = TCSoundSets.CRYSTAL;
         for (int i = 0; i < kinds.length; i++) {
             int kind = i;
             CRYSTAL_CLUSTERS.put(kinds[i], register("crystal_cluster_" + kinds[i], properties -> new net.thaumcraft.block.CrystalClusterBlock(kind, properties
@@ -85,7 +84,7 @@ public final class TCBlocks {
         for (String colour : CANDLE_COLOURS) {
             TALLOW_CANDLES.put(colour, register(colour + "_tallow_candle", properties -> new net.thaumcraft.block.TallowCandleBlock(properties
                     .mapColor(MapColor.NONE).strength(0.1f).noCollision().noOcclusion().lightLevel(state -> 14)
-                    .sound(SoundType.WOOL).pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY))));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOL).pushReaction(net.minecraft.world.level.material.PushReaction.POPPED))));
         }
     }
 
@@ -95,7 +94,7 @@ public final class TCBlocks {
                     .mapColor(MapColor.NONE)
                     .strength(0.3f)
                     .noOcclusion()
-                    .sound(SoundType.GLASS)));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.GLASS)));
 
     /** O jarro de cérebro e o nó no jarro, os números 1 e 2 do BlockJar. */
     public static final Block BRAIN_JAR = register("brain_jar", properties ->
@@ -103,14 +102,14 @@ public final class TCBlocks {
                     .mapColor(MapColor.NONE)
                     .strength(0.3f)
                     .noOcclusion()
-                    .sound(SoundType.GLASS)));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.GLASS)));
     public static final Block NODE_JAR = register("node_jar", properties ->
             new net.thaumcraft.block.NodeJarBlock(properties
                     .mapColor(MapColor.NONE)
                     .strength(0.3f)
                     .noOcclusion()
                     .lightLevel(state -> 11)
-                    .sound(SoundType.GLASS)));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.GLASS)));
 
     /** O buraco do Buraco Portátil: some sozinho, devolvendo o bloco que estava ali. */
     /** O bloco protegido: inquebrável, com a cara e a luz do que estava ali. */
@@ -122,16 +121,16 @@ public final class TCBlocks {
                     .noOcclusion()
                     .isValidSpawn((state, level, pos, type) -> false)
                     .lightLevel(state -> state.getValue(net.thaumcraft.block.WardedBlock.LIGHT))
-                    .pushReaction(PushReaction.BLOCK)
-                    .sound(SoundType.STONE)));
+                    .pushReaction(PushReaction.IMMOVEABLE)
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE)));
 
     /** As escadas e a laje de pedra arcana, com a cara dos tijolos, como o {@code BlockCosmeticStairs} do original. */
     public static final Block ARCANE_STONE_STAIRS = register("arcane_stone_stairs", properties ->
             new net.minecraft.world.level.block.StairBlock(net.minecraft.world.level.block.Blocks.STONE_BRICKS.defaultBlockState(),
-                    properties.mapColor(MapColor.STONE).strength(2.0f, 6.0f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+                    properties.mapColor(MapColor.STONE).strength(2.0f, 6.0f).requiresCorrectToolForDrops().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE)));
     public static final Block ARCANE_STONE_SLAB = register("arcane_stone_slab", properties ->
             new net.minecraft.world.level.block.SlabBlock(
-                    properties.mapColor(MapColor.STONE).strength(2.0f, 6.0f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+                    properties.mapColor(MapColor.STONE).strength(2.0f, 6.0f).requiresCorrectToolForDrops().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE)));
 
     /** O fole, que sopra no forno. */
     public static final Block BELLOWS = register("bellows", properties ->
@@ -140,7 +139,7 @@ public final class TCBlocks {
                     .strength(2.5f, 6.0f)
                     .noOcclusion()
                     .ignitedByLava()
-                    .sound(SoundType.WOOD)));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD)));
 
     /** A base da broca arcana e a broca, os números 4 e 5 do BlockWoodenDevice. */
     public static final Block ARCANE_BORE_BASE = register("arcane_bore_base", properties ->
@@ -149,14 +148,14 @@ public final class TCBlocks {
                     .strength(2.5f, 10.0f)
                     .noOcclusion()
                     .ignitedByLava()
-                    .sound(SoundType.WOOD)));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD)));
     public static final Block ARCANE_BORE = register("arcane_bore", properties ->
             new net.thaumcraft.block.ArcaneBoreBlock(properties
                     .mapColor(MapColor.WOOD)
                     .strength(2.5f, 10.0f)
                     .noOcclusion()
                     .ignitedByLava()
-                    .sound(SoundType.WOOD)));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD)));
 
     /** A barreira que a pedra de proteção levanta: parede para bicho, ar para gente. */
     public static final Block WARDING_BARRIER = register("warding_barrier", properties ->
@@ -167,7 +166,7 @@ public final class TCBlocks {
                     .noOcclusion()
                     .replaceable()
 
-                    .pushReaction(PushReaction.DESTROY)));
+                    .pushReaction(PushReaction.POPPED)));
 
     /** O pilar do altar de infusão: a base (com o modelo) e o topo, que a varinha faz dos cantos do altar. */
     public static final Block INFUSION_PILLAR = register("infusion_pillar", properties ->
@@ -178,7 +177,7 @@ public final class TCBlocks {
     /** O {@code BlockStoneDevice}: dureza três, resistência vinte e cinco. */
     private static BlockBehaviour.Properties pillarProperties(BlockBehaviour.Properties properties) {
         return properties.mapColor(MapColor.STONE).strength(3.0f, 15.0f).requiresCorrectToolForDrops()
-                .noOcclusion().sound(SoundType.STONE);
+                .noOcclusion().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE);
     }
 
     public static final Block HOLE = register("hole", properties ->
@@ -189,8 +188,8 @@ public final class TCBlocks {
                     .noOcclusion()
                     .noCollision()
                     .lightLevel(state -> 10)
-                    .pushReaction(PushReaction.BLOCK)
-                    .sound(SoundType.WOOL)));
+                    .pushReaction(PushReaction.IMMOVEABLE)
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOL)));
 
     /** O jarro do vazio: o jarro de obsidiana que nunca enche — o que passa do limite some. */
     public static final Block JAR_VOID = register("jar_void", properties ->
@@ -198,7 +197,7 @@ public final class TCBlocks {
                     .mapColor(MapColor.NONE)
                     .strength(0.3f)
                     .noOcclusion()
-                    .sound(SoundType.GLASS)));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.GLASS)));
 
     /** O tubo de essência: o cano de latão por onde a essência corre. */
     public static final Block TUBE = register("tube", properties ->
@@ -206,7 +205,7 @@ public final class TCBlocks {
                     .mapColor(MapColor.METAL)
                     .strength(0.5f)
                     .noOcclusion()
-                    .sound(SoundType.METAL)));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.METAL)));
 
     /** A válvula: o mesmo cano, com um manípulo que se abre e fecha. */
     public static final Block TUBE_VALVE = register("tube_valve", properties ->
@@ -214,37 +213,37 @@ public final class TCBlocks {
                     .mapColor(MapColor.METAL)
                     .strength(0.5f)
                     .noOcclusion()
-                    .sound(SoundType.METAL)));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.METAL)));
 
     /** O tubo estreito: passa adiante só metade da fome. */
     public static final Block TUBE_RESTRICT = register("tube_restrict", properties ->
             new net.thaumcraft.block.TubeRestrictBlock(properties
-                    .mapColor(MapColor.METAL).strength(0.5f).noOcclusion().sound(SoundType.METAL)));
+                    .mapColor(MapColor.METAL).strength(0.5f).noOcclusion().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.METAL)));
 
     /** O tubo filtro: com um rótulo marcado, só puxa o aspecto dele. */
     public static final Block TUBE_FILTER = register("tube_filter", properties ->
             new net.thaumcraft.block.TubeFilterBlock(properties
-                    .mapColor(MapColor.METAL).strength(0.5f).noOcclusion().sound(SoundType.METAL)));
+                    .mapColor(MapColor.METAL).strength(0.5f).noOcclusion().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.METAL)));
 
     /** O tubo de mão única: a essência só anda para onde ele aponta. */
     public static final Block TUBE_ONEWAY = register("tube_oneway", properties ->
             new net.thaumcraft.block.TubeOnewayBlock(properties
-                    .mapColor(MapColor.METAL).strength(0.5f).noOcclusion().sound(SoundType.METAL)));
+                    .mapColor(MapColor.METAL).strength(0.5f).noOcclusion().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.METAL)));
 
     /** O tampão de essência: uma caixinha que segura até oito no meio da tubulação. */
     public static final Block TUBE_BUFFER = register("tube_buffer", properties ->
             new net.thaumcraft.block.TubeBufferBlock(properties
-                    .mapColor(MapColor.METAL).strength(0.5f).noOcclusion().sound(SoundType.METAL)));
+                    .mapColor(MapColor.METAL).strength(0.5f).noOcclusion().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.METAL)));
 
     /** O estabilizador de nó: trava o nó de cima, e o avançado trava mais. */
     public static final Block NODE_STABILIZER = register("node_stabilizer", properties -> new net.thaumcraft.block.NodeStabilizerBlock(false, properties
-            .mapColor(MapColor.STONE).strength(3.0f, 25.0f).noOcclusion().sound(SoundType.STONE)));
+            .mapColor(MapColor.STONE).strength(3.0f, 25.0f).noOcclusion().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE)));
     public static final Block NODE_STABILIZER_ADVANCED = register("node_stabilizer_advanced", properties -> new net.thaumcraft.block.NodeStabilizerBlock(true, properties
-            .mapColor(MapColor.STONE).strength(3.0f, 25.0f).noOcclusion().sound(SoundType.STONE)));
+            .mapColor(MapColor.STONE).strength(3.0f, 25.0f).noOcclusion().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE)));
 
     /** O transdutor de nó: com redstone, energiza o nó estabilizado de baixo. */
     public static final Block NODE_CONVERTER = register("node_converter", properties -> new net.thaumcraft.block.NodeConverterBlock(properties
-            .mapColor(MapColor.STONE).strength(3.0f, 25.0f).noOcclusion().sound(SoundType.STONE)));
+            .mapColor(MapColor.STONE).strength(3.0f, 25.0f).noOcclusion().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE)));
 
     /** O nó energizado: a fonte da rede de vis, entre o estabilizador e o transdutor. */
     public static final Block ENERGIZED_NODE = register("energized_node", properties -> new net.thaumcraft.block.EnergizedNodeBlock(properties
@@ -252,94 +251,94 @@ public final class TCBlocks {
 
     /** O relé de vis: leva o vis da rede adiante. */
     public static final Block VIS_RELAY = register("vis_relay", properties -> new net.thaumcraft.block.VisRelayBlock(properties
-            .mapColor(MapColor.METAL).strength(0.5f).noOcclusion().sound(SoundType.METAL)
+            .mapColor(MapColor.METAL).strength(0.5f).noOcclusion().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.METAL)
             .lightLevel(state -> state.getValue(net.thaumcraft.block.VisRelayBlock.LIT) ? 10 : 2)));
 
     /** O carregador da bancada arcana: enche a varinha da bancada com o vis da rede. */
     public static final Block WORKBENCH_CHARGER = register("workbench_charger", properties -> new net.thaumcraft.block.WorkbenchChargerBlock(properties
-            .mapColor(MapColor.METAL).strength(0.5f).noOcclusion().sound(SoundType.METAL)));
+            .mapColor(MapColor.METAL).strength(0.5f).noOcclusion().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.METAL)));
 
     /** A centrífuga alquímica: parte a essência composta nos dois aspectos de que ela é feita. */
     public static final Block CENTRIFUGE = register("centrifuge", properties ->
             new net.thaumcraft.block.CentrifugeBlock(properties
-                    .mapColor(MapColor.METAL).strength(0.5f).noOcclusion().sound(SoundType.METAL)));
+                    .mapColor(MapColor.METAL).strength(0.5f).noOcclusion().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.METAL)));
 
     /** O cristalizador de essência: prende um ponto de essência num cristal. */
     public static final Block ESSENTIA_CRYSTALIZER = register("essentia_crystalizer", properties ->
             new net.thaumcraft.block.EssentiaCrystalizerBlock(properties
-                    .mapColor(MapColor.METAL).strength(0.5f).noOcclusion().sound(SoundType.METAL)));
+                    .mapColor(MapColor.METAL).strength(0.5f).noOcclusion().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.METAL)));
 
     /** O construto alquímico: o metadado nove do BlockMetalDevice, peça da centrífuga e do cristalizador. */
     public static final Block ALCHEMICAL_CONSTRUCT = register("alchemical_construct", properties ->
-            new Block(properties.mapColor(MapColor.METAL).strength(3.0f, 10.2f).sound(SoundType.METAL)));
+            new Block(properties.mapColor(MapColor.METAL).strength(3.0f, 10.2f).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.METAL)));
 
     /** A construção alquímica avançada: o aparelho de metal 3, peça da fornalha alquímica avançada. */
     public static final Block ADVANCED_ALCHEMICAL_CONSTRUCT = register("advanced_alchemical_construct", properties ->
-            new Block(properties.mapColor(MapColor.METAL).strength(3.0f, 10.2f).sound(SoundType.METAL)));
+            new Block(properties.mapColor(MapColor.METAL).strength(3.0f, 10.2f).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.METAL)));
 
     /** A fornalha alquímica avançada: o 3 × 3 × 2 que a varinha forma; sem item. */
     public static final Block ADVANCED_ALCHEMICAL_FURNACE = register("advanced_alchemical_furnace", properties ->
             new net.thaumcraft.block.AdvancedAlchemicalFurnaceBlock(properties.mapColor(MapColor.METAL).strength(3.0f, 10.2f)
-                    .sound(SoundType.METAL).noOcclusion().pushReaction(PushReaction.BLOCK)
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.METAL).noOcclusion().pushReaction(PushReaction.IMMOVEABLE)
                     .lightLevel(state -> state.getValue(net.thaumcraft.block.AdvancedAlchemicalFurnaceBlock.LIGHT))));
 
     /** O reservatório de essência: 256 de qualquer mistura. */
     public static final Block ESSENTIA_RESERVOIR = register("essentia_reservoir", properties ->
             new net.thaumcraft.block.EssentiaReservoirBlock(properties.mapColor(MapColor.METAL).strength(2.0f, 10.2f)
-                    .sound(SoundType.METAL).noOcclusion().isRedstoneConductor((s, l, p) -> false)));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.METAL).noOcclusion().isRedstoneConductor((s, l, p) -> false)));
 
     /** O taumatório: as duas construções alquímicas sobre o crisol que a varinha transforma; sem item. */
     public static final Block THAUMATORIUM = register("thaumatorium", properties ->
             new net.thaumcraft.block.ThaumatoriumBlock(properties.mapColor(MapColor.METAL).strength(3.0f, 10.2f)
-                    .sound(SoundType.METAL).noOcclusion().pushReaction(PushReaction.BLOCK)));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.METAL).noOcclusion().pushReaction(PushReaction.IMMOVEABLE)));
 
     /** A matriz mnemônica: duas receitas a mais para o taumatório para que está virada. */
     public static final Block MNEMONIC_MATRIX = register("mnemonic_matrix", properties ->
             new net.thaumcraft.block.MnemonicMatrixBlock(properties.mapColor(MapColor.METAL).strength(3.0f, 10.2f)
-                    .sound(SoundType.METAL).noOcclusion()));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.METAL).noOcclusion()));
 
     /** O estandarte (o aparelho de madeira 8): de pé ou na parede, colorido ou dos cultistas. */
     public static final Block BANNER = register("banner", properties ->
-            new net.thaumcraft.block.BannerBlock(properties.mapColor(MapColor.WOOD).strength(2.5f, 10.0f).sound(SoundType.WOOD).noOcclusion()));
+            new net.thaumcraft.block.BannerBlock(properties.mapColor(MapColor.WOOD).strength(2.5f, 10.0f).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD).noOcclusion()));
 
     /** O purificador de fluxo (o aparelho de pedra 14). */
     public static final Block FLUX_SCRUBBER = register("flux_scrubber", properties ->
-            new net.thaumcraft.block.FluxScrubberBlock(properties.mapColor(MapColor.STONE).strength(3.0f, 25.0f).sound(SoundType.STONE).noOcclusion()));
+            new net.thaumcraft.block.FluxScrubberBlock(properties.mapColor(MapColor.STONE).strength(3.0f, 25.0f).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE).noOcclusion()));
 
     /** A grade de itens: deixa passar só os itens, aberta. */
     public static final Block ITEM_GRATE = register("item_grate", properties ->
             new net.thaumcraft.block.ItemGrateBlock(properties.mapColor(MapColor.METAL).strength(3.0f, 10.2f)
-                    .sound(SoundType.METAL).noOcclusion().isRedstoneConductor((s, l, p) -> false)));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.METAL).noOcclusion().isRedstoneConductor((s, l, p) -> false)));
 
     /** O campo de faísca que o choque de terra espalha: o número 10 do blockAiry. */
     public static final Block SPARK_FIELD = register("spark_field", properties ->
             new net.thaumcraft.block.SparkFieldBlock(properties.mapColor(MapColor.NONE).strength(100.0f, 30.0f).noCollision()
-                    .replaceable().noLootTable().randomTicks().lightLevel(state -> 8).pushReaction(PushReaction.DESTROY)));
+                    .replaceable().noLootTable().randomTicks().lightLevel(state -> 8).pushReaction(PushReaction.POPPED)));
 
     /** O campo sugador que o guardião-mor deixa: o número 11 do blockAiry. */
     public static final Block SAPPING_FIELD = register("sapping_field", properties ->
             new net.thaumcraft.block.eldritch.SappingFieldBlock(properties.mapColor(MapColor.NONE).strength(100.0f, 30.0f).noCollision()
-                    .replaceable().noLootTable().randomTicks().lightLevel(state -> 8).pushReaction(PushReaction.DESTROY)));
+                    .replaceable().noLootTable().randomTicks().lightLevel(state -> 8).pushReaction(PushReaction.POPPED)));
 
     /** O bloco de âmbar: o BlockCosmeticOpaque 0, translúcido. */
     public static final Block AMBER_BLOCK = register("amber_block", properties ->
             new net.thaumcraft.block.AmberBlock(properties.mapColor(MapColor.COLOR_ORANGE).strength(1.5f, 3.0f)
-                    .sound(SoundType.STONE).noOcclusion()));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE).noOcclusion()));
 
     /** Os tijolos de âmbar: o BlockCosmeticOpaque 1. */
     public static final Block AMBER_BRICKS = register("amber_bricks", properties ->
             new net.thaumcraft.block.AmberBlock(properties.mapColor(MapColor.COLOR_ORANGE).strength(1.5f, 3.0f)
-                    .sound(SoundType.STONE).noOcclusion()));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE).noOcclusion()));
 
     /** O baú faminto: engole o que cai nele. */
     public static final Block HUNGRY_CHEST = register("hungry_chest", properties ->
             new net.thaumcraft.block.HungryChestBlock(properties.mapColor(MapColor.WOOD).strength(2.5f)
-                    .sound(SoundType.WOOD).noOcclusion().ignitedByLava()));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD).noOcclusion().ignitedByLava()));
 
     /** O levitador arcano: empurra para cima o que está sobre ele. */
     public static final Block LEVITATOR = register("levitator", properties ->
             new net.thaumcraft.block.LevitatorBlock(properties.mapColor(MapColor.WOOD).strength(2.5f, 9.0f)
-                    .sound(SoundType.WOOD).noOcclusion().ignitedByLava()));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD).noOcclusion().ignitedByLava()));
 
     /** A lâmpada arcana: ilumina forte e espalha luz invisível pelos cantos escuros em volta. */
     public static final Block ARCANE_LAMP = register("arcane_lamp", properties ->
@@ -356,7 +355,7 @@ public final class TCBlocks {
     /** A luz invisível da lâmpada arcana (o blockAiry 3 do original). */
     public static final Block LAMP_LIGHT = register("lamp_light", properties ->
             new net.thaumcraft.block.LampLightBlock(properties.replaceable().noCollision().noLootTable().air()
-                    .lightLevel(state -> 15).pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
+                    .lightLevel(state -> 15).pushReaction(net.minecraft.world.level.material.PushReaction.POPPED)));
 
     /** O alambique arcano: o pote que se empilha sobre o forno e recolhe o que sai dele. */
     public static final Block ALEMBIC = register("alembic", properties ->
@@ -364,7 +363,7 @@ public final class TCBlocks {
                     .mapColor(MapColor.METAL)
                     .strength(1.5f)
                     .noOcclusion()
-                    .sound(SoundType.METAL)));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.METAL)));
 
     /** O forno alquímico: onde a coisa deixa de ser coisa e vira essência. */
     public static final Block ALCHEMICAL_FURNACE = register("alchemical_furnace", properties ->
@@ -374,7 +373,7 @@ public final class TCBlocks {
                     .requiresCorrectToolForDrops()
                     .lightLevel(state -> state.getValue(
                             net.thaumcraft.block.AlchemicalFurnaceBlock.LIT) ? 13 : 0)
-                    .sound(SoundType.STONE)));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE)));
 
     /** O pedestal arcano: segura uma coisa só, à vista de todos. */
     public static final Block PEDESTAL = register("pedestal", properties ->
@@ -383,7 +382,7 @@ public final class TCBlocks {
                     .strength(2.0f)
                     .requiresCorrectToolForDrops()
                     .noOcclusion()
-                    .sound(SoundType.STONE)));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE)));
 
     /** A matriz rúnica: a pedra entalhada onde a infusão acontece. */
     public static final Block INFUSION_MATRIX = register("infusion_matrix", properties ->
@@ -393,7 +392,7 @@ public final class TCBlocks {
                     .requiresCorrectToolForDrops()
                     .noOcclusion()
                     .lightLevel(state -> 10)
-                    .sound(SoundType.STONE)));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE)));
 
     /** O Nitor: a chama fria que não queima nada e não se apaga. */
     public static final Block NITOR = register("nitor", properties ->
@@ -403,7 +402,7 @@ public final class TCBlocks {
                     .noCollision()
                     .noOcclusion()
                     .lightLevel(state -> 15)
-                    .sound(SoundType.WOOL)));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOL)));
 
     /** A folha-cintilante: a flor branca de que se faz a Flor Etérea. */
     public static final Block SHIMMERLEAF = register("shimmerleaf", properties ->
@@ -413,7 +412,7 @@ public final class TCBlocks {
                     .noCollision()
                     .noOcclusion()
                     .lightLevel(state -> 8)
-                    .sound(SoundType.GRASS)));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.GRASS)));
 
     /** A pérola de cinzas: a flor do deserto, com luz oito. */
     public static final Block CINDERPEARL = register("cinderpearl", properties ->
@@ -423,8 +422,8 @@ public final class TCBlocks {
                     .noCollision()
                     .noOcclusion()
                     .lightLevel(state -> 8)
-                    .sound(SoundType.GRASS)
-                    .pushReaction(PushReaction.DESTROY)));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.GRASS)
+                    .pushReaction(PushReaction.POPPED)));
 
     /** O cogumelo-vis: o da Floresta Mágica, com luz oito, que deixa tonto quem encosta. */
     public static final Block VISHROOM = register("vishroom", properties ->
@@ -434,8 +433,8 @@ public final class TCBlocks {
                     .noCollision()
                     .noOcclusion()
                     .lightLevel(state -> 8)
-                    .sound(SoundType.GRASS)
-                    .pushReaction(PushReaction.DESTROY)));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.GRASS)
+                    .pushReaction(PushReaction.POPPED)));
 
     /** A vagem de mana: pendura embaixo das toras da Floresta Mágica e dá feijões de mana. */
     public static final Block MANA_POD = register("mana_pod", properties ->
@@ -445,48 +444,47 @@ public final class TCBlocks {
                     .noOcclusion()
                     .randomTicks()
                     .lightLevel(state -> state.getValue(net.thaumcraft.block.ManaPodBlock.AGE))
-                    .sound(SoundType.GRASS)
-                    .pushReaction(PushReaction.DESTROY)));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.GRASS)
+                    .pushReaction(PushReaction.POPPED)));
 
     /** A porta arcana: de ferro, dura (15), quase à prova de explosão; só abre para o dono e quem tem chave. */
     public static final Block ARCANE_DOOR = register("arcane_door", properties ->
             new net.thaumcraft.block.ArcaneDoorBlock(properties
-                    .mapColor(MapColor.METAL).strength(15.0f, 999.0f).noOcclusion().sound(SoundType.METAL)
-                    .pushReaction(PushReaction.BLOCK)));
+                    .mapColor(MapColor.METAL).strength(15.0f, 999.0f).noOcclusion().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.METAL)
+                    .pushReaction(PushReaction.IMMOVEABLE)));
 
     /** A placa de pressão arcana: com dono, dispara com tudo, com tudo menos o dono, ou só com o dono. */
     public static final Block ARCANE_PRESSURE_PLATE = register("arcane_pressure_plate", properties ->
             new net.thaumcraft.block.ArcanePressurePlateBlock(properties
-                    .mapColor(MapColor.WOOD).strength(2.0f, 999.0f).noCollision().sound(SoundType.WOOD)
-                    .pushReaction(PushReaction.BLOCK)));
+                    .mapColor(MapColor.WOOD).strength(2.0f, 999.0f).noCollision().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD)
+                    .pushReaction(PushReaction.IMMOVEABLE)));
 
     /** O ouvido arcano: escuta os blocos musicais e dá sinal quando ouve a nota dele. */
     public static final Block ARCANE_EAR = register("arcane_ear", properties ->
             new net.thaumcraft.block.ArcaneEarBlock(properties
-                    .mapColor(MapColor.WOOD).strength(2.5f, 10.0f).noOcclusion().sound(SoundType.WOOD)));
+                    .mapColor(MapColor.WOOD).strength(2.5f, 10.0f).noOcclusion().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD)));
 
     /** O vidro protegido: com dono, duro (5), que explosão não quebra e se emenda com o vizinho. */
     public static final Block WARDED_GLASS = register("warded_glass", properties ->
             new net.thaumcraft.block.WardedGlassBlock(properties
-                    .mapColor(MapColor.NONE).strength(5.0f, 999.0f).noOcclusion().sound(SoundType.GLASS)
+                    .mapColor(MapColor.NONE).strength(5.0f, 999.0f).noOcclusion().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.GLASS)
                     .isValidSpawn((s, l, p, e) -> false).isRedstoneConductor((s, l, p) -> false)
-                    .isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p) -> false)));
+                    .isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p, caixa) -> false)));
 
     /** O som de vidro do jarro, baixo e agudo: o CustomStepSound("jar", 0.5, 2.0) dos espelhos. */
-    private static final SoundType MIRROR_SOUND = new SoundType(0.5f, 2.0f, TCSounds.JAR.value(), TCSounds.JAR.value(), TCSounds.JAR.value(),
-            TCSounds.JAR.value(), TCSounds.JAR.value());
+    private static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.block.sounds.BlockSoundSet> MIRROR_SOUND = TCSoundSets.MIRROR;
 
     /** O espelho mágico: o que entra por um sai pelo par. */
     public static final Block MIRROR = register("mirror", properties ->
             new net.thaumcraft.block.MirrorBlock(false, properties
                     .mapColor(MapColor.NONE).strength(1.0f, 10.0f).noOcclusion().noCollision().sound(MIRROR_SOUND)
-                    .pushReaction(PushReaction.DESTROY)));
+                    .pushReaction(PushReaction.POPPED)));
 
     /** O espelho de essência: quem bebe essência dele bebe dos recipientes à frente do par. */
     public static final Block ESSENTIA_MIRROR = register("essentia_mirror", properties ->
             new net.thaumcraft.block.MirrorBlock(true, properties
                     .mapColor(MapColor.NONE).strength(1.0f, 10.0f).noOcclusion().noCollision().sound(MIRROR_SOUND)
-                    .pushReaction(PushReaction.DESTROY)));
+                    .pushReaction(PushReaction.POPPED)));
 
     /** A fornalha infernal: o cubo que a varinha forma de obsidiana, tijolo do Nether, grade e lava. Sem item. */
     public static final Block INFERNAL_FURNACE = register("infernal_furnace", properties ->
@@ -495,11 +493,10 @@ public final class TCBlocks {
                     .lightLevel(state -> { int part = state.getValue(net.thaumcraft.block.InfernalFurnaceBlock.PART); return part == 0 || part == 10 ? 13 : 3; })
                     .isRedstoneConductor((s, l, p) -> s.getValue(net.thaumcraft.block.InfernalFurnaceBlock.PART) != 0 && s.getValue(net.thaumcraft.block.InfernalFurnaceBlock.PART) != 10)
                     .isSuffocating((s, l, p) -> s.getValue(net.thaumcraft.block.InfernalFurnaceBlock.PART) != 0 && s.getValue(net.thaumcraft.block.InfernalFurnaceBlock.PART) != 10)
-                    .isValidSpawn((s, l, p, e) -> false).pushReaction(PushReaction.BLOCK)));
+                    .isValidSpawn((s, l, p, e) -> false).pushReaction(PushReaction.IMMOVEABLE)));
 
     /** O som de carne da mácula ({@code CustomSoundType("gore", 0.5, 0.8)}). */
-    private static final SoundType GORE_SOUND = new SoundType(0.5f, 0.8f, TCSounds.GORE.value(), TCSounds.GORE.value(), TCSounds.GORE.value(),
-            TCSounds.GORE.value(), TCSounds.GORE.value());
+    private static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.block.sounds.BlockSoundSet> GORE_SOUND = TCSoundSets.GORE;
 
     /** A crosta da mácula (o {@code blockTaint} 0): cai como areia, escorre e vira gosma. */
     public static final Block TAINT_CRUST = register("taint_crust", properties ->
@@ -520,21 +517,20 @@ public final class TCBlocks {
     public static final Block TAINT_FIBRES = register("taint_fibres", properties ->
             new net.thaumcraft.block.TaintFibreBlock(properties
                     .mapColor(MapColor.COLOR_PURPLE).strength(1.0f, 5.0f).noCollision().noOcclusion().randomTicks()
-                    .lightLevel(net.thaumcraft.block.TaintFibreBlock::light).sound(GORE_SOUND).pushReaction(PushReaction.DESTROY)));
+                    .lightLevel(net.thaumcraft.block.TaintFibreBlock::light).sound(GORE_SOUND).pushReaction(PushReaction.POPPED)));
 
     /** A gosma de fluxo: o fluxo que escorre. Luz 7, some com qualquer bloco posto em cima. */
     public static final Block FLUX_GOO = register("flux_goo", properties ->
             new net.thaumcraft.block.FluxGooBlock(properties
                     .mapColor(MapColor.COLOR_PURPLE).strength(100.0f).noCollision().noOcclusion().noLootTable().replaceable()
-                    .lightLevel(state -> 7).sound(new SoundType(1.0f, 1.0f, TCSounds.GORE.value(), TCSounds.GORE.value(),
-                            TCSounds.GORE.value(), TCSounds.GORE.value(), TCSounds.GORE.value()))
-                    .pushReaction(PushReaction.DESTROY)));
+                    .lightLevel(state -> 7).sound(TCSoundSets.GORE_LOUD)
+                    .pushReaction(PushReaction.POPPED)));
 
     /** O gás de fluxo: o fluxo que sobe. */
     public static final Block FLUX_GAS = register("flux_gas", properties ->
             new net.thaumcraft.block.FluxGasBlock(properties
                     .mapColor(MapColor.COLOR_PURPLE).strength(100.0f).noCollision().noOcclusion().noLootTable().replaceable()
-                    .lightLevel(state -> 7).pushReaction(PushReaction.DESTROY)));
+                    .lightLevel(state -> 7).pushReaction(PushReaction.POPPED)));
 
     /** A Flor Etérea: a única coisa que faz a mácula recuar. */
     public static final Block ETHEREAL_BLOOM = register("ethereal_bloom", properties ->
@@ -545,7 +541,7 @@ public final class TCBlocks {
                     .noOcclusion()
                     .randomTicks()
                     .lightLevel(state -> 15)
-                    .sound(SoundType.GRASS)));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.GRASS)));
 
     /** A bancada arcana: a mesa que a varinha benzeu. */
     public static final Block ARCANE_WORKBENCH = register("arcane_workbench", properties ->
@@ -553,7 +549,7 @@ public final class TCBlocks {
                     .mapColor(MapColor.WOOD)
                     .strength(2.5f)
                     .noOcclusion()
-                    .sound(SoundType.WOOD)));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD)));
 
     /** A mesa de desconstrução, que desfaz coisas em pontos de pesquisa. */
     public static final Block DECONSTRUCTION_TABLE = register("deconstruction_table", properties ->
@@ -561,7 +557,7 @@ public final class TCBlocks {
                     .mapColor(MapColor.WOOD)
                     .strength(2.5f)
                     .noOcclusion()
-                    .sound(SoundType.WOOD)));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD)));
 
     /** O manipulador focal, onde os focos recebem melhorias. */
     public static final Block FOCAL_MANIPULATOR = register("focal_manipulator", properties ->
@@ -569,7 +565,7 @@ public final class TCBlocks {
                     .mapColor(MapColor.STONE)
                     .strength(3.0f, 25.0f)
                     .noOcclusion()
-                    .sound(SoundType.STONE)));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE)));
 
     /** O pedestal de recarga de varinhas e o foco composto que vai em cima dele (os números 5 e 8 do BlockStoneDevice). */
     public static final Block WAND_PEDESTAL = register("wand_pedestal", properties ->
@@ -577,13 +573,13 @@ public final class TCBlocks {
                     .mapColor(MapColor.STONE)
                     .strength(3.0f, 25.0f)
                     .noOcclusion()
-                    .sound(SoundType.STONE)));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE)));
     public static final Block RECHARGE_FOCUS = register("recharge_focus", properties ->
             new net.thaumcraft.block.RechargeFocusBlock(properties
                     .mapColor(MapColor.STONE)
                     .strength(3.0f, 25.0f)
                     .noOcclusion()
-                    .sound(SoundType.STONE)));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE)));
 
     /** Os blocos dos fluidos: o purificante (luz 10) e a morte líquida (luz 8). */
     public static final Block PURIFYING_FLUID = register("purifying_fluid", properties ->
@@ -592,29 +588,29 @@ public final class TCBlocks {
                     .replaceable()
                     .noCollision()
                     .strength(100.0f)
-                    .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.POPPED)
                     .noLootTable()
                     .liquid()
                     .lightLevel(state -> 10)
-                    .sound(SoundType.EMPTY)));
+                    .sound(net.thaumcraft.registry.TCSoundSets.SILENT)));
     public static final Block LIQUID_DEATH = register("liquid_death", properties ->
             new net.thaumcraft.fluid.ThaumFluid.LiquidBlock(TCFluids.DEATH, properties
                     .mapColor(MapColor.COLOR_PURPLE)
                     .replaceable()
                     .noCollision()
                     .strength(100.0f)
-                    .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.POPPED)
                     .noLootTable()
                     .liquid()
                     .lightLevel(state -> 8)
-                    .sound(SoundType.EMPTY)));
+                    .sound(net.thaumcraft.registry.TCSoundSets.SILENT)));
 
     /** O spa arcano, o número 12 do BlockStoneDevice. */
     public static final Block ARCANE_SPA = register("arcane_spa", properties ->
             new net.thaumcraft.block.ArcaneSpaBlock(properties
                     .mapColor(MapColor.STONE)
                     .strength(3.0f, 25.0f)
-                    .sound(SoundType.STONE)));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE)));
 
     /** A mesa de madeira do mod: vira bancada arcana com a varinha e mesa de pesquisa com a pena. */
     public static final Block TABLE = register("table", properties ->
@@ -622,7 +618,7 @@ public final class TCBlocks {
                     .mapColor(MapColor.WOOD)
                     .strength(2.5f)
                     .noOcclusion()
-                    .sound(SoundType.WOOD)));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD)));
 
     /** A mesa de pesquisa: duas mesas juntadas pelas ferramentas de escrita. */
     public static final Block RESEARCH_TABLE = register("research_table", properties ->
@@ -630,7 +626,7 @@ public final class TCBlocks {
                     .mapColor(MapColor.WOOD)
                     .strength(2.5f)
                     .noOcclusion()
-                    .sound(SoundType.WOOD)));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD)));
 
     /** Os blocos de construção do mod. */
     public static final java.util.Map<String, Block> BUILDING = new java.util.LinkedHashMap<>();
@@ -638,7 +634,7 @@ public final class TCBlocks {
     static {
         for (String name : TCBuilding.NAMES) {
             BUILDING.put(name, register(name, properties -> {
-                properties.mapColor(MapColor.STONE).strength(2.0f, 6.0f).requiresCorrectToolForDrops().sound(SoundType.STONE);
+                properties.mapColor(MapColor.STONE).strength(2.0f, 6.0f).requiresCorrectToolForDrops().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE);
                 // as pedras de pavimento fazem coisas; as outras são só pedra
                 if (name.equals("paving_stone_travel")) return new net.thaumcraft.block.PavingStoneBlock(false, properties);
                 if (name.equals("paving_stone_warding")) return new net.thaumcraft.block.PavingStoneBlock(true, properties);
@@ -650,7 +646,7 @@ public final class TCBlocks {
     /** A algema de golem: pedra arcana com um olho em cima, que acende com redstone e desliga o golem sobre ela. */
     public static final Block GOLEM_FETTER = register("golem_fetter", properties ->
             new net.thaumcraft.block.GolemFetterBlock(properties.mapColor(MapColor.STONE).strength(2.0f, 10.0f)
-                    .requiresCorrectToolForDrops().sound(SoundType.STONE)));
+                    .requiresCorrectToolForDrops().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE)));
 
     // ----------------------------------------------------------------- o eldritch e as ruínas do mundo
 
@@ -702,60 +698,57 @@ public final class TCBlocks {
     /** A pedra incrustada luminosa (o 4 do BlockEldritch): luz doze, dureza dois. */
     public static final Block GLOWING_CRUSTED_STONE = register("glowing_crusted_stone", properties ->
             new net.thaumcraft.block.eldritch.EldritchInsetBlock(properties.mapColor(MapColor.COLOR_BLACK).strength(2.0f, 30.0f)
-                    .requiresCorrectToolForDrops().sound(SoundType.STONE).lightLevel(state -> 12).noOcclusion()));
+                    .requiresCorrectToolForDrops().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE).lightLevel(state -> 12).noOcclusion()));
 
     /** A pedra de glifos (o 5): luz doze; quebrada, deixa um fragmento de conhecimento. */
     public static final Block GLYPHED_STONE = register("glyphed_stone", properties ->
             new net.thaumcraft.block.eldritch.EldritchInsetBlock(properties.mapColor(MapColor.COLOR_BLACK).strength(2.0f, 30.0f)
-                    .requiresCorrectToolForDrops().sound(SoundType.STONE).lightLevel(state -> 12).noOcclusion()));
+                    .requiresCorrectToolForDrops().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE).lightLevel(state -> 12).noOcclusion()));
 
     /** O enfeite eldritch (o 6): luz cinco, dureza quatro; não deixa nada. */
     public static final Block ELDRITCH_DECO = register("eldritch_deco", properties ->
             new net.thaumcraft.block.eldritch.EldritchInsetBlock(properties.mapColor(MapColor.COLOR_BLACK).strength(4.0f, 100.0f)
-                    .requiresCorrectToolForDrops().sound(SoundType.STONE).lightLevel(state -> 5).noOcclusion().noLootTable()));
+                    .requiresCorrectToolForDrops().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE).lightLevel(state -> 5).noOcclusion().noLootTable()));
 
     /** A abertura incrustada (o 9 do BlockEldritch): luz quatro, dureza quinze; cospe caranguejos eldritch. */
     public static final Block CRUSTED_OPENING = register("crusted_opening", properties ->
             new net.thaumcraft.block.eldritch.CrabSpawnerBlock(properties.mapColor(MapColor.COLOR_BLACK).strength(15.0f, 30.0f)
-                    .requiresCorrectToolForDrops().sound(SoundType.STONE).lightLevel(state -> 4).noLootTable()
+                    .requiresCorrectToolForDrops().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE).lightLevel(state -> 4).noLootTable()
                     .isValidSpawn((s, l, p, t) -> false)));
 
     /** O labirinto das Terras de Fora (6.4): o nada, o intransponível, a porta antiga, a fechadura e a pedra rúnica. */
     public static final Block ELDRITCH_NOTHING = register("eldritch_nothing", properties ->
             new net.thaumcraft.block.eldritch.EldritchNothingBlock(properties.mapColor(MapColor.COLOR_BLACK).strength(-1.0f, 6000000.0f)
-                    .sound(SoundType.GLASS).lightLevel(state -> 3).noLootTable().isValidSpawn((s, l, p, t) -> false)
-                    .pushReaction(PushReaction.BLOCK)));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.GLASS).lightLevel(state -> 3).noLootTable().isValidSpawn((s, l, p, t) -> false)
+                    .pushReaction(PushReaction.IMMOVEABLE)));
     public static final Block IMPASSABLE = register("impassable", properties ->
             new net.thaumcraft.block.eldritch.ImpassableBlock(properties.mapColor(MapColor.NONE).strength(-1.0f, 3600000.0f)
-                    .noOcclusion().noLootTable().isValidSpawn((s, l, p, t) -> false).pushReaction(PushReaction.BLOCK)));
+                    .noOcclusion().noLootTable().isValidSpawn((s, l, p, t) -> false).pushReaction(PushReaction.IMMOVEABLE)));
     public static final Block ANCIENT_DOORWAY = register("ancient_doorway", properties ->
-            new Block(properties.mapColor(MapColor.COLOR_BLACK).strength(-1.0f, 3600000.0f).sound(SoundType.STONE)
-                    .lightLevel(state -> 12).noLootTable().isValidSpawn((s, l, p, t) -> false).pushReaction(PushReaction.BLOCK)));
+            new Block(properties.mapColor(MapColor.COLOR_BLACK).strength(-1.0f, 3600000.0f).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE)
+                    .lightLevel(state -> 12).noLootTable().isValidSpawn((s, l, p, t) -> false).pushReaction(PushReaction.IMMOVEABLE)));
     public static final Block ANCIENT_LOCK = register("ancient_lock", properties ->
             new net.thaumcraft.block.eldritch.AncientLockBlock(properties.mapColor(MapColor.COLOR_BLACK).strength(-1.0f, 3600000.0f)
-                    .sound(SoundType.STONE).lightLevel(state -> 5).noLootTable().isValidSpawn((s, l, p, t) -> false)
-                    .pushReaction(PushReaction.BLOCK)));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE).lightLevel(state -> 5).noLootTable().isValidSpawn((s, l, p, t) -> false)
+                    .pushReaction(PushReaction.IMMOVEABLE)));
     public static final Block RUNED_STONE = register("runed_stone", properties ->
             new net.thaumcraft.block.eldritch.RunedStoneBlock(properties.mapColor(MapColor.COLOR_BLACK).strength(15.0f, 30.0f)
-                    .requiresCorrectToolForDrops().sound(SoundType.STONE).noLootTable().isValidSpawn((s, l, p, t) -> false)));
+                    .requiresCorrectToolForDrops().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE).noLootTable().isValidSpawn((s, l, p, t) -> false)));
     /** Os cristais estranhos (o 7 do BlockCrystal). */
     public static final Block STRANGE_CRYSTALS = register("strange_crystals", properties ->
             new net.thaumcraft.block.eldritch.StrangeCrystalBlock(properties.mapColor(MapColor.NONE).strength(0.7f, 1.0f)
-                    .lightLevel(state -> 7).noOcclusion().sound(new SoundType(1.0f, 1.0f, TCSounds.CRYSTAL.value(), TCSounds.CRYSTAL.value(),
-                            TCSounds.CRYSTAL.value(), TCSounds.CRYSTAL.value(), TCSounds.CRYSTAL.value()))));
+                    .lightLevel(state -> 7).noOcclusion().sound(TCSoundSets.CRYSTAL)));
     /** O portal eldritch: o óculo sobre o altar e o de volta, no labirinto. */
     public static final Block ELDRITCH_PORTAL = register("eldritch_portal", properties ->
             new net.thaumcraft.block.eldritch.EldritchPortalBlock(properties.mapColor(MapColor.COLOR_PURPLE).strength(-1.0f, 200000.0f)
                     .lightLevel(state -> 15).noCollision().noOcclusion().noLootTable().isValidSpawn((s, l, p, t) -> false)
-                    .pushReaction(PushReaction.BLOCK)));
+                    .pushReaction(PushReaction.IMMOVEABLE)));
 
     /** As urnas velhas e os caixotes abandonados, nas três raridades. */
     public static final java.util.List<Block> LOOT_URNS = new java.util.ArrayList<>();
     public static final java.util.List<Block> LOOT_CRATES = new java.util.ArrayList<>();
     public static final String[] LOOT_RARITIES = {"common", "uncommon", "rare"};
-    private static final SoundType URN_SOUND = new SoundType(1.0f, 0.7f, TCSounds.URN_BREAK.value(),
-            net.minecraft.sounds.SoundEvents.STONE_STEP, TCSounds.URN_BREAK.value(), net.minecraft.sounds.SoundEvents.STONE_HIT,
-            net.minecraft.sounds.SoundEvents.STONE_FALL);
+    private static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.block.sounds.BlockSoundSet> URN_SOUND = TCSoundSets.URN;
 
     static {
         for (int r = 0; r < 3; r++) {
@@ -763,20 +756,20 @@ public final class TCBlocks {
             LOOT_URNS.add(register(LOOT_RARITIES[r] + "_loot_urn", properties -> new net.thaumcraft.block.eldritch.LootBlock(rarity, true,
                     properties.mapColor(MapColor.CLAY).strength(0.15f, 0.0f).sound(URN_SOUND).noOcclusion())));
             LOOT_CRATES.add(register(LOOT_RARITIES[r] + "_loot_crate", properties -> new net.thaumcraft.block.eldritch.LootBlock(rarity, false,
-                    properties.mapColor(MapColor.WOOD).strength(0.15f, 0.0f).sound(SoundType.WOOD).noOcclusion())));
+                    properties.mapColor(MapColor.WOOD).strength(0.15f, 0.0f).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD).noOcclusion())));
         }
     }
 
     private static BlockBehaviour.Properties obsidianProperties(BlockBehaviour.Properties properties) {
-        return properties.mapColor(MapColor.COLOR_BLACK).strength(30.0f, 999.0f).requiresCorrectToolForDrops().sound(SoundType.STONE);
+        return properties.mapColor(MapColor.COLOR_BLACK).strength(30.0f, 999.0f).requiresCorrectToolForDrops().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE);
     }
 
     private static BlockBehaviour.Properties ancientProperties(BlockBehaviour.Properties properties) {
-        return properties.mapColor(MapColor.STONE).strength(2.0f, 6.0f).requiresCorrectToolForDrops().sound(SoundType.STONE);
+        return properties.mapColor(MapColor.STONE).strength(2.0f, 6.0f).requiresCorrectToolForDrops().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE);
     }
 
     private static BlockBehaviour.Properties ringProperties(BlockBehaviour.Properties properties) {
-        return properties.mapColor(MapColor.COLOR_BLACK).strength(50.0f, 12000.0f).sound(SoundType.STONE).lightLevel(state -> 8)
+        return properties.mapColor(MapColor.COLOR_BLACK).strength(50.0f, 12000.0f).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE).lightLevel(state -> 8)
                 .noOcclusion().noLootTable().isValidSpawn((s, l, p, t) -> false);
     }
 
@@ -837,29 +830,29 @@ public final class TCBlocks {
 
     private static BlockBehaviour.Properties logProperties(BlockBehaviour.Properties properties, MapColor color) {
         return properties.mapColor(color).instrument(net.minecraft.world.level.block.state.properties.NoteBlockInstrument.BASS)
-                .strength(2.5f).sound(SoundType.WOOD).ignitedByLava();
+                .strength(2.5f).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD).ignitedByLava();
     }
 
     private static BlockBehaviour.Properties leafProperties(BlockBehaviour.Properties properties) {
-        return properties.mapColor(MapColor.PLANT).strength(0.2f).randomTicks().sound(SoundType.GRASS).noOcclusion()
+        return properties.mapColor(MapColor.PLANT).strength(0.2f).randomTicks().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.GRASS).noOcclusion()
                 .isValidSpawn(net.minecraft.world.level.block.Blocks::ocelotOrParrot).isSuffocating((s, l, p) -> false)
-                .isViewBlocking((s, l, p) -> false).ignitedByLava().pushReaction(PushReaction.DESTROY)
+                .isViewBlocking((s, l, p, caixa) -> false).ignitedByLava().pushReaction(PushReaction.POPPED)
                 .isRedstoneConductor((s, l, p) -> false);
     }
 
     /** O BlockMetalDevice das lâmpadas: metal e dureza três; a luz vai em cada uma. */
     private static BlockBehaviour.Properties lampProperties(BlockBehaviour.Properties properties) {
-        return properties.mapColor(MapColor.METAL).strength(3.0f, 10.2f).sound(SoundType.METAL).noOcclusion();
+        return properties.mapColor(MapColor.METAL).strength(3.0f, 10.2f).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.METAL).noOcclusion();
     }
 
     private static BlockBehaviour.Properties saplingProperties(BlockBehaviour.Properties properties) {
-        return properties.mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.GRASS)
-                .pushReaction(PushReaction.DESTROY);
+        return properties.mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.GRASS)
+                .pushReaction(PushReaction.POPPED);
     }
 
     private static BlockBehaviour.Properties plankProperties(BlockBehaviour.Properties properties, MapColor color) {
         return properties.mapColor(color).instrument(net.minecraft.world.level.block.state.properties.NoteBlockInstrument.BASS)
-                .strength(2.5f, 6.0f).sound(SoundType.WOOD).ignitedByLava();
+                .strength(2.5f, 6.0f).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD).ignitedByLava();
     }
 
     private static Block register(String name, java.util.function.Function<BlockBehaviour.Properties, Block> factory) {

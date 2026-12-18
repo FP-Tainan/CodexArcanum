@@ -140,7 +140,7 @@ public class CultistLeaderEntity extends ThaumcraftBossEntity implements RangedA
     @Override
     public void performRangedAttack(LivingEntity target, float power) {
         if (!this.hasLineOfSight(target)) return;
-        this.swing(InteractionHand.MAIN_HAND);
+        this.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
         this.getLookControl().setLookAt(target.getX(), target.getBoundingBox().minY + target.getBbHeight() / 2.0f, target.getZ(), 30.0f, 30.0f);
         GolemOrbEntity blast = new GolemOrbEntity(this.level(), this, target, true);
         blast.setPos(blast.getX() + blast.getDeltaMovement().x / 2.0, blast.getY(), blast.getZ() + blast.getDeltaMovement().z / 2.0);

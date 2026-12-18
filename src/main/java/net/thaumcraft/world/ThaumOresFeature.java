@@ -8,9 +8,6 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
-import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration;
 import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
 import net.thaumcraft.api.aspects.Aspect;
 import net.thaumcraft.api.aspects.Aspects;
@@ -28,29 +25,32 @@ import java.util.List;
  * </ul>
  * As alturas são as do mundo de 1.7.10, que começava no zero; abaixo disso é ardósia, onde o original não chegava.
  */
-public class ThaumOresFeature extends Feature<NoneFeatureConfiguration> {
+public class ThaumOresFeature implements Feature {
+
+    private final com.mojang.serialization.MapCodec<? extends Feature> codec = com.mojang.serialization.MapCodec.unit(this);
+
+    @Override
+    public com.mojang.serialization.MapCodec<? extends Feature> codec() {
+        return codec;
+    }
     private static final TagMatchTest STONE = new TagMatchTest(BlockTags.STONE_ORE_REPLACEABLES);
     private static final List<String> PRIMALS = List.of("air", "fire", "water", "earth", "order", "entropy");
 
-    public ThaumOresFeature(Codec<NoneFeatureConfiguration> codec) {
-        super(codec);
+    public ThaumOresFeature() {
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        WorldGenLevel level = context.level();
-        RandomSource random = context.random();
-        BlockPos origin = context.origin();
+    public boolean place(net.minecraft.world.level.WorldGenLevel level, net.minecraft.world.level.chunk.ChunkGenerator generator, net.minecraft.util.RandomSource random, net.minecraft.core.BlockPos origin) {
         int cx = origin.getX() & ~15, cz = origin.getZ() & ~15;
 
         for (int i = 0; i < 18; i++) {
             BlockPos at = new BlockPos(cx + random.nextInt(16), random.nextInt(256 / 5), cz + random.nextInt(16));
-            if (STONE.test(level.getBlockState(at), random)) level.setBlock(at, TCBlocks.CINNABAR_ORE.defaultBlockState(), 2);
+            if (STONE.test(level.getBlockState(at), at, random)) level.setBlock(at, TCBlocks.CINNABAR_ORE.defaultBlockState(), 2);
         }
         for (int i = 0; i < 20; i++) {
             int x = cx + random.nextInt(16), z = cz + random.nextInt(16);
             BlockPos at = new BlockPos(x, level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z) - random.nextInt(25), z);
-            if (STONE.test(level.getBlockState(at), random)) level.setBlock(at, TCBlocks.AMBER_ORE.defaultBlockState(), 2);
+            if (STONE.test(level.getBlockState(at), at, random)) level.setBlock(at, TCBlocks.AMBER_ORE.defaultBlockState(), 2);
         }
         for (int i = 0; i < 8; i++) {
             int x = cx + random.nextInt(16), z = cz + random.nextInt(16);
@@ -63,7 +63,7 @@ public class ThaumOresFeature extends Feature<NoneFeatureConfiguration> {
                 kind = index >= 0 ? index : random.nextInt(6);
             }
             BlockState vein = TCBlocks.INFUSED_STONE.get(PRIMALS.get(kind)).defaultBlockState();
-            Feature.ORE.place(new OreConfiguration(List.of(OreConfiguration.target(STONE, vein)), 6), level, context.chunkGenerator(), random,
+            new net.minecraft.world.level.levelgen.feature.OreFeature(STONE, vein, 6).place( level, generator, random,
                     new BlockPos(x, y, z));
         }
         return true;

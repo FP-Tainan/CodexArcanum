@@ -6,7 +6,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
@@ -36,7 +36,7 @@ public final class RunicHud {
         });
         ClientPlayNetworking.registerGlobalReceiver(RunicShield.Flash.TYPE, (payload, context) ->
                 context.client().execute(() -> ShieldRunesFx.spawn(payload.source(), payload.target())));
-        HudElementRegistry.addLast(Thaumcraft.id("runic_shield"), (graphics, tracker) -> draw(graphics));
+        HudElementRegistry.addLast(Thaumcraft.id("runic_shield"), graphics -> draw(graphics));
         ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
             int runic = RunicShield.finalCharge(stack);
             if (runic > 0) {
@@ -55,12 +55,12 @@ public final class RunicHud {
         pose.pushMatrix();
         pose.translate(graphics.guiWidth() / 2.0f - 91.0f, graphics.guiHeight() - 39.0f);
         for (int a = 0; a < fill * 10.0f; a++) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, Sparkle.PARTICLES, a * 8, 0, 160, 16, 9, 9, 256, 256);
+            graphics.blit(GuiPipeline.TEXTURED, Sparkle.PARTICLES, a * 8, 0, 160, 16, 9, 9, 256, 256);
             pose.pushMatrix();
             pose.scale(0.5f, 0.5f);
             float alpha = Mth.sin(player.tickCount / 4.0f + a) * 0.4f + 0.6f;
-            int colour = (int) (Mth.clamp(alpha, 0.0f, 1.0f) * 255.0f) << 24 | 0xFFBF3D;
-            graphics.blit(RenderPipelines.GUI_TEXTURED, Sparkle.PARTICLES, a * 16, 0, a * 16, 96, 16, 16, 256, 256, colour);
+            int colour = (int) (Math.clamp(alpha, 0.0f, 1.0f) * 255.0f) << 24 | 0xFFBF3D;
+            graphics.blit(GuiPipeline.TEXTURED, Sparkle.PARTICLES, a * 16, 0, a * 16, 96, 16, 16, 256, 256, colour);
             pose.popMatrix();
         }
         pose.popMatrix();

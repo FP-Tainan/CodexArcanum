@@ -49,22 +49,22 @@ public class CalefactorMenu extends AbstractContainerMenu {
         this.addDataSlots(dados);
         calefator.startOpen(mochila.player);
 
-        this.addSlot(new Slot(calefator, CalefactorBlockEntity.SLOT_INPUT, 80, 48));
-        this.addSlot(new Slot(calefator, CalefactorBlockEntity.SLOT_OUTPUT, 80, 88) {
+        this.addSlot(new Slot(calefator, CalefactorBlockEntity.SLOT_INPUT, 80, 48, Slot.Section.CONTAINER));
+        this.addSlot(new Slot(calefator, CalefactorBlockEntity.SLOT_OUTPUT, 80, 88, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack pilha) {
                 return false;
             }
         });
         for (int i = 0; i < 3; i++) {
-            this.addSlot(new Slot(calefator, CalefactorBlockEntity.SLOT_FOCUS_FIRST + i, 62 + i * 18, 28) {
+            this.addSlot(new Slot(calefator, CalefactorBlockEntity.SLOT_FOCUS_FIRST + i, 62 + i * 18, 28, Slot.Section.CONTAINER) {
                 @Override
                 public boolean mayPlace(ItemStack pilha) {
                     return pilha.is(ArcanaItems.FOCI.get("focus_charge")) || pilha.is(ArcanaItems.FOCI.get("focus_mana"));
                 }
             });
         }
-        this.addSlot(new Slot(calefator, CalefactorBlockEntity.SLOT_DUST, 110, 84) {
+        this.addSlot(new Slot(calefator, CalefactorBlockEntity.SLOT_DUST, 110, 84, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack pilha) {
                 return false;
@@ -73,11 +73,11 @@ public class CalefactorMenu extends AbstractContainerMenu {
 
         for (int linha = 0; linha < 3; linha++) {
             for (int coluna = 0; coluna < 9; coluna++) {
-                this.addSlot(new Slot(mochila, coluna + linha * 9 + 9, 8 + coluna * 18, 122 + linha * 18));
+                this.addSlot(new Slot(mochila, coluna + linha * 9 + 9, 8 + coluna * 18, 122 + linha * 18, Slot.Section.CONTAINER));
             }
         }
         for (int coluna = 0; coluna < 9; coluna++) {
-            this.addSlot(new Slot(mochila, coluna, 8 + coluna * 18, 180));
+            this.addSlot(new Slot(mochila, coluna, 8 + coluna * 18, 180, Slot.Section.CONTAINER));
         }
     }
 

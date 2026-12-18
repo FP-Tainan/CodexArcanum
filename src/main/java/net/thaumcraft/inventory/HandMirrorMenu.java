@@ -29,16 +29,16 @@ public class HandMirrorMenu extends AbstractContainerMenu {
         super(TCMenus.HAND_MIRROR, id);
         this.player = inventory.player;
         this.mirror = inventory.getSelectedItem();
-        this.addSlot(new Slot(this.input, 0, 80, 24) {
+        this.addSlot(new Slot(this.input, 0, 80, 24, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return !(stack.getItem() instanceof HandMirrorItem);
             }
         });
         for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 9; j++) this.addSlot(new Slot(inventory, j + i * 9 + 9, 8 + j * 18, 84 + i * 18));
+            for (int j = 0; j < 9; j++) this.addSlot(new Slot(inventory, j + i * 9 + 9, 8 + j * 18, 84 + i * 18, Slot.Section.INVENTORY));
         }
-        for (int i = 0; i < 9; i++) this.addSlot(new Slot(inventory, i, 8 + i * 18, 142));
+        for (int i = 0; i < 9; i++) this.addSlot(new Slot(inventory, i, 8 + i * 18, 142, Slot.Section.HOTBAR));
     }
 
     /** O {@code onCraftMatrixChanged}: o que entrou na casa vai embora pelo espelho. */

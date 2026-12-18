@@ -42,9 +42,15 @@ public class TaintBreederEntity extends Spider implements TaintedMob {
     }
 
     /** O veneno da mácula não pega nela. */
+    // No 26.4 o canBeAffected virou final; a recusa vai para as duas portas por onde um efeito entra.
     @Override
-    public boolean canBeAffected(MobEffectInstance effect) {
-        return !effect.is(net.thaumcraft.registry.TCEffects.FLUX_TAINT) && super.canBeAffected(effect);
+    public boolean addEffect(MobEffectInstance effect, net.minecraft.world.entity.Entity source) {
+        return !effect.is(net.thaumcraft.registry.TCEffects.FLUX_TAINT) && super.addEffect(effect, source);
+    }
+
+    @Override
+    public void forceAddEffect(MobEffectInstance effect, net.minecraft.world.entity.Entity source) {
+        if (!effect.is(net.thaumcraft.registry.TCEffects.FLUX_TAINT)) super.forceAddEffect(effect, source);
     }
 
     @Override

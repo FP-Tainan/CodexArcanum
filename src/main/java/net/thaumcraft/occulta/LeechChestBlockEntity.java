@@ -219,7 +219,7 @@ public class LeechChestBlockEntity extends BaseContainerBlockEntity {
     }
 
     @Override
-    public net.minecraft.nbt.CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registos) {
+    public net.minecraft.nbt.CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registos) {
         return this.saveCustomOnly(registos);
     }
 

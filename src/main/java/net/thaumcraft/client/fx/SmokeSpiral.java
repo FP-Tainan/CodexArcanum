@@ -56,7 +56,7 @@ public final class SmokeSpiral implements ThaumFx.Effect {
         float px = (float) (this.x + mX - view.camera().x);
         float py = (float) (Math.max(this.y + mY, this.miny + 0.1f) - view.camera().y);
         float pz = (float) (this.z + mZ - view.camera().z);
-        int colour = Mth.clamp((int) (0.66f * alpha * 255.0f), 0, 255) << 24 | (int) (this.r * 255) << 16 | (int) (this.g * 255) << 8
+        int colour = Math.clamp((int) (0.66f * alpha * 255.0f), 0, 255) << 24 | (int) (this.r * 255) << 16 | (int) (this.g * 255) << 8
                 | (int) (this.b * 255);
         collector.submitCustomGeometry(pose, AdditiveGlow.blended(Sparkle.PARTICLES),
                 (m, c) -> Sparkle.billboard(m, c, view, px, py, pz, size, u1, u0, v0, v1, colour));

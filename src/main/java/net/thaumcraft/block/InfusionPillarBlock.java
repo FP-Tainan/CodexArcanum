@@ -28,8 +28,6 @@ import net.thaumcraft.registry.TCBlocks;
  * uma, a outra cai também —, e cada uma devolve o que era: a base, os tijolos; o topo, a pedra arcana.
  */
 public class InfusionPillarBlock extends BaseEntityBlock {
-    public static final MapCodec<InfusionPillarBlock> CODEC = simpleCodec(properties -> new InfusionPillarBlock(false, properties));
-    public static final MapCodec<InfusionPillarBlock> TOP_CODEC = simpleCodec(properties -> new InfusionPillarBlock(true, properties));
     /** A caixa de mira da base: meio bloco, como o {@code setBlockBoundsBasedOnState} do original. */
     private static final VoxelShape BASE_OUTLINE = Block.box(0.0, 0.0, 0.0, 16.0, 8.0, 16.0);
 
@@ -40,10 +38,6 @@ public class InfusionPillarBlock extends BaseEntityBlock {
         this.top = top;
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return this.top ? TOP_CODEC : CODEC;
-    }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {

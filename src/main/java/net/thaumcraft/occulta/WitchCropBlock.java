@@ -95,10 +95,6 @@ public class WitchCropBlock extends CropBlock {
         return properties;
     }
 
-    @Override
-    public MapCodec<? extends CropBlock> codec() {
-        throw new UnsupportedOperationException("as plantas do ofício não vão em estrutura nem em comando");
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

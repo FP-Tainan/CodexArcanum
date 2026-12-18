@@ -119,7 +119,7 @@ public class DreamWeaveItem extends Item {
 
         level.setBlock(casa, feitio, 3);
         if (level.getBlockEntity(casa) instanceof DreamCatcherBlockEntity alma) alma.setWeave(this.weave);
-        level.playSound(null, casa, SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, 1.0f, 1.0f);
+        level.playSound(null, casa, SoundEvents.WOOL.placeSound().orElseThrow().value(), SoundSource.BLOCKS, 1.0f, 1.0f);
         if (onde.getPlayer() == null || !onde.getPlayer().hasInfiniteMaterials()) {
             onde.getItemInHand().shrink(1);
         }

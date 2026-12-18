@@ -154,7 +154,7 @@ public final class Baubles {
     public static void dropOnDeath(Player player) {
         List<ItemStack> items = of(player).items();
         for (ItemStack stack : items) {
-            if (!stack.isEmpty()) player.drop(stack.copy(), true, false);
+            if (!stack.isEmpty()) player.drop(stack.copy(), true, net.minecraft.util.Prediction.SERVER_ONLY);
         }
         player.setAttached(WORN, Worn.empty());
     }

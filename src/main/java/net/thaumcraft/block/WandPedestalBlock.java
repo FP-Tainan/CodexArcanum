@@ -33,7 +33,6 @@ import org.jetbrains.annotations.Nullable;
  * alguma coisa já em cima a devolve. O comparador lê o quanto a varinha está cheia.
  */
 public class WandPedestalBlock extends BaseEntityBlock {
-    public static final MapCodec<WandPedestalBlock> CODEC = simpleCodec(WandPedestalBlock::new);
     /** A caixa do {@code setBlockBoundsBasedOnState}: a coluna de 4 a 12, da altura inteira. */
     private static final VoxelShape SHAPE = Block.box(4.0, 0.0, 4.0, 12.0, 16.0, 12.0);
 
@@ -41,10 +40,6 @@ public class WandPedestalBlock extends BaseEntityBlock {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {

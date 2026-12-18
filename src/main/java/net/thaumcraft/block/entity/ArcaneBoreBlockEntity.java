@@ -26,7 +26,7 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
@@ -395,9 +395,9 @@ public class ArcaneBoreBlockEntity extends BaseContainerBlockEntity
     }
 
     private void digSound(BlockState state) {
-        SoundType sound = state.getSoundType();
-        this.level.playLocalSound(this.digX + 0.5, this.digY + 0.5, this.digZ + 0.5, sound.getBreakSound(), SoundSource.BLOCKS,
-                (sound.getVolume() + 1.0f) / 2.0f, sound.getPitch() * 0.8f, false);
+        var sound = state.getSounds(this.level);
+        this.level.playLocalSound(this.digX + 0.5, this.digY + 0.5, this.digZ + 0.5, net.thaumcraft.registry.TCSoundSets.som(sound.breakSound()), SoundSource.BLOCKS,
+                (sound.volume() + 1.0f) / 2.0f, sound.pitch() * 0.8f, false);
     }
 
     /** Colhe o bloco: com a sorte (ou a seda), junta os itens soltos em volta e manda tudo para a base. */
@@ -598,7 +598,7 @@ public class ArcaneBoreBlockEntity extends BaseContainerBlockEntity
             level.playSound(null, pos, TCSounds.TOOL.value(), SoundSource.BLOCKS, 0.5f, 0.9f + level.getRandom().nextFloat() * 0.2f);
             this.setChanged();
         }
-        player.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+        player.swing(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
         return true;
     }
 
@@ -720,7 +720,7 @@ public class ArcaneBoreBlockEntity extends BaseContainerBlockEntity
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
         return this.saveWithoutMetadata(registries);
     }
 

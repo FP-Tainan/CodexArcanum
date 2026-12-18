@@ -87,16 +87,16 @@ public final class AreaMarkerRenderer {
                         boolean éLobo, boolean naMão) {
         pose.pushPose();
         pose.translate(0.5f, 0.5f, 0.5f);
-        pose.mulPose(Axis.ZP.rotationDegrees(180.0f));
+        pose.rotateDegrees(Axis.ZP, 180.0f);
         pose.translate(0.0f, éLobo ? DESCE_LOBO : DESCE_MANDRÁGORA, 0.0f);
         pose.scale(ENCOLHE, ENCOLHE, ENCOLHE);
         if (naMão) {
             pose.scale(AreaMarkerItemRenderer.ENCOLHE, AreaMarkerItemRenderer.ENCOLHE,
                     AreaMarkerItemRenderer.ENCOLHE);
-            pose.mulPose(Axis.YP.rotationDegrees(AreaMarkerItemRenderer.DE_FRENTE));
+            pose.rotateDegrees(Axis.YP, AreaMarkerItemRenderer.DE_FRENTE);
             pose.translate(0.0f, AreaMarkerItemRenderer.LEVANTA, 0.0f);
         } else {
-            pose.mulPose(Axis.YP.rotationDegrees(giro));
+            pose.rotateDegrees(Axis.YP, giro);
         }
 
         RenderType tipo = RenderTypes.entityCutout(éLobo ? FOLHA_LOBO : FOLHA_MANDRÁGORA);

@@ -7,7 +7,7 @@ import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelHeightAccessor;
-import net.minecraft.world.level.NoiseColumn;
+import net.minecraft.world.level.levelgen.NoiseColumn;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.biome.BiomeManager;
 import net.minecraft.world.level.biome.BiomeSource;
@@ -17,7 +17,7 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.blending.Blender;
-import net.minecraft.world.level.levelgen.synth.PerlinSimplexNoise;
+import net.minecraft.world.level.levelgen.synth.SimplexNoise;
 import net.minecraft.world.level.levelgen.LegacyRandomSource;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
 
@@ -55,15 +55,6 @@ public class LimboChunkGenerator extends ChunkGenerator {
     }
 
     @Override
-    public void applyCarvers(WorldGenRegion region, long seed, RandomState random, BiomeManager biomes,
-                             StructureManager structures, ChunkAccess chunk) {
-    }
-
-    @Override
-    public void buildSurface(WorldGenRegion region, StructureManager structures, RandomState random, ChunkAccess chunk) {
-    }
-
-    @Override
     public void spawnOriginalMobs(WorldGenRegion region) {
     }
 
@@ -83,8 +74,8 @@ public class LimboChunkGenerator extends ChunkGenerator {
     }
 
     @Override
-    public CompletableFuture<ChunkAccess> fillFromNoise(Blender blender, RandomState random,
-                                                        StructureManager structures, ChunkAccess chunk) {
+    public CompletableFuture<ChunkAccess> buildTerrain(ChunkAccess chunk, Blender blender, RandomState random, StructureManager structures,
+            net.minecraft.server.level.WorldGenRegion regiao, java.util.Set<net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>> biomas) {
         BlockState desfiado = FabricBlocks.UNRAVELLED.defaultBlockState();
         BlockState eterno = FabricBlocks.ETERNAL.defaultBlockState();
         PerlinSimplexNoise ruído = noise(random);
@@ -107,7 +98,7 @@ public class LimboChunkGenerator extends ChunkGenerator {
     private static int height(PerlinSimplexNoise ruído, int x, int z) {
         double largo = ruído.getValue(x / 90.0, z / 90.0, false);
         double miúdo = ruído.getValue(x / 17.0, z / 17.0, false);
-        return Mth.clamp((int) (BASE + largo * SWING + miúdo * 3.0), FLOOR + 1, 200);
+        return Math.clamp((int) (BASE + largo * SWING + miúdo * 3.0), FLOOR + 1, 200);
     }
 
     /**
@@ -117,11 +108,46 @@ public class LimboChunkGenerator extends ChunkGenerator {
     private static final PerlinSimplexNoise NOISE = new PerlinSimplexNoise(
             new WorldgenRandom(new LegacyRandomSource(0x11B0L)), List.of(-4, -3, -2, -1, 0));
 
+    /**
+     * O {@code PerlinSimplexNoise} que o jogo tinha até o 26.2 e tirou no 26.4: oitavas de simplex somadas, a mais fina
+     * com peso um e cada uma mais larga com o dobro do peso. As oitavas vão de -4 a 0, como antes; o simplex novo soma
+     * o deslocamento dele mesmo, então o relevo é do mesmo jeito mas não o mesmo de antes.
+     */
+    private static final class PerlinSimplexNoise {
+        private final SimplexNoise[] levels;
+        private final double inputFactor;
+        private final double valueFactor;
+
+        PerlinSimplexNoise(net.minecraft.util.RandomSource random, List<Integer> octaves) {
+            int lowest = -octaves.stream().mapToInt(Integer::intValue).min().orElseThrow();
+            int highest = octaves.stream().mapToInt(Integer::intValue).max().orElseThrow();
+            int count = lowest + highest + 1;
+            levels = new SimplexNoise[count];
+            for (int i = 0; i < count; i++) {
+                if (octaves.contains(highest - i)) levels[i] = new SimplexNoise(random);
+            }
+            inputFactor = Math.pow(2.0, highest);
+            valueFactor = 1.0 / (Math.pow(2.0, count) - 1.0);
+        }
+
+        double getValue(double x, double z, boolean unused) {
+            double total = 0.0;
+            double input = inputFactor;
+            double value = valueFactor;
+            for (SimplexNoise level : levels) {
+                if (level != null) total += level.get(x * input, z * input) * value;
+                input /= 2.0;
+                value *= 2.0;
+            }
+            return total;
+        }
+    }
+
     private static PerlinSimplexNoise noise(RandomState random) {
         return NOISE;
     }
 
-    @Override
+    /** A altura do chão; o jogo agora a tira da coluna, e isto fica para as contas daqui. */
     public int getBaseHeight(int x, int z, Heightmap.Types type, LevelHeightAccessor level, RandomState random) {
         return height(noise(random), x, z) + 1;
     }
@@ -137,10 +163,11 @@ public class LimboChunkGenerator extends ChunkGenerator {
             coluna[y] = mundo > alto ? net.minecraft.world.level.block.Blocks.AIR.defaultBlockState()
                     : (mundo <= FLOOR ? eterno : desfiado);
         }
-        return new NoiseColumn(level.getMinY(), coluna);
+        return net.thaumcraft.world.Colunas.de(level.getMinY(), coluna);
     }
 
     @Override
-    public void addDebugScreenInfo(List<String> info, RandomState random, BlockPos pos) {
+    public void addDebugScreenInfo(java.util.function.BiConsumer<String, String> info, RandomState random, BlockPos pos,
+            net.minecraft.world.level.levelgen.densityfunction.SamplerContext amostra) {
     }
 }

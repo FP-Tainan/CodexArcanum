@@ -36,7 +36,7 @@ public final class SlimyBubble implements ThaumFx.Effect {
     /** A cor do original para as bolhas da fornalha avançada: um roxo que varia um pouco. */
     public static int purple(RandomSource random) {
         float r = 0.6f - random.nextFloat() * 0.2f, b = 0.6f + random.nextFloat() * 0.2f;
-        return (int) (0.8f * 255) << 24 | (int) (r * 255) << 16 | Mth.clamp((int) (b * 255), 0, 255);
+        return (int) (0.8f * 255) << 24 | (int) (r * 255) << 16 | Math.clamp((int) (b * 255), 0, 255);
     }
 
     @Override

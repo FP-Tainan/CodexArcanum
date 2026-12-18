@@ -80,9 +80,15 @@ public class CultistPortalEntity extends Monster {
         return distance < 4096.0;
     }
 
+    // No 26.4 o canBeAffected virou final; a recusa vai para as duas portas por onde um efeito entra.
     @Override
-    public boolean canBeAffected(MobEffectInstance effect) {
+    public boolean addEffect(MobEffectInstance effect, net.minecraft.world.entity.Entity source) {
         return false;
+    }
+
+    @Override
+    public void forceAddEffect(MobEffectInstance effect, net.minecraft.world.entity.Entity source) {
+        // nenhum efeito pega nele
     }
 
     @Override

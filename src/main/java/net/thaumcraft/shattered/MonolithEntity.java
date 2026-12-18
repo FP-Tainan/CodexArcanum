@@ -51,7 +51,7 @@ public class MonolithEntity extends Mob implements Enemy {
         this.noPhysics = true;
         // sem corpo, ela atravessaria o chão e cairia para fora do mundo: ela paira
         this.setNoGravity(true);
-        this.setInvulnerable(true);
+        this.setPermanentlyInvulnerable(true);
         this.aggroCap = Mth.nextInt(this.random, 25, 100);
     }
 
@@ -78,7 +78,7 @@ public class MonolithEntity extends Mob implements Enemy {
 
     /** De zero a dezoito, a cara que a lousa mostra. */
     public int face() {
-        return Mth.clamp(FACES * this.aggro() / MAX_AGGRO, 0, FACES);
+        return Math.clamp(FACES * this.aggro() / MAX_AGGRO, 0, FACES);
     }
 
     public float aggroProgress() {
@@ -146,7 +146,7 @@ public class MonolithEntity extends Mob implements Enemy {
         } else {
             this.aggro -= 3;
         }
-        this.aggro = Mth.clamp(this.aggro, 0, this.isDangerous() ? MAX_AGGRO : MAX_AGGRO_HARMLESS);
+        this.aggro = Math.clamp(this.aggro, 0, this.isDangerous() ? MAX_AGGRO : MAX_AGGRO_HARMLESS);
         this.entityData.set(AGGRO, this.aggro);
     }
 
@@ -160,7 +160,7 @@ public class MonolithEntity extends Mob implements Enemy {
             jogador.teleportTo(limbo, x, 700.0, z, Set.of(), jogador.getYRot(), jogador.getXRot(), false);
         }
         limbo.playSound(null, net.minecraft.core.BlockPos.containing(x, 700.0, z),
-                SoundEvents.GLASS_BREAK, SoundSource.HOSTILE, 13.0f, 1.0f);
+                SoundEvents.GLASS.breakSound().orElseThrow().value(), SoundSource.HOSTILE, 13.0f, 1.0f);
     }
 
     /** Ela se vira para quem a olha, e se inclina. */

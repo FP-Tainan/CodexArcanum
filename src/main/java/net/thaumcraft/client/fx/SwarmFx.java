@@ -189,7 +189,7 @@ public final class SwarmFx implements ThaumFx.Effect {
         float trans = (50.0f - this.deathTimer) / 50.0f;
         boolean hurt = this.target instanceof LivingEntity l && l.hurtTime > 0;
         float g = hurt ? this.g / 2.0f : this.g, b = hurt ? this.b / 2.0f : this.b;
-        int colour = (int) (Mth.clamp(trans, 0.0f, 1.0f) * 255) << 24 | (int) (this.r * 255) << 16 | (int) (g * 255) << 8 | (int) (b * 255);
+        int colour = (int) (Math.clamp(trans, 0.0f, 1.0f) * 255) << 24 | (int) (this.r * 255) << 16 | (int) (g * 255) << 8 | (int) (b * 255);
         collector.submitCustomGeometry(pose, AdditiveGlow.blended(Sparkle.PARTICLES),
                 (matrix, consumer) -> Sparkle.billboard(matrix, consumer, view, px, py, pz, size, u0, u1, v0, v1, colour));
     }

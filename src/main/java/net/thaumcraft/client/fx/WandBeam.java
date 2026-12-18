@@ -165,17 +165,17 @@ public final class WandBeam implements ThaumFx.Effect {
                 prez + (pz - prez) * partial - cam.z);
         float ry = this.prevYaw + (this.rotYaw - this.prevYaw) * partial;
         float rp = this.prevPitch + (this.rotPitch - this.prevPitch) * partial;
-        pose.mulPose(Axis.XP.rotationDegrees(90.0f));
-        pose.mulPose(Axis.ZN.rotationDegrees(180.0f + ry));
-        pose.mulPose(Axis.XP.rotationDegrees(rp));
+        pose.rotateDegrees(Axis.XP, 90.0f);
+        pose.rotateDegrees(Axis.ZN, 180.0f + ry);
+        pose.rotateDegrees(Axis.XP, rp);
         float x0 = -0.15f * size, x1 = 0.15f * size;
         float x0b = -0.15f * size * this.endMod, x1b = 0.15f * size * this.endMod;
-        pose.mulPose(Axis.YP.rotationDegrees(rot));
+        pose.rotateDegrees(Axis.YP, rot);
         float length = this.length() * size;
-        int colour = Mth.clamp((int) (op * 255.0f), 0, 255) << 24 | (int) (this.red * 255) << 16
+        int colour = Math.clamp((int) (op * 255.0f), 0, 255) << 24 | (int) (this.red * 255) << 16
                 | (int) (this.green * 255) << 8 | (int) (this.blue * 255);
         for (int t = 0; t < 3; t++) {
-            pose.mulPose(Axis.YP.rotationDegrees(60.0f));
+            pose.rotateDegrees(Axis.YP, 60.0f);
             float v0 = -1.0f + var12 + t / 3.0f;
             float v1 = length + v0;
             collector.submitCustomGeometry(pose, AdditiveGlow.of(texture), (matrix, consumer) ->

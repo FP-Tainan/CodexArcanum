@@ -69,7 +69,7 @@ public class EtherealBloomRenderer implements BlockEntityRenderer<EtherealBloomB
         // o brilho no alto, sempre de frente para quem olha
         pose.pushPose();
         pose.translate(0.5f, scale1, 0.5f);
-        pose.mulPose(camera.orientation);
+        pose.rotate(camera.orientation);
         float u0 = state.frame / 32.0f, u1 = (state.frame + 1) / 32.0f, v0 = 6 / 32.0f, v1 = 7 / 32.0f;
         float s = scale1;
         collector.submitCustomGeometry(pose, AdditiveGlow.of(NODES), (m, c) -> {
@@ -93,11 +93,11 @@ public class EtherealBloomRenderer implements BlockEntityRenderer<EtherealBloomB
         // as folhas de baixo
         pose.pushPose();
         pose.translate(0.5f, 0.25f, 0.5f);
-        pose.mulPose(Axis.XP.rotationDegrees(180.0f));
+        pose.rotateDegrees(Axis.XP, 180.0f);
         for (int a = 0; a < 4; a++) {
             pose.pushPose();
             pose.scale(scale3, scale1, scale3);
-            pose.mulPose(Axis.YP.rotationDegrees(90 * a));
+            pose.rotateDegrees(Axis.YP, 90 * a);
             quad(pose, collector, LEAVES);
             pose.popPose();
         }
@@ -106,12 +106,12 @@ public class EtherealBloomRenderer implements BlockEntityRenderer<EtherealBloomB
         // as de cima, viradas de quarenta e cinco graus
         pose.pushPose();
         pose.translate(0.5f, 0.6f, 0.5f);
-        pose.mulPose(Axis.YP.rotationDegrees(45.0f));
-        pose.mulPose(Axis.XP.rotationDegrees(180.0f));
+        pose.rotateDegrees(Axis.YP, 45.0f);
+        pose.rotateDegrees(Axis.XP, 180.0f);
         for (int a = 0; a < 4; a++) {
             pose.pushPose();
             pose.scale(scale4, scale1 * 0.7f, scale4);
-            pose.mulPose(Axis.YP.rotationDegrees(90 * a));
+            pose.rotateDegrees(Axis.YP, 90 * a);
             quad(pose, collector, LEAVES);
             pose.popPose();
         }
@@ -120,12 +120,12 @@ public class EtherealBloomRenderer implements BlockEntityRenderer<EtherealBloomB
         // o caule, que cresce do chão
         pose.pushPose();
         pose.translate(0.5f, 0.5f, 0.5f);
-        pose.mulPose(Axis.XP.rotationDegrees(180.0f));
+        pose.rotateDegrees(Axis.XP, 180.0f);
         for (int a = 0; a < 4; a++) {
             pose.pushPose();
             pose.translate(0.0f, (1.0f - scale1) / 2.0f, 0.0f);
             pose.scale(scale2, scale1, scale2);
-            pose.mulPose(Axis.YP.rotationDegrees(90 * a));
+            pose.rotateDegrees(Axis.YP, 90 * a);
             quad(pose, collector, STALK);
             pose.popPose();
         }

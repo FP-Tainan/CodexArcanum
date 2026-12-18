@@ -71,7 +71,7 @@ public class AdvancedAlchemicalFurnaceRenderer implements BlockEntityRenderer<Ad
         int light = state.lightCoords;
         pose.pushPose();
         pose.translate(0.5f, 0.0f, 0.5f);
-        pose.mulPose(Axis.XN.rotationDegrees(90.0f));
+        pose.rotateDegrees(Axis.XN, 90.0f);
         float[] base = ObjModel.part("adv_alch_furnace", "Base");
         collector.submitCustomGeometry(pose, RenderTypes.entityCutout(state.heat <= 100 ? BASE : BASE_ON),
                 (m, v) -> ObjMesh.draw(base, m, v, light, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF));
@@ -79,7 +79,7 @@ public class AdvancedAlchemicalFurnaceRenderer implements BlockEntityRenderer<Ad
         Identifier tankTexture = state.vis <= 0 ? TANK : TANK_ON;
         for (int a = 0; a < 4; a++) {
             pose.pushPose();
-            pose.mulPose(Axis.ZP.rotationDegrees(90 * a));
+            pose.rotateDegrees(Axis.ZP, 90 * a);
             collector.submitCustomGeometry(pose, RenderTypes.entityCutout(tankTexture),
                     (m, v) -> ObjMesh.draw(tank, m, v, light, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF));
             pose.popPose();
@@ -89,15 +89,15 @@ public class AdvancedAlchemicalFurnaceRenderer implements BlockEntityRenderer<Ad
         if (state.vis > 0) {
             pose.pushPose();
             pose.translate(0.5f, -0.5f, 1.1f);
-            pose.mulPose(Axis.YP.rotationDegrees(180.0f));
+            pose.rotateDegrees(Axis.YP, 180.0f);
             quad(pose, collector, goo, 190, 0.0f);
             pose.popPose();
             float f = 1.0f - (float) state.vis / state.maxVis;
             for (int a = 0; a < 4; a++) {
                 pose.pushPose();
                 pose.pushPose();
-                pose.mulPose(Axis.ZP.rotationDegrees(90 * a));
-                pose.mulPose(Axis.XN.rotationDegrees(90.0f));
+                pose.rotateDegrees(Axis.ZP, 90 * a);
+                pose.rotateDegrees(Axis.XN, 90.0f);
                 pose.translate(0.85f, -1.8f, -1.4f);
                 pose.scale(0.3f, 0.6f, 1.0f);
                 quad(pose, collector, metal, 150, 0.0f);
@@ -105,8 +105,8 @@ public class AdvancedAlchemicalFurnaceRenderer implements BlockEntityRenderer<Ad
                 quad(pose, collector, goo, 190, f);
                 pose.popPose();
                 pose.pushPose();
-                pose.mulPose(Axis.ZN.rotationDegrees(90 * a));
-                pose.mulPose(Axis.XP.rotationDegrees(90.0f));
+                pose.rotateDegrees(Axis.ZN, 90 * a);
+                pose.rotateDegrees(Axis.XP, 90.0f);
                 pose.translate(1.15f, 1.8f, -1.4f);
                 pose.scale(-0.3f, -0.6f, -1.0f);
                 quad(pose, collector, metal, 150, 0.0f);
@@ -122,9 +122,9 @@ public class AdvancedAlchemicalFurnaceRenderer implements BlockEntityRenderer<Ad
             pose.translate(0.0f, 0.0f, 1.0f);
             for (int a = 0; a < 4; a++) {
                 pose.pushPose();
-                pose.mulPose(Axis.ZP.rotationDegrees(90 * a));
-                pose.mulPose(Axis.XP.rotationDegrees(135.0f));
-                pose.mulPose(Axis.ZP.rotationDegrees(180.0f));
+                pose.rotateDegrees(Axis.ZP, 90 * a);
+                pose.rotateDegrees(Axis.XP, 135.0f);
+                pose.rotateDegrees(Axis.ZP, 180.0f);
                 pose.translate(-0.5f, 0.0f, -1.0f);
                 quad(pose, collector, fire, 220, 1.0f - Math.min(1.0f, (float) state.heat / state.maxPower));
                 pose.translate(0.0f, 0.0f, 0.05f);

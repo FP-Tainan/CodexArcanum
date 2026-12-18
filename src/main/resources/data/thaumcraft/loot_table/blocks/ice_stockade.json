@@ -7,7 +7,7 @@
         {
           "type": "minecraft:item",
           "name": "thaumcraft:ice_stockade",
-          "functions": []
+          "modifier": []
         }
       ]
     }

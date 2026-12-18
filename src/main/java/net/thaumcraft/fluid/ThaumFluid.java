@@ -2,9 +2,12 @@ package net.thaumcraft.fluid;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -12,37 +15,28 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FlowingFluid;
-import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 
 /**
  * Os fluidos do Thaumcraft: os {@code BlockFluidClassic}/{@code BlockFluidFinite} do Forge que o original usa, feitos
  * com o fluido que corre do jogo de hoje. Cada um diz de quanto em quanto cai de nível por bloco, até onde procura
  * descida e de quantos em quantos tiques anda; nenhum forma fonte nova.
+ *
+ * <p>No 26.4 o fluido é um objeto só: parado e escorrendo são estados dele ({@link #SOURCE} e {@link #LEVEL}), e o
+ * balde vem do {@code Fluid.Properties} montado no registro ({@link #properties}).
  */
 public abstract class ThaumFluid extends FlowingFluid {
-    protected abstract Fluid source();
+    protected ThaumFluid(Properties properties) {
+        super(properties);
+    }
 
-    protected abstract Fluid flowing();
-
-    protected abstract Item bucket();
+    /** As propriedades de um fluido do Thaumcraft: o balde dele, pela chave, e o som de encher o balde. */
+    public static Properties properties(Identifier bucket) {
+        return Properties.of().bucketItem(ResourceKey.create(Registries.ITEM, bucket))
+                .soundEvent(SoundEvents.BUCKET_FILL);
+    }
 
     protected abstract Block block();
-
-    @Override
-    public Fluid getFlowing() {
-        return this.flowing();
-    }
-
-    @Override
-    public Fluid getSource() {
-        return this.source();
-    }
-
-    @Override
-    public Item getBucket() {
-        return this.bucket();
-    }
 
     @Override
     protected boolean canConvertToSource(ServerLevel level) {
@@ -56,7 +50,7 @@ public abstract class ThaumFluid extends FlowingFluid {
     }
 
     @Override
-    public boolean canBeReplacedWith(FluidState state, BlockGetter level, BlockPos pos, Fluid fluid, Direction direction) {
+    public boolean canBeReplacedWith(FluidState state, BlockGetter level, BlockPos pos, FluidState other, Direction direction) {
         return false;
     }
 
@@ -68,11 +62,6 @@ public abstract class ThaumFluid extends FlowingFluid {
     @Override
     public BlockState createLegacyBlock(FluidState state) {
         return this.block().defaultBlockState().setValue(net.minecraft.world.level.block.LiquidBlock.LEVEL, getLegacyLevel(state));
-    }
-
-    @Override
-    public boolean isSame(Fluid fluid) {
-        return fluid == this.source() || fluid == this.flowing();
     }
 
     /** O metadado do jogo antigo: zero cheio, crescendo conforme baixa. */

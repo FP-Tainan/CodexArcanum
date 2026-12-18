@@ -39,21 +39,12 @@ public class WitchLeavesBlock extends LeavesBlock {
 
     public WitchLeavesBlock(Properties properties, Supplier<net.minecraft.world.level.ItemLike> sapling,
                             boolean berries) {
-        super(0.01f, properties);
+        // o original não tinha folha caindo da árvore: no 26.4 isso já não é do bloco de folhas
+        super(java.util.Optional.empty(), properties);
         this.sapling = sapling;
         this.berries = berries;
     }
 
-    @Override
-    public MapCodec<? extends LeavesBlock> codec() {
-        throw new UnsupportedOperationException("a folhagem do ofício não vai em estrutura nem em comando");
-    }
-
-    /** O original não tinha folha caindo da árvore. */
-    @Override
-    protected void spawnFallingLeavesParticle(net.minecraft.world.level.Level level,
-                                              net.minecraft.core.BlockPos pos, RandomSource random) {
-    }
 
     /** O {@code dropBlockAsItemWithChance} do original, com a Fortuna a melhorar as duas contas. */
     @Override

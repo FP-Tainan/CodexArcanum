@@ -33,7 +33,6 @@ import org.jetbrains.annotations.Nullable;
  * uma runa de fogo é vermelha e uma de gelo é azul, sem ninguém ter escolhido.
  */
 public class SpellRuneBlock extends BaseEntityBlock {
-    public static final MapCodec<SpellRuneBlock> CODEC = simpleCodec(SpellRuneBlock::new);
 
     /** A Afinidade dela, de 0 a 10, que é o que lhe dá a cor. */
     public static final IntegerProperty AFFINITY = IntegerProperty.create("affinity", 0, 10);
@@ -49,10 +48,6 @@ public class SpellRuneBlock extends BaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(AFFINITY, 0));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

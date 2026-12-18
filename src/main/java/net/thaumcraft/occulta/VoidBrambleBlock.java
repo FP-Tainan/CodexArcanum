@@ -27,8 +27,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * saber onde o seu próprio silêncio começa.
  */
 public class VoidBrambleBlock extends VegetationBlock {
-    public static final com.mojang.serialization.MapCodec<VoidBrambleBlock> CODEC =
-            simpleCodec(VoidBrambleBlock::new);
 
     /** Até onde o silêncio dela chega. */
     public static final double ALCANCE = 32.0;
@@ -39,10 +37,6 @@ public class VoidBrambleBlock extends VegetationBlock {
         super(properties);
     }
 
-    @Override
-    protected com.mojang.serialization.MapCodec<? extends VegetationBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected VoxelShape getShape(BlockState feitio, net.minecraft.world.level.BlockGetter level,

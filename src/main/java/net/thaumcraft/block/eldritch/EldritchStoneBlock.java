@@ -32,7 +32,6 @@ import org.jetbrains.annotations.Nullable;
  * há um estouro que não quebra nada; nenhuma deixa nada.
  */
 public class EldritchStoneBlock extends BaseEntityBlock implements EldritchRingPiece {
-    public static final MapCodec<EldritchStoneBlock> CODEC = simpleCodec(p -> new EldritchStoneBlock(Kind.ALTAR, p));
 
     public enum Kind { ALTAR, OBELISK, CAPSTONE }
 
@@ -43,10 +42,6 @@ public class EldritchStoneBlock extends BaseEntityBlock implements EldritchRingP
         this.kind = kind;
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {

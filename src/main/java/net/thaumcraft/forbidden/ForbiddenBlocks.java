@@ -7,7 +7,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RotatedPillarBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -24,25 +24,25 @@ public final class ForbiddenBlocks {
     /** O tronco maculado, que na fornalha vira o carvão maculado. */
     public static final Block TAINT_LOG = register("taint_log", properties ->
             new RotatedPillarBlock(properties.mapColor(MapColor.COLOR_PURPLE).strength(2.0f)
-                    .sound(SoundType.WOOD).ignitedByLava()));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD).ignitedByLava()));
 
     /** As tábuas maculadas. */
     public static final Block TAINT_PLANKS = register("taint_planks", properties ->
             new Block(properties.mapColor(MapColor.COLOR_PURPLE).strength(2.0f, 3.0f)
-                    .sound(SoundType.WOOD).ignitedByLava()));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD).ignitedByLava()));
 
     /** As folhas maculadas, que dão o Fruto Maculado quando apodrecem. */
     public static final Block TAINT_LEAVES = register("taint_leaves", properties ->
             new TaintedLeavesBlock(properties.mapColor(MapColor.COLOR_PURPLE).strength(0.2f).randomTicks()
-                    .sound(SoundType.GRASS).noOcclusion().isValidSpawn((state, level, pos, type) -> false)
-                    .isSuffocating((state, level, pos) -> false).isViewBlocking((state, level, pos) -> false)
-                    .ignitedByLava().pushReaction(PushReaction.DESTROY)
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.GRASS).noOcclusion().isValidSpawn((state, level, pos, type) -> false)
+                    .isSuffocating((state, level, pos) -> false).isViewBlocking((state, level, pos, caixa) -> false)
+                    .ignitedByLava().pushReaction(PushReaction.POPPED)
                     .isRedstoneConductor((state, level, pos) -> false)));
 
     /** A muda maculada. */
     public static final Block TAINT_SAPLING = register("taint_sapling", properties ->
             new TaintedSaplingBlock(properties.mapColor(MapColor.COLOR_PURPLE).noCollision().randomTicks()
-                    .instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY)));
+                    .instabreak().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.GRASS).pushReaction(PushReaction.POPPED)));
 
     /** A pedra maculada, lisa, e o tijolo dela: os dois números do {@code BlockStoneTainted}. */
     public static final Block TAINT_STONE = register("taint_stone", properties -> new Block(stone(properties)));
@@ -50,29 +50,29 @@ public final class ForbiddenBlocks {
 
     /** O Bolo Arcano: doze fatias que voltam a crescer sozinhas. */
     public static final Block ARCANE_CAKE = register("arcane_cake", properties ->
-            new ArcaneCakeBlock(properties.mapColor(MapColor.WOOL).strength(0.5f).sound(SoundType.WOOL)
-                    .randomTicks().noOcclusion().pushReaction(PushReaction.DESTROY)));
+            new ArcaneCakeBlock(properties.mapColor(MapColor.WOOL).strength(0.5f).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOL)
+                    .randomTicks().noOcclusion().pushReaction(PushReaction.POPPED)));
 
     /** A Flor de Tinta, que se espalha sozinha e dá tinta preta. */
     public static final Block INK_FLOWER = register("ink_flower", properties ->
             new InkFlowerBlock(properties.mapColor(MapColor.COLOR_BLACK).noCollision().instabreak()
-                    .sound(SoundType.GRASS).offsetType(net.minecraft.world.level.block.state.BlockBehaviour.OffsetType.XZ)
-                    .pushReaction(PushReaction.DESTROY)));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.GRASS).offsetType(net.minecraft.world.level.block.state.BlockBehaviour.OffsetType.XZ)
+                    .pushReaction(PushReaction.POPPED)));
 
     /** O Arbusto Umbrio, de dois blocos, que espalha as flores. */
     public static final Block UMBRAL_BUSH = register("umbral_bush", properties ->
             new UmbralBushBlock(properties.mapColor(MapColor.COLOR_BLACK).noCollision().instabreak()
-                    .randomTicks().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY)));
+                    .randomTicks().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.GRASS).pushReaction(PushReaction.POPPED)));
 
     /** O Bloco de Estrelas: nove estrelas do Nether, e serve de base de farol. */
     public static final Block NETHER_STAR_BLOCK = register("nether_star_block", properties ->
             new Block(properties.mapColor(MapColor.SNOW).strength(5.0f, 6.0f)
-                    .sound(SoundType.METAL).lightLevel(state -> 10)));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.METAL).lightLevel(state -> 10)));
 
     /** A Gaiola da Ira: o gerador de monstros que come essência. */
     public static final Block WRATH_CAGE = register("wrath_cage", properties ->
             new WrathCageBlock(properties.mapColor(MapColor.METAL).strength(5.0f, 2000.0f)
-                    .sound(SoundType.METAL)));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.METAL)));
 
     public static final net.minecraft.world.level.block.entity.BlockEntityType<WrathCageBlockEntity> WRATH_CAGE_ENTITY =
             net.minecraft.core.Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Thaumcraft.id("wrath_cage"),
@@ -84,7 +84,7 @@ public final class ForbiddenBlocks {
 
     private static BlockBehaviour.Properties stone(BlockBehaviour.Properties properties) {
         return properties.mapColor(MapColor.COLOR_PURPLE).strength(2.0f, 10.0f)
-                .sound(SoundType.STONE).requiresCorrectToolForDrops();
+                .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE).requiresCorrectToolForDrops();
     }
 
     public static List<Block> shown() {

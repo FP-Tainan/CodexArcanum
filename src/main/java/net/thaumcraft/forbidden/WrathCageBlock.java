@@ -23,16 +23,11 @@ import org.jetbrains.annotations.Nullable;
  * estava nela. Com o Garfo do Diabolista, ela troca de modo: a essência do bicho, Ira ou Desídia.
  */
 public class WrathCageBlock extends BaseEntityBlock {
-    public static final MapCodec<WrathCageBlock> CODEC = simpleCodec(WrathCageBlock::new);
 
     public WrathCageBlock(Properties properties) {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
@@ -65,15 +60,15 @@ public class WrathCageBlock extends BaseEntityBlock {
             // o cristal de quem afinou volta com o bicho que estava na gaiola, como no original
             ItemStack devolve = antes == null ? ItemStack.EMPTY : MobCrystalItem.of(antes);
             held.shrink(1);
-            if (!devolve.isEmpty() && !player.getInventory().add(devolve)) player.drop(devolve, false);
-            player.swing(hand);
+            if (!devolve.isEmpty() && !player.getInventory().add(devolve)) player.drop(devolve, false, net.minecraft.util.Prediction.SERVER_ONLY);
+            player.swing(hand, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
             return InteractionResult.SUCCESS;
         }
 
         if (held.is(ForbiddenItems.DIABOLIST_FORK)) {
             if (level.isClientSide()) return InteractionResult.SUCCESS;
             cage.cycleMode();
-            player.swing(hand);
+            player.swing(hand, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
             return InteractionResult.SUCCESS;
         }
         return InteractionResult.PASS;

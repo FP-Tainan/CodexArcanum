@@ -1,5 +1,7 @@
 package net.thaumcraft.shattered.client;
 
+import com.mojang.math.Axis;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
@@ -72,7 +74,7 @@ public class MonolithRenderer extends MobRenderer<MonolithEntity, MonolithRender
     @Override
     protected void setupRotations(State state, PoseStack pose, float yaw, float scale) {
         super.setupRotations(state, pose, yaw, scale);
-        pose.mulPose(com.mojang.math.Axis.XP.rotationDegrees(state.pitchLevel));
+        pose.rotateDegrees(Axis.XP, state.pitchLevel);
     }
 
     @Override

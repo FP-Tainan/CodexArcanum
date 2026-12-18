@@ -34,7 +34,7 @@ public class FocusPouchMenu extends AbstractContainerMenu {
             for (int i = 0; i < inside.size(); i++) this.pouch.setItem(i, inside.get(i));
         }
         for (int a = 0; a < FocusPouchItem.SIZE; a++) {
-            this.addSlot(new Slot(this.pouch, a, 37 + a % 6 * 18, 51 + a / 6 * 18) {
+            this.addSlot(new Slot(this.pouch, a, 37 + a % 6 * 18, 51 + a / 6 * 18, Slot.Section.CONTAINER) {
                 @Override
                 public boolean mayPlace(ItemStack stack) {
                     return stack.getItem() instanceof FocusItem;
@@ -42,9 +42,9 @@ public class FocusPouchMenu extends AbstractContainerMenu {
             });
         }
         for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 9; j++) this.addSlot(new Slot(inventory, j + i * 9 + 9, 8 + j * 18, 151 + i * 18));
+            for (int j = 0; j < 9; j++) this.addSlot(new Slot(inventory, j + i * 9 + 9, 8 + j * 18, 151 + i * 18, Slot.Section.INVENTORY));
         }
-        for (int i = 0; i < 9; i++) this.addSlot(new Slot(inventory, i, 8 + i * 18, 209));
+        for (int i = 0; i < 9; i++) this.addSlot(new Slot(inventory, i, 8 + i * 18, 209, Slot.Section.HOTBAR));
         this.blockSlot = FocusPouchItem.SIZE + 27 + inventory.getSelectedSlot();
     }
 

@@ -100,8 +100,8 @@ public class WolfHeadRenderer
                     0.5f - parede.getStepZ() * (FUNDO - 0.5f));
         }
         // o de cabeça para baixo do original, que é o glScalef(-1, -1, 1) dele
-        pose.mulPose(Axis.ZP.rotationDegrees(180.0f));
-        pose.mulPose(Axis.YP.rotationDegrees(giro));
+        pose.rotateDegrees(Axis.ZP, 180.0f);
+        pose.rotateDegrees(Axis.YP, giro);
 
         coletor.submitModelPart(cabeça, pose, RenderTypes.entityCutout(PELE), luz,
                 OverlayTexture.NO_OVERLAY, null);

@@ -5068,6 +5068,18 @@ original recusa gente e chefes, e este recusa também.
 Com estas três, **todas as peças de feitiço do Ars Magica 2 que não dependem da outra metade do mod estão
 portadas**.
 
+> **Nota (2026-12-17) — mudaram-se para o Villager Civilization.** Das fatias da aldeia que se seguem, cinco
+> **já não existem neste mod**: o **Guarda** (Fatia A), as **aldeias maiores e em mais lugares** (Fatia B), a
+> **Torre de Vigia** (C1), o **Forte** (C2) e a **Muralha** (C4). Foram para o mod **Villager Civilization**
+> (`villagercivilization`), que é onde fazem mais sentido, e daqui saíram a criatura, o marcador da muralha, os
+> moldes, os baús, os geradores e as provas deles. O texto abaixo fica **como história** de como foram feitos.
+>
+> **O que ficou aqui:** a máquina que põe prédios na aldeia (`VillagePieces`), o **Boticário** e a **Livraria**
+> (C3), a **Cabana da Bruxa** (Fatia E) e o **Coven do Pântano** (Fatia F). E o que deste lado ainda trata com o
+> guarda — o goblin que foge dele, o caçador que não apanha dele, o vampiro que bebe dele e é denunciado por
+> ele — pergunta **pelo nome do tipo** (`villagercivilization:village_guard`, em `VillageGuards`): sem o outro
+> mod instalado, ninguém é guarda.
+
 ## A aldeia do Ars Occulta — Fatia A: o Guarda
 
 Um buraco que passou batido, e que não estava declarado em lugar nenhum: o Witchery **mexe na aldeia**. Faz

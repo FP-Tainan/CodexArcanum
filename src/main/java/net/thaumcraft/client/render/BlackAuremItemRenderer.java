@@ -37,7 +37,7 @@ public class BlackAuremItemRenderer implements SpecialModelRenderer<net.minecraf
                        int light, int overlay, boolean foil, int tint) {
         pose.pushPose();
         pose.translate(0.5f, 0.5f, 0.5f);
-        pose.mulPose(Axis.YP.rotationDegrees(VIRA));
+        pose.rotateDegrees(Axis.YP, VIRA);
         pose.translate(0.0f, DESCE, 0.0f);
         pose.translate(0.0f, MEIO, 0.0f);
         pose.scale(ESCALA, ESCALA, ESCALA);

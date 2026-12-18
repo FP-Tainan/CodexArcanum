@@ -122,7 +122,7 @@ public class ElementalShovelItem extends Item {
             if (placed == null) continue;
             any = true;
             if (level.isClientSide()) {
-                level.playLocalSound(at, placed.getSoundType().getPlaceSound(), SoundSource.BLOCKS, 0.6f, 0.9f + level.getRandom().nextFloat() * 0.2f, false);
+                level.playLocalSound(at, net.thaumcraft.registry.TCSoundSets.poe(placed, level), SoundSource.BLOCKS, 0.6f, 0.9f + level.getRandom().nextFloat() * 0.2f, false);
                 if (ToolFx.client != null) ToolFx.client.sparkle(at, placed == state ? 8401408 : 3, 4);
             } else {
                 level.setBlock(at, placed, 3);

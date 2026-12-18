@@ -1,5 +1,7 @@
 package net.thaumcraft.client.render;
 
+import com.mojang.math.Axis;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -143,11 +145,11 @@ public class JarRenderer implements BlockEntityRenderer<JarBlockEntity, JarRende
         // o papel é desenhado na face norte; este giro o leva até a face para onde o jarro olha. Eu usava
         // -toYRot, que manda o norte para o sul: o rótulo saía sempre do lado oposto, virado para longe de
         // quem pôs o jarro
-        pose.mulPose(com.mojang.math.Axis.YP.rotationDegrees(180.0f - state.facing.toYRot()));
+        pose.rotateDegrees(Axis.YP, 180.0f - state.facing.toYRot());
         pose.translate(-0.5f, 0.0f, -0.5f);
         // torto em volta do próprio meio, no plano da face
         pose.translate(0.5f, LABEL_MID, 0.0f);
-        pose.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(state.tilt));
+        pose.rotateDegrees(Axis.ZP, state.tilt);
         pose.translate(-0.5f, -LABEL_MID, 0.0f);
 
         collector.submitCustomGeometry(pose, RenderTypes.entityCutout(LABEL), (matrix, consumer) ->

@@ -27,7 +27,6 @@ import org.jetbrains.annotations.Nullable;
  * dentro — verde em cima, roxo dos lados —, que acende forte enquanto ele está ligado.
  */
 public class LevitatorBlock extends BaseEntityBlock {
-    public static final MapCodec<LevitatorBlock> CODEC = simpleCodec(LevitatorBlock::new);
     /** Desligado pela redstone: o {@code gettingPower} do original, nele ou no bloco de cima. */
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
 
@@ -44,10 +43,6 @@ public class LevitatorBlock extends BaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(POWERED, false));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

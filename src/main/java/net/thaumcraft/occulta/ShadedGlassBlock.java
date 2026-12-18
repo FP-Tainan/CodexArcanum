@@ -32,7 +32,6 @@ import org.jetbrains.annotations.Nullable;
  * luz faz são os mesmos; o que mudou foi o número de nomes no registro.
  */
 public class ShadedGlassBlock extends Block {
-    public static final MapCodec<ShadedGlassBlock> CODEC = simpleCodec(ShadedGlassBlock::new);
 
     /** A cor, que são as dezesseis do jogo. */
     public static final EnumProperty<DyeColor> COR = EnumProperty.create("color", DyeColor.class);
@@ -49,10 +48,6 @@ public class ShadedGlassBlock extends Block {
                 .setValue(COR, DyeColor.WHITE).setValue(FECHADO, false));
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> construtor) {

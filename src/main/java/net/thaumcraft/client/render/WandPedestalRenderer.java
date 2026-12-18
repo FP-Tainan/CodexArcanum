@@ -70,7 +70,7 @@ public class WandPedestalRenderer implements BlockEntityRenderer<WandPedestalBlo
         if (state.empty) return;
         pose.pushPose();
         pose.translate(0.5f, 1.15f + state.h, 0.5f);
-        pose.mulPose(Axis.YP.rotationDegrees(state.ticks % 360.0f));
+        pose.rotateDegrees(Axis.YP, state.ticks % 360.0f);
         // o item solto do jogo antigo, parado no começo do sobe-e-desce
         pose.translate(0.0f, 0.1f, 0.0f);
         state.item.submit(pose, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);

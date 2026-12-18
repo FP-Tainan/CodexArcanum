@@ -26,7 +26,6 @@ import net.thaumcraft.registry.TCSounds;
  * <p>Um toque põe o que está na mão; outro toque tira. Ele segura uma coisa só, como no original.
  */
 public class PedestalBlock extends BaseEntityBlock {
-    public static final MapCodec<PedestalBlock> CODEC = simpleCodec(PedestalBlock::new);
     private static final VoxelShape SHAPE = Shapes.or(
             Block.box(2.0, 0.0, 2.0, 14.0, 2.0, 14.0),     // a base
             Block.box(5.0, 2.0, 5.0, 11.0, 11.0, 11.0),    // a coluna
@@ -36,10 +35,6 @@ public class PedestalBlock extends BaseEntityBlock {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {
@@ -65,7 +60,7 @@ public class PedestalBlock extends BaseEntityBlock {
             level.playSound(null, pos, TCSounds.JAR.value(), SoundSource.BLOCKS, 0.5f, 1.2f);
         } else {
             pedestal.hold(ItemStack.EMPTY);
-            if (!player.getInventory().add(held)) player.drop(held, false);
+            if (!player.getInventory().add(held)) player.drop(held, false, net.minecraft.util.Prediction.SERVER_ONLY);
             level.playSound(null, pos, TCSounds.JAR.value(), SoundSource.BLOCKS, 0.5f, 0.9f);
         }
         return InteractionResult.SUCCESS;

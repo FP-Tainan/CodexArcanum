@@ -79,7 +79,7 @@ public class SpellEffectRenderer extends EntityRenderer<SpellEffectEntity,
         RenderType tipo = RenderTypes.entityTranslucent(FOLHA);
 
         pose.pushPose();
-        pose.mulPose(câmara.orientation);
+        pose.rotate(câmara.orientation);
         coletor.submitCustomGeometry(pose, tipo, (matriz, buffer) -> {
             quina(matriz, buffer, -meio, -meio, 0.0f, 1.0f, cor);
             quina(matriz, buffer, meio, -meio, 1.0f, 1.0f, cor);

@@ -2,7 +2,7 @@ package net.thaumcraft.client.gui;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -24,14 +24,15 @@ public class TranscribingTableScreen extends AbstractContainerScreen<Transcribin
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partial) {
-        super.extractBackground(graphics, mouseX, mouseY, partial);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); float partial = graphics.partialTicks();
+        super.extractBackground(graphics);
         int k = this.leftPos, l = this.topPos;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, k, l, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, k, l, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
         int timer = this.menu.timer();
         if (timer > 0) {
             int bar = timer * 46 / net.thaumcraft.naturalis.TranscribingTableBlockEntity.PERIOD;
-            graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, k + 93, l + 15 + 46 - bar, 176, 46 - bar, 9, bar, 256, 256);
+            graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, k + 93, l + 15 + 46 - bar, 176, 46 - bar, 9, bar, 256, 256);
         }
     }
 }

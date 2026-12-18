@@ -153,7 +153,7 @@ public final class FluidGoals {
                 }
                 for (BlockPos loc : GolemHelper.getMarkedBlocksAdjacentToGolem(level, this.golem, (byte) -1)) {
                     // o bloco daquele líquido: vale se for fonte (o metadado 0 de então)
-                    if (level.getFluidState(loc).getType().isSame(fluid)) return GolemHelper.isSourceOf(level, loc, fluid);
+                    if (level.getFluidState(loc).getType() == fluid) return GolemHelper.isSourceOf(level, loc, fluid);
                 }
             }
             return false;
@@ -246,7 +246,7 @@ public final class FluidGoals {
                             if (a == 0 && b == 0 && c == 0) continue;
                             BlockPos cc = p.offset(a, b, c);
                             if (cc.distSqr(origin) > pumpDist || !cache.add(cc)) continue;
-                            if (!level.getFluidState(cc).getType().isSame(fluid)) continue;
+                            if (level.getFluidState(cc).getType() != fluid) continue;
                             if (GolemHelper.isSourceOf(level, cc, fluid)) sources.add(cc);
                             open.add(cc);
                         }

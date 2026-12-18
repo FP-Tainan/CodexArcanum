@@ -73,8 +73,8 @@ public class PlacedItemRenderer implements BlockEntityRenderer<PlacedItemBlockEn
         if (!estado.temAlgo) return;
         pose.pushPose();
         pose.translate(0.5f, RENTE, 0.5f);
-        pose.mulPose(Axis.YP.rotationDegrees(giro(estado.para)));
-        pose.mulPose(Axis.XP.rotationDegrees(90.0f));
+        pose.rotateDegrees(Axis.YP, giro(estado.para));
+        pose.rotateDegrees(Axis.XP, 90.0f);
         estado.oquê.submit(pose, coletor, estado.lightCoords, OverlayTexture.NO_OVERLAY, 0);
         pose.popPose();
     }

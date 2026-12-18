@@ -111,7 +111,7 @@ public class ArcaneSpaBlockEntity extends BaseContainerBlockEntity implements Wo
         if (this.tank.isResourceBlank() || this.tank.amount < FluidConstants.BUCKET) return false;
         Fluid fluid = this.tank.variant.getFluid();
         if (this.mix) {
-            return fluid.isSame(Fluids.WATER) && this.items.get(0).is(TCItems.BATH_SALTS);
+            return fluid == Fluids.WATER && this.items.get(0).is(TCItems.BATH_SALTS);
         }
         return fluid.defaultFluidState().createLegacyBlock().getBlock() instanceof LiquidBlock;
     }
@@ -222,7 +222,7 @@ public class ArcaneSpaBlockEntity extends BaseContainerBlockEntity implements Wo
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
         return this.saveWithoutMetadata(registries);
     }
 

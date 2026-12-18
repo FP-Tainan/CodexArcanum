@@ -27,6 +27,7 @@ processResources {
 tasks.withType(JavaCompile).configureEach {
     it.options.encoding = 'UTF-8'
     it.options.release = 25
+    it.options.compilerArgs += ['-Xmaxerrs', '10000'] // numa troca de versão quero a lista inteira de erros
 }
 
 java {

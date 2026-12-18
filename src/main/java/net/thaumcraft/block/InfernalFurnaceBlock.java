@@ -49,7 +49,6 @@ import java.util.List;
  * lava e é fundido; o que sai, sai pela boca.
  */
 public class InfernalFurnaceBlock extends BaseEntityBlock {
-    public static final MapCodec<InfernalFurnaceBlock> CODEC = simpleCodec(InfernalFurnaceBlock::new);
     /** O número do original: 0 a lava do centro, 1 a 9 a posição na camada, 10 a boca. */
     public static final IntegerProperty PART = IntegerProperty.create("part", 0, 10);
     /** Na boca: para que lado fica o centro. */
@@ -61,10 +60,6 @@ public class InfernalFurnaceBlock extends BaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(PART, 1).setValue(FACING, Direction.NORTH));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

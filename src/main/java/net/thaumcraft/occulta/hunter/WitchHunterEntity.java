@@ -127,7 +127,7 @@ public class WitchHunterEntity extends PathfinderMob implements RangedAttackMob 
     /** A mira do original, pela ordem dele. */
     @Override
     protected void registerGoals() {
-        this.deLonge = new RangedAttackGoal(this, 1.0, 20, 60, 15.0f);
+        this.deLonge = new RangedAttackGoal(this, 1.0, () -> 20, () -> 60, 15.0f);
         this.dePerto = new MeleeAttackGoal(this, 1.2, false);
         this.goalSelector.addGoal(1, new FloatGoal(this));
         this.goalSelector.addGoal(5, new RandomStrollGoal(this, 1.0));
@@ -196,7 +196,7 @@ public class WitchHunterEntity extends PathfinderMob implements RangedAttackMob 
     public static boolean doMesmoLado(DamageSource fonte) {
         var quem = fonte.getEntity();
         return quem instanceof WitchHunterEntity
-                || quem instanceof net.thaumcraft.occulta.village.VillageGuardEntity;
+                || net.thaumcraft.occulta.village.VillageGuards.isGuard(quem);
     }
 
     /** O veneno não pega nele: o {@code onLivingUpdate} do original, de segundo em segundo. */

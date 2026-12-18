@@ -260,7 +260,7 @@ public class StatueOfWorshipBlockEntity extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registros) {
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registros) {
         return this.saveCustomOnly(registros);
     }
 }

@@ -46,9 +46,9 @@ public final class InteractGoals {
     /** O som de bater no bloco e as rachaduras crescendo, como no original. */
     static void chip(GolemEntity golem, Level level, BlockPos pos, BlockState state, int delay, int maxDelay) {
         golem.startActionTimer();
-        var sound = state.getSoundType();
-        level.playSound(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, sound.getBreakSound(), golem.getSoundSource(),
-                (sound.getVolume() + 0.7f) / 8.0f, sound.getPitch() * 0.5f);
+        var sound = state.getSounds(level);
+        level.playSound(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, net.thaumcraft.registry.TCSoundSets.som(sound.breakSound()), golem.getSoundSource(),
+                (sound.volume() + 0.7f) / 8.0f, sound.pitch() * 0.5f);
         level.destroyBlockProgress(golem.getId(), pos, (int) (9.0f * (1.0f - (float) delay / maxDelay)));
     }
 
@@ -437,7 +437,7 @@ public final class InteractGoals {
                     ItemStack in = inv.getItem(a);
                     if (in.isEmpty()) continue;
                     if (this.golem.itemCarried.isEmpty()) this.golem.itemCarried = in.copy();
-                    else player.drop(in.copy(), false);
+                    else player.drop(in.copy(), false, net.minecraft.util.Prediction.SERVER_ONLY);
                     inv.setItem(a, ItemStack.EMPTY);
                 }
                 player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);

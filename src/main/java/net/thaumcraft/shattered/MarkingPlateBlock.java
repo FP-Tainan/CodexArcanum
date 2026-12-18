@@ -15,7 +15,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * nada — é enfeite —, e é assim que vem para cá.
  */
 public class MarkingPlateBlock extends Block {
-    public static final MapCodec<MarkingPlateBlock> CODEC = simpleCodec(MarkingPlateBlock::new);
 
     /** O tamanho que ele ocupa: o {@code FULL_BLOCK_AABB} do original, que é mais alto que o bloco. */
     private static final VoxelShape SHAPE = box(4.0, 0.0, 0.0, 12.0, 30.0, 16.0);
@@ -24,10 +23,6 @@ public class MarkingPlateBlock extends Block {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {

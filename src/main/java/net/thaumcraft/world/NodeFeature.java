@@ -5,8 +5,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.thaumcraft.api.aspects.Aspect;
 import net.thaumcraft.api.aspects.AspectList;
 import net.thaumcraft.api.aspects.Aspects;
@@ -27,19 +25,23 @@ import java.util.List;
  * começam com o da terra valendo dois, ganham até mais três sorteados, e no fim o total é repartido entre
  * eles conforme o peso de cada um.
  */
-public class NodeFeature extends Feature<NoneFeatureConfiguration> {
+public class NodeFeature implements Feature {
+
+    private final com.mojang.serialization.MapCodec<? extends Feature> codec = com.mojang.serialization.MapCodec.unit(this);
+
+    @Override
+    public com.mojang.serialization.MapCodec<? extends Feature> codec() {
+        return codec;
+    }
     /** Um em dezoito, no original. É a raridade que manda no tipo e no feitio. */
     public static final int SPECIAL_RARITY = 18;
 
-    public NodeFeature(Codec<NoneFeatureConfiguration> codec) {
-        super(codec);
+    public NodeFeature() {
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        WorldGenLevel level = context.level();
-        BlockPos pos = context.origin();
-        RandomSource random = context.random();
+    public boolean place(net.minecraft.world.level.WorldGenLevel level, net.minecraft.world.level.chunk.ChunkGenerator generator, net.minecraft.util.RandomSource random, net.minecraft.core.BlockPos origin) {
+        BlockPos pos = origin;
         if (!level.getBlockState(pos).isAir()) return false;
 
         NodeType type = rollType(random);

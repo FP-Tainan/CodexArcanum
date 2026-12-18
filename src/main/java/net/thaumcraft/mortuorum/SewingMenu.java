@@ -41,17 +41,17 @@ public class SewingMenu extends AbstractContainerMenu {
         // a grade, quatro por quatro
         for (int linha = 0; linha < SewingRecipe.GRID; linha++) {
             for (int coluna = 0; coluna < SewingRecipe.GRID; coluna++) {
-                this.addSlot(new Slot(this.grid, coluna + linha * SewingRecipe.GRID, 8 + coluna * 18, 8 + linha * 18));
+                this.addSlot(new Slot(this.grid, coluna + linha * SewingRecipe.GRID, 8 + coluna * 18, 8 + linha * 18, Slot.Section.CONTAINER));
             }
         }
         // a agulha e a linha
-        this.addSlot(new Slot(machine, SewingMachineBlockEntity.NEEDLE, 95, 17) {
+        this.addSlot(new Slot(machine, SewingMachineBlockEntity.NEEDLE, 95, 17, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return stack.is(MortuorumItems.BONE_NEEDLE);
             }
         });
-        this.addSlot(new Slot(machine, SewingMachineBlockEntity.THREAD, 95, 54) {
+        this.addSlot(new Slot(machine, SewingMachineBlockEntity.THREAD, 95, 54, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return stack.is(net.minecraft.world.item.Items.STRING);
@@ -62,11 +62,11 @@ public class SewingMenu extends AbstractContainerMenu {
 
         for (int linha = 0; linha < 3; linha++) {
             for (int coluna = 0; coluna < 9; coluna++) {
-                this.addSlot(new Slot(inventory, coluna + linha * 9 + 9, 8 + coluna * 18, 84 + linha * 18));
+                this.addSlot(new Slot(inventory, coluna + linha * 9 + 9, 8 + coluna * 18, 84 + linha * 18, Slot.Section.INVENTORY));
             }
         }
         for (int coluna = 0; coluna < 9; coluna++) {
-            this.addSlot(new Slot(inventory, coluna, 8 + coluna * 18, 142));
+            this.addSlot(new Slot(inventory, coluna, 8 + coluna * 18, 142, Slot.Section.HOTBAR));
         }
     }
 

@@ -11,7 +11,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -24,7 +24,7 @@ import net.thaumcraft.item.Focuses;
 import net.thaumcraft.item.WandItem;
 import net.thaumcraft.registry.TCComponents;
 import org.joml.Matrix3x2fStack;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -45,8 +45,7 @@ import java.util.TreeMap;
 public final class FocusRadial {
     private static final Identifier RADIAL = Thaumcraft.id("textures/misc/radial.png");
     private static final Identifier RADIAL2 = Thaumcraft.id("textures/misc/radial2.png");
-    public static final KeyMapping KEY_F = new KeyMapping("key.thaumcraft.focus", InputConstants.Type.KEYSYM,
-            GLFW.GLFW_KEY_F, KeyMapping.Category.MISC);
+    public static final KeyMapping KEY_F = new KeyMapping("key.thaumcraft.focus", com.mojang.blaze3d.platform.InputConstants.KEY_F, KeyMapping.Category.MISC);
 
     private static boolean pressed;
     /** O {@code radialLock}: depois de escolher, não escolhe de novo até soltar a tecla. */
@@ -63,7 +62,7 @@ public final class FocusRadial {
     public static void init() {
         KeyMappingHelper.registerKeyMapping(KEY_F);
         ClientTickEvents.START_CLIENT_TICK.register(FocusRadial::tick);
-        HudElementRegistry.addLast(Thaumcraft.id("focus_radial"), (graphics, tracker) -> {
+        HudElementRegistry.addLast(Thaumcraft.id("focus_radial"), graphics -> {
             Minecraft minecraft = Minecraft.getInstance();
             // o encolher depois de solta a tecla: sem a tela, o mostrador termina o desenho
             if (!(minecraft.gui.screen() instanceof RadialScreen) && hudScale > 0.0f) {
@@ -75,8 +74,7 @@ public final class FocusRadial {
     private static void tick(Minecraft minecraft) {
         Player player = minecraft.player;
         if (player == null) return;
-        boolean down = KEY_F.isDown() || minecraft.gui.screen() instanceof RadialScreen && InputConstants.isKeyDown(minecraft.getWindow(),
-                KeyMappingHelper.getBoundKeyOf(KEY_F).getValue());
+        boolean down = KEY_F.isDown() || minecraft.gui.screen() instanceof RadialScreen && InputConstants.isKeyDown(KeyMappingHelper.getBoundKeyOf(KEY_F).getValue());
         if (down) {
             if (!pressed) lock = false;
             ItemStack held = player.getMainHandItem();
@@ -129,7 +127,7 @@ public final class FocusRadial {
                     scale.put(key, s - 0.025f);
                 }
             }
-            hudScale = Mth.clamp(hudScale + (active ? 0.05f : -0.05f), 0.0f, 1.0f);
+            hudScale = Math.clamp(hudScale + (active ? 0.05f : -0.05f), 0.0f, 1.0f);
             lastTime = now + 5L;
         }
         if (hudScale <= 0.0f) return;
@@ -186,7 +184,7 @@ public final class FocusRadial {
         pose.pushMatrix();
         pose.rotate((float) Math.toRadians(degrees));
         int half = (int) (size / 2.0f);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, texture, -half, -half, 0, 0, half * 2, half * 2, half * 2, half * 2, 0x80FFFFFF);
+        graphics.blit(GuiPipeline.TEXTURED, texture, -half, -half, 0, 0, half * 2, half * 2, half * 2, half * 2, 0x80FFFFFF);
         pose.popMatrix();
     }
 
@@ -213,12 +211,14 @@ public final class FocusRadial {
         }
 
         @Override
-        public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partial) {
+        public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); float partial = graphics.partialTicks();
             render(graphics, mouseX, mouseY, true);
         }
 
         @Override
-        public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partial) {
+        public void extractBackground(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); float partial = graphics.partialTicks();
         }
 
         @Override

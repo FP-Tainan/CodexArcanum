@@ -27,12 +27,12 @@ public final class TubeRingsRenderer {
     /** O giro que os dois desenhistas do original fazem para deitar o anel no rumo do cano. */
     static void turnTowards(PoseStack pose, Direction fd) {
         if (fd.getStepY() == 0) {
-            pose.mulPose(Axis.YP.rotationDegrees(90.0f));
+            pose.rotateDegrees(Axis.YP, 90.0f);
         } else {
-            pose.mulPose(Axis.XN.rotationDegrees(90.0f));
-            pose.mulPose(new Quaternionf().rotationAxis((float) Math.toRadians(90.0), fd.getStepY(), 0.0f, 0.0f));
+            pose.rotateDegrees(Axis.XN, 90.0f);
+            pose.rotate(new Quaternionf().rotationAxis((float) Math.toRadians(90.0), fd.getStepY(), 0.0f, 0.0f));
         }
-        pose.mulPose(new Quaternionf().rotationAxis((float) Math.toRadians(90.0),
+        pose.rotate(new Quaternionf().rotationAxis((float) Math.toRadians(90.0),
                 fd.getStepX(), fd.getStepY(), fd.getStepZ()));
     }
 

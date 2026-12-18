@@ -77,7 +77,7 @@ public class PrisonJarBlockEntity extends BlockEntity implements net.thaumcraft.
     }
 
     @Override
-    public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
         return this.saveWithoutMetadata(registries);
     }
 
@@ -90,7 +90,7 @@ public class PrisonJarBlockEntity extends BlockEntity implements net.thaumcraft.
             this.release(server);
             level.destroyBlock(pos, false);
         }
-        level.playSound(null, pos, net.minecraft.sounds.SoundEvents.GLASS_BREAK,
+        level.playSound(null, pos, net.minecraft.sounds.SoundEvents.GLASS.breakSound().orElseThrow().value(),
                 net.minecraft.sounds.SoundSource.BLOCKS, 1.0f, 0.9f + level.getRandom().nextFloat() * 0.2f);
         return true;
     }

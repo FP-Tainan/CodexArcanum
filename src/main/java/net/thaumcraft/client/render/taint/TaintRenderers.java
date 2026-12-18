@@ -103,7 +103,7 @@ public final class TaintRenderers {
                 public void submit(PoseStack pose, SubmitNodeCollector collector, int light, TaintModels.State state, float yRot, float xRot) {
                     if (state.sheared || state.isInvisible) return;
                     collector.submitModel(wool, state, pose, RenderTypes.entityCutout(fur), light, LivingEntityRenderer.getOverlayCoords(state, 0.0f),
-                            -1, null, state.outlineColor, null);
+                            -1, null, state.outlineColor);
                 }
             });
         }
@@ -119,7 +119,7 @@ public final class TaintRenderers {
         protected void scale(TaintModels.State state, PoseStack pose) {
             float f = state.swelling;
             float wobble = 1.0f + Mth.sin(f * 100.0f) * f * 0.01f;
-            f = Mth.clamp(f, 0.0f, 1.0f);
+            f = Math.clamp(f, 0.0f, 1.0f);
             f *= f;
             f *= f;
             float xz = (1.0f + f * 0.4f) * wobble;
@@ -130,7 +130,7 @@ public final class TaintRenderers {
         @Override
         protected float getWhiteOverlayProgress(TaintModels.State state) {
             float f = state.swelling;
-            return (int) (f * 10.0f) % 2 == 0 ? 0.0f : Mth.clamp(f * 0.2f, 0.0f, 1.0f);
+            return (int) (f * 10.0f) % 2 == 0 ? 0.0f : Math.clamp(f * 0.2f, 0.0f, 1.0f);
         }
     }
 
@@ -161,7 +161,7 @@ public final class TaintRenderers {
                 public void submit(PoseStack pose, SubmitNodeCollector collector, int light, TaintOddModels.State state, float yRot, float xRot) {
                     if (state.isInvisible) return;
                     collector.submitModel(Slime.this.outer, state, pose, RenderTypes.entityTranslucent(SKIN), light,
-                            LivingEntityRenderer.getOverlayCoords(state, 0.0f), -1, null, state.outlineColor, null);
+                            LivingEntityRenderer.getOverlayCoords(state, 0.0f), -1, null, state.outlineColor);
                 }
             });
         }
@@ -264,7 +264,7 @@ public final class TaintRenderers {
                     pose.scale(f3 * state.sporeSize - state.pulse, f3 * state.sporeSize + state.pulse, f3 * state.sporeSize - state.pulse);
                     pose.translate(0.0f, -(f3 * state.sporeSize + state.pulse) / 2.0f, 0.0f);
                     collector.submitModel(Swarmer.this.inner, state, pose, RenderTypes.entityTranslucent(SKIN), 0xF000F0,
-                            LivingEntityRenderer.getOverlayCoords(state, 0.0f), -1, null, state.outlineColor, null);
+                            LivingEntityRenderer.getOverlayCoords(state, 0.0f), -1, null, state.outlineColor);
                     pose.popPose();
                 }
             });
@@ -321,7 +321,7 @@ public final class TaintRenderers {
                 @Override
                 public void submit(PoseStack pose, SubmitNodeCollector collector, int light, TaintOddModels.State state, float yRot, float xRot) {
                     collector.submitModel(Taintacle.this.tips, state, pose, RenderTypes.entityTranslucent(SKIN), 0xF000F0,
-                            LivingEntityRenderer.getOverlayCoords(state, 0.0f), -1, null, state.outlineColor, null);
+                            LivingEntityRenderer.getOverlayCoords(state, 0.0f), -1, null, state.outlineColor);
                 }
             });
         }

@@ -228,7 +228,7 @@ public class WispEntity extends Monster {
     }
 
     @Override
-    protected void checkFallDamage(double y, boolean onGround, net.minecraft.world.level.block.state.BlockState state, BlockPos pos) {
+    protected void checkFallDamage(boolean onGround, net.minecraft.world.level.block.state.BlockState state, BlockPos pos) {
     }
 
     @Override

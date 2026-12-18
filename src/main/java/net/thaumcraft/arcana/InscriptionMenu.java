@@ -39,7 +39,7 @@ public class InscriptionMenu extends AbstractContainerMenu {
         this.mesa = mesa;
 
         for (int i = 0; i < InscriptionTableBlockEntity.RECIPE_SIZE; i++) {
-            this.addSlot(new Slot(mesa, i, RECIPE_X + i * 18, RECIPE_Y) {
+            this.addSlot(new Slot(mesa, i, RECIPE_X + i * 18, RECIPE_Y, Slot.Section.CONTAINER) {
                 /**
                  * Peças — e <b>tinta</b>, que é a escolha da Cor.
                  *
@@ -54,7 +54,7 @@ public class InscriptionMenu extends AbstractContainerMenu {
         }
 
         // a casa do feitiço: tira-se dela, mas não se põe nada nela
-        this.addSlot(new Slot(mesa, InscriptionTableBlockEntity.RESULT, RESULT_X, RESULT_Y) {
+        this.addSlot(new Slot(mesa, InscriptionTableBlockEntity.RESULT, RESULT_X, RESULT_Y, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack isso) {
                 return false;
@@ -72,11 +72,11 @@ public class InscriptionMenu extends AbstractContainerMenu {
 
         for (int linha = 0; linha < 3; linha++) {
             for (int coluna = 0; coluna < 9; coluna++) {
-                this.addSlot(new Slot(mochila, coluna + linha * 9 + 9, 8 + coluna * 18, 84 + linha * 18));
+                this.addSlot(new Slot(mochila, coluna + linha * 9 + 9, 8 + coluna * 18, 84 + linha * 18, Slot.Section.CONTAINER));
             }
         }
         for (int coluna = 0; coluna < 9; coluna++) {
-            this.addSlot(new Slot(mochila, coluna, 8 + coluna * 18, 142));
+            this.addSlot(new Slot(mochila, coluna, 8 + coluna * 18, 142, Slot.Section.CONTAINER));
         }
     }
 

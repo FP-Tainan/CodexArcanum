@@ -30,7 +30,6 @@ import org.jetbrains.annotations.Nullable;
  * <p>Ele cai se lhe tirarem o chão, e isso basta: uma coluna inteira desaba de uma vez.
  */
 public class WitchCactusBlock extends Block {
-    public static final MapCodec<WitchCactusBlock> CODEC = simpleCodec(WitchCactusBlock::new);
 
     /** O quanto ele é mais estreito que o bloco: uma casa de dezesseis de cada lado, como o do jogo. */
     private static final int BEIRA = 1;
@@ -48,10 +47,6 @@ public class WitchCactusBlock extends Block {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     @Override
     protected VoxelShape getCollisionShape(BlockState feitio, BlockGetter level, BlockPos onde,

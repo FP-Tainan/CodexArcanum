@@ -1,5 +1,7 @@
 package net.thaumcraft.mixin;
 
+import com.mojang.math.Axis;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -60,7 +62,7 @@ public abstract class LivingEntityRendererWerewolfMixin {
          * virar o corpo para onde ele olha, virar o modelo de pernas para o ar (que é como todo modelo de
          * bicho nasce), e só então descer um bloco e meio. Trocar a ordem põe o bicho de pé.
          */
-        pose.mulPose(com.mojang.math.Axis.YP.rotationDegrees(180.0f - estado.bodyRot));
+        pose.rotateDegrees(Axis.YP, 180.0f - estado.bodyRot);
         pose.scale(-1.0f, -1.0f, 1.0f);
 
         if (qual == Werewolf.Forma.LOBO) {
@@ -72,14 +74,14 @@ public abstract class LivingEntityRendererWerewolfMixin {
             modelo.setupAnim(doLobo);
             coletor.submitModel(modelo, doLobo, pose,
                     RenderTypes.entityCutout(WerewolfPlayerModels.PELE_LOBO),
-                    estado.lightCoords, OverlayTexture.NO_OVERLAY, -1, null, estado.outlineColor, null);
+                    estado.lightCoords, OverlayTexture.NO_OVERLAY, -1, null, estado.outlineColor);
         } else {
             pose.translate(0.0f, -1.501f, 0.0f);
             var modelo = WerewolfPlayerModels.lobisomem();
             modelo.setupAnim(estado);
             coletor.submitModel(modelo, estado, pose,
                     RenderTypes.entityCutout(WerewolfPlayerModels.PELE_LOBISOMEM),
-                    estado.lightCoords, OverlayTexture.NO_OVERLAY, -1, null, estado.outlineColor, null);
+                    estado.lightCoords, OverlayTexture.NO_OVERLAY, -1, null, estado.outlineColor);
         }
 
         pose.popPose();

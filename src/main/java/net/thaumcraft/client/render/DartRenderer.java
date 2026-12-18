@@ -48,11 +48,11 @@ public class DartRenderer extends EntityRenderer<DartEntity, DartRenderer.State>
     @Override
     public void submit(State s, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
         pose.pushPose();
-        pose.mulPose(Axis.YP.rotationDegrees(s.yRot - 90.0f));
-        pose.mulPose(Axis.ZP.rotationDegrees(s.xRot));
-        if (s.shake > 0.0f) pose.mulPose(Axis.ZP.rotationDegrees(-Mth.sin(s.shake * 3.0f) * s.shake));
+        pose.rotateDegrees(Axis.YP, s.yRot - 90.0f);
+        pose.rotateDegrees(Axis.ZP, s.xRot);
+        if (s.shake > 0.0f) pose.rotateDegrees(Axis.ZP, -Mth.sin(s.shake * 3.0f) * s.shake);
         float w = 0.025625f;
-        pose.mulPose(Axis.XP.rotationDegrees(45.0f));
+        pose.rotateDegrees(Axis.XP, 45.0f);
         pose.scale(w * 0.75f, w, w);
         pose.translate(-4.0f, 0.0f, 0.0f);
         int light = s.lightCoords;
@@ -68,7 +68,7 @@ public class DartRenderer extends EntityRenderer<DartEntity, DartRenderer.State>
             v(c, m, -7, -2, -2, v16, v19, light, -1, 0, 0);
         });
         for (int i = 0; i < 4; i++) {
-            pose.mulPose(Axis.XP.rotationDegrees(90.0f));
+            pose.rotateDegrees(Axis.XP, 90.0f);
             collector.submitCustomGeometry(pose, RenderTypes.entityCutout(ARROW), (m, c) -> {
                 v(c, m, -8, -2, 0, 0.0f, 0.0f, light, 0, 0, 1);
                 v(c, m, 8, -2, 0, 0.5f, 0.0f, light, 0, 0, 1);

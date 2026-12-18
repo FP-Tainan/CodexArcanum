@@ -295,7 +295,7 @@ public class EssentiaCrystalizerBlockEntity extends BlockEntity implements Aspec
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
         return this.saveWithoutMetadata(registries);
     }
 

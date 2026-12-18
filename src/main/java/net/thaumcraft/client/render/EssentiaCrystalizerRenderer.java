@@ -64,8 +64,8 @@ public class EssentiaCrystalizerRenderer implements BlockEntityRenderer<Essentia
     }
 
     private static int colour(float r, float g, float b) {
-        return 0xFF000000 | (int) (Mth.clamp(r, 0.0f, 1.0f) * 255.0f) << 16
-                | (int) (Mth.clamp(g, 0.0f, 1.0f) * 255.0f) << 8 | (int) (Mth.clamp(b, 0.0f, 1.0f) * 255.0f);
+        return 0xFF000000 | (int) (Math.clamp(r, 0.0f, 1.0f) * 255.0f) << 16
+                | (int) (Math.clamp(g, 0.0f, 1.0f) * 255.0f) << 8 | (int) (Math.clamp(b, 0.0f, 1.0f) * 255.0f);
     }
 
     @Override
@@ -79,11 +79,11 @@ public class EssentiaCrystalizerRenderer implements BlockEntityRenderer<Essentia
         // o translateFromOrientation do original
         pose.translate(0.5f, 0.5f, 0.5f);
         switch (facing) {
-            case DOWN -> pose.mulPose(Axis.XP.rotationDegrees(-90.0f));
-            case UP -> pose.mulPose(Axis.XP.rotationDegrees(90.0f));
-            case SOUTH -> pose.mulPose(Axis.YP.rotationDegrees(180.0f));
-            case WEST -> pose.mulPose(Axis.YP.rotationDegrees(90.0f));
-            case EAST -> pose.mulPose(Axis.YP.rotationDegrees(-90.0f));
+            case DOWN -> pose.rotateDegrees(Axis.XP, -90.0f);
+            case UP -> pose.rotateDegrees(Axis.XP, 90.0f);
+            case SOUTH -> pose.rotateDegrees(Axis.YP, 180.0f);
+            case WEST -> pose.rotateDegrees(Axis.YP, 90.0f);
+            case EAST -> pose.rotateDegrees(Axis.YP, -90.0f);
             default -> {
             }
         }
@@ -100,9 +100,9 @@ public class EssentiaCrystalizerRenderer implements BlockEntityRenderer<Essentia
             float glow = Mth.sin((ticks + q * 10) / 2.0f) * 0.05f + 0.95f;
             // o brilho forçado do original: luz de bloco entre 50 e 200, sem luz do céu
             int bright = 50 + (int) (150.0f * glow);
-            pose.mulPose(Axis.ZP.rotationDegrees(90 * q));
+            pose.rotateDegrees(Axis.ZP, 90 * q);
             pose.translate(0.34f, 0.0f, 1.2125f);
-            pose.mulPose(Axis.ZP.rotationDegrees(spin));
+            pose.rotateDegrees(Axis.ZP, spin);
             collector.submitCustomGeometry(pose, RenderTypes.entityTranslucent(CRYSTAL),
                     (m, v) -> ObjMesh.draw(crystal, m, v, bright, OverlayTexture.NO_OVERLAY, colour));
             pose.popPose();

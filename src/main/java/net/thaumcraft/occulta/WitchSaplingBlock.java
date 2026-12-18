@@ -43,10 +43,6 @@ public class WitchSaplingBlock extends VegetationBlock implements BonemealableBl
         this.registerDefaultState(this.stateDefinition.any().setValue(STAGE, 0));
     }
 
-    @Override
-    protected MapCodec<? extends VegetationBlock> codec() {
-        throw new UnsupportedOperationException("as mudas do ofício não vão em estrutura nem em comando");
-    }
 
     @Override
     protected void createBlockStateDefinition(
@@ -85,17 +81,17 @@ public class WitchSaplingBlock extends VegetationBlock implements BonemealableBl
     }
 
     @Override
-    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
+    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, net.minecraft.world.level.block.BonemealSource source) {
         return true;
     }
 
     @Override
-    public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state) {
+    public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state, net.minecraft.world.level.block.BonemealSource source) {
         return random.nextFloat() < BONEMEAL_CHANCE;
     }
 
     @Override
-    public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state) {
+    public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state, net.minecraft.world.level.block.BonemealSource source) {
         this.advance(level, pos, state, random);
     }
 }

@@ -20,7 +20,6 @@ import org.jetbrains.annotations.Nullable;
  * volta. Ocupa só o meio do bloco.
  */
 public class GeoPylonBlock extends BaseEntityBlock {
-    public static final MapCodec<GeoPylonBlock> CODEC = simpleCodec(GeoPylonBlock::new);
 
     private static final VoxelShape SHAPE = Block.box(4.0, 4.0, 4.0, 12.0, 12.0, 12.0);
 
@@ -28,10 +27,6 @@ public class GeoPylonBlock extends BaseEntityBlock {
         super(properties);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {

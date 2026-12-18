@@ -1,6 +1,5 @@
 package net.thaumcraft.shattered;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
@@ -23,23 +22,10 @@ import org.jetbrains.annotations.Nullable;
  * como no original.
  */
 public class DimensionalDoorBlock extends DoorBlock implements EntityBlock {
-    public static final MapCodec<DimensionalDoorBlock> CODEC = RecordCodecBuilder();
-
-    private static MapCodec<DimensionalDoorBlock> RecordCodecBuilder() {
-        return com.mojang.serialization.codecs.RecordCodecBuilder.mapCodec(instance -> instance.group(
-                BlockSetType.CODEC.fieldOf("block_set_type").forGetter(bloco -> bloco.type()),
-                propertiesCodec()
-        ).apply(instance, DimensionalDoorBlock::new));
-    }
-
     public DimensionalDoorBlock(BlockSetType type, Properties properties) {
         super(type, properties);
     }
 
-    @Override
-    public MapCodec<? extends DoorBlock> codec() {
-        return CODEC;
-    }
 
     /**
      * A porta que alguém assentou fica à vista de todos: só as que nasceram com o mundo pedem os Óculos do Véu.

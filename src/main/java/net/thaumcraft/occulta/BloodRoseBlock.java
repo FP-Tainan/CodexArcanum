@@ -45,7 +45,6 @@ import org.jetbrains.annotations.Nullable;
  * <p>No original ela é também <b>fonte de poder do Altar</b>: dois de poder a dez blocos.
  */
 public class BloodRoseBlock extends BushBlock implements EntityBlock {
-    public static final MapCodec<BloodRoseBlock> CODEC = simpleCodec(BloodRoseBlock::new);
 
     /** Se ela já comeu alguém. */
     public static final BooleanProperty CHEIA = BooleanProperty.create("cheia");
@@ -57,12 +56,6 @@ public class BloodRoseBlock extends BushBlock implements EntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(CHEIA, false));
     }
 
-    @Override
-    public MapCodec<BushBlock> codec() {
-        @SuppressWarnings("unchecked")
-        MapCodec<BushBlock> meu = (MapCodec<BushBlock>) (MapCodec<?>) CODEC;
-        return meu;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

@@ -2,7 +2,7 @@ package net.thaumcraft.client.gui;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -23,16 +23,18 @@ public class HoverHarnessScreen extends AbstractContainerScreen<HoverHarnessMenu
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partial) {
-        super.extractBackground(graphics, mouseX, mouseY, partial);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); float partial = graphics.partialTicks();
+        super.extractBackground(graphics);
         // sem o arreio na mão, a tela fecha, como no original
         if (this.minecraft.player.getInventory().getItem(this.menu.blockedHotbarSlot()).isEmpty()) this.onClose();
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
         // a marca sobre a casa travada
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, 8 + this.menu.blockedHotbarSlot() * 18, 142, 240, 0, 16, 16, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, 8 + this.menu.blockedHotbarSlot() * 18, 142, 240, 0, 16, 16, 256, 256);
     }
 }

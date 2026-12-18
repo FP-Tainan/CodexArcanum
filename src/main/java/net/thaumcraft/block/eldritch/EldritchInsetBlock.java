@@ -22,7 +22,6 @@ import java.util.Map;
  * para o modelo. A caixa de colisão continua o bloco inteiro.
  */
 public class EldritchInsetBlock extends Block {
-    public static final MapCodec<EldritchInsetBlock> CODEC = simpleCodec(EldritchInsetBlock::new);
     public static final Map<Direction, BooleanProperty> OPEN = Map.of(
             Direction.DOWN, BooleanProperty.create("open_down"), Direction.UP, BooleanProperty.create("open_up"),
             Direction.NORTH, BooleanProperty.create("open_north"), Direction.SOUTH, BooleanProperty.create("open_south"),
@@ -35,10 +34,6 @@ public class EldritchInsetBlock extends Block {
         this.registerDefaultState(state);
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

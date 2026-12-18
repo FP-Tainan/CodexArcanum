@@ -115,7 +115,7 @@ public class WandRenderer implements SpecialModelRenderer<WandRenderer.Parts> {
         pose.translate(0.5, 0.5, 0.5);
         if (this.pose == Pose.STILL) {
             // o original desenha a varinha de ponta-cabeça: a ponta de cima fica na origem e o resto desce
-            pose.mulPose(Axis.XP.rotationDegrees(180.0f));
+            pose.rotateDegrees(Axis.XP, 180.0f);
             // e aqui ela vem centrada, que é o que o inventário e o chão esperam de um item
             pose.translate(0.0f, staff ? -1.37f : -0.625f, 0.0f);
             this.submitModel(pose, collector, parts, light, overlay);
@@ -132,7 +132,7 @@ public class WandRenderer implements SpecialModelRenderer<WandRenderer.Parts> {
         // o translate(-0.5) do render helper do Forge, o do bastão, e o translate(0.5, 1.5, 0.5) do renderer
         pose.translate(0.0f, staff ? 1.5f : 1.0f, 0.0f);
         if (first) pose.scale(1.0f, 1.1f, 1.0f);
-        pose.mulPose(Axis.XP.rotationDegrees(180.0f));
+        pose.rotateDegrees(Axis.XP, 180.0f);
         if (parts.using() >= 0.0f) this.swing(pose, parts, first);
         if (this.pose.left()) pose.scale(-1.0f, 1.0f, 1.0f);
 
@@ -211,19 +211,19 @@ public class WandRenderer implements SpecialModelRenderer<WandRenderer.Parts> {
         // o pivô do original fica a um bloco da ponta de cima, na altura da mão
         pose.translate(0.0f, 1.0f, 0.0f);
         if (first) {
-            pose.mulPose(Axis.XP.rotationDegrees(10.0f));
-            pose.mulPose(Axis.ZP.rotationDegrees(10.0f));
+            pose.rotateDegrees(Axis.XP, 10.0f);
+            pose.rotateDegrees(Axis.ZP, 10.0f);
         } else {
-            pose.mulPose(Axis.ZP.rotationDegrees(33.0f));
+            pose.rotateDegrees(Axis.ZP, 33.0f);
         }
         // a inclinação para a frente, rumo ao que se está mirando: o glRotatef(60 * t/3, -1, 0, 0) do original
-        pose.mulPose(Axis.XN.rotationDegrees(60.0f * (t / 3.0f)));
+        pose.rotateDegrees(Axis.XN, 60.0f * (t / 3.0f));
         if (parts.motion() == Motion.WAVE) {
-            pose.mulPose(Axis.ZP.rotationDegrees((float) Math.sin(parts.using() / 10.0f) * 10.0f));
-            pose.mulPose(Axis.XP.rotationDegrees((float) Math.sin(parts.using() / 15.0f) * 10.0f));
+            pose.rotateDegrees(Axis.ZP, (float) Math.sin(parts.using() / 10.0f) * 10.0f);
+            pose.rotateDegrees(Axis.XP, (float) Math.sin(parts.using() / 15.0f) * 10.0f);
         } else if (parts.motion() == Motion.CHARGE) {
-            pose.mulPose(Axis.ZP.rotationDegrees((float) Math.sin(parts.using() / 0.8f)));
-            pose.mulPose(Axis.XP.rotationDegrees((float) Math.sin(parts.using() / 0.7f)));
+            pose.rotateDegrees(Axis.ZP, (float) Math.sin(parts.using() / 0.8f));
+            pose.rotateDegrees(Axis.XP, (float) Math.sin(parts.using() / 0.7f));
         }
         pose.translate(0.0f, -1.0f, 0.0f);
     }
@@ -298,7 +298,7 @@ public class WandRenderer implements SpecialModelRenderer<WandRenderer.Parts> {
         if (parts.sceptre()) {
             for (int rot = 0; rot < 10; rot++) {
                 pose.pushPose();
-                pose.mulPose(Axis.YP.rotationDegrees(36 * rot + parts.ticks()));
+                pose.rotateDegrees(Axis.YP, 36 * rot + parts.ticks());
                 this.rune(pose, collector, 0.16, -0.01, -0.125, rot, parts.ticks());
                 pose.popPose();
             }
@@ -308,7 +308,7 @@ public class WandRenderer implements SpecialModelRenderer<WandRenderer.Parts> {
         if (parts.runes()) {
             pose.pushPose();
             for (int side = 0; side < 4; side++) {
-                pose.mulPose(Axis.YP.rotationDegrees(90.0f));
+                pose.rotateDegrees(Axis.YP, 90.0f);
                 for (int a = 0; a < 14; a++) {
                     this.rune(pose, collector, 0.36 + a * 0.14, -0.01, -0.08, (a + side * 3) % 16, parts.ticks());
                 }
@@ -330,7 +330,7 @@ public class WandRenderer implements SpecialModelRenderer<WandRenderer.Parts> {
         float u0 = 0.0625f * rune, u1 = u0 + 0.0625f;
 
         pose.pushPose();
-        pose.mulPose(Axis.ZP.rotationDegrees(90.0f));
+        pose.rotateDegrees(Axis.ZP, 90.0f);
         pose.translate(x, y, z);
         collector.submitCustomGeometry(pose, AdditiveGlow.of(SCRIPT), (matrix, consumer) -> {
             vertex(matrix, consumer, -half, half, u1, 1.0f, colour);

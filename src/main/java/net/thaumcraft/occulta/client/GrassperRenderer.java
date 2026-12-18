@@ -90,9 +90,9 @@ public class GrassperRenderer implements BlockEntityRenderer<GrassperBlockEntity
 
         pose.pushPose();
         pose.translate(0.5f, 0.5f, 0.5f);
-        pose.mulPose(Axis.ZP.rotationDegrees(180.0f));
+        pose.rotateDegrees(Axis.ZP, 180.0f);
         pose.translate(0.0f, -1.0f, 0.0f);
-        pose.mulPose(Axis.YP.rotationDegrees(giro(estado.facing)));
+        pose.rotateDegrees(Axis.YP, giro(estado.facing));
         for (String qual : new String[]{"stalktop", "leafright", "leaffront", "leafback", "leafleft",
                 "petalbackright", "stalkbottom", "petalfrontright", "petalbackleft", "petalfrontleft"}) {
             coletor.submitModelPart(this.raiz.getChild(qual), pose, tipo, luz,
@@ -105,7 +105,7 @@ public class GrassperRenderer implements BlockEntityRenderer<GrassperBlockEntity
         pose.translate(0.0f, ACIMA, 0.0f);
         pose.scale(TAMANHO, TAMANHO, TAMANHO);
         pose.translate(DESLOCA, DESCE, DESLOCA);
-        pose.mulPose(Axis.YP.rotationDegrees((float) (System.currentTimeMillis() % 36000L) / VOLTA));
+        pose.rotateDegrees(Axis.YP, (float) (System.currentTimeMillis() % 36000L) / VOLTA);
         estado.naBoca.submit(pose, coletor, luz, OverlayTexture.NO_OVERLAY, 0);
         pose.popPose();
     }
