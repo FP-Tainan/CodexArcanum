@@ -14,7 +14,7 @@ public class MagicalTreeClientTest implements FabricClientGameTest {
     public void runTest(ClientGameTestContext context) {
         try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
             singleplayer.getConnection().waitForChunksRender();
-            singleplayer.getServer().runCommand("gamemode creative");
+            singleplayer.getServer().runCommand("gamemode creative @p");
             singleplayer.getServer().runCommand("time set noon");
             singleplayer.getServer().runCommand("weather clear");
             singleplayer.getServer().runCommand("execute as @p at @s run tp @s ~ ~ ~ 0 -10");

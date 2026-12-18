@@ -23,7 +23,7 @@ public class ThaumatoriumClientTest implements FabricClientGameTest {
         try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
             singleplayer.getConnection().waitForChunksRender();
             var server = singleplayer.getServer();
-            server.runCommand("gamemode creative");
+            server.runCommand("gamemode creative @p");
             server.runCommand("time set noon");
             server.runCommand("tp @p ~ ~1 ~ 180 15");
             java.util.concurrent.atomic.AtomicReference<BlockPos> where = new java.util.concurrent.atomic.AtomicReference<>();

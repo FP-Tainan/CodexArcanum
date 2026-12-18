@@ -25,7 +25,7 @@ public class OccultaTormentClientTest implements FabricClientGameTest {
         try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
             singleplayer.getConnection().waitForChunksRender();
             var server = singleplayer.getServer();
-            server.runCommand("gamemode creative");
+            server.runCommand("gamemode creative @p");
 
             // o labirinto do andar de baixo, da porta de entrada, olhando para o sul
             server.runOnServer(s -> {

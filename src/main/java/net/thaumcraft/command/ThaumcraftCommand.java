@@ -1,8 +1,6 @@
 package net.thaumcraft.command;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
@@ -10,7 +8,10 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.thaumcraft.api.aspects.Aspect;
@@ -37,11 +38,12 @@ public final class ThaumcraftCommand {
     /** Quantos pontos de cada aspecto o {@code pontos} dá, se ninguém disser quantos. */
     private static final int DEFAULT_POINTS = 64;
 
-    private static final SuggestionProvider<CommandSourceStack> RESEARCH_KEYS =
-            (context, builder) -> SuggestionContext.suggest(Researches.ALL.keySet(), builder);
-    private static final SuggestionProvider<CommandSourceStack> ASPECT_TAGS =
-            (context, builder) -> SuggestionContext.suggest(
-                    Aspects.all().stream().map(Aspect::tag).toList(), builder);
+    // No 26.4 o comando só aceita sugestão de um tipo conhecido: as nossas são calculadas no servidor.
+    private static final SuggestionProvider<CommandSourceStack> RESEARCH_KEYS = SuggestionProviders.serverOnly(
+            (server, context, builder) -> SuggestionContext.suggest(Researches.ALL.keySet(), builder));
+    private static final SuggestionProvider<CommandSourceStack> ASPECT_TAGS = SuggestionProviders.serverOnly(
+            (server, context, builder) -> SuggestionContext.suggest(
+                    Aspects.all().stream().map(Aspect::tag).toList(), builder));
 
     private ThaumcraftCommand() {
     }
@@ -63,15 +65,15 @@ public final class ThaumcraftCommand {
                         .then(Commands.argument("quem", EntityArgument.players())
                                 .executes(context -> allResearch(context, EntityArgument.getPlayers(context, "quem")))))
                 .then(Commands.literal("dar")
-                        .then(Commands.argument("chave", StringArgumentType.word())
+                        .then(Commands.argument("chave", StringArgument.word())
                                 .suggests(RESEARCH_KEYS)
                                 .executes(context -> oneResearch(context,
                                         List.of(context.getSource().getPlayerOrException()),
-                                        StringArgumentType.getString(context, "chave")))
+                                        StringArgument.getString(context, "chave")))
                                 .then(Commands.argument("quem", EntityArgument.players())
                                         .executes(context -> oneResearch(context,
                                                 EntityArgument.getPlayers(context, "quem"),
-                                                StringArgumentType.getString(context, "chave"))))))
+                                                StringArgument.getString(context, "chave"))))))
                 .then(Commands.literal("limpar")
                         .executes(context -> forget(context, List.of(context.getSource().getPlayerOrException())))
                         .then(Commands.argument("quem", EntityArgument.players())
@@ -81,36 +83,38 @@ public final class ThaumcraftCommand {
         root.then(Commands.literal("pontos")
                 .executes(context -> points(context, List.of(context.getSource().getPlayerOrException()),
                         null, DEFAULT_POINTS))
-                .then(Commands.argument("quanto", IntegerArgumentType.integer(0, PlayerKnowledge.ASPECT_CAP))
+                .then(Commands.argument("quanto", IntegerArgument.integer(0, PlayerKnowledge.ASPECT_CAP))
                         .executes(context -> points(context, List.of(context.getSource().getPlayerOrException()),
-                                null, IntegerArgumentType.getInteger(context, "quanto")))
-                        .then(Commands.argument("aspecto", StringArgumentType.word())
+                                null, IntegerArgument.getInteger(context, "quanto")))
+                        .then(Commands.argument("aspecto", StringArgument.word())
                                 .suggests(ASPECT_TAGS)
                                 .executes(context -> points(context,
                                         List.of(context.getSource().getPlayerOrException()),
-                                        StringArgumentType.getString(context, "aspecto"),
-                                        IntegerArgumentType.getInteger(context, "quanto"))))));
+                                        StringArgument.getString(context, "aspecto"),
+                                        IntegerArgument.getInteger(context, "quanto"))))));
 
         // e o vis da varinha na mão, que é o outro custo do mod
         root.then(Commands.literal("varinha")
                 .executes(ThaumcraftCommand::fillWand));
 
         // um nó de aura bem na frente, para testar a varinha sem ter de sair procurando
-        SuggestionProvider<CommandSourceStack> types = (context, builder) -> SuggestionContext.suggest(
-                java.util.Arrays.stream(net.thaumcraft.api.nodes.NodeType.values())
-                        .map(t -> t.name().toLowerCase(java.util.Locale.ROOT)), builder);
-        SuggestionProvider<CommandSourceStack> modifiers = (context, builder) -> SuggestionContext.suggest(
-                java.util.stream.Stream.concat(java.util.stream.Stream.of("nenhum"),
-                        java.util.Arrays.stream(net.thaumcraft.api.nodes.NodeModifier.values())
-                                .map(m -> m.name().toLowerCase(java.util.Locale.ROOT))), builder);
+        SuggestionProvider<CommandSourceStack> types = SuggestionProviders.serverOnly(
+                (server, context, builder) -> SuggestionContext.suggest(
+                        java.util.Arrays.stream(net.thaumcraft.api.nodes.NodeType.values())
+                                .map(t -> t.name().toLowerCase(java.util.Locale.ROOT)), builder));
+        SuggestionProvider<CommandSourceStack> modifiers = SuggestionProviders.serverOnly(
+                (server, context, builder) -> SuggestionContext.suggest(
+                        java.util.stream.Stream.concat(java.util.stream.Stream.of("nenhum"),
+                                java.util.Arrays.stream(net.thaumcraft.api.nodes.NodeModifier.values())
+                                        .map(m -> m.name().toLowerCase(java.util.Locale.ROOT))), builder));
         root.then(Commands.literal("no")
                 .executes(context -> spawnNode(context, null, null))
-                .then(Commands.argument("tipo", StringArgumentType.word()).suggests(types)
-                        .executes(context -> spawnNode(context, StringArgumentType.getString(context, "tipo"), null))
-                        .then(Commands.argument("feitio", StringArgumentType.word()).suggests(modifiers)
+                .then(Commands.argument("tipo", StringArgument.word()).suggests(types)
+                        .executes(context -> spawnNode(context, StringArgument.getString(context, "tipo"), null))
+                        .then(Commands.argument("feitio", StringArgument.word()).suggests(modifiers)
                                 .executes(context -> spawnNode(context,
-                                        StringArgumentType.getString(context, "tipo"),
-                                        StringArgumentType.getString(context, "feitio"))))));
+                                        StringArgument.getString(context, "tipo"),
+                                        StringArgument.getString(context, "feitio"))))));
 
         dispatcher.register(root);
     }

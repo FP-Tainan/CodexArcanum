@@ -21,7 +21,7 @@ public class CreaturesClientTest implements FabricClientGameTest {
         try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
             singleplayer.getConnection().waitForChunksRender();
             var server = singleplayer.getServer();
-            server.runCommand("gamemode creative");
+            server.runCommand("gamemode creative @p");
             server.runCommand("difficulty easy");
             server.runCommand("time set midnight");
             server.runCommand("tp @p ~ ~ ~ 180 5");
@@ -73,7 +73,7 @@ public class CreaturesClientTest implements FabricClientGameTest {
             });
             context.waitTicks(40);
             context.takeScreenshot("criaturas");
-            server.runCommand("gamemode survival");
+            server.runCommand("gamemode survival @p");
             context.getInput().pressKey(options -> options.keyInventory);
             context.waitTicks(10);
             context.takeScreenshot("criaturas_inventario");

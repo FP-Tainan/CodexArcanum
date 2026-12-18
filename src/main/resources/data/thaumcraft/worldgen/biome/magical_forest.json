@@ -140,7 +140,8 @@
             }
           ]
         }
-      }
+      },
+      "modifier": "overlay"
     }
   },
   "carvers": [

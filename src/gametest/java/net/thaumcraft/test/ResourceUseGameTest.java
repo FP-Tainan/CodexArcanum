@@ -24,6 +24,7 @@ public class ResourceUseGameTest {
         var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
         Vec3 spot = helper.absoluteVec(new Vec3(1.5, 1.0, 1.5));
         player.snapTo(spot.x, spot.y, spot.z, 0.0f, 0.0f);
+        player.setYHeadRot(0.0f);
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(TCItems.ALUMENTUM, 2));
         player.getItemInHand(InteractionHand.MAIN_HAND).use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
         if (player.getItemInHand(InteractionHand.MAIN_HAND).getCount() != 1) helper.fail("o arremesso gasta um");

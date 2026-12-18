@@ -16,7 +16,7 @@ public class OccultaBrewClientTest implements FabricClientGameTest {
         try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
             singleplayer.getConnection().waitForChunksRender();
             var server = singleplayer.getServer();
-            server.runCommand("gamemode creative");
+            server.runCommand("gamemode creative @p");
             server.runCommand("time set noon");
 
             // três cozimentos diferentes, cada um com a sua cor e o seu nome

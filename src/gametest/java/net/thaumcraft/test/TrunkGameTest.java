@@ -36,6 +36,7 @@ public class TrunkGameTest {
         TravelingTrunkEntity t = TCEntities.TRAVELING_TRUNK.create(helper.getLevel(), EntitySpawnReason.COMMAND);
         BlockPos abs = helper.absolutePos(at);
         t.snapTo(abs.getX() + 0.5, abs.getY(), abs.getZ() + 0.5, 0.0f, 0.0f);
+        t.setYHeadRot(0.0f);
         t.setOwner(owner);
         t.setUpgrade(upgrade);
         t.setInvSize();

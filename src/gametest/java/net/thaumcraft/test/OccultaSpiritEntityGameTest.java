@@ -140,7 +140,8 @@ public class OccultaSpiritEntityGameTest {
                 new net.minecraft.world.phys.BlockHitResult(
                         net.minecraft.world.phys.Vec3.atCenterOf(onde), net.minecraft.core.Direction.UP,
                         onde, false)));
-        if (resultado != InteractionResult.SUCCESS) helper.fail("usá-lo num bloco solta o espírito");
+        // no 26.4 o ItemStack.useOn devolve um sucesso novo (com o item transformado), não a constante
+        if (!(resultado instanceof InteractionResult.Success)) helper.fail("usá-lo num bloco solta o espírito");
 
         var apareceram = level.getEntitiesOfClass(SpiritEntity.class, new AABB(onde).inflate(4.0));
         if (apareceram.size() != 1) {

@@ -306,6 +306,7 @@ public class OccultaVampirePlayerGameTest {
         Player lobo = helper.makeMockServerPlayerInLevel();
         Werewolf.grau(lobo, 5);
         lobo.snapTo(quem.getX(), quem.getY(), quem.getZ(), 0.0f, 0.0f);
+        lobo.setYHeadRot(0.0f);
 
         if (!VampirePowers.bebe(level, quem, lobo)) helper.fail("ele devia ter tentado morder");
         if (Vampire.sangueDe(quem) != 0) helper.fail("sangue de lobisomem não alimenta ninguém");

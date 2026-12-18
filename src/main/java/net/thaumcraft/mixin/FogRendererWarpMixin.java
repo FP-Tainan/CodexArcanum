@@ -16,7 +16,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class FogRendererWarpMixin {
     @Inject(method = "setupFog", at = @At("RETURN"))
     private void thaumcraft$warpFog(Camera camera, int renderDistanceInChunks, DeltaTracker deltaTracker, float darkenWorldAmount,
-                                    ClientLevel level, CallbackInfoReturnable<FogData> info) {
+                                    ClientLevel level, boolean shouldCreateBossFog,
+                                    CallbackInfoReturnable<FogData> info) {
         WarpClient.fog(info.getReturnValue());
     }
 }

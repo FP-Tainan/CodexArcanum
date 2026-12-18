@@ -93,6 +93,7 @@ public class ArcanaChainBeamRuneGameTest {
         porco.setNoAi(true);
         // o mago encostado no porco: ele estaria no alcance do salto
         quem.snapTo(porco.getX() + 0.5, porco.getY(), porco.getZ(), 0.0f, 0.0f);
+        quem.setYHeadRot(0.0f);
         float tinha = quem.getHealth();
 
         SpellCast.cast(level, Spell.of(Shapes.CHAIN, Essences.FROST_DAMAGE), quem, porco, porco.position());
@@ -148,6 +149,7 @@ public class ArcanaChainBeamRuneGameTest {
         // dois blocos atrás do porco, olhando para ele
         Vec3 atrás = porco.position().subtract(0.0, 0.0, 2.0);
         quem.snapTo(atrás.x, porco.getY(), atrás.z, 0.0f, 0.0f);
+        quem.setYHeadRot(0.0f);
         quem.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, porco.position()
                 .add(0.0, porco.getBbHeight() / 2.0, 0.0));
 

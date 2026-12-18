@@ -156,6 +156,7 @@ public class OccultaSummonRitesGameTest {
         for (var qualquer : level.getEntitiesOfClass(net.minecraft.world.entity.animal.camel.Camel.class,
                 new net.minecraft.world.phys.AABB(meio).inflate(Rites.CallCreatures.ALCANCE))) {
             qualquer.snapTo(meio.getX() + 10000.0, meio.getY(), meio.getZ() + 10000.0, 0.0f, 0.0f);
+            qualquer.setYHeadRot(0.0f);
             qualquer.discard();
         }
 
@@ -173,6 +174,7 @@ public class OccultaSummonRitesGameTest {
          * ninguém carregou.
          */
         bicho.snapTo(meio.getX() + 4.0, meio.getY() + 3.0, meio.getZ() + 4.0, 0.0f, 0.0f);
+        bicho.setYHeadRot(0.0f);
         bicho.setPersistenceRequired();
         level.addFreshEntity(bicho);
 

@@ -116,7 +116,7 @@ public class OccultaLeonardGameTest {
 
         // abaixo de um quarto, quatro
         ele.setHealth(ele.getMaxHealth() * 0.2f);
-        ele.setInvulnerableTime(0);
+        ele.damageCooldownTime = 0;
         tinha = ele.getHealth();
         ele.hurtServer(level, golpe, 1000.0f);
         tirou = tinha - ele.getHealth();
@@ -129,7 +129,7 @@ public class OccultaLeonardGameTest {
         // e crescido, um
         ele.addEffect(new MobEffectInstance(OccultaEffects.RESIZING, 200, LeonardEntity.CRESCE));
         if (!ele.crescido()) helper.fail("o Redimensionar de grau três conta como crescido");
-        ele.setInvulnerableTime(0);
+        ele.damageCooldownTime = 0;
         tinha = ele.getHealth();
         ele.hurtServer(level, golpe, 1000.0f);
         tirou = tinha - ele.getHealth();
@@ -163,7 +163,7 @@ public class OccultaLeonardGameTest {
         }
 
         ele.setHealth(ele.getMaxHealth() * 0.3f);
-        ele.setInvulnerableTime(0);
+        ele.damageCooldownTime = 0;
         tinha = ele.getHealth();
         ele.feriDeFraqueza(level, 100);
         float tirou = tinha - ele.getHealth();

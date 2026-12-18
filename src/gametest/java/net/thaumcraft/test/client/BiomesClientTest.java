@@ -31,7 +31,7 @@ public class BiomesClientTest implements FabricClientGameTest {
                 }).create()) {
             singleplayer.getConnection().waitForChunksRender();
             var server = singleplayer.getServer();
-            server.runCommand("gamemode creative");
+            server.runCommand("gamemode creative @p");
             server.runCommand("time set noon");
             server.runCommand("weather clear");
             visit(context, singleplayer, TCBiomes.MAGICAL_FOREST, "bioma_floresta_magica", true);

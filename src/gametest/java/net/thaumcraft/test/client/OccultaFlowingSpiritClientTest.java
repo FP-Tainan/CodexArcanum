@@ -18,7 +18,7 @@ public class OccultaFlowingSpiritClientTest implements FabricClientGameTest {
         try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
             singleplayer.getConnection().waitForChunksRender();
             var server = singleplayer.getServer();
-            server.runCommand("gamemode creative");
+            server.runCommand("gamemode creative @p");
             server.runCommand("time set noon");
 
             server.runOnServer(s -> {

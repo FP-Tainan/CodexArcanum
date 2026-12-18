@@ -141,24 +141,22 @@ public class OccultaShiftingSeasonsGameTest {
         BlockPos meio = helper.absolutePos(new BlockPos(2, 2, 2));
         var dentro = comANota();
 
+        // o mundo de provas do 26.4 é um deserto plano (era planície): o destino é o que o chão não for
         var antes = level.getBiome(meio);
-        if (antes.is(Biomes.DESERT)) {
-            helper.fail("a prova precisa de começar fora do deserto");
-            return;
-        }
+        var alvo = antes.is(Biomes.DESERT) ? Biomes.PLAINS : Biomes.DESERT;
 
         // sem bioma nos temperos: nada acontece
         Brew.applyToBlock(level, dentro, meio, Direction.UP, 1, new BrewModifiers());
-        if (level.getBiome(meio).is(Biomes.DESERT)) {
+        if (level.getBiome(meio).is(alvo)) {
             helper.fail("um frasco sem nota não muda bioma nenhum");
             return;
         }
 
         BrewModifiers temperos = new BrewModifiers();
-        temperos.bioma = Biomes.DESERT;
+        temperos.bioma = alvo;
         Brew.applyToBlock(level, dentro, meio, Direction.UP, 1, temperos);
-        if (!level.getBiome(meio).is(Biomes.DESERT)) {
-            helper.fail("com a nota o chão vira deserto: é " + level.getBiome(meio));
+        if (!level.getBiome(meio).is(alvo)) {
+            helper.fail("com a nota o chão vira " + alvo + ": é " + level.getBiome(meio));
             return;
         }
 

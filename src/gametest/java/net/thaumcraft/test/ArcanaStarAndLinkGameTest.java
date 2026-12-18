@@ -48,6 +48,7 @@ public class ArcanaStarAndLinkGameTest {
         ServerPlayer quem = (ServerPlayer) helper.makeMockServerPlayer(GameType.CREATIVE);
         // ele nasce na origem do mundo, e não na arena: sem isto as duas provas chamam estrelas no mesmo lugar
         quem.snapTo(helper.absoluteVec(new net.minecraft.world.phys.Vec3(2.5, 2.0, 2.5)), 0.0f, 0.0f);
+        quem.setYHeadRot(0.0f);
 
         if (!Essences.FALLING_STAR.onEntity(level,
                 Spell.of(Shapes.SELF, Essences.FALLING_STAR), quem, quem)) {
@@ -83,6 +84,7 @@ public class ArcanaStarAndLinkGameTest {
         ServerPlayer quem = (ServerPlayer) helper.makeMockServerPlayer(GameType.CREATIVE);
 
         quem.snapTo(helper.absoluteVec(new net.minecraft.world.phys.Vec3(2.5, 2.0, 2.5)), 0.0f, 0.0f);
+        quem.setYHeadRot(0.0f);
 
         Spell forte = new Spell(List.of(new Spell.Stage(Shapes.SELF,
                 List.of(Essences.FALLING_STAR), List.of(Modifiers.DAMAGE))));
@@ -163,6 +165,7 @@ public class ArcanaStarAndLinkGameTest {
         pobre.setGameMode(GameType.SURVIVAL);
         rico.setGameMode(GameType.SURVIVAL);
         rico.snapTo(pobre.position().add(1.0, 0.0, 0.0), 0.0f, 0.0f);
+        rico.setYHeadRot(0.0f);
 
         Mana.set(pobre, new Mana(50, 100.0f, 0.0f));
         Mana.set(rico, new Mana(50, 5000.0f, 0.0f));
@@ -192,6 +195,7 @@ public class ArcanaStarAndLinkGameTest {
         pobre.setGameMode(GameType.SURVIVAL);
         longe.setGameMode(GameType.SURVIVAL);
         longe.snapTo(pobre.position().add(20.0, 0.0, 0.0), 0.0f, 0.0f);
+        longe.setYHeadRot(0.0f);
 
         Mana.set(pobre, new Mana(50, 100.0f, 0.0f));
         Mana.set(longe, new Mana(50, 5000.0f, 0.0f));

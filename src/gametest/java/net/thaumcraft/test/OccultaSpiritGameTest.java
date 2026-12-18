@@ -336,25 +336,51 @@ public class OccultaSpiritGameTest {
             if (level.getBlockState(casa).is(OccultaBlocks.WISPY_COTTON)) antes.add(casa.immutable());
         }
 
-        int postas = 0;
-        for (long semente = 0L; semente < 30L; semente++) {
-            postas += SpiritPlants.patch(chunk, RandomSource.create(semente));
-        }
-        if (postas == 0) helper.fail("a moita devia ter posto alguma coisa");
-
-        // e nada do que ela pôs está fora das dezesseis casas deste pedaço
-        for (BlockPos casa : BlockPos.betweenClosed(
-                new BlockPos(minX - 16, level.getMinY(), minZ - 16),
-                new BlockPos(minX + 31, level.getMaxY(), minZ + 31))) {
-            if (!level.getBlockState(casa).is(OccultaBlocks.WISPY_COTTON)) continue;
-            if (antes.contains(casa)) continue;
-            if (casa.getX() < minX || casa.getX() > minX + 15
-                    || casa.getZ() < minZ || casa.getZ() > minZ + 15) {
-                helper.fail("a moita saiu do pedaço, em " + casa);
-                return;
+        // o mundo de provas do 26.4 é um deserto plano, e areia não dá algodão: forra-se de relva o chão
+        // deste pedaço e desfaz-se tudo no fim. A prova corre numa batida só, então ninguém vê o chão trocado
+        int marca = net.minecraft.world.level.block.Block.UPDATE_CLIENTS;
+        java.util.Map<BlockPos, net.minecraft.world.level.block.state.BlockState> chão = new java.util.HashMap<>();
+        for (int x = minX; x < minX + 16; x++) {
+            for (int z = minZ; z < minZ + 16; z++) {
+                BlockPos topo = new BlockPos(x,
+                        chunk.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z);
+                var era = chunk.getBlockState(topo);
+                if (!era.is(Blocks.SAND) && !era.is(Blocks.SANDSTONE)) continue;
+                chão.put(topo, era);
+                chunk.setBlockState(topo, Blocks.GRASS_BLOCK.defaultBlockState(), marca);
             }
         }
-        helper.succeed();
+
+        try {
+            int postas = 0;
+            for (long semente = 0L; semente < 30L; semente++) {
+                postas += SpiritPlants.patch(chunk, RandomSource.create(semente));
+            }
+            if (postas == 0) helper.fail("a moita devia ter posto alguma coisa");
+
+            // e nada do que ela pôs está fora das dezesseis casas deste pedaço
+            for (BlockPos casa : BlockPos.betweenClosed(
+                    new BlockPos(minX - 16, level.getMinY(), minZ - 16),
+                    new BlockPos(minX + 31, level.getMaxY(), minZ + 31))) {
+                if (!level.getBlockState(casa).is(OccultaBlocks.WISPY_COTTON)) continue;
+                if (antes.contains(casa)) continue;
+                if (casa.getX() < minX || casa.getX() > minX + 15
+                        || casa.getZ() < minZ || casa.getZ() > minZ + 15) {
+                    helper.fail("a moita saiu do pedaço, em " + casa);
+                    return;
+                }
+            }
+            helper.succeed();
+        } finally {
+            // tira o algodão que esta prova pôs e devolve a areia
+            for (var casa : chão.entrySet()) {
+                BlockPos cima = casa.getKey().above();
+                if (!antes.contains(cima) && chunk.getBlockState(cima).is(OccultaBlocks.WISPY_COTTON)) {
+                    chunk.setBlockState(cima, Blocks.AIR.defaultBlockState(), marca);
+                }
+                chunk.setBlockState(casa.getKey(), casa.getValue(), marca);
+            }
+        }
     }
 
     // ------------------------------------------------------------------ o espírito fluente

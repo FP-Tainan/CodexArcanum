@@ -24,6 +24,7 @@ public class WardingFocusGameTest {
         var player = helper.makeMockServerPlayerInLevel();
         Vec3 feet = helper.absoluteVec(new Vec3(1.5, 1.0, 1.5));
         player.snapTo(feet.x, feet.y, feet.z, 0.0f, 0.0f);
+        player.setYHeadRot(0.0f);
         ItemStack wand = new ItemStack(TCItems.WAND);
         wand.set(TCComponents.WAND_FOCUS, "warding");
         AspectList vis = new AspectList();

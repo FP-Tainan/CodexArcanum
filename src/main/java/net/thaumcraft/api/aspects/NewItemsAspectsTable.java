@@ -386,6 +386,25 @@ final class NewItemsAspectsTable {
         r.item("minecraft:bamboo_button", new AspectList().add(Aspects.TREE, 1).add(Aspects.MECHANISM, 1));
         r.item("minecraft:crimson_button", new AspectList().add(Aspects.TREE, 1).add(Aspects.MECHANISM, 1));
         r.item("minecraft:warped_button", new AspectList().add(Aspects.TREE, 1).add(Aspects.MECHANISM, 1));
+        r.item("minecraft:poplar_button", new AspectList().add(Aspects.TREE, 1).add(Aspects.MECHANISM, 1));
+
+        // o que o 26.3 e o 26.4 trouxeram (escrito à mão: o aspectos-novos.js ficou no PC antigo)
+        r.item("minecraft:polished_calcite_bricks", new AspectList().add(Aspects.EARTH, 1).add(Aspects.CRYSTAL, 1));
+        r.item("minecraft:chiseled_soulshale", new AspectList().add(Aspects.EARTH, 1).add(Aspects.SOUL, 1).add(Aspects.ORDER, 1));
+        r.item("minecraft:red_shrub", new AspectList().add(Aspects.PLANT, 1).add(Aspects.SENSES, 1));
+        r.item("minecraft:shelf_mushroom", new AspectList().add(Aspects.PLANT, 1).add(Aspects.DARKNESS, 1).add(Aspects.TREE, 1));
+        r.item("minecraft:brittle_ice", new AspectList().add(Aspects.COLD, 3).add(Aspects.ENTROPY, 1));
+        r.item("minecraft:ice_crystal", new AspectList().add(Aspects.COLD, 2).add(Aspects.CRYSTAL, 2));
+        r.item("minecraft:icicle", new AspectList().add(Aspects.COLD, 2).add(Aspects.WEAPON, 1));
+        r.item("minecraft:ice_ball", new AspectList().add(Aspects.COLD, 2).add(Aspects.WEAPON, 1));
+        r.item("minecraft:music_disc_flurry", new AspectList().add(Aspects.SENSES, 4).add(Aspects.AIR, 4).add(Aspects.COLD, 4).add(Aspects.GREED, 4));
+        // os mapas de estrutura, que no 26.4 viraram itens próprios: o mesmo de um mapa cheio
+        for (String mapa : new String[]{"ocean_monument", "woodland_mansion", "buried_trial_chambers", "jungle_pyramid",
+                "swamp_hut", "desert_village", "plains_village", "savanna_village", "snowy_village", "taiga_village",
+                "buried_treasure", "buried_ancient_city", "buried_mineshaft", "desert_pyramid", "abandoned_camp",
+                "warm_ocean_ruins"}) {
+            r.item("minecraft:" + mapa + "_map", new AspectList().add(Aspects.MIND, 2).add(Aspects.SENSES, 2).add(Aspects.TRAVEL, 2));
+        }
         r.tagIfAbsent("minecraft:slabs", new AspectList().add(Aspects.EARTH, 1));
         r.tagIfAbsent("minecraft:stairs", new AspectList().add(Aspects.EARTH, 1));
         r.tagIfAbsent("minecraft:walls", new AspectList().add(Aspects.EARTH, 1));

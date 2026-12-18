@@ -106,7 +106,7 @@ public class OccultaGhostGameTest {
         vestido.setItemSlot(EquipmentSlot.LEGS, new ItemStack(Items.NETHERITE_LEGGINGS));
         vestido.setItemSlot(EquipmentSlot.FEET, new ItemStack(Items.NETHERITE_BOOTS));
         vestido.setHealth(vestido.getMaxHealth());
-        vestido.setInvulnerableTime(0);
+        vestido.damageCooldownTime = 0;
         tinha = vestido.getHealth();
         if (!espectro.doHurtTarget(level, vestido)) helper.fail("e devia pegar no de netherita também");
         float perdeuVestido = tinha - vestido.getHealth();
@@ -214,7 +214,7 @@ public class OccultaGhostGameTest {
         // e longe, nada
         bicho.setPos(meio.getX() + 0.5, meio.getY(), meio.getZ() + 10.5);
         bicho.setHealth(bicho.getMaxHealth());
-        bicho.setInvulnerableTime(0);
+        bicho.damageCooldownTime = 0;
         tinha = bicho.getHealth();
         banshee.grita(level);
         if (bicho.getHealth() != tinha) helper.fail("a dez blocos, o grito não pega");

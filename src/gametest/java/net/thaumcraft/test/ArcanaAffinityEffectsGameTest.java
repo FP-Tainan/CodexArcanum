@@ -78,6 +78,7 @@ public class ArcanaAffinityEffectsGameTest {
         helper.setBlock(gelo, Blocks.ICE.defaultBlockState());
         var centro = net.minecraft.world.phys.Vec3.atBottomCenterOf(helper.absolutePos(gelo.above()));
         quem.snapTo(centro.x, centro.y, centro.z, 0.0f, 0.0f);
+        quem.setYHeadRot(0.0f);
         AffinityEffects.tick(quem);
         if (Math.abs(quem.getAttributeValue(Attributes.MOVEMENT_SPEED) - base) > 1.0e-6) {
             helper.fail("em cima do gelo, não atrasa");

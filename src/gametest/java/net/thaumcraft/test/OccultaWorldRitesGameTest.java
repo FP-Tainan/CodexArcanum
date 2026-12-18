@@ -396,6 +396,7 @@ public class OccultaWorldRitesGameTest {
             return;
         }
         bicho.snapTo(meio.getX() + 4.5, meio.getY(), meio.getZ() + 0.5, 0.0f, 0.0f);
+        bicho.setYHeadRot(0.0f);
         level.addFreshEntity(bicho);
 
         var qual = new Rites.CurseOfBlindness(10, 15);
@@ -425,6 +426,7 @@ public class OccultaWorldRitesGameTest {
             return;
         }
         longe.snapTo(meio.getX() + 20.5, meio.getY(), meio.getZ() + 0.5, 0.0f, 0.0f);
+        longe.setYHeadRot(0.0f);
         level.addFreshEntity(longe);
 
         var qual = new Rites.CurseOfBlindness(6, 15);

@@ -18,7 +18,8 @@
             }
           ]
         }
-      }
+      },
+      "modifier": "overlay"
     }
   },
   "carvers": [],

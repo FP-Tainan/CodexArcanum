@@ -336,9 +336,12 @@ public class ForbiddenGameTest {
     public void theBlinkFocusTakesYouThere(GameTestHelper helper) {
         BlockPos parede = new BlockPos(1, 2, 5);
         helper.setBlock(parede, net.minecraft.world.level.block.Blocks.STONE);
+        // a mira sai dos olhos (2 + 1,62): a parede tem de chegar lá, senão o raio passa por cima dela
+        helper.setBlock(parede.above(), net.minecraft.world.level.block.Blocks.STONE);
         var player = helper.makeMockServerPlayerInLevel();
         var pes = helper.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 2.0, 1.5));
         player.snapTo(pes.x, pes.y, pes.z, 0.0f, 0.0f);
+        player.setYHeadRot(0.0f);
 
         ItemStack wand = varinhaComFoco("blink");
         player.getInventory().setItem(0, wand);
@@ -364,10 +367,13 @@ public class ForbiddenGameTest {
     public void theBlinkFocusBurnsWithHellfire(GameTestHelper helper) {
         BlockPos parede = new BlockPos(1, 2, 5);
         helper.setBlock(parede, net.minecraft.world.level.block.Blocks.STONE);
+        // a mira sai dos olhos (2 + 1,62): a parede tem de chegar lá, senão o raio passa por cima dela
+        helper.setBlock(parede.above(), net.minecraft.world.level.block.Blocks.STONE);
         var porco = helper.spawn(net.minecraft.world.entity.EntityTypes.PIG, new BlockPos(1, 2, 4));
         var player = helper.makeMockServerPlayerInLevel();
         var pes = helper.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 2.0, 1.5));
         player.snapTo(pes.x, pes.y, pes.z, 0.0f, 0.0f);
+        player.setYHeadRot(0.0f);
 
         ItemStack wand = varinhaComFoco("blink");
         wand.set(net.thaumcraft.registry.TCComponents.FOCUS_UPGRADES,

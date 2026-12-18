@@ -34,6 +34,7 @@ public class OccultaCompassGameTest {
         ServerPlayer quem = helper.makeMockServerPlayerInLevel();
         BlockPos meio = helper.absolutePos(new BlockPos(2, 2, 2));
         quem.snapTo(meio.getX() + 0.5, meio.getY(), meio.getZ() + 0.5, 0.0f, 0.0f);
+        quem.setYHeadRot(0.0f);
 
         ItemStack bússola = new ItemStack(OccultaItems.PLAYER_COMPASS);
         if (EntityLocatorItem.cara(bússola) != 0) helper.fail("uma bússola nova não aponta para nada");
@@ -54,6 +55,7 @@ public class OccultaCompassGameTest {
 
         // virando-se meia volta, a agulha vira com quem a traz
         quem.snapTo(meio.getX() + 0.5, meio.getY(), meio.getZ() + 0.5, 180.0f, 0.0f);
+        quem.setYHeadRot(180.0f);
         bate(level, bússola, quem);
         int deCostas = EntityLocatorItem.cara(bússola);
         if (deCostas == deFrente) helper.fail("virando-se, a agulha vira: " + deFrente + " e " + deCostas);
@@ -113,6 +115,7 @@ public class OccultaCompassGameTest {
 
         ItemStack bússola = new ItemStack(OccultaItems.SHELF_COMPASS);
         quem.snapTo(perto.getX() + 0.5, perto.getY(), perto.getZ() + 0.5, 0.0f, 0.0f);
+        quem.setYHeadRot(0.0f);
         PoppetShelfCompassItem.conta(bússola, level, quem);
         if (PoppetShelfCompassItem.cara(bússola) != PoppetShelfCompassItem.PERTO.length) {
             helper.fail("a bússola na mão esquenta até o fim, e está em "

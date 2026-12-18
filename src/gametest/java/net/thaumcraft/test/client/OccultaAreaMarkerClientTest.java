@@ -24,7 +24,7 @@ public class OccultaAreaMarkerClientTest implements FabricClientGameTest {
         try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
             singleplayer.getConnection().waitForChunksRender();
             var server = singleplayer.getServer();
-            server.runCommand("gamemode spectator");
+            server.runCommand("gamemode spectator @p");
             server.runCommand("time set noon");
             server.runCommand("difficulty peaceful");
             server.runCommand("gamerule doMobSpawning false");
@@ -59,7 +59,7 @@ public class OccultaAreaMarkerClientTest implements FabricClientGameTest {
             context.takeScreenshot("a_mandragora_de_perto");
 
             // e as duas na mão de quem as leva
-            server.runCommand("gamemode survival");
+            server.runCommand("gamemode survival @p");
             server.runOnServer(s -> {
                 var jogador = s.getPlayerList().getPlayers().getFirst();
                 jogador.getInventory().setItem(0, new ItemStack(OccultaItems.WOLF_MARKER));

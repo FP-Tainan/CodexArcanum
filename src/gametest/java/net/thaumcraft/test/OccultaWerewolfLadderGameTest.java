@@ -383,6 +383,7 @@ public class OccultaWerewolfLadderGameTest {
         Player quem = helper.makeMockServerPlayerInLevel();
         BlockPos pé = helper.absolutePos(new BlockPos(3, 2, 3));
         quem.snapTo(pé.getX() + 0.5, pé.getY(), pé.getZ() + 0.5, 0.0f, 0.0f);
+        quem.setYHeadRot(0.0f);
         Werewolf.grau(quem, 10);
         Werewolf.forma(quem, Werewolf.Forma.LOBO);
 
@@ -415,6 +416,7 @@ public class OccultaWerewolfLadderGameTest {
         Player quem = helper.makeMockServerPlayerInLevel();
         BlockPos pé = helper.absolutePos(new BlockPos(3, 2, 3));
         quem.snapTo(pé.getX() + 0.5, pé.getY(), pé.getZ() + 0.5, 0.0f, 0.0f);
+        quem.setYHeadRot(0.0f);
         Werewolf.grau(quem, 10);
         Werewolf.forma(quem, Werewolf.Forma.LOBISOMEM);
 

@@ -42,6 +42,7 @@ public class PrimalFocusGameTest {
         var player = helper.makeMockServerPlayerInLevel();
         Vec3 spot = helper.absoluteVec(new Vec3(1.5, 1.0, 1.5));
         player.snapTo(spot.x, spot.y, spot.z, 0.0f, 0.0f);
+        player.setYHeadRot(0.0f);
         ItemStack wand = new ItemStack(TCItems.WAND);
         wand.set(TCComponents.WAND_FOCUS, "primal");
         AspectList vis = new AspectList();

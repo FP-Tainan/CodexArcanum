@@ -2,9 +2,7 @@ package net.thaumcraft.client.render;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.client.color.item.ItemTintSource;
-import net.minecraft.client.color.item.ItemTintSources;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.thaumcraft.Thaumcraft;
@@ -13,7 +11,6 @@ import net.thaumcraft.api.aspects.Aspects;
 import net.thaumcraft.item.CrystalEssenceItem;
 import org.jetbrains.annotations.Nullable;
 
-import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -41,19 +38,10 @@ public record AspectTint() implements ItemTintSource {
         return CODEC;
     }
 
-    /**
-     * Põe a tinta na lista do jogo. O Fabric não abre essa lista, e o jogo a guarda num campo privado; como o
-     * jogo não é ofuscado, o campo é achado pelo nome.
-     */
-    @SuppressWarnings("unchecked")
+    /** Põe no registro do cliente: no 26.4 essas listas viraram registros, e o campo que se abria sumiu. */
     public static void register() {
-        try {
-            Field field = ItemTintSources.class.getDeclaredField("ID_MAPPER");
-            field.setAccessible(true);
-            var mapper = (ExtraCodecs.LateBoundIdMapper<net.minecraft.resources.Identifier, MapCodec<? extends ItemTintSource>>) field.get(null);
-            mapper.put(Thaumcraft.id("aspect"), CODEC);
-        } catch (ReflectiveOperationException e) {
-            Thaumcraft.LOGGER.error("não consegui registrar a tinta de aspecto", e);
-        }
+        net.minecraft.core.Registry.register(
+                net.minecraft.client.core.registries.BuiltInClientRegistries.ITEM_TINT_SOURCE_TYPE,
+                Thaumcraft.id("aspect"), CODEC);
     }
 }

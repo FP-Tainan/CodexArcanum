@@ -192,7 +192,8 @@ public class OccultaLilithGameTest {
          */
         Player quem = helper.makeMockServerPlayerInLevel();
         quem.snapTo(lilith.getX() + 1.0, lilith.getY(), lilith.getZ(), 0.0f, 0.0f);
-        lilith.setInvulnerableTime(0);
+        quem.setYHeadRot(0.0f);
+        lilith.damageCooldownTime = 0;
         lilith.setHealth(1.0f);
         lilith.hurtServer(level, level.damageSources().playerAttack(
                 (net.minecraft.server.level.ServerPlayer) quem), 1000.0f);
@@ -221,6 +222,7 @@ public class OccultaLilithGameTest {
         var lilith = amiga(helper, new BlockPos(5, 2, 5));
         Player quem = mortal(helper.makeMockServerPlayerInLevel());
         quem.snapTo(lilith.getX(), lilith.getY(), lilith.getZ(), 0.0f, 0.0f);
+        quem.setYHeadRot(0.0f);
         quem.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,
                 new ItemStack(OccultaItems.GOBLET));
         lilith.interact(quem, net.minecraft.world.InteractionHand.MAIN_HAND,
@@ -241,6 +243,7 @@ public class OccultaLilithGameTest {
         Vampire.levantaOTeto(vamp, Vampire.TETO);
         Vampire.grau(vamp, 4);
         vamp.snapTo(outra.getX(), outra.getY(), outra.getZ(), 0.0f, 0.0f);
+        vamp.setYHeadRot(0.0f);
         vamp.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,
                 new ItemStack(OccultaItems.GARLIC));
         outra.interact(vamp, net.minecraft.world.InteractionHand.MAIN_HAND,
@@ -256,7 +259,8 @@ public class OccultaLilithGameTest {
         var lilith = helper.spawn(net.thaumcraft.occulta.OccultaEntities.LILITH, onde);
         Player quem = helper.makeMockServerPlayerInLevel();
         quem.snapTo(lilith.getX() + 1.0, lilith.getY(), lilith.getZ(), 0.0f, 0.0f);
-        lilith.setInvulnerableTime(0);
+        quem.setYHeadRot(0.0f);
+        lilith.damageCooldownTime = 0;
         lilith.setHealth(1.0f);
         lilith.hurtServer(level, level.damageSources().playerAttack(
                 (net.minecraft.server.level.ServerPlayer) quem), 1000.0f);

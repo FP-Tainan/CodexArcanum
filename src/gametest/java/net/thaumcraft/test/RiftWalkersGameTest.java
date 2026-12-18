@@ -26,6 +26,7 @@ public class RiftWalkersGameTest {
 
         Enderman perto = EntityTypes.ENDERMAN.create(helper.getLevel(), EntitySpawnReason.EVENT);
         perto.snapTo(helper.absoluteVec(new net.minecraft.world.phys.Vec3(2.5, 2.0, 1.5)), 0.0f, 0.0f);
+        perto.setYHeadRot(0.0f);
         helper.getLevel().addFreshEntity(perto);
         if (!RiftWalkers.walksTheVeil(perto)) helper.fail("este estava ao pé de uma fenda");
 

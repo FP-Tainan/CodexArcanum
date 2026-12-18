@@ -59,6 +59,11 @@ public class ArcanaAreaShapesGameTest {
     public void theZoneCarriesWhatIsLeft(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         ServerPlayer quem = (ServerPlayer) helper.makeMockServerPlayer(GameType.CREATIVE);
+        // o jogador de mentira, sem mundo, fica no (0,0,0): ali conjuram todas as provas que o usam, e uma
+        // apaga as áreas da outra. Cada uma conjura na sua arena (com os cinco números: o snapTo de três do
+        // ServerPlayer mexe na conexão, que este jogador não tem)
+        Vec3 arena = helper.absoluteVec(new Vec3(4.5, 2.0, 4.5));
+        quem.snapTo(arena.x, arena.y, arena.z, 0.0f, 0.0f);
 
         Spell frase = new Spell(List.of(
                 new Spell.Stage(Shapes.ZONE, List.of(), List.of()),
@@ -97,6 +102,9 @@ public class ArcanaAreaShapesGameTest {
     public void theZoneAddsAndTheWallMultiplies(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         ServerPlayer quem = (ServerPlayer) helper.makeMockServerPlayer(GameType.CREATIVE);
+        // conjura na própria arena, e não no (0,0,0) que as outras provas dividem
+        Vec3 arena = helper.absoluteVec(new Vec3(4.5, 2.0, 4.5));
+        quem.snapTo(arena.x, arena.y, arena.z, 0.0f, 0.0f);
 
         float zona = raioDe(helper, level, quem, Shapes.ZONE);
         if (Math.abs(zona - 2.0f) > 0.01f) helper.fail("a Zona nasce com dois blocos, e nasceu com " + zona);
@@ -144,6 +152,7 @@ public class ArcanaAreaShapesGameTest {
         área.setRadius(3.0f);
         área.setLife(100);
         área.snapTo(porco.getX(), porco.getY(), porco.getZ(), 0.0f, 0.0f);
+        área.setYHeadRot(0.0f);
         level.addFreshEntity(área);
 
         helper.succeedWhen(() -> {

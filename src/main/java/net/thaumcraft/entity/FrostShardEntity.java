@@ -137,7 +137,7 @@ public class FrostShardEntity extends ThrowableProjectile {
                 }
                 if (this.isFragile()) {
                     // o estilhaço se parte, e o alvo nem fica invulnerável nem é empurrado de verdade
-                    target.setInvulnerableTime(0);
+                    if (target instanceof LivingEntity alvo) alvo.damageCooldownTime = 0;
                     this.discard();
                     level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.GLASS.breakSound().orElseThrow().value(), SoundSource.NEUTRAL, 0.3f,
                             1.2f / (this.random.nextFloat() * 0.2f + 0.9f));

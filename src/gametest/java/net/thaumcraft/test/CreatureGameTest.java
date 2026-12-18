@@ -104,6 +104,7 @@ public class CreatureGameTest {
         var player = helper.makeMockServerPlayerInLevel();
         Vec3 spot = helper.absoluteVec(new Vec3(1.5, 1.0, 0.5));
         player.snapTo(spot.x, spot.y, spot.z, 0.0f, 8.0f);
+        player.setYHeadRot(0.0f);
         var cow = helper.spawn(EntityTypes.COW, new BlockPos(1, 1, 6));
         cow.setNoAi(true);
         // mira no meio da vaca

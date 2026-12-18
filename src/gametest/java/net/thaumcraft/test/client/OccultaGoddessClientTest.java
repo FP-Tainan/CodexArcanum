@@ -24,7 +24,7 @@ public class OccultaGoddessClientTest implements FabricClientGameTest {
         try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
             singleplayer.getConnection().waitForChunksRender();
             var server = singleplayer.getServer();
-            server.runCommand("gamemode spectator");
+            server.runCommand("gamemode spectator @p");
             server.runCommand("time set noon");
             server.runCommand("difficulty peaceful");
             server.runCommand("gamerule doMobSpawning false");
@@ -56,7 +56,7 @@ public class OccultaGoddessClientTest implements FabricClientGameTest {
             context.takeScreenshot("a_deusa_de_lado");
 
             // e a mesma na mão de quem a leva
-            server.runCommand("gamemode survival");
+            server.runCommand("gamemode survival @p");
             server.runOnServer(s -> {
                 var jogador = s.getPlayerList().getPlayers().getFirst();
                 jogador.getInventory().setItem(0, new ItemStack(OccultaItems.GODDESS_STATUE));

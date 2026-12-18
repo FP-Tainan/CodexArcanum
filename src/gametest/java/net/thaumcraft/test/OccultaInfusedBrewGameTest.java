@@ -44,6 +44,7 @@ public class OccultaInfusedBrewGameTest {
         var quem = helper.makeMockServerPlayerInLevel();
         Vec3 onde = helper.absoluteVec(new Vec3(x, 2.0, z));
         quem.snapTo(onde.x, onde.y, onde.z, rumo, 0.0f);
+        quem.setYHeadRot(rumo);
         return quem;
     }
 

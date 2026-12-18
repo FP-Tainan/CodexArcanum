@@ -84,12 +84,14 @@ public class ArcanaWorldGameTest {
 
         Vec3 marcado = helper.absoluteVec(new Vec3(2.5, 2.0, 2.5));
         quem.snapTo(marcado, 0.0f, 0.0f);
+        quem.setYHeadRot(0.0f);
         if (!Essences.MARK.onEntity(level, Spell.of(Shapes.SELF, Essences.MARK), quem, quem)) {
             helper.fail("a Marca devia pegar");
         }
         if (!MarkData.of(quem).posta()) helper.fail("e ficar posta");
 
         quem.snapTo(helper.absoluteVec(new Vec3(6.5, 2.0, 6.5)), 0.0f, 0.0f);
+        quem.setYHeadRot(0.0f);
         if (!Essences.RECALL.onEntity(level, Spell.of(Shapes.SELF, Essences.RECALL), quem, quem)) {
             helper.fail("e o Chamado devia trazer de volta");
         }
@@ -107,6 +109,7 @@ public class ArcanaWorldGameTest {
         ServerLevel level = helper.getLevel();
         var quem = helper.makeMockPlayer(GameType.CREATIVE);
         quem.snapTo(helper.absoluteVec(new Vec3(1.5, 2.0, 1.5)), 0.0f, 0.0f);
+        quem.setYHeadRot(0.0f);
 
         var porco = helper.spawn(EntityTypes.PIG, new BlockPos(5, 2, 5));
         porco.setNoAi(true);

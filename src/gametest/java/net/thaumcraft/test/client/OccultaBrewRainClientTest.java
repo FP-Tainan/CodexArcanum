@@ -31,7 +31,7 @@ public class OccultaBrewRainClientTest implements FabricClientGameTest {
         try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
             singleplayer.getConnection().waitForChunksRender();
             var server = singleplayer.getServer();
-            server.runCommand("gamemode spectator");
+            server.runCommand("gamemode spectator @p");
             context.waitTicks(20);
             server.runCommand("time set noon");
             server.runCommand("execute at @p run summon minecraft:marker ~ ~ ~ {Tags:[\"chuva\"]}");

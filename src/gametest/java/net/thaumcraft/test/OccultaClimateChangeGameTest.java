@@ -150,17 +150,16 @@ public class OccultaClimateChangeGameTest {
         var level = helper.getLevel();
         BlockPos meio = helper.absolutePos(new BlockPos(3, 2, 3));
         var biomas = level.registryAccess().lookupOrThrow(Registries.BIOME);
-        var deserto = biomas.get(net.minecraft.world.level.biome.Biomes.DESERT).orElseThrow();
 
+        // o mundo de provas do 26.4 é um deserto plano (era planície): o destino é o que o chão não for
         var antes = level.getBiome(meio);
-        if (antes.is(net.minecraft.world.level.biome.Biomes.DESERT)) {
-            helper.fail("a prova precisa de começar fora do deserto");
-            return;
-        }
+        var alvo = antes.is(net.minecraft.world.level.biome.Biomes.DESERT)
+                ? net.minecraft.world.level.biome.Biomes.PLAINS
+                : net.minecraft.world.level.biome.Biomes.DESERT;
 
-        ClimateChange.muda(level, meio, 2, deserto);
-        if (!level.getBiome(meio).is(net.minecraft.world.level.biome.Biomes.DESERT)) {
-            helper.fail("depois do rito o chão é deserto: é " + level.getBiome(meio));
+        ClimateChange.muda(level, meio, 2, biomas.get(alvo).orElseThrow());
+        if (!level.getBiome(meio).is(alvo)) {
+            helper.fail("depois do rito o chão é " + alvo + ": é " + level.getBiome(meio));
             return;
         }
         // e devolve o que mudou, para a prova não mexer na arena do lado mais do que o pedido

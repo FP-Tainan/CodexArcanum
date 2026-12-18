@@ -186,6 +186,9 @@ public class ArcanaSourcesGameTest {
             for (int z = 2; z <= 4; z++) helper.setBlock(new BlockPos(4, y, z), Blocks.STONE);
         }
         var porco = helper.spawn(EntityTypes.PIG, new BlockPos(6, 1, 3));
+        // sem vontade própria: a parede só cobre z de 2 a 4, e um porco que passeie para fora dela fica à vista
+        // do Aurem, que o puxa de verdade. Assim só o Aurem pode tirá-lo do lugar
+        porco.setNoAi(true);
         double onde = porco.getX();
 
         helper.runAfterDelay(60, () -> {

@@ -48,6 +48,7 @@ public class PechGameTest {
         pech.setTamed(true);
         var player = helper.makeMockServerPlayerInLevel();
         player.snapTo(pech.getX() + 1.0, pech.getY(), pech.getZ(), 0.0f, 0.0f);
+        player.setYHeadRot(0.0f);
         PechMenu menu = new PechMenu(1, player.getInventory(), pech);
         menu.getSlot(0).set(new ItemStack(Items.DIAMOND, 3));
         if (!menu.canTrade()) helper.fail("com um diamante na casa, o botão acende");
@@ -83,6 +84,7 @@ public class PechGameTest {
         var player = helper.makeMockServerPlayerInLevel();
         Vec3 spot = helper.absoluteVec(new Vec3(1.5, 1.0, 1.5));
         player.snapTo(spot.x, spot.y, spot.z, 0.0f, 0.0f);
+        player.setYHeadRot(0.0f);
         ItemStack wand = new ItemStack(TCItems.WAND);
         wand.set(TCComponents.WAND_FOCUS, "pech");
         AspectList vis = new AspectList();

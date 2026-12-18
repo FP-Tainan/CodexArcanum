@@ -20,7 +20,7 @@ public class OccultaInfusedBrewClientTest implements FabricClientGameTest {
         try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
             singleplayer.getConnection().waitForChunksRender();
             var server = singleplayer.getServer();
-            server.runCommand("gamemode creative");
+            server.runCommand("gamemode creative @p");
             context.waitTicks(20);
             server.runCommand("time set noon");
             context.waitTicks(10);

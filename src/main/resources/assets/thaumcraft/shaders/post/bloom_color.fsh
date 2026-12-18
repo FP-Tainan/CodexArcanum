@@ -1,12 +1,13 @@
 #version 330
+#extension GL_ARB_separate_shader_objects : require
 
 // O bloomColor do Thaumcraft 4.2.3.5: tira a cor do que é escuro e clareia a tela pela luz média de 81 pontos.
 
 uniform sampler2D InSampler;
 
-in vec2 texCoord;
+layout(location = 0) in vec2 texCoord;
 
-out vec4 fragColor;
+layout(location = 0) out vec4 fragColor;
 
 vec4 RGBtoHSL(vec4 col) {
     float red = col.r;

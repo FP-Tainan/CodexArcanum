@@ -148,7 +148,7 @@ public class OccultaBramblesGameTest {
 
         var ovelha = helper.spawn(EntityTypes.SHEEP, new BlockPos(4, 2, 2));
         float tinha = ovelha.getHealth();
-        ovelha.setInvulnerableTime(0);
+        ovelha.damageCooldownTime = 0;
         ((BrambleBlock) OccultaBlocks.WILD_BRAMBLE).toca(level, casa, ovelha);
         if (ovelha.getHealth() >= tinha) helper.fail("a Selvagem espinha quem passa");
 

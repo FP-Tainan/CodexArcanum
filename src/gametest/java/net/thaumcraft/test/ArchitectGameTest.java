@@ -67,6 +67,7 @@ public class ArchitectGameTest {
         var player = helper.makeMockServerPlayerInLevel();
         Vec3 feet = helper.absoluteVec(new Vec3(1.5, 1.0, 1.5));
         player.snapTo(feet.x, feet.y, feet.z, 0.0f, 0.0f);
+        player.setYHeadRot(0.0f);
         ItemStack wand = wand("warding", FocusUpgradeTable.FRUGAL.id(), FocusUpgradeTable.ARCHITECT.id());
         player.getInventory().setItem(0, wand);
         player.getInventory().setSelectedSlot(0);

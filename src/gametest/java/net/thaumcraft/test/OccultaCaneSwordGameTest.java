@@ -145,6 +145,7 @@ public class OccultaCaneSwordGameTest {
 
         // de pé em cima dele, olhando a direito para baixo
         quem.snapTo(chão.getX() + 0.5, chão.getY() + 3.0, chão.getZ() + 0.5, 0.0f, 90.0f);
+        quem.setYHeadRot(0.0f);
 
         ItemStack vara = new ItemStack(OccultaItems.DIVINER_WATER);
         quem.setItemInHand(InteractionHand.MAIN_HAND, vara);
@@ -191,6 +192,7 @@ public class OccultaCaneSwordGameTest {
 
         BlockPos onde = helper.absolutePos(new BlockPos(2, 5, 2));
         quem.snapTo(onde.getX() + 0.5, onde.getY(), onde.getZ() + 0.5, 0.0f, -90.0f);
+        quem.setYHeadRot(0.0f);
 
         ItemStack vara = new ItemStack(OccultaItems.DIVINER_WATER);
         quem.setItemInHand(InteractionHand.MAIN_HAND, vara);

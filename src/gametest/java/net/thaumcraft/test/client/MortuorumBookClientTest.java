@@ -11,9 +11,9 @@ public class MortuorumBookClientTest implements FabricClientGameTest {
         try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
             singleplayer.getConnection().waitForChunksRender();
             var server = singleplayer.getServer();
-            server.runCommand("gamemode creative");
+            server.runCommand("gamemode creative @p");
             server.runCommand("time set noon");
-            server.runCommand("thaumcraft pesquisa tudo");
+            server.runCommand("thaumcraft pesquisa tudo @p");
             context.waitTicks(20);
 
             context.runOnClient(minecraft -> {

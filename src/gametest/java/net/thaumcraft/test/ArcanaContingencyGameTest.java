@@ -176,6 +176,7 @@ public class ArcanaContingencyGameTest {
         var acima = net.minecraft.world.phys.Vec3.atBottomCenterOf(
                 helper.absolutePos(new BlockPos(2, 5, 2)));
         quem.snapTo(acima.x, acima.y, acima.z, 0.0f, 0.0f);
+        quem.setYHeadRot(0.0f);
 
         double até = Contingencies.distânciaAtéOChão(level, quem);
         if (até <= 0 || até > 4) helper.fail("o chão devia estar a uns três blocos, e está a " + até);

@@ -86,6 +86,7 @@ public class OccultaSpectralFamiliarGameTest {
         var dono = helper.makeMockServerPlayerInLevel();
         Vec3 onde = helper.absoluteVec(new Vec3(3.5, 2.0, 3.5));
         dono.snapTo(onde.x, onde.y, onde.z, 0.0f, 0.0f);
+        dono.setYHeadRot(0.0f);
         var porco = helper.spawn(OccultaEntities.SPECTRAL_FAMILIAR, new BlockPos(2, 2, 2));
         porco.tame(dono);
 
@@ -133,6 +134,7 @@ public class OccultaSpectralFamiliarGameTest {
         var dono = helper.makeMockServerPlayerInLevel();
         Vec3 onde = helper.absoluteVec(new Vec3(3.5, 2.0, 3.5));
         dono.snapTo(onde.x, onde.y, onde.z, 0.0f, 0.0f);
+        dono.setYHeadRot(0.0f);
         var porco = helper.spawn(OccultaEntities.SPECTRAL_FAMILIAR, new BlockPos(3, 2, 3));
         porco.tame(dono);
         porco.procura(0);

@@ -29,7 +29,7 @@ public class VisNetClientTest implements FabricClientGameTest {
         try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
             singleplayer.getConnection().waitForChunksRender();
             var server = singleplayer.getServer();
-            server.runCommand("gamemode creative");
+            server.runCommand("gamemode creative @p");
             server.runCommand("time set midnight");
             server.runCommand("tp @p ~ ~ ~ 180 20");
             server.runOnServer(s -> {
@@ -78,7 +78,7 @@ public class VisNetClientTest implements FabricClientGameTest {
             server.runCommand("tp @p ~ ~ ~ 225 25");
             context.waitTicks(20);
             context.takeScreenshot("rede_vis_reles");
-            server.runCommand("gamemode survival");
+            server.runCommand("gamemode survival @p");
             context.waitTicks(5);
             context.getInput().pressKey(options -> options.keyInventory);
             context.waitTicks(10);

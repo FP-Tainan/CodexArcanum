@@ -12,9 +12,9 @@ public class CrimsonClientTest implements FabricClientGameTest {
         try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
             singleplayer.getConnection().waitForChunksRender();
             var server = singleplayer.getServer();
-            server.runCommand("gamemode creative");
+            server.runCommand("gamemode creative @p");
             server.runCommand("time set noon");
-            server.runCommand("thaumcraft pesquisa tudo");
+            server.runCommand("thaumcraft pesquisa tudo @p");
             server.runOnServer(s -> {
                 var player = s.getPlayerList().getPlayers().getFirst();
                 var level = (net.minecraft.server.level.ServerLevel) player.level();

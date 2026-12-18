@@ -14,7 +14,7 @@ public class MaleficiumBladeClientTest implements FabricClientGameTest {
         try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
             singleplayer.getConnection().waitForChunksRender();
             var server = singleplayer.getServer();
-            server.runCommand("gamemode creative");
+            server.runCommand("gamemode creative @p");
             server.runCommand("time set noon");
             server.runCommand("give @p thaumcraft:shadowmetal_fortress_blade[thaumcraft:katana_inscription=0]");
             server.runCommand("give @p thaumcraft:thaumium_fortress_blade");
@@ -58,7 +58,7 @@ public class MaleficiumBladeClientTest implements FabricClientGameTest {
             context.waitTicks(5);
             context.takeScreenshot("laminas_no_inventario");
             // e as páginas do livro das últimas pesquisas, com as receitas que elas mostram
-            server.runCommand("thaumcraft pesquisa tudo");
+            server.runCommand("thaumcraft pesquisa tudo @p");
             context.waitTicks(20);
             context.runOnClient(minecraft -> minecraft.setScreenAndShow(
                     new net.thaumcraft.client.gui.ResearchPageScreen(new net.thaumcraft.client.gui.ThaumonomiconScreen(),

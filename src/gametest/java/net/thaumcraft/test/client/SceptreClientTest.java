@@ -11,7 +11,7 @@ public class SceptreClientTest implements FabricClientGameTest {
     public void runTest(ClientGameTestContext context) {
         try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
             singleplayer.getConnection().waitForChunksRender();
-            singleplayer.getServer().runCommand("gamemode creative");
+            singleplayer.getServer().runCommand("gamemode creative @p");
             singleplayer.getServer().runCommand("time set midnight");
             singleplayer.getServer().runOnServer(server -> {
                 var player = server.getPlayerList().getPlayers().getFirst();

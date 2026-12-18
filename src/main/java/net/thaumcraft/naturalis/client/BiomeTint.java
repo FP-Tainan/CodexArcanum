@@ -2,16 +2,13 @@ package net.thaumcraft.naturalis.client;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.client.color.item.ItemTintSource;
-import net.minecraft.client.color.item.ItemTintSources;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.thaumcraft.Thaumcraft;
 import net.thaumcraft.naturalis.BiomeSamplerItem;
 import org.jetbrains.annotations.Nullable;
 
-import java.lang.reflect.Field;
 
 /**
  * A cor da terra que o Amostrador de Bioma guardou: o {@code getColorFromItemStack} dele, que pinta a segunda
@@ -30,17 +27,10 @@ public record BiomeTint() implements ItemTintSource {
         return CODEC;
     }
 
-    /** Como a tinta de aspecto, ela entra na lista do jogo pelo campo que o Fabric não abre. */
-    @SuppressWarnings("unchecked")
+    /** Põe no registro do cliente: no 26.4 essas listas viraram registros, e o campo que se abria sumiu. */
     public static void register() {
-        try {
-            Field field = ItemTintSources.class.getDeclaredField("ID_MAPPER");
-            field.setAccessible(true);
-            var mapper = (ExtraCodecs.LateBoundIdMapper<net.minecraft.resources.Identifier,
-                    MapCodec<? extends ItemTintSource>>) field.get(null);
-            mapper.put(Thaumcraft.id("biome"), CODEC);
-        } catch (ReflectiveOperationException e) {
-            Thaumcraft.LOGGER.error("não consegui registrar a tinta de bioma", e);
-        }
+        net.minecraft.core.Registry.register(
+                net.minecraft.client.core.registries.BuiltInClientRegistries.ITEM_TINT_SOURCE_TYPE,
+                Thaumcraft.id("biome"), CODEC);
     }
 }

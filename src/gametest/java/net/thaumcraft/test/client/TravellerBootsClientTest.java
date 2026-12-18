@@ -16,7 +16,7 @@ public class TravellerBootsClientTest implements FabricClientGameTest {
         try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
             singleplayer.getConnection().waitForChunksRender();
             var server = singleplayer.getServer();
-            server.runCommand("gamemode survival");
+            server.runCommand("gamemode survival @p");
             server.runCommand("time set noon");
             server.runCommand("gamerule doMobSpawning false");
             // um degrau de um bloco à frente, e chão limpo em volta

@@ -86,6 +86,7 @@ public class ShatteredGameTest {
             return;
         }
         lousa.snapTo(8.5, 80.0, 8.5, 0.0f, 0.0f);
+        lousa.setYHeadRot(0.0f);
         limbo.addFreshEntity(lousa);
 
         if (!lousa.isInvulnerable()) helper.fail("ele é invulnerável");

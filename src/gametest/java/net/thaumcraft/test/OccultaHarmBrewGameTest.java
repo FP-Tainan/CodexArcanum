@@ -110,7 +110,7 @@ public class OccultaHarmBrewGameTest {
             return;
         }
 
-        ele.setInvulnerableTime(0);
+        ele.damageCooldownTime = 0;
         float tinhaEle = ele.getHealth();
         ação.applyToEntity(level, ele, temperos());
         float tirouDele = tinhaEle - ele.getHealth();

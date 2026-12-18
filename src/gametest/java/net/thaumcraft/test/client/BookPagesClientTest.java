@@ -20,7 +20,7 @@ public class BookPagesClientTest implements FabricClientGameTest {
     public void runTest(ClientGameTestContext context) {
         try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
             singleplayer.getConnection().waitForChunksRender();
-            singleplayer.getServer().runCommand("gamemode creative");
+            singleplayer.getServer().runCommand("gamemode creative @p");
             singleplayer.getServer().runCommand("thaumcraft tudo @p");
             context.waitTicks(20);
             // a faixa de pesquisa completa, descendo no canto

@@ -21,7 +21,7 @@ public class OccultaWitchHunterClientTest implements FabricClientGameTest {
         try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
             singleplayer.getConnection().waitForChunksRender();
             var server = singleplayer.getServer();
-            server.runCommand("gamemode spectator");
+            server.runCommand("gamemode spectator @p");
             server.runCommand("time set noon");
             server.runCommand("difficulty peaceful");
 

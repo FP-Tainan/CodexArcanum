@@ -117,6 +117,11 @@ public class OccultaDemonContractGameTest {
     public void evaporationOnlyDriesTheSurface(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         ServerPlayer gente = helper.makeMockServerPlayerInLevel();
+        // no 26.4 o jogador de mentira nasce no ponto de nascimento do mundo, onde as provas todas se cruzam:
+        // traz-se ele para dentro da arena desta
+        var pés = helper.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 2.0, 1.5));
+        gente.snapTo(pés.x, pés.y, pés.z, 0.0f, 0.0f);
+        gente.setYHeadRot(0.0f);
         BlockPos onde = gente.blockPosition();
 
         BlockPos aberta = onde.offset(1, 0, 0);

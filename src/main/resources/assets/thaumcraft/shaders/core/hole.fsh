@@ -1,20 +1,21 @@
 #version 330
+#extension GL_ARB_separate_shader_objects : require
 
 // O buraco do Buraco Portatil: o TileHoleRenderer da 4.2.3.5, que e o ceu de estrelas do portal do End do
 // jogo daquela epoca com as texturas do Thaumcraft. A primeira camada e o tunel roxo a um decimo da luz; as
 // quinze seguintes sao o campo de particulas, somando luz, cada uma com a cor que o original sorteia com a
 // semente 31100 (calculadas por scratchpad/cores-buraco.js).
 
-#moj_import <minecraft:fog.glsl>
-#moj_import <minecraft:matrix.glsl>
-#moj_import <minecraft:globals.glsl>
+#include <minecraft:fog.glsl>
+#include <minecraft:matrix.glsl>
+#include <minecraft:globals.glsl>
 
 uniform sampler2D Sampler0;
 uniform sampler2D Sampler1;
 
-in vec4 texProj0;
-in float sphericalVertexDistance;
-in float cylindricalVertexDistance;
+layout(location = 0) in vec4 texProj0;
+layout(location = 1) in float sphericalVertexDistance;
+layout(location = 2) in float cylindricalVertexDistance;
 
 const vec3[] COLORS = vec3[](
     vec3(0.100000, 0.100000, 0.100000),
@@ -54,7 +55,7 @@ mat4 hole_layer(float layer) {
     return mat4(scale * rotate) * translate * SCALE_TRANSLATE;
 }
 
-out vec4 fragColor;
+layout(location = 0) out vec4 fragColor;
 
 void main() {
     vec3 color = textureProj(Sampler0, texProj0).rgb * COLORS[0];

@@ -17,7 +17,7 @@ public class OccultaCreaturesClientTest implements FabricClientGameTest {
         try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
             singleplayer.getConnection().waitForChunksRender();
             var server = singleplayer.getServer();
-            server.runCommand("gamemode creative");
+            server.runCommand("gamemode creative @p");
             server.runCommand("time set noon");
             // o jogador de frente para o sul, e os três em fila diante dele
             server.runCommand("tp @p ~ ~ ~ 0 0");

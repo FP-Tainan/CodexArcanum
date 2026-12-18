@@ -57,6 +57,7 @@ public class ArcanaPushGameTest {
         ServerLevel level = helper.getLevel();
         ServerPlayer quem = (ServerPlayer) helper.makeMockServerPlayer(GameType.CREATIVE);
         quem.snapTo(helper.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 2.0, 1.5)), 0.0f, 0.0f);
+        quem.setYHeadRot(0.0f);
 
         var porco = helper.spawn(EntityTypes.PIG, new BlockPos(4, 2, 1));
         porco.setNoAi(true);
@@ -90,6 +91,7 @@ public class ArcanaPushGameTest {
         ServerLevel level = helper.getLevel();
         ServerPlayer quem = (ServerPlayer) helper.makeMockServerPlayer(GameType.CREATIVE);
         quem.snapTo(helper.absoluteVec(new net.minecraft.world.phys.Vec3(2.5, 2.0, 2.5)), 0.0f, 0.0f);
+        quem.setYHeadRot(0.0f);
 
         var perto = helper.spawn(EntityTypes.PIG, new BlockPos(3, 2, 2));
         var longe = helper.spawn(EntityTypes.PIG, new BlockPos(4, 2, 2));

@@ -45,6 +45,7 @@ public class GolemGameTest {
         g.init(GolemEntity.typeIndex(material), false);
         BlockPos abs = helper.absolutePos(home);
         g.snapTo(abs.getX() + 0.5, abs.getY(), abs.getZ() + 0.5, 0.0f, 0.0f);
+        g.setYHeadRot(0.0f);
         g.setHome(abs);
         g.setCore((byte) core);
         for (int a = 0; a < upgrades.length; a++) g.setUpgrade(a, (byte) upgrades[a]);

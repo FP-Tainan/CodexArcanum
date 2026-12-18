@@ -41,6 +41,7 @@ public class MobTickGameTest {
             if (!(bicho instanceof Mob mob)) continue;
             var onde = helper.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 2.0, 1.5));
             mob.snapTo(onde.x, onde.y, onde.z, 0.0f, 0.0f);
+            mob.setYHeadRot(0.0f);
             mob.setNoGravity(true);
             helper.getLevel().addFreshEntity(mob);
             bichos.add(mob);

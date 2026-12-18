@@ -34,6 +34,7 @@ public class ShatteredToolsGameTest {
                                   ItemStack varinha, BlockPos alvo) {
         var olho = helper.absoluteVec(new Vec3(1.5, 2.0, 1.5));
         quem.snapTo(olho.x, olho.y, olho.z, 0.0f, 0.0f);
+        quem.setYHeadRot(0.0f);
         quem.getInventory().setItem(0, varinha);
         quem.getInventory().setSelectedSlot(0);
         return net.thaumcraft.item.Focuses.tick(helper.getLevel(), quem, varinha,
@@ -119,6 +120,7 @@ public class ShatteredToolsGameTest {
         var player = helper.makeMockPlayer(GameType.SURVIVAL);
         Vec3 onde = helper.absoluteVec(new Vec3(1.5, 2.0, 1.5));
         player.snapTo(onde.x, onde.y, onde.z, 0.0f, 0.0f);
+        player.setYHeadRot(0.0f);
 
         if (net.thaumcraft.shattered.RiftAim.riftAimedAt(helper.getLevel(), player) != null) {
             helper.fail("sem fenda na frente, a mira não acha nada");

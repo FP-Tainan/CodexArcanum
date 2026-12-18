@@ -372,6 +372,7 @@ public class OccultaBrewGameTest {
         var quem = helper.makeMockServerPlayerInLevel();
         var naArena = helper.absoluteVec(new net.minecraft.world.phys.Vec3(2.5, 2.0, 2.5));
         quem.snapTo(naArena.x, naArena.y, naArena.z, 0.0f, 0.0f);
+        quem.setYHeadRot(0.0f);
         ItemStack frasco = BrewItem.of(OccultaItems.BREW,
                 List.of(Items.NETHER_WART, Items.SPIDER_EYE, Items.GUNPOWDER));
         quem.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, frasco);
@@ -588,6 +589,7 @@ public class OccultaBrewGameTest {
         var bicho = helper.spawn(EntityTypes.PIG, new BlockPos(3, 2, 3));
         bicho.setNoAi(true);
         bicho.snapTo(dentro.getX() + 0.5, dentro.getY(), dentro.getZ() + 0.5, 0.0f, 0.0f);
+        bicho.setYHeadRot(0.0f);
         float antes = bicho.getHealth();
         // do segundo grau, que é o que a caixa de pedra da arena permite: ela deixa entrar luz 3, e a conta do
         // original é "menos de dois, mais dois por grau"
@@ -666,7 +668,7 @@ public class OccultaBrewGameTest {
         // com o grau alto, quase toda pancada estoura; vinte tentativas bastam
         for (int volta = 0; volta < 20 && perto.getHealth() >= antes; volta++) {
             bicho.hurtServer(level, level.damageSources().magic(), 1.0f);
-            bicho.setInvulnerableTime(0);
+            bicho.damageCooldownTime = 0;
             bicho.setHealth(20.0f);
         }
         if (perto.getHealth() >= antes) helper.fail("quem estava ao lado devia ter apanhado do estouro");

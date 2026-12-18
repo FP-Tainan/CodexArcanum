@@ -12,7 +12,7 @@ public class LimboClientTest implements FabricClientGameTest {
         try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
             singleplayer.getConnection().waitForChunksRender();
             var server = singleplayer.getServer();
-            server.runCommand("gamemode creative");
+            server.runCommand("gamemode creative @p");
             server.runOnServer(s -> {
                 var limbo = ShatteredRealms.limbo(s);
                 if (limbo == null) throw new IllegalStateException("o Limbo não abriu");

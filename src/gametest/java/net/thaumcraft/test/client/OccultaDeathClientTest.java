@@ -27,7 +27,7 @@ public class OccultaDeathClientTest implements FabricClientGameTest {
         try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
             singleplayer.getConnection().waitForChunksRender();
             var server = singleplayer.getServer();
-            server.runCommand("gamemode spectator");
+            server.runCommand("gamemode spectator @p");
             server.runCommand("time set noon");
             server.runCommand("difficulty peaceful");
             server.runCommand("gamerule doMobSpawning false");
@@ -60,7 +60,7 @@ public class OccultaDeathClientTest implements FabricClientGameTest {
             context.takeScreenshot("a_morte_de_lado");
 
             // e as roupas dela num jogador, que é a mesma silhueta
-            server.runCommand("gamemode survival");
+            server.runCommand("gamemode survival @p");
             server.runOnServer(s -> {
                 var jogador = s.getPlayerList().getPlayers().getFirst();
                 jogador.setItemSlot(EquipmentSlot.HEAD, new ItemStack(OccultaItems.DEATHS_HOOD));

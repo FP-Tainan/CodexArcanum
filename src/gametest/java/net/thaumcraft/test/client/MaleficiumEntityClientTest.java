@@ -16,7 +16,7 @@ public class MaleficiumEntityClientTest implements FabricClientGameTest {
         try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
             singleplayer.getConnection().waitForChunksRender();
             var server = singleplayer.getServer();
-            server.runCommand("gamemode creative");
+            server.runCommand("gamemode creative @p");
             server.runCommand("time set noon");
             server.runCommand("summon thaumcraft:dark_matter ~ ~1 ~3");
             server.runCommand("summon thaumcraft:homing_shard ~2 ~1 ~3");

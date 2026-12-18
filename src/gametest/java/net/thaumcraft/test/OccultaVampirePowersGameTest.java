@@ -508,6 +508,7 @@ public class OccultaVampirePowersGameTest {
         // um jogador de mentira nasce na origem do mundo; os morcegos nascem onde ele está
         BlockPos aqui = helper.absolutePos(new BlockPos(4, 2, 4));
         quem.snapTo(aqui.getX() + 0.5, aqui.getY(), aqui.getZ() + 0.5, 0.0f, 0.0f);
+        quem.setYHeadRot(0.0f);
         VampirePowers.escolhe(quem, Poder.SUPREMO);
         VampirePowers.dáOSupremo(quem, Supremo.ENXAME);
 

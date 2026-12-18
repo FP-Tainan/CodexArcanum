@@ -28,6 +28,7 @@ public class ToolsGameTest {
         var player = helper.makeMockServerPlayerInLevel();
         BlockPos centre = helper.absolutePos(new BlockPos(2, 1, 2));
         player.snapTo(centre.getX() + 0.5, centre.getY() + 2.0, centre.getZ() + 0.5, 0.0f, 90.0f);
+        player.setYHeadRot(0.0f);
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(TCItems.ELEMENTAL_SHOVEL));
         player.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);
         player.gameMode.destroyBlock(centre);

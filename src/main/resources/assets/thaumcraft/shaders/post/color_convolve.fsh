@@ -1,10 +1,11 @@
 #version 330
+#extension GL_ARB_separate_shader_objects : require
 
 // O color_convolve do 1.7.10 (e o color_convolve2 do Thaumcraft): escala de cor e saturação.
 
 uniform sampler2D InSampler;
 
-in vec2 texCoord;
+layout(location = 0) in vec2 texCoord;
 
 layout(std140) uniform TCColorConfig {
     float Saturation;
@@ -13,7 +14,7 @@ layout(std140) uniform TCColorConfig {
 
 const vec3 Gray = vec3(0.3, 0.59, 0.11);
 
-out vec4 fragColor;
+layout(location = 0) out vec4 fragColor;
 
 void main() {
     vec4 InTexel = texture(InSampler, texCoord);

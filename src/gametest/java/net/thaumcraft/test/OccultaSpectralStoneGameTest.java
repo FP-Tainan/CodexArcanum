@@ -164,6 +164,7 @@ public class OccultaSpectralStoneGameTest {
         BlockPos chão = helper.absolutePos(new BlockPos(3, 2, 3));
         level.setBlockAndUpdate(chão, Blocks.STONE.defaultBlockState());
         quem.snapTo(chão.getX() + 0.5, chão.getY() + 3.0, chão.getZ() + 0.5, 0.0f, 90.0f);
+        quem.setYHeadRot(0.0f);
 
         ItemStack pedra = SpectralStoneItem.cheia(SpectralStoneItem.POLTERGEIST, 2);
         quem.setItemInHand(InteractionHand.MAIN_HAND, pedra);
@@ -237,6 +238,7 @@ public class OccultaSpectralStoneGameTest {
         var bicho = qual.create(level, EntitySpawnReason.TRIGGERED);
         if (bicho == null) return null;
         bicho.snapTo(onde.getX() + 0.5, onde.getY(), onde.getZ() + 0.5, 0.0f, 0.0f);
+        bicho.setYHeadRot(0.0f);
         level.addFreshEntity(bicho);
         return bicho;
     }

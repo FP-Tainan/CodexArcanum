@@ -91,7 +91,7 @@ public class OccultaDemonGameTest {
         var demônio = helper.spawn(OccultaEntities.DEMON, new BlockPos(3, 2, 3));
 
         demônio.setHealth(DemonEntity.VIDA);
-        demônio.setInvulnerableTime(0);
+        demônio.damageCooldownTime = 0;
         demônio.hurtServer(level, level.damageSources().generic(), 1000.0f);
         float sobrou = demônio.getHealth();
         if (sobrou < DemonEntity.VIDA - DemonEntity.TETO_DE_DANO - 0.01f) {

@@ -26,7 +26,7 @@ public class OccultaMirrorClientTest implements FabricClientGameTest {
         try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
             singleplayer.getConnection().waitForChunksRender();
             var server = singleplayer.getServer();
-            server.runCommand("gamemode creative");
+            server.runCommand("gamemode creative @p");
             server.runCommand("time set noon");
             server.runCommand("tp @p ~ ~ ~ 0 0");
 
@@ -96,7 +96,7 @@ public class OccultaMirrorClientTest implements FabricClientGameTest {
             context.takeScreenshot("mundo_do_espelho_cela");
 
             // e o Reflexo que a guarda, que só vive lá: fora do Mundo do Espelho ele some, como no original
-            server.runCommand("gamemode spectator");
+            server.runCommand("gamemode spectator @p");
             server.runOnServer(s -> {
                 var mundo = MirrorWorld.level(s);
                 var cela = MirrorWorld.cellMirror(s.getPlayerList().getPlayers().getFirst().blockPosition());

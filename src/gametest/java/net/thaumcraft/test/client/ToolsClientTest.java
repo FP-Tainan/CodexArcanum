@@ -19,7 +19,7 @@ public class ToolsClientTest implements FabricClientGameTest {
         try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
             singleplayer.getConnection().waitForChunksRender();
             var server = singleplayer.getServer();
-            server.runCommand("gamemode creative");
+            server.runCommand("gamemode creative @p");
             server.runCommand("time set noon");
             AtomicReference<BlockPos> base = new AtomicReference<>();
             server.runOnServer(s -> {

@@ -1,12 +1,13 @@
 #version 330
+#extension GL_ARB_separate_shader_objects : require
 
 // O bloom2 do Thaumcraft 4.2.3.5: o brilho em volta do que é claro.
 
 uniform sampler2D InSampler;
 
-in vec2 texCoord;
+layout(location = 0) in vec2 texCoord;
 
-out vec4 fragColor;
+layout(location = 0) out vec4 fragColor;
 
 // a largura dos passos, o número de passos e a força do brilho do original
 const float blurWidth = 0.002;

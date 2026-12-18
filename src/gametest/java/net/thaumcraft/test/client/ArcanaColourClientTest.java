@@ -46,7 +46,7 @@ public class ArcanaColourClientTest implements FabricClientGameTest {
         try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
             singleplayer.getConnection().waitForChunksRender();
             var server = singleplayer.getServer();
-            server.runCommand("gamemode spectator");
+            server.runCommand("gamemode spectator @p");
             server.runCommand("time set midnight");
             server.runCommand("tp @p 0 -57 -12 0 0");
 

@@ -27,7 +27,7 @@ public abstract class InventoryScreenBaublesMixin {
     private static final Identifier THAUMCRAFT$SHEET = Thaumcraft.id("textures/gui/expanded_inventory.png");
 
     @Inject(method = "extractBackground", at = @At("RETURN"))
-    private void thaumcraft$baubleSlots(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partial, CallbackInfo info) {
+    private void thaumcraft$baubleSlots(GuiGraphicsExtractor graphics, CallbackInfo info) {
         AbstractContainerScreen<?> screen = (AbstractContainerScreen<?>) (Object) this;
         int left = ((ContainerScreenHoverMixin) this).thaumcraft$leftPos();
         int top = ((ContainerScreenHoverMixin) this).thaumcraft$topPos();
