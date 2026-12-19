@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " E ",
+    "SRS"
+  ],
+  "key": {
+    "S": "minecraft:stone",
+    "E": "minecraft:ender_eye",
+    "R": "minecraft:redstone"
+  },
+  "result": { "id": "thaumcraft:arcane_seer_stone", "count": 1 }
+}

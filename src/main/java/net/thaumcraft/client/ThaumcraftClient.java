@@ -809,6 +809,16 @@ public class ThaumcraftClient implements ClientModInitializer {
                 net.thaumcraft.registry.TCMenus.IMBUEMENT_TABLE,
                 net.thaumcraft.arcana.client.ImbuementTableScreen::new);
         net.thaumcraft.arcana.client.ImbuementTooltip.init();
+        ClientRegistries.menu(net.thaumcraft.registry.TCMenus.KEYSTONE,
+                net.thaumcraft.arcana.client.RuneLockScreen.Stone::new);
+        ClientRegistries.menu(net.thaumcraft.registry.TCMenus.KEYSTONE_LOCK,
+                net.thaumcraft.arcana.client.RuneLockScreen.Lock::new);
+        ClientRegistries.menu(net.thaumcraft.registry.TCMenus.KEYSTONE_CHEST,
+                net.thaumcraft.arcana.client.RuneLockScreen.Chest::new);
+        ClientRegistries.menu(net.thaumcraft.registry.TCMenus.ASTRAL_BARRIER,
+                net.thaumcraft.arcana.client.RuneLockScreen.Barrier::new);
+        ClientRegistries.menu(net.thaumcraft.registry.TCMenus.SEER_STONE,
+                net.thaumcraft.arcana.client.RuneLockScreen.Seer::new);
         ClientRegistries.menu(
                 net.thaumcraft.registry.TCMenus.ESSENCE_REFINER,
                 net.thaumcraft.arcana.client.EssenceRefinerScreen::new);
@@ -850,6 +860,12 @@ public class ThaumcraftClient implements ClientModInitializer {
         ClientRegistries.blockEntity(
                 net.thaumcraft.arcana.ArcanaBlocks.CRYSTAL_MARKER_ENTITY,
                 net.thaumcraft.arcana.client.flicker.CrystalMarkerRenderer::new);
+        ClientRegistries.blockEntity(
+                net.thaumcraft.arcana.ArcanaBlocks.KEYSTONE_RECEPTACLE_ENTITY,
+                net.thaumcraft.arcana.client.keystone.KeystoneReceptacleRenderer::new);
+        ClientRegistries.blockEntity(
+                net.thaumcraft.arcana.ArcanaBlocks.SEER_STONE_ENTITY,
+                net.thaumcraft.arcana.client.keystone.SeerStoneRenderer::new);
         net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE,
                 Thaumcraft.id("flicker_habitat"), net.thaumcraft.arcana.client.flicker.FlickerItemRenderers.Habitat.Unbaked.CODEC);
         net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE,

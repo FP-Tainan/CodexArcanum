@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WRW",
+    "WVW",
+    "WRW"
+  ],
+  "key": {
+    "W": "#minecraft:planks",
+    "R": "thaumcraft:rune_black",
+    "V": "thaumcraft:vinteum_dust"
+  },
+  "result": { "id": "thaumcraft:keystone_chest", "count": 1 }
+}

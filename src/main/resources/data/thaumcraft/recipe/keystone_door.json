@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PWP",
+    "RRR",
+    "PWP"
+  ],
+  "key": {
+    "P": "thaumcraft:witchwood_planks",
+    "R": "thaumcraft:rune_blank",
+    "W": "thaumcraft:magic_wall"
+  },
+  "result": { "id": "thaumcraft:keystone_door", "count": 1 }
+}

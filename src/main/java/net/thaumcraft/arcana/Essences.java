@@ -1638,10 +1638,19 @@ public final class Essences {
 
             double distância = feitiço.add(level, SpellModifierKind.RANGE, BASE);
             Vec3 rumo = vivo.getLookAngle().normalize();
+            net.thaumcraft.arcana.keystone.AstralBarrierBlockEntity barrou = null;
             while (distância > 0.0) {
                 Vec3 tenta = vivo.position().add(rumo.scale(distância));
                 Vec3 achou = cabe(level, tenta);
+                // a Barreira Astral empurra o pulo para trás, até fora dela
+                var barreira = achou == null ? null
+                        : net.thaumcraft.arcana.keystone.AstralBarrierBlockEntity.blocking(level, achou.x, achou.y, achou.z, vivo);
+                if (barreira != null) {
+                    barrou = barreira;
+                    achou = null;
+                }
                 if (achou != null) {
+                    if (barrou != null) barrou.onEntityBlocked(level, vivo);
                     vivo.teleportTo(achou.x, achou.y, achou.z);
                     level.sendParticles(ParticleTypes.PORTAL, achou.x, achou.y + 1.0, achou.z,
                             24, 0.4, 0.8, 0.4, 0.1);
@@ -1649,6 +1658,7 @@ public final class Essences {
                 }
                 distância -= 1.0;
             }
+            if (barrou != null) barrou.onEntityBlocked(level, vivo);
             return false;
         }
 
@@ -1723,10 +1733,13 @@ public final class Essences {
             if (alvo instanceof LivingEntity vivo && ArcanaEffects.blocksTeleport(vivo)) return true;
             double lado = feitiço.mul(level, SpellModifierKind.RANGE, BASE);
             var sorte = level.getRandom();
-            alvo.teleportTo(
-                    alvo.getX() + (sorte.nextDouble() - 0.5) * lado,
-                    alvo.getY() + (sorte.nextDouble() - 0.5) * lado,
-                    alvo.getZ() + (sorte.nextDouble() - 0.5) * lado);
+            double x = alvo.getX() + (sorte.nextDouble() - 0.5) * lado;
+            double y = alvo.getY() + (sorte.nextDouble() - 0.5) * lado;
+            double z = alvo.getZ() + (sorte.nextDouble() - 0.5) * lado;
+            // o original disparava o EnderTeleportEvent, que a Barreira Astral segura
+            if (alvo instanceof LivingEntity vivo
+                    && net.thaumcraft.arcana.keystone.AstralBarrierBlockEntity.blocks(level, vivo, x, y, z)) return true;
+            alvo.teleportTo(x, y, z);
             level.sendParticles(ParticleTypes.PORTAL, alvo.getX(), alvo.getY() + 1.0, alvo.getZ(),
                     24, 0.4, 0.8, 0.4, 0.1);
             return true;

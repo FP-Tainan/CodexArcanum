@@ -19,7 +19,9 @@ public abstract class EnderManFlickerMixin {
     @Inject(method = "teleport(DDD)Z", at = @At("HEAD"))
     private void thaumcraft$leavesFlicker(double x, double y, double z, CallbackInfoReturnable<Boolean> cir) {
         Enderman ele = (Enderman) (Object) this;
-        if (ele.level() instanceof ServerLevel servidor && servidor.getRandom().nextDouble() < FlickerEntity.ENDER_CHANCE) {
+        if (ele.level() instanceof ServerLevel servidor && servidor.getRandom().nextDouble() < FlickerEntity.ENDER_CHANCE
+                && !net.thaumcraft.arcana.ArcanaEffects.blocksTeleport(ele)
+                && net.thaumcraft.arcana.keystone.AstralBarrierBlockEntity.blocking(servidor, x, y, z, ele) == null) {
             FlickerEntity.spawn(servidor, new Vec3(ele.getX(), ele.getY(), ele.getZ()), Affinity.ENDER);
         }
     }

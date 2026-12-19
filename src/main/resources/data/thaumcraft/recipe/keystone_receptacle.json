@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SVS",
+    "EPE",
+    "SVS"
+  ],
+  "key": {
+    "P": "thaumcraft:ender_essence",
+    "S": "minecraft:stone_bricks",
+    "E": "minecraft:ender_eye",
+    "V": "thaumcraft:vinteum_dust"
+  },
+  "result": { "id": "thaumcraft:keystone_receptacle", "count": 1 }
+}

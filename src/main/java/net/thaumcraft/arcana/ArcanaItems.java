@@ -385,6 +385,9 @@ public final class ArcanaItems {
     public static Item BATTLEMAGE_HOOD, BATTLEMAGE_ARMOR, BATTLEMAGE_LEGGINGS, BATTLEMAGE_BOOTS;
     public static Item MAGITECH_GOGGLES;
 
+    /** A <b>Pedra-Chave</b>, que abre as fechaduras de runas. */
+    public static Item KEYSTONE;
+
     private static Item armor(String nome, net.minecraft.world.item.equipment.ArmorMaterial material,
                               net.minecraft.world.item.equipment.ArmorType tipo,
                               net.thaumcraft.arcana.armor.MageArmor.Set conjunto) {
@@ -409,6 +412,22 @@ public final class ArcanaItems {
                 net.minecraft.world.item.equipment.ArmorType.HELMET, net.thaumcraft.arcana.armor.MageArmor.Set.UNIQUE);
         register("imbuement_table", properties -> new net.minecraft.world.item.BlockItem(
                 ArcanaBlocks.IMBUEMENT_TABLE, properties.useBlockDescriptionPrefix()));
+    }
+
+    private static void registerKeystones() {
+        KEYSTONE = register("keystone", properties -> new net.thaumcraft.arcana.keystone.KeystoneItem(properties.stacksTo(1)));
+        register("keystone_door", properties -> new net.minecraft.world.item.DoubleHighBlockItem(
+                ArcanaBlocks.KEYSTONE_DOOR, properties.useBlockDescriptionPrefix()));
+        register("keystone_trapdoor", properties -> new net.minecraft.world.item.BlockItem(
+                ArcanaBlocks.KEYSTONE_TRAPDOOR, properties.useBlockDescriptionPrefix()));
+        register("keystone_chest", properties -> new net.minecraft.world.item.BlockItem(
+                ArcanaBlocks.KEYSTONE_CHEST, properties.useBlockDescriptionPrefix()));
+        register("keystone_receptacle", properties -> new net.minecraft.world.item.BlockItem(
+                ArcanaBlocks.KEYSTONE_RECEPTACLE, properties.useBlockDescriptionPrefix()));
+        register("astral_barrier", properties -> new net.minecraft.world.item.BlockItem(
+                ArcanaBlocks.ASTRAL_BARRIER, properties.useBlockDescriptionPrefix()));
+        register("arcane_seer_stone", properties -> new net.minecraft.world.item.BlockItem(
+                ArcanaBlocks.SEER_STONE, properties.useBlockDescriptionPrefix()));
     }
 
     private ArcanaItems() {
@@ -442,6 +461,7 @@ public final class ArcanaItems {
         registerMana();
         registerFlickers();
         registerArmor();
+        registerKeystones();
 
         CreativeModeTab tab = CreativeModeTab.builder(CreativeModeTab.Row.TOP, 0)
                 .title(Component.translatable("itemGroup.thaumcraft.arcana"))

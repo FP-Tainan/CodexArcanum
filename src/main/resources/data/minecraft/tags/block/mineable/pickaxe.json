@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
+    "thaumcraft:arcane_seer_stone",
+    "thaumcraft:astral_barrier",
+    "thaumcraft:keystone_receptacle",
     "thaumcraft:crucible",
     "thaumcraft:arcane_workbench",
     "thaumcraft:alchemical_furnace",

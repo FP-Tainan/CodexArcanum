@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PRP",
+    "PWP"
+  ],
+  "key": {
+    "P": "thaumcraft:witchwood_planks",
+    "R": "thaumcraft:rune_blank",
+    "W": "thaumcraft:magic_wall"
+  },
+  "result": { "id": "thaumcraft:keystone_trapdoor", "count": 2 }
+}

@@ -38,6 +38,8 @@
     "MobSpawnReasonMixin",
     "LivingEntityArcanaEffectsMixin",
     "LivingEntityImbuementMixin",
+    "LivingEntityAstralBarrierMixin",
+    "ThrownEnderpearlBarrierMixin",
     "LivingEntityCurseMixin",
     "MobEnslavedTargetMixin",
     "LivingEntityDeathStampMixin",

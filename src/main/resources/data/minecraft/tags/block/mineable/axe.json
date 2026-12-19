@@ -1,5 +1,8 @@
 {
   "values": [
+    "thaumcraft:keystone_chest",
+    "thaumcraft:keystone_trapdoor",
+    "thaumcraft:keystone_door",
     "thaumcraft:greatwood_log",
     "thaumcraft:arcane_bore",
     "thaumcraft:arcane_bore_base",

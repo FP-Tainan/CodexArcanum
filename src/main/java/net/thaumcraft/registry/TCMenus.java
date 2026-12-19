@@ -135,6 +135,31 @@ public final class TCMenus {
                     new MenuType<>(net.thaumcraft.arcana.armor.ImbuementTableMenu::new,
                             FeatureFlags.VANILLA_SET));
 
+    /** A Pedra-Chave aberta na mão. */
+    public static final MenuType<net.thaumcraft.arcana.keystone.KeystoneMenus.Stone> KEYSTONE =
+            Registry.register(BuiltInRegistries.MENU, Thaumcraft.id("keystone"),
+                    new MenuType<>(net.thaumcraft.arcana.keystone.KeystoneMenus.Stone::new, FeatureFlags.VANILLA_SET));
+
+    /** A fechadura das portas, do alçapão e do receptáculo. */
+    public static final MenuType<net.thaumcraft.arcana.keystone.KeystoneMenus.Lock> KEYSTONE_LOCK =
+            Registry.register(BuiltInRegistries.MENU, Thaumcraft.id("keystone_lock"),
+                    new MenuType<>(net.thaumcraft.arcana.keystone.KeystoneMenus.Lock::new, FeatureFlags.VANILLA_SET));
+
+    /** O Baú de Pedra-Chave. */
+    public static final MenuType<net.thaumcraft.arcana.keystone.KeystoneMenus.Chest> KEYSTONE_CHEST =
+            Registry.register(BuiltInRegistries.MENU, Thaumcraft.id("keystone_chest"),
+                    new MenuType<>(net.thaumcraft.arcana.keystone.KeystoneMenus.Chest::new, FeatureFlags.VANILLA_SET));
+
+    /** A Barreira Astral. */
+    public static final MenuType<net.thaumcraft.arcana.keystone.KeystoneMenus.Barrier> ASTRAL_BARRIER =
+            Registry.register(BuiltInRegistries.MENU, Thaumcraft.id("astral_barrier"),
+                    new MenuType<>(net.thaumcraft.arcana.keystone.KeystoneMenus.Barrier::new, FeatureFlags.VANILLA_SET));
+
+    /** A Pedra-Vidente. */
+    public static final MenuType<net.thaumcraft.arcana.keystone.KeystoneMenus.Seer> SEER_STONE =
+            Registry.register(BuiltInRegistries.MENU, Thaumcraft.id("arcane_seer_stone"),
+                    new MenuType<>(net.thaumcraft.arcana.keystone.KeystoneMenus.Seer::new, FeatureFlags.VANILLA_SET));
+
     /** As casas do Calefator. */
     public static final MenuType<net.thaumcraft.arcana.machine.CalefactorMenu> CALEFACTOR =
             Registry.register(BuiltInRegistries.MENU, Thaumcraft.id("calefactor"),

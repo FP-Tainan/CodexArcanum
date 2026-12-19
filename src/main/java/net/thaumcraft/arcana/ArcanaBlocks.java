@@ -220,6 +220,64 @@ public final class ArcanaBlocks {
             Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Thaumcraft.id("imbuement_table"),
                     new BlockEntityType<>(net.thaumcraft.arcana.armor.ImbuementTableBlockEntity::new, Set.of(IMBUEMENT_TABLE)));
 
+    // ------------------------------------------------------------------ as Pedras-Chave
+
+    /** A <b>Porta de Pedra-Chave</b>: de madeira, com fechadura de runas. */
+    public static final Block KEYSTONE_DOOR = register("keystone_door", properties ->
+            new net.thaumcraft.arcana.keystone.KeystoneDoorBlock(properties
+                    .mapColor(MapColor.WOOD).strength(2.5f, 2.0f).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD)
+                    .noOcclusion().ignitedByLava()
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.IMMOVEABLE)));
+
+    /** O <b>Alçapão de Pedra-Chave</b>. */
+    public static final Block KEYSTONE_TRAPDOOR = register("keystone_trapdoor", properties ->
+            new net.thaumcraft.arcana.keystone.KeystoneTrapdoorBlock(properties
+                    .mapColor(MapColor.WOOD).strength(2.5f, 2.0f).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD)
+                    .noOcclusion().ignitedByLava().isValidSpawn((s, l, p, t) -> false)));
+
+    /** A fechadura das portas e do alçapão. */
+    public static final BlockEntityType<net.thaumcraft.arcana.keystone.KeystoneLockBlockEntity> KEYSTONE_LOCK_ENTITY =
+            Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Thaumcraft.id("keystone_lock"),
+                    new BlockEntityType<>(net.thaumcraft.arcana.keystone.KeystoneLockBlockEntity::new,
+                            Set.of(KEYSTONE_DOOR, KEYSTONE_TRAPDOOR)));
+
+    /** O <b>Baú de Pedra-Chave</b>: novecentos mil de resistência, como no original. */
+    public static final Block KEYSTONE_CHEST = register("keystone_chest", properties ->
+            new net.thaumcraft.arcana.keystone.KeystoneChestBlock(properties
+                    .mapColor(MapColor.WOOD).strength(3.0f, 900000.0f).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD)
+                    .noOcclusion()));
+
+    public static final BlockEntityType<net.thaumcraft.arcana.keystone.KeystoneChestBlockEntity> KEYSTONE_CHEST_ENTITY =
+            Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Thaumcraft.id("keystone_chest"),
+                    new BlockEntityType<>(net.thaumcraft.arcana.keystone.KeystoneChestBlockEntity::new, Set.of(KEYSTONE_CHEST)));
+
+    /** O <b>Receptáculo de Pedra-Chave</b>: o portal, de pedra. */
+    public static final Block KEYSTONE_RECEPTACLE = register("keystone_receptacle", properties ->
+            new net.thaumcraft.arcana.keystone.KeystoneReceptacleBlock(properties
+                    .mapColor(MapColor.STONE).strength(4.5f, 10.0f).requiresCorrectToolForDrops().noOcclusion()));
+
+    public static final BlockEntityType<net.thaumcraft.arcana.keystone.KeystoneReceptacleBlockEntity> KEYSTONE_RECEPTACLE_ENTITY =
+            Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Thaumcraft.id("keystone_receptacle"),
+                    new BlockEntityType<>(net.thaumcraft.arcana.keystone.KeystoneReceptacleBlockEntity::new, Set.of(KEYSTONE_RECEPTACLE)));
+
+    /** A <b>Barreira Astral</b>. */
+    public static final Block ASTRAL_BARRIER = register("astral_barrier", properties ->
+            new net.thaumcraft.arcana.keystone.AstralBarrierBlock(properties
+                    .mapColor(MapColor.STONE).strength(2.0f, 2.0f).requiresCorrectToolForDrops().noOcclusion()));
+
+    public static final BlockEntityType<net.thaumcraft.arcana.keystone.AstralBarrierBlockEntity> ASTRAL_BARRIER_ENTITY =
+            Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Thaumcraft.id("astral_barrier"),
+                    new BlockEntityType<>(net.thaumcraft.arcana.keystone.AstralBarrierBlockEntity::new, Set.of(ASTRAL_BARRIER)));
+
+    /** A <b>Pedra-Vidente</b>. */
+    public static final Block SEER_STONE = register("arcane_seer_stone", properties ->
+            new net.thaumcraft.arcana.keystone.SeerStoneBlock(properties
+                    .mapColor(MapColor.STONE).strength(2.0f, 2.0f).requiresCorrectToolForDrops().noOcclusion()));
+
+    public static final BlockEntityType<net.thaumcraft.arcana.keystone.SeerStoneBlockEntity> SEER_STONE_ENTITY =
+            Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Thaumcraft.id("arcane_seer_stone"),
+                    new BlockEntityType<>(net.thaumcraft.arcana.keystone.SeerStoneBlockEntity::new, Set.of(SEER_STONE)));
+
     /** O <b>Aurem Negro</b>: a fonte que come vida e dá Trevas. Sem corpo — atravessa-se. */
     public static final Block BLACK_AUREM = register("black_aurem", properties ->
             new net.thaumcraft.arcana.machine.BlackAuremBlock(properties

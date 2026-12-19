@@ -15409,3 +15409,82 @@ obsidiana, uma mesa de encantamento e um tapete.
 
 E o `ArcanaArmorClientTest`, com quatro fotos: o conjunto de mago vestido, o de guerreiro com os óculos, a
 mesa no chão, e a tela dela com um manto já imbuído.
+
+## A outra metade do Ars Magica 2 — Fatia 13: as Pedras-Chave (2026-12-19)
+
+O começo do ponto 8 (os blocos e itens de uso): a fechadura de runas do Ars Magica e tudo o que tranca com ela.
+O código fica em `net.thaumcraft.arcana.keystone`.
+
+### A Pedra-Chave e a fechadura
+
+- **A Pedra-Chave** guarda três runas, numa ordem. Agachado e usando, ela se abre numa tela com três casas em
+  triângulo; as runas ficam gravadas na pedra quando a tela fecha, e a dica mostra quais são.
+- **A fechadura** de cada bloco tem três **casas-fantasma**: clicar nelas com uma runa grava uma cópia e a runa
+  continua na mão; de mão vazia, apaga. A fechadura não come runa nenhuma.
+- **Abre quem leva na mochila** (em qualquer casa) uma pedra com as mesmas runas na mesma ordem. As casas vazias
+  não contam, e fechadura sem runa não tranca nada. A conta é a do original: um bit por runa, dezesseis adiante a
+  cada casa.
+- Sem a pedra, o bloco não abre nem quebra, e avisa por quê.
+
+### Os blocos
+
+| Bloco | O que faz |
+|---|---|
+| **Porta de Pedra-Chave** | Abre como porta de madeira para quem tem a pedra, e abre junto as portas iguais encostadas (a porta dupla). Agachado, abre a fechadura. A redstone abre sem pedra. |
+| **Alçapão de Pedra-Chave** | O mesmo, num alçapão. |
+| **Baú de Pedra-Chave** | Vinte e sete casas e a fechadura em cima. Novecentos mil de resistência: explosão nenhuma o tira. Quebrado, derrama o que guarda. |
+| **Receptáculo de Pedra-Chave** | O portal. No alto de um arco de tijolos de pedra, com três de ar embaixo e Etherium dentro, usar acende o portal com a chave da pedra na mão (ou sem chave). Quem entra sozinho no vão vai para o próximo receptáculo do mundo cuja fechadura tem aquela chave, na ordem em que foram postos. Custa o quadrado da distância vezes 0,00175 do Etherium mais farto; se não houver tanto, a viagem para no meio do caminho. Não quebra enquanto tiver runas. |
+| **Barreira Astral** | Com redstone, Etherium e um foco de grau (raio 5, 10 ou 15), ninguém se teletransporta para dentro dela: a pérola do Fim, o fruto do coro, o enderman, o Piscar e o Teletransporte esbarram. Quem leva a pedra dela passa. Gasta 0,35 por bloco de raio a cada batida; com cinquenta de Trevas, quem esbarra leva cinco de dano mágico. Agachado, mostra a aura até onde ela vai. |
+| **Pedra-Vidente Arcana** | Vai em qualquer face. Com Etherium de Luz, um foco de grau (o raio) e um foco de mira (monstro, criatura, item ou gente), olha o cubo em volta a cada segundo e, achando, abre o olho e dá quinze de redstone para todos os lados. Quem leva a pedra passa despercebido; agachado, a detecção se inverte e ela vê só quem leva a pedra. |
+
+O arco do portal, de frente: na linha do receptáculo, um tijolo ou degrau de cada lado; uma abaixo, degraus ao
+lado do vão e tijolo ou degrau na ponta; duas e três abaixo, tijolos nas pontas, e degraus ao lado do vão na
+terceira; e o chão de cinco tijolos. O portal aceso é um quadro de quatro por quatro com a figura animada do
+original, e o olho da Pedra-Vidente pisca, olha em volta e se fecha como lá.
+
+### Receitas
+
+As do original: a pedra (ouro, ferro e pó de vinteum), a porta (tábuas de bruxa, runas em branco e o muro
+mágico), o receptáculo (tijolos de pedra, vinteum, olhos do Fim e essência do Fim), a barreira (muro de pedregulho,
+vinteum e olhos do Fim), a Pedra-Vidente (pedra, redstone e um olho do Fim) e o baú (tábuas, runas pretas e
+vinteum). O alçapão ganhou uma receita (duas tábuas de bruxa, uma runa em branco e o muro mágico dão dois).
+
+### Fora desta fatia
+
+- **A bolsa de runas** e o resto do ponto 8 (a Bancada do Mago, as bolsas, o diário, o tomo, a porta selada por
+  feitiço) vêm na fatia 14; o Invocador, a Filactéria, o Gerador Inerte, a Transposição e a Aura do Outro Mundo,
+  na 15.
+
+### Desvios declarados
+
+1. **A pedra guarda uma combinação só.** O original tinha uma lista de combinações com nome, salvas na pedra, e a
+   bolsa de runas encaixada na tela; nenhuma das duas veio.
+2. **As máquinas que já existiam não ganharam fechadura** (o Calefator, o Refinador de Essência, o
+   Desconstrutor e o Reconstrutor eram trancáveis no original).
+3. **O arco do portal olha só o tipo de cada bloco**: tijolo de pedra de qualquer feitio e degrau de tijolo de
+   pedra (comum ou musgoso), sem conferir para onde o degrau vira.
+4. **O receptáculo mantém o pedaço de mundo carregado**, para o portal do outro lado existir quando se chega. A
+   lista dos receptáculos se refaz quando eles carregam; o original a guardava só na memória.
+5. **A viagem pela metade procura o primeiro lugar com dois de ar**, subindo. O original subia enquanto havia ar,
+   o que não para nunca.
+6. **O dano da Barreira Astral pega.** No original ele era feito no cliente e não fazia nada; aqui é no servidor.
+   A aura é de partículas que todos veem, e não só quem a ligou.
+7. **A barreira também segura o fruto do coro**, que agora passa pelo mesmo caminho do enderman; e a Distorção
+   Astral segura a pérola, o coro e o enderman, como o evento do original fazia.
+8. **A Pedra-Vidente leva "Arcana" no nome** e o id `arcane_seer_stone`: o Occulta já tem uma Pedra do Vidente.
+9. **A tampa do baú não se mexe**: o baú é um modelo parado.
+10. **O olho da Pedra-Vidente é sempre azul**, como o original o pintava (ele passava a cor neutra fixa).
+
+**Guardas:** o `ArcanaKeystoneGameTest`, com nove:
+- a conta da chave (bits, casas, vãos e ordem);
+- a porta abrindo só com a pedra certa, a porta dupla e a quebra;
+- a casa-fantasma copiando e apagando;
+- a pedra gravando as runas ao fechar a tela;
+- o baú recusando runa por funil e só quebrando com a pedra;
+- o portal: arco, Etherium, a escolha do receptáculo de mesma chave, e o boneco chegando lá;
+- a barreira barrando dentro do raio e não fora, o pulo do coro, e a pedra deixando passar;
+- a Pedra-Vidente vendo o zumbi, dando quinze, e a pedra e a inversão;
+- as receitas.
+
+E o `ArcanaKeystoneClientTest`, com quatro fotos: os blocos postos (com o olho aberto), o portal aceso no arco, a
+tela do baú e a tela da Pedra-Chave.
