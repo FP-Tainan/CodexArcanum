@@ -283,6 +283,41 @@ public class ArcanaAltarGameTest {
         helper.succeed();
     }
 
+    // ------------------------------------------------------------------ o Cristal de Exportação de Feitiço
+
+    /**
+     * O Cristal de Exportação de Feitiço, preso num baú perto do altar: como saída, aceita só o que o altar quer
+     * agora, um só; como entrada, deixa sair o resto e segura o que o altar quer.
+     */
+    @GameTest(maxTicks = 100)
+    public void theSpellExportCrystalStocksTheNextReagent(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos altar = montar(helper, Spell.of(Shapes.SELF, Essences.HEAL), "Teste");
+        CraftingAltarBlockEntity dele = (CraftingAltarBlockEntity) level.getBlockEntity(altar);
+        helper.setBlock(new BlockPos(6, 2, 6), Blocks.CHEST);
+        helper.setBlock(new BlockPos(6, 3, 6), ArcanaBlocks.CRYSTAL_MARKERS.get(net.thaumcraft.arcana.flicker.CrystalMarkerType.SPELL_EXPORT)
+                .defaultBlockState().setValue(net.thaumcraft.arcana.flicker.CrystalMarkerBlock.ATTACHED, net.minecraft.core.Direction.DOWN));
+        var marca = helper.getBlockEntity(new BlockPos(6, 3, 6), net.thaumcraft.arcana.flicker.CrystalMarkerBlockEntity.class);
+        var baú = helper.getBlockEntity(new BlockPos(6, 2, 6), net.minecraft.world.level.block.entity.ChestBlockEntity.class);
+        var tipo = net.thaumcraft.arcana.flicker.CrystalMarkerType.SPELL_EXPORT;
+        ItemStack aum = new ItemStack(ArcanaBlocks.AUM);
+        ItemStack terra = new ItemStack(Items.DIRT);
+        helper.assertTrue(marca.altarWantCount(aum) == 0, "com o altar dormindo, ele não quer nada");
+        jogar(level, new Vec(altar.getX() + 0.5, altar.getY() - 2.5, altar.getZ() + 0.5), new ItemStack(ArcanaItems.RUNE_BLANK));
+        helper.succeedWhen(() -> {
+            helper.assertTrue(dele.crafting(), "o altar acordou");
+            marca.refreshAltars();
+            // Si Mesmo começa pelo Aum
+            helper.assertTrue(marca.altarWantCount(aum) == 1, "o altar quer o Aum agora");
+            helper.assertTrue(tipo.input && tipo.output, "ele é de entrada e de saída");
+            helper.assertFalse(tipo.canExport(marca, aum, baú), "como entrada, segura o Aum");
+            helper.assertTrue(tipo.canExport(marca, terra, baú), "e deixa sair a terra");
+            helper.assertTrue(tipo.accept(marca, baú, terra.copy()) == 0, "como saída, não aceita terra");
+            helper.assertTrue(tipo.accept(marca, baú, aum.copyWithCount(5)) == 1, "e aceita um Aum só");
+            helper.assertTrue(tipo.accept(marca, baú, aum.copyWithCount(5)) == 0, "e não mais, com um já no baú");
+        });
+    }
+
     // ------------------------------------------------------------------ ajuda
 
     private record Vec(double x, double y, double z) {

@@ -9,12 +9,12 @@
       "to": [16.01, 16.01, 16.01],
       "shade": false,
       "faces": {
-        "down": { "texture": "#runes" },
-        "up": { "texture": "#runes" },
-        "north": { "texture": "#runes" },
-        "south": { "texture": "#runes" },
-        "west": { "texture": "#runes" },
-        "east": { "texture": "#runes" }
+        "down": { "uv": [0, 0, 16, 16], "texture": "#runes" },
+        "up": { "uv": [0, 0, 16, 16], "texture": "#runes" },
+        "north": { "uv": [0, 0, 16, 16], "texture": "#runes" },
+        "south": { "uv": [0, 0, 16, 16], "texture": "#runes" },
+        "west": { "uv": [0, 0, 16, 16], "texture": "#runes" },
+        "east": { "uv": [0, 0, 16, 16], "texture": "#runes" }
       }
     }
   ]

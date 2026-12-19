@@ -37,6 +37,7 @@ public class ArcanaInscriptionClientTest implements FabricClientGameTest {
 
             // 2) a que fecha: Projétil, depois Área com Dano de Fogo e dois Danos
             abre(context, server, onde, mesa -> {
+                mesa.setItem(InscriptionTableBlockEntity.BOOK, new ItemStack(net.minecraft.world.item.Items.WRITABLE_BOOK));
                 mesa.setItem(0, new ItemStack(ArcanaItems.itemOf(Shapes.PROJECTILE)));
                 mesa.setItem(1, new ItemStack(ArcanaItems.itemOf(Modifiers.SPEED)));
                 mesa.setItem(2, new ItemStack(ArcanaItems.itemOf(Shapes.AOE)));
@@ -45,6 +46,13 @@ public class ArcanaInscriptionClientTest implements FabricClientGameTest {
                 mesa.setItem(5, new ItemStack(ArcanaItems.itemOf(Modifiers.DAMAGE)));
             });
             context.takeScreenshot("aa_mesa_boa");
+
+            // 2b) a mesma frase sem o Livro e Pena: a Mesa pede o livro
+            abre(context, server, onde, mesa -> {
+                mesa.setItem(0, new ItemStack(ArcanaItems.itemOf(Shapes.PROJECTILE)));
+                mesa.setItem(1, new ItemStack(ArcanaItems.itemOf(Essences.FIRE_DAMAGE)));
+            });
+            context.takeScreenshot("aa_mesa_sem_livro");
 
             // 3) e a que não fecha: uma Zona no fim da frase
             abre(context, server, onde, mesa -> {
@@ -55,6 +63,7 @@ public class ArcanaInscriptionClientTest implements FabricClientGameTest {
 
             // 4) e a Cor com a tinta ao lado: a casa da tinta não é peça, é a escolha da peça anterior
             abre(context, server, onde, mesa -> {
+                mesa.setItem(InscriptionTableBlockEntity.BOOK, new ItemStack(net.minecraft.world.item.Items.WRITABLE_BOOK));
                 mesa.setItem(0, new ItemStack(ArcanaItems.itemOf(Shapes.PROJECTILE)));
                 mesa.setItem(1, new ItemStack(ArcanaItems.itemOf(Essences.FIRE_DAMAGE)));
                 mesa.setItem(2, new ItemStack(ArcanaItems.itemOf(Modifiers.COLOUR)));

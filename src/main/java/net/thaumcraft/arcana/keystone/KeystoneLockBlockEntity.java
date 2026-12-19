@@ -32,6 +32,18 @@ public class KeystoneLockBlockEntity extends BlockEntity implements Container, M
         return this.runas;
     }
 
+    /** As runas da tranca são fantasmas: funil nenhum as tira, senão viravam runas de verdade. */
+    @Override
+    public boolean canTakeItem(net.minecraft.world.Container destino, int qual, ItemStack pilha) {
+        return false;
+    }
+
+    /** E o funil não põe nada onde não deve. */
+    @Override
+    public boolean canPlaceItem(int qual, ItemStack pilha) {
+        return false;
+    }
+
     @Override
     public int getContainerSize() {
         return Keystones.RUNES;

@@ -86,6 +86,16 @@ public class ArcanaPowerClientTest implements FabricClientGameTest {
             });
             context.waitTicks(20);
             context.takeScreenshot("arcana_obelisco_tela");
+
+            // o Elo Partido à frente, sem os óculos (nada) e com eles (o cubo e o contorno)
+            server.runOnServer(s2 -> s2.getPlayerList().getPlayers().getFirst().closeContainer());
+            server.runCommand("setblock ~ ~1 ~-2 thaumcraft:broken_power_link");
+            server.runCommand("tp @p ~ ~ ~ 180 15");
+            context.waitTicks(20);
+            context.takeScreenshot("arcana_elo_partido_sem_oculos");
+            server.runCommand("item replace entity @p armor.head with thaumcraft:magitech_goggles");
+            context.waitTicks(20);
+            context.takeScreenshot("arcana_elo_partido_com_oculos");
         }
     }
 }

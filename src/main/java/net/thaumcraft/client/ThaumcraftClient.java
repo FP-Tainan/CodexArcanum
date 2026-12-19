@@ -883,6 +883,8 @@ public class ThaumcraftClient implements ClientModInitializer {
         ClientRegistries.blockEntity(net.thaumcraft.arcana.ArcanaBlocks.SUMMONER_ENTITY, net.thaumcraft.arcana.client.SummonerRenderer::new);
         ClientRegistries.blockEntity(net.thaumcraft.arcana.ArcanaBlocks.OTHERWORLD_AURA_ENTITY,
                 net.thaumcraft.arcana.client.OtherworldAuraRenderer::new);
+        ClientRegistries.blockEntity(net.thaumcraft.arcana.ArcanaBlocks.BROKEN_POWER_LINK_ENTITY,
+                net.thaumcraft.arcana.client.BrokenPowerLinkRenderer::new);
         ClientRegistries.entity(net.thaumcraft.arcana.ArcanaEntities.SHADOW_HELPER,
                 net.thaumcraft.arcana.client.ShadowHelperRenderer::new);
         net.thaumcraft.arcana.client.MimicModel.init();

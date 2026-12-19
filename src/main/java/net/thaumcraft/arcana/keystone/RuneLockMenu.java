@@ -91,16 +91,28 @@ public abstract class RuneLockMenu extends AbstractContainerMenu {
 
     @Override
     public void clicked(int qual, int botão, ContainerInput como, Player quem) {
-        if (qual >= 0 && qual < this.slots.size() && this.slots.get(qual) instanceof GhostSlot fantasma) {
-            if (como == ContainerInput.PICKUP || como == ContainerInput.QUICK_MOVE) {
-                ItemStack mão = this.getCarried();
-                if (mão.isEmpty()) fantasma.set(ItemStack.EMPTY);
-                else if (fantasma.mayPlace(mão)) fantasma.set(mão.copyWithCount(1));
-                this.bloco.setChanged();
-            }
-            return;
-        }
+        if (clickGhost(this, qual, como, this.bloco)) return;
         super.clicked(qual, botão, como, quem);
+    }
+
+    /**
+     * O clique numa casa-fantasma, também para as telas que não descendem desta (as das máquinas trancáveis:
+     * Calefator, Refinador, Desconstrutor e Reconstrutor). Devolve se era uma casa-fantasma.
+     */
+    public static boolean clickGhost(AbstractContainerMenu tela, int qual, ContainerInput como, Container bloco) {
+        if (qual < 0 || qual >= tela.slots.size() || !(tela.slots.get(qual) instanceof GhostSlot fantasma)) return false;
+        if (como == ContainerInput.PICKUP || como == ContainerInput.QUICK_MOVE) {
+            ItemStack mão = tela.getCarried();
+            if (mão.isEmpty()) fantasma.set(ItemStack.EMPTY);
+            else if (fantasma.mayPlace(mão)) fantasma.set(mão.copyWithCount(1));
+            bloco.setChanged();
+        }
+        return true;
+    }
+
+    /** As três casas-fantasma das máquinas, no alto da tela, onde o original as tinha. */
+    public static void addGhosts(java.util.function.Consumer<Slot> põe, Container bloco, int primeira) {
+        for (int i = 0; i < Keystones.RUNES; i++) põe.accept(new GhostSlot(bloco, primeira + i, 62 + 18 * i, 8));
     }
 
     @Override

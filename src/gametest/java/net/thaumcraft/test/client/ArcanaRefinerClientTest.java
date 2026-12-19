@@ -110,6 +110,8 @@ public class ArcanaRefinerClientTest implements FabricClientGameTest {
                 BlockPos onde = jogador.blockPosition().north(3);
                 if (nível.getBlockEntity(onde) instanceof EssenceRefinerBlockEntity refinador) {
                     PowerNodes.of(nível).setPower(onde, refinador, PowerType.NEUTRAL, EssenceRefinerBlockEntity.CAPACITY);
+                    refinador.setItem(EssenceRefinerBlockEntity.SLOT_RUNE_FIRST + 1,
+                            new ItemStack(ArcanaItems.RUNES.get(net.minecraft.world.item.DyeColor.GREEN)));
                     jogador.openMenu(refinador);
                 }
             });

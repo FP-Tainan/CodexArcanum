@@ -311,4 +311,27 @@ public class ArcanaPowerGameTest {
 
         helper.succeedWhen(() -> helper.assertBlockPresent(ArcanaBlocks.BROKEN_POWER_LINK, meioRel));
     }
+
+    /**
+     * <b>Os Óculos Magitécnicos veem o Elo Partido.</b> Sem eles o olhar passa através; com eles na cabeça
+     * dá para mirar no elo, que tem quem o desenhe. O corpo passa através sempre.
+     */
+    @GameTest
+    public void theGogglesSeeTheBrokenLink(GameTestHelper helper) {
+        BlockPos eloRel = new BlockPos(1, 2, 1);
+        helper.setBlock(eloRel, ArcanaBlocks.BROKEN_POWER_LINK);
+        BlockPos elo = helper.absolutePos(eloRel);
+        ServerLevel level = helper.getLevel();
+        var feitio = level.getBlockState(elo);
+        var gente = helper.makeMockServerPlayerInLevel();
+        var semÓculos = net.minecraft.world.phys.shapes.CollisionContext.of(gente);
+        helper.assertTrue(feitio.getShape(level, elo, semÓculos).isEmpty(), "sem os óculos não se mira no elo");
+        gente.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new ItemStack(ArcanaItems.MAGITECH_GOGGLES));
+        var comÓculos = net.minecraft.world.phys.shapes.CollisionContext.of(gente);
+        helper.assertFalse(feitio.getShape(level, elo, comÓculos).isEmpty(), "com os óculos o elo aparece");
+        helper.assertTrue(feitio.getCollisionShape(level, elo, comÓculos).isEmpty(), "e o corpo passa através");
+        helper.assertTrue(level.getBlockEntity(elo) instanceof net.thaumcraft.arcana.machine.BrokenPowerLinkBlockEntity,
+                "e tem quem o desenhe");
+        helper.succeed();
+    }
 }

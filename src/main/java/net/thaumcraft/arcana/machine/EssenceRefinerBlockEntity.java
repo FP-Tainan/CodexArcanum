@@ -41,8 +41,8 @@ import java.util.List;
  *
  * <p>No fim, sai uma peça na casa da direita em baixo e <b>gasta-se uma de cada casa</b> da cruz.
  *
- * <p><b>A tranca de chave-mestra ainda não entrou</b>, como no Calefator: as três casas de runa existem no
- * inventário e ficam à espera dela.
+ * <p>As três últimas casas são as runas da <b>tranca de chave-mestra</b>, como no Calefator: fantasmas, que
+ * funil nenhum tira.
  */
 public class EssenceRefinerBlockEntity extends PoweredBlockEntity implements Container, MenuProvider {
     /** Quanto ele guarda: <b>mil</b>. */

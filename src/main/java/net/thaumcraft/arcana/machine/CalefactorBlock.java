@@ -28,9 +28,8 @@ import net.thaumcraft.arcana.ArcanaItems;
  * <p>Um braseiro de pedra sobre quatro pés, com um cristal a girar no meio. Pendura-se na face em que foi
  * posto, como o Conduto.
  *
- * <p><b>A tranca de chave-mestra ainda não entrou.</b> No original este bloco é {@code IKeystoneLockable}
- * e tem três casas de runa para a tranca; as casas existem no inventário dele e ficam à espera do sistema
- * de chaves-mestras. Até lá qualquer um o abre, que é o que o original faz a um Calefator sem runas.
+ * <p><b>A tranca de chave-mestra</b>: como no original, que o faz {@code IKeystoneLockable}, três runas no alto
+ * da tela trancam o abrir e o partir; sem runas, qualquer um o abre.
  */
 public class CalefactorBlock extends BaseEntityBlock {
 
@@ -80,8 +79,30 @@ public class CalefactorBlock extends BaseEntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState feitio, Level nível, BlockPos onde, Player quem, BlockHitResult toque) {
         if (nível.isClientSide()) return InteractionResult.SUCCESS;
-        if (nível.getBlockEntity(onde) instanceof CalefactorBlockEntity calefator) quem.openMenu(calefator);
+        if (nível.getBlockEntity(onde) instanceof CalefactorBlockEntity calefator
+                && net.thaumcraft.arcana.keystone.Keystones.canAccess(quem,
+                net.thaumcraft.arcana.keystone.Keystones.runes(calefator, CalefactorBlockEntity.SLOT_RUNE_FIRST),
+                net.thaumcraft.arcana.keystone.Keystones.Access.USE, true)) quem.openMenu(calefator);
         return InteractionResult.CONSUME;
+    }
+
+    /** Trancado com runas, só parte quem tem a chave-mestra delas, como no {@code IKeystoneLockable} do original. */
+    @Override
+    protected float getDestroyProgress(BlockState feitio, Player quem, net.minecraft.world.level.BlockGetter nível, BlockPos onde) {
+        if (nível.getBlockEntity(onde) instanceof CalefactorBlockEntity calefator && !net.thaumcraft.arcana.keystone.Keystones.canAccess(quem,
+                net.thaumcraft.arcana.keystone.Keystones.runes(calefator, CalefactorBlockEntity.SLOT_RUNE_FIRST),
+                net.thaumcraft.arcana.keystone.Keystones.Access.BREAK, false)) return 0.0f;
+        return super.getDestroyProgress(feitio, quem, nível, onde);
+    }
+
+    @Override
+    protected void attack(BlockState feitio, Level nível, BlockPos onde, Player quem) {
+        if (nível.getBlockEntity(onde) instanceof CalefactorBlockEntity calefator) {
+            net.thaumcraft.arcana.keystone.Keystones.canAccess(quem,
+                    net.thaumcraft.arcana.keystone.Keystones.runes(calefator, CalefactorBlockEntity.SLOT_RUNE_FIRST),
+                    net.thaumcraft.arcana.keystone.Keystones.Access.BREAK, true);
+        }
+        super.attack(feitio, nível, onde, quem);
     }
 
     /**

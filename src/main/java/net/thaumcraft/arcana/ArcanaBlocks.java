@@ -108,7 +108,7 @@ public final class ArcanaBlocks {
                     .pushReaction(PushReaction.POPPED)
                     .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.GRASS)));
 
-    /** O <b>Elo Partido</b>: a marca que a rede deixa onde um caminho se rompeu. Não se vê e não se parte. */
+    /** O <b>Elo Partido</b>: a marca que a rede deixa onde um caminho se rompeu. Só os Óculos Magitécnicos o veem; não se parte. */
     public static final Block BROKEN_POWER_LINK = register("broken_power_link", properties ->
             new net.thaumcraft.arcana.machine.BrokenPowerLinkBlock(properties
                     .mapColor(MapColor.NONE)
@@ -117,6 +117,10 @@ public final class ArcanaBlocks {
                     .noLootTable()
                     .strength(-1.0f, 3600000.0f)
                     .pushReaction(PushReaction.POPPED)));
+
+    public static final BlockEntityType<net.thaumcraft.arcana.machine.BrokenPowerLinkBlockEntity> BROKEN_POWER_LINK_ENTITY =
+            Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Thaumcraft.id("broken_power_link"),
+                    new BlockEntityType<>(net.thaumcraft.arcana.machine.BrokenPowerLinkBlockEntity::new, Set.of(BROKEN_POWER_LINK)));
 
     /** O <b>Conduto de Essência</b>: o degrau que leva a rede mais dez casas adiante. */
     public static final Block ESSENCE_CONDUIT = register("essence_conduit", properties ->
@@ -567,7 +571,7 @@ public final class ArcanaBlocks {
             Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Thaumcraft.id("flicker_lure"),
                     new BlockEntityType<>(net.thaumcraft.arcana.flicker.FlickerLureBlockEntity::new, Set.of(FLICKER_LURE)));
 
-    /** Os oito <b>Cristais Marcadores</b>, na ordem dos metadados do original. Dureza 1, som de vidro. */
+    /** Os nove <b>Cristais Marcadores</b>, na ordem dos metadados do original. Dureza 1, som de vidro. */
     public static final Map<net.thaumcraft.arcana.flicker.CrystalMarkerType, Block> CRYSTAL_MARKERS =
             new java.util.EnumMap<>(net.thaumcraft.arcana.flicker.CrystalMarkerType.class);
 

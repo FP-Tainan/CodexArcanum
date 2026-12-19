@@ -163,7 +163,7 @@ public class ArcanaMageLightGameTest {
     }
 
     /** As botas do Passo de Luz deixam uma Luz de Mago branca na altura da cabeça, no escuro. */
-    @GameTest(maxTicks = 200)
+    @GameTest(maxTicks = 1000)
     public void theLightStepLeavesMageLights(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         // uma cela de pedra fechada: a luz das provas vizinhas não entra, e o escuro é certo
@@ -181,7 +181,8 @@ public class ArcanaMageLightGameTest {
         ItemStack botas = new ItemStack(Items.IRON_BOOTS);
         botas.set(ArcanaComponents.IMBUEMENTS, List.of(Imbuement.LIGHTSTEP.id()));
         quem.setItemSlot(EquipmentSlot.FEET, botas);
-        // espera a luz assentar na cela fechada: com a suíte inteira rodando, a luz do mundo demora
+        // espera a luz assentar na cela fechada: com a suíte inteira rodando, a luz do mundo pode levar mais de
+        // dez segundos (ela anda numa fila só, atrás da de todas as outras provas); acaba assim que escurece
         helper.succeedWhen(() -> {
             helper.assertTrue(level.getMaxLocalRawBrightness(onde.above()) < 7, "a cela está escura");
             Imbuements.tick(quem);

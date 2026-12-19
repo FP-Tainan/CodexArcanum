@@ -42,6 +42,11 @@ public class ArcanaCalefactorClientTest implements FabricClientGameTest {
                 var nível = (net.minecraft.server.level.ServerLevel) jogador.level();
                 var onde = jogador.blockPosition().north(5).west(2).above();
                 if (nível.getBlockEntity(onde) instanceof net.thaumcraft.arcana.machine.CalefactorBlockEntity calefator) {
+                    // duas runas na tranca, para as casas-fantasma aparecerem no alto
+                    calefator.setItem(net.thaumcraft.arcana.machine.CalefactorBlockEntity.SLOT_RUNE_FIRST,
+                            new net.minecraft.world.item.ItemStack(net.thaumcraft.arcana.ArcanaItems.RUNES.get(net.minecraft.world.item.DyeColor.BLUE)));
+                    calefator.setItem(net.thaumcraft.arcana.machine.CalefactorBlockEntity.SLOT_RUNE_FIRST + 2,
+                            new net.minecraft.world.item.ItemStack(net.thaumcraft.arcana.ArcanaItems.RUNES.get(net.minecraft.world.item.DyeColor.RED)));
                     jogador.openMenu(calefator);
                 }
             });

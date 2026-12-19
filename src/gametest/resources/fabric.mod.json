@@ -392,6 +392,7 @@
       "net.thaumcraft.test.client.ArcanaProjectileClientTest",
       "net.thaumcraft.test.client.ArcanaAffinityClientTest",
       "net.thaumcraft.test.client.ArcanaInscriptionClientTest",
+      "net.thaumcraft.test.client.ArcanaAltarClientTest",
       "net.thaumcraft.test.client.ArcanaParticlesClientTest",
       "net.thaumcraft.test.client.ArcanaBlocksClientTest",
       "net.thaumcraft.test.client.ArcanaSkillTreeClientTest",

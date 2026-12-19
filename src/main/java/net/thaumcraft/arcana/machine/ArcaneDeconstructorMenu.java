@@ -17,8 +17,8 @@ import net.thaumcraft.registry.TCMenus;
  * dele.
  *
  * <p>O que entra em (80, 48), <b>nove casas de saída</b> numa fileira em (8..152, 84) de onde só se
- * tira, e três casas de Foco de Carga em cima. As três casas de runa do original não aparecem: são da
- * tranca de chave-mestra.
+ * tira, e três casas de Foco de Carga em cima. E as três casas-fantasma de runa da
+ * tranca de chave-mestra, no alto.
  *
  * <p><b>As nove casas de saída nunca se enchem</b>, e é assim no original — ver o bloco-entidade.
  */
@@ -26,7 +26,7 @@ public class ArcaneDeconstructorMenu extends AbstractContainerMenu {
     public static final int DATA_SIZE = 1;
 
     /** Quantas casas da máquina aparecem na tela. */
-    private static final int À_VISTA = 13;
+    private static final int À_VISTA = 16;
 
     private final Container máquina;
     private final ContainerData dados;
@@ -66,6 +66,9 @@ public class ArcaneDeconstructorMenu extends AbstractContainerMenu {
             });
         }
 
+        // as três runas da tranca de chave-mestra, fantasmas, no alto da tela como no original
+        net.thaumcraft.arcana.keystone.RuneLockMenu.addGhosts(this::addSlot, máquina, ArcaneDeconstructorBlockEntity.SLOT_RUNE_FIRST);
+
         for (int linha = 0; linha < 3; linha++) {
             for (int coluna = 0; coluna < 9; coluna++) {
                 this.addSlot(new Slot(mochila, coluna + linha * 9 + 9, 8 + coluna * 18, 116 + linha * 18, Slot.Section.CONTAINER));
@@ -100,6 +103,13 @@ public class ArcaneDeconstructorMenu extends AbstractContainerMenu {
         if (pilha.isEmpty()) casa.set(ItemStack.EMPTY);
         else casa.setChanged();
         return movido;
+    }
+
+    /** A casa-fantasma de runa grava uma cópia do que está na mão, e não come nada. */
+    @Override
+    public void clicked(int qual, int botão, net.minecraft.world.inventory.ContainerInput como, Player quem) {
+        if (net.thaumcraft.arcana.keystone.RuneLockMenu.clickGhost(this, qual, como, this.máquina)) return;
+        super.clicked(qual, botão, como, quem);
     }
 
     @Override

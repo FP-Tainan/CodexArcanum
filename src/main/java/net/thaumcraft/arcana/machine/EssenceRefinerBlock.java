@@ -76,8 +76,30 @@ public class EssenceRefinerBlock extends BaseEntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState feitio, Level nível, BlockPos onde, Player quem, BlockHitResult toque) {
         if (nível.isClientSide()) return InteractionResult.SUCCESS;
-        if (nível.getBlockEntity(onde) instanceof EssenceRefinerBlockEntity refinador) quem.openMenu(refinador);
+        if (nível.getBlockEntity(onde) instanceof EssenceRefinerBlockEntity refinador
+                && net.thaumcraft.arcana.keystone.Keystones.canAccess(quem,
+                net.thaumcraft.arcana.keystone.Keystones.runes(refinador, EssenceRefinerBlockEntity.SLOT_RUNE_FIRST),
+                net.thaumcraft.arcana.keystone.Keystones.Access.USE, true)) quem.openMenu(refinador);
         return InteractionResult.CONSUME;
+    }
+
+    /** Trancado com runas, só parte quem tem a chave-mestra delas, como no {@code IKeystoneLockable} do original. */
+    @Override
+    protected float getDestroyProgress(BlockState feitio, Player quem, net.minecraft.world.level.BlockGetter nível, BlockPos onde) {
+        if (nível.getBlockEntity(onde) instanceof EssenceRefinerBlockEntity refinador && !net.thaumcraft.arcana.keystone.Keystones.canAccess(quem,
+                net.thaumcraft.arcana.keystone.Keystones.runes(refinador, EssenceRefinerBlockEntity.SLOT_RUNE_FIRST),
+                net.thaumcraft.arcana.keystone.Keystones.Access.BREAK, false)) return 0.0f;
+        return super.getDestroyProgress(feitio, quem, nível, onde);
+    }
+
+    @Override
+    protected void attack(BlockState feitio, Level nível, BlockPos onde, Player quem) {
+        if (nível.getBlockEntity(onde) instanceof EssenceRefinerBlockEntity refinador) {
+            net.thaumcraft.arcana.keystone.Keystones.canAccess(quem,
+                    net.thaumcraft.arcana.keystone.Keystones.runes(refinador, EssenceRefinerBlockEntity.SLOT_RUNE_FIRST),
+                    net.thaumcraft.arcana.keystone.Keystones.Access.BREAK, true);
+        }
+        super.attack(feitio, nível, onde, quem);
     }
 
     @Override

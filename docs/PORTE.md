@@ -16473,3 +16473,64 @@ a Aura, o Ajudante busca cada reagente no baú, liga a alavanca e traz o Pergami
 vazio; o Ajudante vem com a cara do dono e some com o altar desfeito; sem Etherium não vem; o Retorno com três
 runas leva ao Portal certo e come runas e giz; fora de ordem não acha Portal e nada se gasta; o pó de vinteum com
 as runas de alguém o chama de longe e deixa o giz; e as runas de cada um são sempre as mesmas, ditas pela Visão.
+
+### O Cristal de Exportação de Feitiço
+
+O nono **Cristal Marcador** (a metade 8 do `BlockCrystalMarker`), o que faltava do transporte do Flicker do Ar.
+Preso num baú, ele olha os **Altares de Criação a até dez blocos** (procura a cada 30 s, relê o que eles querem a
+cada 5 s, como no original) e é **os dois ao mesmo tempo**:
+
+- como **saída**, aceita só o que algum altar está pedindo agora, **um de cada** (dois altares pedindo a mesma coisa,
+  dois): o reagente do passo, ou o Pergaminho de Feitiço no fim;
+- como **entrada**, deixa o Flicker levar embora o resto, e segura o que o altar quer.
+
+Resultado: um baú sempre com o próximo reagente do altar à mão, para o Ajudante das Sombras ou para quem joga.
+Solta faíscas azuis enquanto algum altar está fazendo. Receita do original, `"C C","RPI","C C"`: tinta ciano nos
+cantos, o Cristal Regulador Bidirecional, a Essência Pura e o Cristal de Importação Seletiva. A página nova do
+Altar no livro explica e mostra a receita.
+
+**Desvio declarado**: no original o filtro guardava o item planejado como se fosse um filtro de verdade, e por isso
+comparava metadado e NBT exatos. Aqui ele pergunta ao altar se aceita a coisa (`nextWanted`), o mesmo teste que o
+altar faz quando ela cai no poço: uma poção ou um bloco "qualquer madeira" valem como valem para o altar. E na vez
+do Etherium o altar não pede item nenhum, então o cristal não pede nada.
+
+Com ele, **o Ars Magica 2 está portado por inteiro**: as peças, as armas, as criaturas, os chefes, os
+talentos, os rituais, as máquinas, o Flicker e o Altar.
+
+**Guardas** (`ArcanaAltarGameTest.theSpellExportCrystalStocksTheNextReagent`): com o altar dormindo ele não quer
+nada; com o altar fazendo Si Mesmo + Cura, quer o Aum; como entrada segura o Aum e deixa sair a terra; como saída
+recusa a terra e aceita um Aum só, e nenhum depois que já há um no baú. A receita entra na prova das receitas dos
+Flickers, que conta todos os cristais. E `ArcanaAltarClientTest` fotografa a figura de quartzo com ouro e o altar
+vestido de quartzo, o altar solto com as runas, o púlpito com o Aum flutuando, a Aura girando e o Ajudante indo ao
+baú com o cristal em cima. `ArcanaInscriptionClientTest` ganhou a foto da Mesa sem o Livro e Pena.
+
+### O que ainda esperava: o Elo Partido à vista e as quatro máquinas trancáveis
+
+Uma varredura final pelo que este documento dizia "ainda não entrou" no Ars Magica 2 achou duas promessas que
+tinham ficado para trás quando as peças de que dependiam chegaram:
+
+- **O Elo Partido aparece para quem usa os Óculos Magitécnicos** (ou um elmo com eles embutidos), como no
+  original: um cubo com a textura do `BrokenNodeBlock` (vermelho, com o "!") e contorno para mirar. Sem os óculos
+  continua invisível e o olhar passa através; o corpo passa através sempre. O bloco ganhou um `BlockEntity` só para
+  ter quem o desenhe, como o `TileEntityBrokenPowerLink` do original (cujo texto de destaque ninguém escrevia).
+- **A tranca de chave-mestra no Calefator, no Refinador, no Desconstrutor e no Reconstrutor**, os quatro
+  `IKeystoneLockable` do original que ainda abriam para qualquer um. As três casas-fantasma ficam no alto da tela,
+  em (62, 8) a (98, 8), onde as folhas da tela já as tinham desenhadas; gravam uma cópia da runa e não comem nada.
+  Trancada, a máquina não abre e não parte sem a pedra-chave das runas, como o Invocador.
+
+**Um conserto que veio junto, e que era sério**: as casas de runa das fechaduras são fantasmas (cópias), mas
+funil nenhum sabia disso. Um funil embaixo do Calefator, do Desconstrutor, do Reconstrutor, do Invocador, da
+fechadura de porta e de alçapão, do Receptáculo ou da Porta Selada **tirava as runas de lá como itens de
+verdade** — runa de graça, sem fim. Agora nenhum funil tira nem põe nada nas casas de runa, e o Reconstrutor,
+que aceitava funil em todas as casas, só recebe nas seis de entrada.
+
+**Guardas**: `ArcanaPowerGameTest.theGogglesSeeTheBrokenLink` (sem os óculos o elo não tem forma para o olhar;
+com eles tem; o corpo passa sempre; e o elo tem quem o desenhe); `ArcanaKeystoneGameTest.theMachinesAreLockable`
+(nas quatro máquinas: a casa-fantasma no alto grava a runa e a mão fica com as quatro; funil não tira nem põe;
+trancada não abre nem parte; com a pedra no bolso abre e parte; e o funil também não tira as runas do Invocador).
+`ArcanaPowerClientTest` fotografa o elo sem e com os óculos; `ArcanaCalefactorClientTest` e
+`ArcanaRefinerClientTest` fotografam as telas com runas na tranca.
+
+Com isto, nada do que o documento prometia para o Ars Magica 2 fica por fazer. O que continua "de fora" está
+declarado, com a razão, na seção de cada coisa: dependências de outros mods, código morto ou quebrado no original,
+e o que só existia no modo criativo.

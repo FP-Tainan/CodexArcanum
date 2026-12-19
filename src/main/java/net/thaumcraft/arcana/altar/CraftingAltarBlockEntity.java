@@ -245,6 +245,18 @@ public class CraftingAltarBlockEntity extends PoweredBlockEntity implements Rend
         };
     }
 
+    /**
+     * O que o altar aceita agora, para quem busca por ele (o Cristal de Exportação de Feitiço): o reagente do
+     * passo, o Pergaminho no fim, e nada na vez do Etherium ou com o altar dormindo.
+     */
+    public @Nullable java.util.function.Predicate<ItemStack> nextWanted(Level level) {
+        if (!this.crafting) return null;
+        List<SpellRecipes.Step> guia = this.guide(level);
+        if (guia == null) return null;
+        if (this.progress >= guia.size()) return pilha -> pilha.is(ArcanaItems.SPELL_PARCHMENT);
+        return guia.get(this.progress).reagent() instanceof SpellRecipes.Thing coisa ? coisa.accepts() : null;
+    }
+
     /** O {@code updateLecternInformation}: o que o púlpito mostra. */
     private @Nullable List<SpellRecipes.Step> updateLectern(ServerLevel level) {
         List<SpellRecipes.Step> guia = this.guide(level);

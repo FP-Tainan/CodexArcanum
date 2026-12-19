@@ -161,7 +161,9 @@ public final class ArcanaTable {
                         Page.text("tc.research_page.AA_CRAFTING_ALTAR.3"),
                         Page.text("tc.research_page.AA_CRAFTING_ALTAR.4"),
                         Page.crafting("AASpellParchment"),
-                        Page.text("tc.research_page.AA_CRAFTING_ALTAR.5"))
+                        Page.text("tc.research_page.AA_CRAFTING_ALTAR.5"),
+                        Page.text("tc.research_page.AA_CRAFTING_ALTAR.6"),
+                        Page.crafting("AASpellExportCrystal"))
                 .register();
 
         // a Aura do Outro Mundo: o ritual da Transposição e o Ajudante das Sombras
@@ -221,6 +223,16 @@ public final class ArcanaTable {
                         java.util.List.of(gosma), java.util.List.of(new ItemStack(net.minecraft.world.item.Items.GOLDEN_PICKAXE)),
                         java.util.List.of(gosma),
                         java.util.List.of(gosma), java.util.List.of(vinteum), java.util.List.of(gosma))));
+
+        var ciano = new ItemStack(net.minecraft.world.item.Items.DYE.pick(net.minecraft.world.item.DyeColor.CYAN));
+        ThaumcraftApi.bookRecipe("AASpellExportCrystal", ThaumcraftApi.crafting(
+                () -> new ItemStack(ArcanaBlocks.CRYSTAL_MARKERS.get(net.thaumcraft.arcana.flicker.CrystalMarkerType.SPELL_EXPORT)),
+                3, 3, java.util.List.of(
+                        java.util.List.of(ciano), java.util.List.of(nada), java.util.List.of(ciano),
+                        java.util.List.of(new ItemStack(ArcanaBlocks.CRYSTAL_MARKERS.get(net.thaumcraft.arcana.flicker.CrystalMarkerType.REGULATE_MULTI))),
+                        java.util.List.of(new ItemStack(ArcanaItems.ESSENCES.get("pure_essence"))),
+                        java.util.List.of(new ItemStack(ArcanaBlocks.CRYSTAL_MARKERS.get(net.thaumcraft.arcana.flicker.CrystalMarkerType.SET_IMPORT))),
+                        java.util.List.of(ciano), java.util.List.of(nada), java.util.List.of(ciano))));
 
         var papel = new ItemStack(net.minecraft.world.item.Items.PAPER);
         var tinta = new ItemStack(net.minecraft.world.item.Items.INK_SAC);

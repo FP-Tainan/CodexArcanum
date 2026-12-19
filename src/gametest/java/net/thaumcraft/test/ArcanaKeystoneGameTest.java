@@ -270,6 +270,68 @@ public class ArcanaKeystoneGameTest {
         helper.succeed();
     }
 
+    /**
+     * As quatro máquinas trancáveis do original (Calefator, Refinador, Desconstrutor e Reconstrutor): a casa-fantasma
+     * no alto da tela grava a runa sem comê-la, funil nenhum a tira, e trancada ela não abre nem quebra sem a pedra.
+     */
+    @GameTest
+    public void theMachinesAreLockable(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        record Máquina(net.minecraft.world.level.block.Block bloco, int runas) {}
+        List<Máquina> máquinas = List.of(
+                new Máquina(ArcanaBlocks.CALEFACTOR, net.thaumcraft.arcana.machine.CalefactorBlockEntity.SLOT_RUNE_FIRST),
+                new Máquina(ArcanaBlocks.ESSENCE_REFINER, net.thaumcraft.arcana.machine.EssenceRefinerBlockEntity.SLOT_RUNE_FIRST),
+                new Máquina(ArcanaBlocks.ARCANE_DECONSTRUCTOR, net.thaumcraft.arcana.machine.ArcaneDeconstructorBlockEntity.SLOT_RUNE_FIRST),
+                new Máquina(ArcanaBlocks.ARCANE_RECONSTRUCTOR, net.thaumcraft.arcana.machine.ArcaneReconstructorBlockEntity.SLOT_RUNE_FIRST));
+        int x = 1;
+        for (Máquina m : máquinas) {
+            BlockPos rel = new BlockPos(x, 2, 1);
+            x += 2;
+            helper.setBlock(rel, m.bloco());
+            BlockPos onde = helper.absolutePos(rel);
+            String nome = m.bloco().getName().getString();
+            var caixa = (net.minecraft.world.Container) level.getBlockEntity(onde);
+            var menu = (net.minecraft.world.MenuProvider) level.getBlockEntity(onde);
+            ServerPlayer quem = gente(helper);
+
+            // a casa-fantasma: a primeira, logo depois das casas de verdade
+            var tela = menu.createMenu(1, quem.getInventory(), quem);
+            int fantasma = -1;
+            for (int i = 0; i < tela.slots.size(); i++) {
+                if (tela.slots.get(i) instanceof net.thaumcraft.arcana.keystone.RuneLockMenu.GhostSlot) { fantasma = i; break; }
+            }
+            helper.assertTrue(fantasma >= 0, nome + ": a tela tem as casas de runa");
+            helper.assertTrue(tela.slots.get(fantasma).x == 62 && tela.slots.get(fantasma).y == 8, nome + ": no alto, como no original");
+            tela.setCarried(runa(DyeColor.CYAN).copyWithCount(4));
+            tela.clicked(fantasma, 0, ContainerInput.PICKUP, quem);
+            helper.assertTrue(caixa.getItem(m.runas()).is(ArcanaItems.RUNES.get(DyeColor.CYAN)), nome + ": a máquina tem a runa");
+            helper.assertTrue(tela.getCarried().getCount() == 4, nome + ": e a mão não perdeu nenhuma");
+            tela.setCarried(ItemStack.EMPTY);
+            helper.assertFalse(caixa.canTakeItem(caixa, m.runas(), caixa.getItem(m.runas())), nome + ": funil não tira a runa");
+            helper.assertFalse(caixa.canPlaceItem(m.runas(), runa(DyeColor.RED)), nome + ": nem põe");
+
+            // trancada: não abre e não quebra
+            BlockState feitio = level.getBlockState(onde);
+            var toque = new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(onde), Direction.UP, onde, false);
+            feitio.useWithoutItem(level, quem, toque);
+            helper.assertTrue(quem.containerMenu == quem.inventoryMenu, nome + ": trancada, não abre");
+            helper.assertTrue(feitio.getDestroyProgress(quem, level, onde) == 0.0f, nome + ": trancada, não quebra");
+            // com a pedra no bolso: abre e quebra
+            quem.getInventory().setItem(5, pedra(runa(DyeColor.CYAN)));
+            feitio.useWithoutItem(level, quem, toque);
+            helper.assertTrue(quem.containerMenu != quem.inventoryMenu, nome + ": com a pedra, abre");
+            quem.closeContainer();
+            helper.assertTrue(feitio.getDestroyProgress(quem, level, onde) > 0.0f, nome + ": com a pedra, quebra");
+        }
+        // e o Invocador, que já tinha tranca, também não deixa o funil levar as runas
+        helper.setBlock(new BlockPos(1, 2, 3), ArcanaBlocks.SUMMONER);
+        var invocador = helper.getBlockEntity(new BlockPos(1, 2, 3), net.thaumcraft.arcana.machine.SummonerBlockEntity.class);
+        int r = net.thaumcraft.arcana.machine.SummonerBlockEntity.RUNE_FIRST;
+        invocador.setItem(r, runa(DyeColor.LIME));
+        helper.assertFalse(invocador.canTakeItem(invocador, r, invocador.getItem(r)), "o funil não tira as runas do Invocador");
+        helper.succeed();
+    }
+
     /** As receitas e os blocos estão no jogo. */
     @GameTest
     public void theRecipesExist(GameTestHelper helper) {

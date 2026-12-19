@@ -1,0 +1,10 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "thaumcraft:block/crystal_marker",
+    "model": {
+      "type": "thaumcraft:crystal_marker",
+      "color": 33023
+    }
+  }
+}

@@ -117,6 +117,18 @@ public class SpellSealedDoorBlockEntity extends BlockEntity implements Container
         if (feitio.getBlock() instanceof DoorBlock porta) porta.setOpen(null, level, feitio, this.worldPosition, aberta);
     }
 
+    /** As runas da tranca são fantasmas: funil nenhum as tira, senão viravam runas de verdade. */
+    @Override
+    public boolean canTakeItem(net.minecraft.world.Container destino, int qual, ItemStack pilha) {
+        return false;
+    }
+
+    /** E o funil não põe nada onde não deve. */
+    @Override
+    public boolean canPlaceItem(int qual, ItemStack pilha) {
+        return false;
+    }
+
     @Override
     public int getContainerSize() {
         return this.items.size();

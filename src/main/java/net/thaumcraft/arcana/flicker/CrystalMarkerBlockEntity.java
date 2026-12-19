@@ -135,6 +135,68 @@ public class CrystalMarkerBlockEntity extends BlockEntity implements Container {
         return conta;
     }
 
+    // ------------------------------------------------------------------ o de Exportação de Feitiço
+
+    /** De quanto em quanto ele procura os altares em volta, e relê o que eles querem: o do original. */
+    public static final int ALTAR_SCAN = 600;
+    public static final int ALTAR_FILTER = 100;
+    public static final int ALTAR_RANGE = 10;
+
+    private final java.util.List<BlockPos> altares = new java.util.ArrayList<>();
+    private java.util.List<java.util.function.Predicate<ItemStack>> pedidos = java.util.List.of();
+    private long altaresEm = Long.MIN_VALUE / 2;
+    private long pedidosEm = Long.MIN_VALUE / 2;
+
+    /** O que os Altares de Criação a até dez blocos querem agora, um pedido por altar que esteja fazendo. */
+    public java.util.List<java.util.function.Predicate<ItemStack>> altarWants() {
+        if (!(this.level instanceof ServerLevel servidor) || this.type() != CrystalMarkerType.SPELL_EXPORT) {
+            return java.util.List.of();
+        }
+        long agora = servidor.getGameTime();
+        if (agora - this.altaresEm >= ALTAR_SCAN) {
+            this.altaresEm = agora;
+            this.pedidosEm = Long.MIN_VALUE / 2;
+            this.altares.clear();
+            BlockPos aqui = this.getBlockPos();
+            for (BlockPos p : BlockPos.betweenClosed(aqui.offset(-ALTAR_RANGE, -ALTAR_RANGE, -ALTAR_RANGE),
+                    aqui.offset(ALTAR_RANGE, ALTAR_RANGE, ALTAR_RANGE))) {
+                if (servidor.getBlockState(p).is(ArcanaBlocks.CRAFTING_ALTAR)) this.altares.add(p.immutable());
+            }
+        }
+        if (agora - this.pedidosEm >= ALTAR_FILTER) {
+            this.pedidosEm = agora;
+            java.util.List<java.util.function.Predicate<ItemStack>> novos = new java.util.ArrayList<>();
+            this.altares.removeIf(p -> !(servidor.getBlockEntity(p) instanceof net.thaumcraft.arcana.altar.CraftingAltarBlockEntity));
+            for (BlockPos p : this.altares) {
+                var altar = (net.thaumcraft.arcana.altar.CraftingAltarBlockEntity) servidor.getBlockEntity(p);
+                var quer = altar.nextWanted(servidor);
+                if (quer != null) novos.add(quer);
+            }
+            this.pedidos = java.util.List.copyOf(novos);
+            if (!novos.isEmpty()) {
+                servidor.sendParticles(new net.minecraft.core.particles.DustParticleOptions(0x0080FF, 0.8f),
+                        aqui().getX() + 0.5, aqui().getY() + 0.5, aqui().getZ() + 0.5, 15, 0.3, 0.3, 0.3, 0.02);
+            }
+        }
+        return this.pedidos;
+    }
+
+    private BlockPos aqui() {
+        return this.getBlockPos();
+    }
+
+    /** Quantos altares querem aquela coisa agora. */
+    public int altarWantCount(ItemStack pilha) {
+        int conta = 0;
+        for (var quer : this.altarWants()) if (quer.test(pilha)) conta++;
+        return conta;
+    }
+
+    /** Faz reler os altares na próxima vez, sem esperar: para as provas e para quem acabou de montar um. */
+    public void refreshAltars() {
+        this.altaresEm = Long.MIN_VALUE / 2;
+    }
+
     // ------------------------------------------------------------------ ajudas do transporte
 
     /** As casas de um baú que se veem por aquela face. */

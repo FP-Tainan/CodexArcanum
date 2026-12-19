@@ -22,7 +22,7 @@ import net.thaumcraft.registry.TCMenus;
  * o inventário. É o {@code transferStackInSlot} do original, que nunca manda nada para a máquina — a cruz é
  * para se montar à mão, casa a casa.
  *
- * <p>As três casas de runa do original não aparecem: são da tranca de chave-mestra, que ainda não entrou.
+ * <p>E as três <b>casas-fantasma de runa</b> no alto, da tranca de chave-mestra.
  */
 public class EssenceRefinerMenu extends AbstractContainerMenu {
     public static final int DATA_SIZE = 2;
@@ -30,7 +30,7 @@ public class EssenceRefinerMenu extends AbstractContainerMenu {
     public static final int DATA_POWERED = 1;
 
     /** Quantas casas da máquina aparecem na tela: a cruz e a saída. */
-    private static final int À_VISTA = 6;
+    private static final int À_VISTA = 9;
     private static final int INVENTORY_END = À_VISTA + 27;
 
     private final Container refinador;
@@ -64,6 +64,9 @@ public class EssenceRefinerMenu extends AbstractContainerMenu {
                 return false;
             }
         });
+
+        // as três runas da tranca de chave-mestra, fantasmas, no alto da tela como no original
+        net.thaumcraft.arcana.keystone.RuneLockMenu.addGhosts(this::addSlot, refinador, EssenceRefinerBlockEntity.SLOT_RUNE_FIRST);
 
         for (int linha = 0; linha < 3; linha++) {
             for (int coluna = 0; coluna < 9; coluna++) {
@@ -115,6 +118,13 @@ public class EssenceRefinerMenu extends AbstractContainerMenu {
         if (pilha.getCount() == movido.getCount()) return ItemStack.EMPTY;
         casa.onTake(quem, pilha);
         return movido;
+    }
+
+    /** A casa-fantasma de runa grava uma cópia do que está na mão, e não come nada. */
+    @Override
+    public void clicked(int qual, int botão, net.minecraft.world.inventory.ContainerInput como, Player quem) {
+        if (net.thaumcraft.arcana.keystone.RuneLockMenu.clickGhost(this, qual, como, this.refinador)) return;
+        super.clicked(qual, botão, como, quem);
     }
 
     @Override

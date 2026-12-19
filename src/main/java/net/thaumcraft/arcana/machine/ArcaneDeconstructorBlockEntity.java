@@ -214,6 +214,12 @@ public class ArcaneDeconstructorBlockEntity extends PoweredBlockEntity implement
 
     // ---------------------------------------------------------------- as casas
 
+    /** As runas da tranca são fantasmas: funil nenhum as tira, senão viravam runas de verdade. */
+    @Override
+    public boolean canTakeItem(net.minecraft.world.Container destino, int qual, ItemStack pilha) {
+        return qual < SLOT_RUNE_FIRST;
+    }
+
     @Override
     public int getContainerSize() {
         return SIZE;

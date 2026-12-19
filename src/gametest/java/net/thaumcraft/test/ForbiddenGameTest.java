@@ -774,7 +774,9 @@ public class ForbiddenGameTest {
         }
 
         var mundo = helper.absolutePos(onde);
-        for (int tique = 0; tique < 300; tique++) {
+        // cada rodada de nascer tenta três lugares ao acaso, e com a suíte cheia todos podem bater em algo:
+        // mil e quinhentas batidas dão umas seis rodadas
+        for (int tique = 0; tique < 1500; tique++) {
             net.thaumcraft.forbidden.WrathCageBlockEntity.tick(helper.getLevel(), mundo,
                     helper.getLevel().getBlockState(mundo), cage);
         }
