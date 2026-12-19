@@ -231,8 +231,9 @@ public final class Essences {
     /**
      * <b>Luz</b>: o {@code Light}.
      *
-     * <p>Em quem leva, trinta segundos de enxergar no escuro. Num bloco, uma tocha em cima dele — que é o que
-     * a Luz do original acaba por fazer a quem a atira ao chão.
+     * <p>Em quem leva, trinta segundos de <b>Iluminado</b>: uma luz que anda com ele, mais forte a cada Reforço.
+     * Num bloco, uma <b>Luz de Mago</b> na face em que bateu (ou no próprio lugar, se for ar), da cor que a Cor
+     * deu ao feitiço, e branca se não deu nenhuma.
      */
     public static final SpellPart.Essence LIGHT = SpellParts.essence(new SpellPart.Essence() {
         /** Os seiscentos tiques do original. */
@@ -270,7 +271,8 @@ public final class Essences {
             if (!(alvo instanceof LivingEntity vivo)) return false;
             int tempo = net.thaumcraft.arcana.armor.MageArmor.duration(quem,
                     (int) feitiço.mul(level, SpellModifierKind.DURATION, BASE_TICKS));
-            vivo.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, tempo, 0));
+            vivo.addEffect(new MobEffectInstance(ArcanaEffects.ILLUMINATION, tempo,
+                    feitiço.count(SpellModifierKind.BUFF_POWER)));
             return true;
         }
 
@@ -281,12 +283,10 @@ public final class Essences {
             if (net.thaumcraft.arcana.machine.Rituals.obelisk(level, "light", onde, ArcanaBlocks.CELESTIAL_PRISM)) {
                 return true;
             }
-            BlockPos casa = onde.relative(face);
-            if (!level.getBlockState(casa).canBeReplaced()) return false;
-            var tocha = Blocks.TORCH.defaultBlockState();
-            if (!tocha.canSurvive(level, casa)) return false;
-            level.setBlockAndUpdate(casa, tocha);
-            return true;
+            // no ar ela fica no próprio lugar; num bloco, na face em que bateu, e só se ali for ar
+            BlockPos casa = level.getBlockState(onde).isAir() ? onde : onde.relative(face);
+            return net.thaumcraft.arcana.utility.MageLightBlock.place(level, casa,
+                    net.thaumcraft.arcana.utility.MageLightBlock.colorOf(feitiço.data(Modifiers.COLOUR.name())));
         }
     });
 

@@ -585,6 +585,21 @@ public final class ArcanaBlocks {
                     .pushReaction(PushReaction.IMMOVEABLE)
                     .sound(BlockSoundSets.WOOD)));
 
+    /**
+     * A <b>Luz de Mago</b>: o {@code BlockMageLight}. Luz quinze, sem corpo, quebra num toque e não deixa
+     * nada cair. Não se vê; quem a mostra são as faíscas da cor dela.
+     */
+    public static final Block MAGE_LIGHT = register("mage_light", properties ->
+            new net.thaumcraft.arcana.utility.MageLightBlock(properties
+                    .mapColor(MapColor.NONE)
+                    .noCollision()
+                    .noOcclusion()
+                    .instabreak()
+                    .noLootTable()
+                    .lightLevel(feitio -> 15)
+                    .pushReaction(PushReaction.POPPED)
+                    .isValidSpawn((feitio, mundo, onde, tipo) -> false)));
+
     /** As três <b>incrustações</b> (fatia 19): dureza 1, sem corpo, e soltam-se se o chão lhes faltar, como trilho. */
     public static final Block REDSTONE_INLAY = inlay("redstone_inlay", net.thaumcraft.arcana.boss.InlayBlock.Kind.REDSTONE, MapColor.FIRE);
     public static final Block IRON_INLAY = inlay("iron_inlay", net.thaumcraft.arcana.boss.InlayBlock.Kind.IRON, MapColor.METAL);

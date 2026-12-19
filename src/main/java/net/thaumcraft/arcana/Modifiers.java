@@ -363,6 +363,24 @@ public final class Modifiers {
         return DE_VOLTA.get(coisa.getItem());
     }
 
+    /** A tinta do original daquela cor de hoje. */
+    public static int tint(net.minecraft.world.item.DyeColor cor) {
+        return TINTAS.get(cor);
+    }
+
+    /**
+     * A cor de hoje que tem aquela tinta do original, ou nada se o número não for nenhuma das dezesseis.
+     *
+     * <p>É o caminho que a Luz de Mago faz: o original procura a tinta da Cor na tabela das dezesseis e, se
+     * não acha, fica com a branca.
+     */
+    public static @Nullable net.minecraft.world.item.DyeColor dyeOfTint(int rgb) {
+        for (var par : TINTAS.entrySet()) {
+            if (par.getValue() == (rgb & 0xFFFFFF)) return par.getKey();
+        }
+        return null;
+    }
+
     private static final java.util.Map<net.minecraft.world.item.Item, Integer> DE_VOLTA = deVolta();
 
     private static java.util.Map<net.minecraft.world.item.Item, Integer> deVolta() {

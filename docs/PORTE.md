@@ -15343,7 +15343,7 @@ As trinta e duas imbuições:
 | I | Achar Minério (a vela fica preta a dois passos), Óculos Magitécnicos embutidos | Isca de Flicker (eles não se assustam com quem a veste) | Passo Alto (sobe um bloco inteiro) | Corrida Ligeira (20% mais veloz) |
 | II (em todas) | Resistência Física, ao Afogamento, à Queda e a Explosões: cada peça corta 15% do dano | | | |
 | III (em todas) | Resistência ao Fogo, ao Gelo, à Magia e ao Raio | | | |
-| IV | Fôlego (respira na água; descansa 200 s), Mineração (50% mais rápido), Fome Saciada, Visão Táumica (vê como com os óculos de revelação) | Cura (abaixo de 25% de vida, regeneração; descansa 320 s), Salva-Vidas (em vez de morrer, fica com dez de vida; descansa 400 s), Contragolpe (empurra quem bate), Experiência Mágica (25% a mais) | Purificação (tira os efeitos ruins; descansa 30 s), Proteção contra Lava (endurece a lava em volta; descansa 45 s), Pulo Alto (pula um bloco a mais, e vinte de queda não ferem), Nado Ligeiro | Proteção contra Queda (perto do chão, cai devagar e a bota paga; descansa 45 s), Liberdade (nada deixa mais lento), Passo de Luz (no escuro, deixa uma tocha), Andar sobre a Água |
+| IV | Fôlego (respira na água; descansa 200 s), Mineração (50% mais rápido), Fome Saciada, Visão Táumica (vê como com os óculos de revelação) | Cura (abaixo de 25% de vida, regeneração; descansa 320 s), Salva-Vidas (em vez de morrer, fica com dez de vida; descansa 400 s), Contragolpe (empurra quem bate), Experiência Mágica (25% a mais) | Purificação (tira os efeitos ruins; descansa 30 s), Proteção contra Lava (endurece a lava em volta; descansa 45 s), Pulo Alto (pula um bloco a mais, e vinte de queda não ferem), Nado Ligeiro | Proteção contra Queda (perto do chão, cai devagar e a bota paga; descansa 45 s), Liberdade (nada deixa mais lento), Passo de Luz (no escuro, deixa uma Luz de Mago na altura da cabeça), Andar sobre a Água |
 
 ### Os encantamentos
 
@@ -15379,8 +15379,8 @@ obsidiana, uma mesa de encantamento e um tapete.
 6. **A Resistência Mágica funciona**: o original registrava o encantamento e nunca o lia.
 7. **A Experiência Mágica funciona** (25% a mais): o original a declarava e nunca a lia.
 8. **A Visão Táumica vale em qualquer elmo**, e não só nos capuzes do original.
-9. **O Passo de Luz deixa uma tocha comum aos pés**, como a essência da Luz, em vez da tocha mágica na
-   altura da cabeça.
+9. ~~**O Passo de Luz deixa uma tocha comum aos pés**~~ — desfeito: ele deixa a Luz de Mago na altura da
+   cabeça, como o original (ver "O fim do Ars Magica 2").
 10. **Os Óculos escrevem na barra**, e não flutuando sobre o bloco.
 11. **A chama preta vem antes de tudo**: no original um bloco achado depois a pintava de vermelho de novo.
 12. **A Proteção contra Queda mede o ar até o chão.** A conta do original media os blocos cheios e dava
@@ -16295,3 +16295,43 @@ poderes do SlashBlade não entraram.
   `max_format`: o jogo avisava "Error reading pack metadata" e usava um pacote de reserva. Agora ele declara de 82
   a 129, faixa que cobre o formato de recursos (104) e o de dados (129) do 26.4, e a descrição "Thaumaturgia"
   passa a valer.
+
+## O fim do Ars Magica 2 — o Altar de Criação e o que esperava por ele (2026-12-19)
+
+O Tainan saiu até o dia seguinte e pediu o mod inteiro. O que faltava do Ars Magica 2 era o que dependia do
+**Altar de Criação**: o próprio Altar, a Mesa de Inscrição escrevendo o livro de receita, a Luz de Mago, o
+ritual da Transposição com a Aura do Outro Mundo e o Ajudante das Sombras, o Retorno na cruz no anel e o
+Cristal de Exportação de Feitiço. Três agentes leram o original (o `am2.jar` da 1.4.0.009, pelo javap) e
+deixaram as especificações; cada pedaço entrou com as provas dele.
+
+### A Luz de Mago
+
+O `BlockMageLight` (registrado no original como `mageTorch`), agora o bloco `mage_light`:
+- **não se vê**: o original não desenha nada no lugar dele. Quem o mostra são as faíscas na cor dele, que
+  descem devagar a partir do meio do bloco (o `randomDisplayTick`);
+- ilumina com **quinze**, não tem colisão, quebra num toque, não deixa nada cair e **não se apaga**;
+- a mira é o cubinho do original, de 0,35 a 0,65 em cada eixo;
+- tem uma das **dezesseis cores das tintas**. Clicar nela com uma tinta troca a cor sem gastar a tinta.
+
+Quem a põe:
+- **a essência Luz num bloco**, no lugar da tocha comum que o porte punha antes. Ela vai na face em que bateu,
+  ou no próprio lugar se ali for ar, e só em ar: água, grama alta e o resto ficam. A cor é a da tinta que a Cor
+  deu ao feitiço, se ela for uma das dezesseis; senão é branca;
+- **as botas do Passo de Luz**: uma Luz de Mago branca **na altura da cabeça** (y + 1), onde a luz estiver
+  abaixo de sete. Isto desfaz o desvio 9 da fatia das armaduras, que deixava uma tocha comum aos pés.
+
+E a Luz **em quem leva** dá agora **Iluminado** por seiscentas batidas (Duração e armadura de mago contam),
+com um grau a cada Reforço, como o `BuffEffectIllumination` do original. Antes o porte dava Visão Noturna. A luz
+que anda com o Iluminado acende **8, 12 ou 15** pelo grau, como as metades 0, 1 e 2 do
+`BlockInvisibleUtility`. A Vela de Proteção na mão continua dando 15.
+
+O ícone do item é a `mageLight.png` do original, o brilho roxo que o jar trazia e nenhuma classe usava,
+recortado no meio e reduzido a 32 pixels.
+
+**Desvio declarado.** No original a tinta **branca deixava a luz preta**: a conta era `dano % 15`, e 15 % 15 = 0.
+Aqui cada tinta dá a sua própria cor.
+
+**Guardas** (`ArcanaMageLightGameTest`, 7 provas): a Luz deixa uma Luz de Mago branca na face, com luz quinze,
+sem corpo e sem nada a cair; ela só vai para o ar; a Cor a tinge, e uma tinta fora das dezesseis dá branca;
+a tinta troca a cor sem se gastar; em quem leva, Iluminado de seiscentas batidas e grau pelo Reforço; a luz do
+Iluminado acende 8, 12 e 15; e as botas do Passo de Luz deixam a luz na cabeça e nenhuma tocha nos pés.

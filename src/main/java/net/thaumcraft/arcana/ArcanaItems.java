@@ -464,6 +464,8 @@ public final class ArcanaItems {
             register(BuiltInRegistries.BLOCK.getKey(bloco).getPath(), properties -> new net.minecraft.world.item.BlockItem(
                     bloco, properties.useBlockDescriptionPrefix()));
         }
+        register("mage_light", properties -> new net.minecraft.world.item.BlockItem(
+                ArcanaBlocks.MAGE_LIGHT, properties.useBlockDescriptionPrefix()));
         register("spell_sealed_door", properties -> new net.minecraft.world.item.DoubleHighBlockItem(
                 ArcanaBlocks.SPELL_SEALED_DOOR, properties.useBlockDescriptionPrefix()));
         CRYSTAL_PHYLACTERY = register("crystal_phylactery", properties -> new net.thaumcraft.arcana.utility.CrystalPhylacteryItem(

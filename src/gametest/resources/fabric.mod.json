@@ -34,6 +34,7 @@
       "net.thaumcraft.test.ArcanaManaItemsGameTest",
       "net.thaumcraft.test.ArcanaFlickersGameTest",
       "net.thaumcraft.test.ArcanaArmorGameTest",
+      "net.thaumcraft.test.ArcanaMageLightGameTest",
       "net.thaumcraft.test.ArcanaKeystoneGameTest",
       "net.thaumcraft.test.ArcanaUtilityGameTest",
       "net.thaumcraft.test.ArcanaFixturesGameTest",

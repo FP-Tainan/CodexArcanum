@@ -403,7 +403,15 @@ public final class ArcanaEffects {
         if (onde.equals(antes)) return;
         apaga(level, quem);
         if (!level.getBlockState(onde).isAir()) return;
-        level.setBlock(onde, net.minecraft.world.level.block.Blocks.LIGHT.defaultBlockState(), 2);
+        // o BlockInvisibleUtility do original acende 8, 12 ou 15, pelo Reforço do Iluminado; a vela dá 15
+        var efeito = quem.getEffect(ILLUMINATION);
+        int força = efeito == null ? 15 : switch (efeito.getAmplifier()) {
+            case 0 -> 8;
+            case 1 -> 12;
+            default -> 15;
+        };
+        level.setBlock(onde, net.minecraft.world.level.block.Blocks.LIGHT.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.LightBlock.LEVEL, força), 2);
         LUZES.put(quem.getUUID(), onde);
     }
 

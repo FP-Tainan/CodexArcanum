@@ -353,12 +353,11 @@ public final class Imbuements {
             }
             case LIGHTSTEP -> {
                 if (quem.isShiftKeyDown()) yield false;
-                BlockPos pé = quem.blockPosition();
-                BlockState tocha = Blocks.TORCH.defaultBlockState();
-                if (level.getMaxLocalRawBrightness(pé) >= 7 || !level.isEmptyBlock(pé)
-                        || !tocha.canSurvive(level, pé)) yield false;
-                level.setBlockAndUpdate(pé, tocha);
-                yield true;
+                // na altura da cabeça, como o original (y + 1): uma Luz de Mago branca, onde estiver escuro
+                BlockPos cabeça = quem.blockPosition().above();
+                if (level.getMaxLocalRawBrightness(cabeça) >= 7) yield false;
+                yield net.thaumcraft.arcana.utility.MageLightBlock.place(level, cabeça,
+                        net.minecraft.world.item.DyeColor.WHITE);
             }
             case SWIM_SPEED -> {
                 if (!quem.isEyeInFluid(FluidTags.WATER) || quem.hasEffect(ArcanaEffects.SWIFT_SWIM)) yield false;
