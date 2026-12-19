@@ -25,7 +25,7 @@ import java.util.Map;
  * da mandrágora passava a alcançar quem trazia os abafadores. Com a conta do original, nunca se gastam.
  *
  * <p>A encantabilidade é <b>um</b>, e não zero, porque o jogo de hoje não aceita zero — o mesmo desvio que a
- * Cabeça de Isaac do Ars Mortuorum já tinha.
+ * Cabeça de Isaac do Ars Mortuorum tinha (ela saiu do Codex junto com o Isaac).
  */
 public final class OccultaMaterials {
     public static final ResourceKey<EquipmentAsset> EARMUFFS_ASSET =

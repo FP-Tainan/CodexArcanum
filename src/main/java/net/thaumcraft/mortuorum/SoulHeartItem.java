@@ -12,13 +12,13 @@ import net.minecraft.world.item.context.UseOnContext;
 /**
  * O Coração de Alma: o {@code ItemSpawner} do Necromancy.
  *
- * <p>Clicado no chão, ele se gasta e de lá sai um dos três — o Isaac, o Ursinho Animado ou o Rastejador da Noite
- * —, escolhido a sorte, como no original.
+ * <p>Clicado no chão, ele se gasta e de lá sai um dos dois — o Ursinho Animado ou o Rastejador da Noite —,
+ * escolhido a sorte. O original tinha um terceiro, o Isaac, que saiu do Codex.
  */
 public class SoulHeartItem extends Item {
-    /** Os três nomes do {@code necroNames}. */
+    /** Os nomes do {@code necroNames}, menos o Isaac. */
     private static final EntityType<? extends Mob>[] BICHOS = new EntityType[]{
-            MortuorumEntities.ISAAC_NORMAL, MortuorumEntities.TEDDY, MortuorumEntities.NIGHT_CRAWLER,
+            MortuorumEntities.TEDDY, MortuorumEntities.NIGHT_CRAWLER,
     };
 
     public SoulHeartItem(Properties properties) {

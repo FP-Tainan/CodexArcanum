@@ -134,28 +134,4 @@ public final class CreatureModels {
         return LayerDefinition.create(mesh, 64, 32);
     }
 
-    /** O {@code ModelIsaacHead}: 5 peças numa folha de 64 por 32. */
-    public static final List<String> ISAAC_HEAD_PARTS = List.of("neck4", "neck3", "neck2", "head", "neck1");
-
-    public static LayerDefinition isaacHead() {
-        MeshDefinition mesh = new MeshDefinition();
-        PartDefinition raiz = mesh.getRoot();
-        PartDefinition parte_neck4 = raiz.addOrReplaceChild("neck4", CubeListBuilder.create()
-                .texOffs(0, 0).addBox(0f, 0f, 0f, 1f, 3f, 1f)
-                , PartPose.offsetAndRotation(1f, 2f, 1f, 0f, 0f, 0f));
-        PartDefinition parte_neck3 = raiz.addOrReplaceChild("neck3", CubeListBuilder.create()
-                .texOffs(0, 0).addBox(0f, 0f, 0f, 1f, 1f, 1f)
-                , PartPose.offsetAndRotation(0f, 2f, 1f, 0f, 0f, 0f));
-        PartDefinition parte_neck2 = raiz.addOrReplaceChild("neck2", CubeListBuilder.create()
-                .texOffs(0, 0).addBox(0f, 0f, 0f, 1f, 1f, 1f)
-                , PartPose.offsetAndRotation(0f, 2f, 0f, 0f, 0f, 0f));
-        PartDefinition parte_head = raiz.addOrReplaceChild("head", CubeListBuilder.create()
-                .texOffs(0, 0).addBox(-4f, -8f, -4f, 10f, 9f, 8f)
-                , PartPose.offsetAndRotation(0f, 1f, 0f, 0f, 0f, 0f));
-        PartDefinition parte_neck1 = raiz.addOrReplaceChild("neck1", CubeListBuilder.create()
-                .texOffs(0, 0).addBox(0f, 0f, 0f, 1f, 1f, 1f)
-                , PartPose.offsetAndRotation(1f, 2f, -1f, 0f, 0f, 0f));
-        return LayerDefinition.create(mesh, 64, 32);
-    }
-
 }

@@ -139,20 +139,11 @@ public final class MortuorumTable {
                 .pages(Page.text("tc.research_page.AM_SOUL_HEART.1"))
                 .register();
 
-        ThaumcraftApi.research("AM_ISAAC", Mortuorum.CATEGORY)
-                .aspects(new AspectList().add(Aspects.DEATH, 4).add(Aspects.MAN, 3).add(Aspects.WATER, 2))
-                .at(4, -4)
-                .icon(() -> new ItemStack(MortuorumItems.ISAACS_HEAD))
-                .parents("AM_SOUL_HEART")
-                .round()
-                .pages(Page.text("tc.research_page.AM_ISAAC.1"))
-                .register();
-
         ThaumcraftApi.research("AM_NIGHT_CRAWLER", Mortuorum.CATEGORY)
                 .aspects(new AspectList().add(Aspects.DARKNESS, 4).add(Aspects.BEAST, 3).add(Aspects.DEATH, 3))
-                .at(6, -4)
+                .at(4, -4)
                 .icon(() -> new ItemStack(Items.ENDER_PEARL))
-                .parents("AM_ISAAC")
+                .parents("AM_SOUL_HEART")
                 .round()
                 .pages(Page.text("tc.research_page.AM_NIGHT_CRAWLER.1"))
                 .register();

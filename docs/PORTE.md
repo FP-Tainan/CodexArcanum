@@ -16230,3 +16230,35 @@ O `ArcanaGuardians4GameTest`, com catorze:
 E o `ArcanaGuardians4ClientTest`, com quatro fotos: a Vida e o Fim parados, entre eles um suporte de armadura com
 as Botas do Fim, e tudo na barra; a Vida chamando e o Fim rugindo; o Fim protegido nas asas; e o jogador de
 ponta-cabeça, de pé no teto, com as Botas.
+
+## Pedidos do Tainan antes de enviar (2026-12-19)
+
+Quatro mudanças pedidas depois de testar o jar. A quinta, as catanas com o modelo do SlashBlade, espera o jar do
+SlashBlade, que não está na pasta Base Extras (lá só há o SlashBlade-Mobs, que não traz os modelos das lâminas).
+
+**O Isaac saiu do Codex.** Ele vinha do Necromancy, no ramo do Ars Mortuorum: as quatro formas (inteiro, de
+sangue, corpo sem cabeça e cabeça), as duas lágrimas, o som da lágrima, a Cabeça Decepada de Isaac e a página do
+livro. Com ele foram as peles, os ícones e os textos. O que dependia dele mudou assim:
+- o sorteio do mundo agora troca um em cada trinta zumbis e esqueletos só pelo Rastejador da Noite;
+- o Coração de Alma chama um de dois, o Ursinho Animado ou o Rastejador da Noite;
+- a página do Rastejador da Noite no livro passou a descender do Coração de Alma, no lugar onde ficava a do Isaac.
+
+**A Foice e a Foice de Osso têm a cara da Foice Demoníaca**, do mod Demonic Scythe (Omicron): a Foice virou a
+**Foice Demoníaca** (vermelho-escura) e a Foice de Osso virou a **Foice Demoníaca Desperta** (vermelho vivo). Os
+desenhos e as posições na mão são os do original, uma imagem grande e chapada; o modelo de sete caixas do
+Necromancy saiu. Só a aparência e o nome mudaram: as receitas, o dano e o tirar almas são os de antes. Os poderes
+do Demonic Scythe (o giro que fere a seis blocos e a Corrupção Demoníaca) não entraram.
+
+**O nome Thaumcraft virou Thaumaturgia no que se vê**: a aba do criativo, as duas páginas dos encantamentos no
+livro, a descrição do pacote e o nome no registro do jogo. A ficha do mod diz "o Thaumcraft 4.2.3.5 de Azanor
+(Thaumaturgia)", do mesmo jeito que já dizia "o Witchery (Ars Occulta)", e o crédito ao Azanor fica. O
+identificador continua `thaumcraft:`, e com ele o comando `/thaumcraft`: trocá-lo quebraria os mundos já criados.
+
+**O jar se chama `CodexArcanum-4.2.3.5.jar`.**
+
+### Guardas
+
+- `MortuorumCreaturesGameTest`: sai a prova do Isaac se desfazendo e a das lágrimas; entra `isaacIsGone`, que
+  confere que nenhuma criatura, item ou som do Isaac está registrado; o Coração de Alma chama um dos dois.
+- As provas de cliente do ramo deixam de fotografar o Isaac e continuam fotografando as foices, agora com a cara
+  nova.

@@ -26,7 +26,7 @@ public class MortuorumBookClientTest implements FabricClientGameTest {
             // e as coisas do ramo na mochila, para se verem as figuras
             context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
             context.waitTicks(5);
-            for (String coisa : new String[]{"necronomicon", "soul_heart", "isaacs_head", "skull_wall",
+            for (String coisa : new String[]{"necronomicon", "soul_heart", "skull_wall",
                     "bucket_blood", "jar_of_blood", "soul_in_a_jar", "bone_needle", "brain_on_a_stick",
                     "scythe", "scythe_bone", "summoning_altar", "sewing_machine", "heart", "brains",
                     "zombie_torso", "cow_head", "spider_legs", "iron_golem_arm"}) {

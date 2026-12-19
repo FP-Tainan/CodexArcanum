@@ -31,30 +31,9 @@ public final class MortuorumEntities {
                             mob -> mob.defaultAttributes(TeddyEntity::attributes))
                     .sized(0.6f, 0.8f).eyeHeight(0.7f).clientTrackingRange(8));
 
-    /** Os quatro Isaac, que se desfazem uns nos outros. */
-    public static final EntityType<IsaacEntity> ISAAC_BODY = isaac("isaac_body", IsaacEntity.Kind.BODY);
-    public static final EntityType<IsaacEntity> ISAAC_NORMAL = isaac("isaac_normal", IsaacEntity.Kind.NORMAL);
-    public static final EntityType<IsaacEntity> ISAAC_BLOOD = isaac("isaac_blood", IsaacEntity.Kind.BLOOD);
-    public static final EntityType<IsaacEntity> ISAAC_HEAD = isaac("isaac_head", IsaacEntity.Kind.HEAD);
-
-    /** As duas lágrimas. */
-    public static final EntityType<TearEntity> TEAR = register("tear",
-            EntityType.Builder.<TearEntity>of(TearEntity::new, MobCategory.MISC)
-                    .sized(0.25f, 0.25f).clientTrackingRange(4).updateInterval(10));
-    public static final EntityType<TearEntity> TEAR_BLOOD = register("tear_blood",
-            EntityType.Builder.<TearEntity>of(TearEntity::new, MobCategory.MISC)
-                    .sized(0.25f, 0.25f).clientTrackingRange(4).updateInterval(10));
+    // o Isaac do original (as quatro formas e as lágrimas) saiu do Codex a pedido, em 2026-12-19
 
     private MortuorumEntities() {
-    }
-
-    private static EntityType<IsaacEntity> isaac(String name, IsaacEntity.Kind kind) {
-        EntityType.EntityFactory<IsaacEntity> fábrica = IsaacEntity::new;
-        EntityType<IsaacEntity> tipo = register(name, FabricEntityType.Builder.<IsaacEntity>createMob(
-                        fábrica, MobCategory.MONSTER, mob -> mob.defaultAttributes(() -> IsaacEntity.attributes(kind)))
-                .sized(0.6f, 1.8f).eyeHeight(1.62f).clientTrackingRange(8));
-        IsaacEntity.bind(tipo, kind);
-        return tipo;
     }
 
     private static <T extends net.minecraft.world.entity.Entity> EntityType<T> register(
@@ -67,9 +46,5 @@ public final class MortuorumEntities {
         FabricDefaultAttributeRegistry.register(MINION, MinionEntity.attributes());
         FabricDefaultAttributeRegistry.register(NIGHT_CRAWLER, NightCrawlerEntity.attributes());
         FabricDefaultAttributeRegistry.register(TEDDY, TeddyEntity.attributes());
-        FabricDefaultAttributeRegistry.register(ISAAC_BODY, IsaacEntity.attributes(IsaacEntity.Kind.BODY));
-        FabricDefaultAttributeRegistry.register(ISAAC_NORMAL, IsaacEntity.attributes(IsaacEntity.Kind.NORMAL));
-        FabricDefaultAttributeRegistry.register(ISAAC_BLOOD, IsaacEntity.attributes(IsaacEntity.Kind.BLOOD));
-        FabricDefaultAttributeRegistry.register(ISAAC_HEAD, IsaacEntity.attributes(IsaacEntity.Kind.HEAD));
     }
 }

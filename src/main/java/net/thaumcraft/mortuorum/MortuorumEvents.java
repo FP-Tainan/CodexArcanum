@@ -17,11 +17,11 @@ import net.thaumcraft.Thaumcraft;
  * O {@code ForgeEventHandler} do Necromancy: o que o mundo faz por conta própria.
  *
  * <p>São duas coisas. Um em cada trinta zumbis e esqueletos que nascem do mundo não é zumbi nem esqueleto: é um
- * Rastejador da Noite ou um Isaac. E tudo o que morre tem uma chance pequena de deixar um órgão — sete em cem, e
+ * Rastejador da Noite (o Isaac do original saiu do Codex). E tudo o que morre tem uma chance pequena de deixar um órgão — sete em cem, e
  * quatro delas são músculo, que é o que mais há num corpo.
  */
 public final class MortuorumEvents {
-    /** O {@code rarityNightcrawlers} e o {@code rarityIsaacs} do original: um em trinta, cada um. */
+    /** O {@code rarityNightcrawlers} do original: um em trinta. */
     public static final int RARITY = 30;
 
     /** A marca de que aquele bicho já passou pelo sorteio, para não se sortear outra vez ao reabrir o mundo. */
@@ -55,8 +55,6 @@ public final class MortuorumEvents {
             var random = level.getRandom();
             if (random.nextInt(RARITY) == 0) {
                 replace(level, bicho, MortuorumEntities.NIGHT_CRAWLER);
-            } else if (random.nextInt(RARITY) == 0) {
-                replace(level, bicho, MortuorumEntities.ISAAC_NORMAL);
             }
         });
 

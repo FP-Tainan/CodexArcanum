@@ -1,10 +1,6 @@
 {
   "model": {
-    "type": "minecraft:special",
-    "base": "thaumcraft:item/scythe_bone",
-    "model": {
-      "type": "thaumcraft:scythe",
-      "bone": true
-    }
+    "type": "minecraft:model",
+    "model": "thaumcraft:item/scythe_bone"
   }
 }

@@ -26,7 +26,7 @@ import org.slf4j.LoggerFactory;
  */
 public class Thaumcraft implements ModInitializer {
     public static final String MOD_ID = "thaumcraft";
-    public static final Logger LOGGER = LoggerFactory.getLogger("Thaumcraft");
+    public static final Logger LOGGER = LoggerFactory.getLogger("Thaumaturgia");
 
     public static Identifier id(String path) {
         return Identifier.fromNamespaceAndPath(MOD_ID, path);

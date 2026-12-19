@@ -13,8 +13,6 @@ public final class MortuorumSounds {
     public static final SoundEvent NIGHT_CRAWLER_SCREAM = register("nightcrawler_scream");
     /** O lacaio acordando no altar. */
     public static final SoundEvent MINION_SPAWN = register("minion_spawn");
-    /** A lágrima de Isaac saindo. */
-    public static final SoundEvent TEAR = register("tear");
 
     private MortuorumSounds() {
     }

@@ -108,11 +108,7 @@ public class MortuorumClientTest implements FabricClientGameTest {
                 BlockPos fila = player.blockPosition().north(7);
                 var tipos = java.util.List.of(
                         net.thaumcraft.mortuorum.MortuorumEntities.NIGHT_CRAWLER,
-                        net.thaumcraft.mortuorum.MortuorumEntities.TEDDY,
-                        net.thaumcraft.mortuorum.MortuorumEntities.ISAAC_NORMAL,
-                        net.thaumcraft.mortuorum.MortuorumEntities.ISAAC_BLOOD,
-                        net.thaumcraft.mortuorum.MortuorumEntities.ISAAC_BODY,
-                        net.thaumcraft.mortuorum.MortuorumEntities.ISAAC_HEAD);
+                        net.thaumcraft.mortuorum.MortuorumEntities.TEDDY);
                 for (int i = 0; i < tipos.size(); i++) {
                     var bicho = tipos.get(i).create(level, EntitySpawnReason.COMMAND);
                     if (bicho == null) continue;

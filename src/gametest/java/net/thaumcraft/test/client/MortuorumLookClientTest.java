@@ -10,7 +10,7 @@ import net.thaumcraft.mortuorum.MortuorumItems;
 
 /**
  * O que quem joga viu torto no Ars Mortuorum: a foice virada para o lado errado, a Máquina de Costura sem pele, o
- * corpo pré-montado que não aparecia na mesa do altar, a cara do Isaac e as peles de quadros esticadas.
+ * corpo pré-montado que não aparecia na mesa do altar e as peles de quadros esticadas.
  *
  * <p>Não há o que conferir por conta própria numa tela: as fotos ficam em
  * {@code build/run/clientGameTest/screenshots} para quem estiver de olho.
@@ -101,19 +101,9 @@ public class MortuorumLookClientTest implements FabricClientGameTest {
             context.waitTicks(20);
             context.takeScreenshot("am_altar_corpo");
 
-            // ------------------------------------------------------------------ a cara do Isaac
+            // o mesmo passo de antes, quando aqui se fotografava o Isaac: o resto da prova anda a partir daqui
             perto(server, "tp @p ~8 ~ ~-8 0 0");
             context.waitTicks(10);
-            for (String qual : new String[]{"isaac_normal", "isaac_blood", "isaac_body", "isaac_head"}) {
-                perto(server, "kill @e[type=thaumcraft:" + qual + "]");
-                perto(server, "summon thaumcraft:" + qual + " ~ ~ ~3 {NoAI:1b}");
-                // o corpo do bicho fica virado para o sul, que é o giro de fábrica; quem se muda é a câmara
-                perto(server, "tp @p ~ ~ ~6 180 0");
-                context.waitTicks(20);
-                context.takeScreenshot("am_" + qual);
-                perto(server, "tp @p ~ ~ ~-6 0 0");
-                perto(server, "kill @e[type=thaumcraft:" + qual + "]");
-            }
 
             // ------------------------------------------------------------------ as abas do Thaumonomicon
             context.runOnClient(minecraft -> {

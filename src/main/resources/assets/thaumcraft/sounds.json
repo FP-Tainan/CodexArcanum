@@ -1172,12 +1172,6 @@
       "thaumcraft:swing2"
     ]
   },
-  "tear": {
-    "category": "hostile",
-    "sounds": [
-      "thaumcraft:tear"
-    ]
-  },
   "tentacle": {
     "category": "player",
     "sounds": [

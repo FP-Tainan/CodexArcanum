@@ -5,14 +5,13 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
-import net.thaumcraft.mortuorum.IsaacEntity;
 import net.thaumcraft.mortuorum.MortuorumEntities;
 import net.thaumcraft.mortuorum.MortuorumEvents;
 import net.thaumcraft.mortuorum.MortuorumItems;
 import net.thaumcraft.mortuorum.NightCrawlerEntity;
 import net.thaumcraft.mortuorum.TeddyEntity;
 
-/** As criaturas do Ars Mortuorum: o Rastejador da Noite, o Ursinho Animado e os quatro Isaac. */
+/** As criaturas do Ars Mortuorum: o Rastejador da Noite e o Ursinho Animado (o Isaac saiu do Codex). */
 public class MortuorumCreaturesGameTest {
     /** A dentada do Rastejador da Noite apodrece quem a leva. */
     @GameTest
@@ -48,54 +47,17 @@ public class MortuorumCreaturesGameTest {
         helper.succeed();
     }
 
-    /** Isaac não morre de uma vez: cada um deixa o seguinte no lugar dele. */
+    /** O Isaac saiu do Codex: nenhuma das quatro formas, nem as lágrimas, nem a cabeça dele estão registradas. */
     @GameTest
-    public void isaacFallsApartInPieces(GameTestHelper helper) {
-        if (IsaacEntity.Kind.BLOOD.health != 75.0) helper.fail("o de sangue tem setenta e cinco de vida");
-        if (IsaacEntity.Kind.HEAD.health != 40.0) helper.fail("e a cabeça, quarenta");
-        if (IsaacEntity.Kind.BODY.cries) helper.fail("o corpo sem cabeça não chora");
-
-        IsaacEntity inteiro = helper.spawn(MortuorumEntities.ISAAC_NORMAL, new BlockPos(2, 2, 2));
-        if (inteiro.kind() != IsaacEntity.Kind.NORMAL) helper.fail("este é o inteiro");
-        inteiro.die(inteiro.damageSources().generic());
-        var deSangue = helper.getLevel().getEntitiesOfClass(IsaacEntity.class,
-                new net.minecraft.world.phys.AABB(helper.absolutePos(new BlockPos(2, 2, 2))).inflate(3.0),
-                bicho -> bicho.kind() == IsaacEntity.Kind.BLOOD);
-        if (deSangue.size() != 1) helper.fail("do inteiro devia levantar-se o de sangue; achei " + deSangue.size());
-
-        // e do de sangue, a cabeça e o corpo
-        if (!deSangue.isEmpty()) {
-            IsaacEntity sangue = deSangue.getFirst();
-            sangue.die(sangue.damageSources().generic());
-            var restos = helper.getLevel().getEntitiesOfClass(IsaacEntity.class,
-                    new net.minecraft.world.phys.AABB(helper.absolutePos(new BlockPos(2, 2, 2))).inflate(4.0),
-                    bicho -> bicho.kind() == IsaacEntity.Kind.HEAD || bicho.kind() == IsaacEntity.Kind.BODY);
-            if (restos.size() != 2) helper.fail("do de sangue ficam de pé a cabeça e o corpo; achei " + restos.size());
+    public void isaacIsGone(GameTestHelper helper) {
+        for (String nome : new String[]{"isaac_normal", "isaac_blood", "isaac_body", "isaac_head", "tear", "tear_blood"}) {
+            if (net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.containsKey(net.thaumcraft.Thaumcraft.id(nome)))
+                helper.fail("ainda há a criatura " + nome);
         }
-
-        for (IsaacEntity bicho : helper.getLevel().getEntitiesOfClass(IsaacEntity.class,
-                new net.minecraft.world.phys.AABB(helper.absolutePos(new BlockPos(2, 2, 2))).inflate(6.0))) {
-            bicho.discard();
-        }
-        helper.succeed();
-    }
-
-    /** A lágrima de sangue corta o dobro da de água. */
-    @GameTest
-    public void theBloodTearHurtsMore(GameTestHelper helper) {
-        var água = MortuorumEntities.TEAR.create(helper.getLevel(),
-                net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
-        var sangue = MortuorumEntities.TEAR_BLOOD.create(helper.getLevel(),
-                net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
-        if (água == null || sangue == null) helper.fail("as duas lágrimas deviam existir");
-        else {
-            if (água.damage() != 3.0f) helper.fail("a de água tira três");
-            if (sangue.damage() != 6.0f) helper.fail("e a de sangue, seis");
-            if (água.isBlood()) helper.fail("a de água não é de sangue");
-            if (!sangue.isBlood()) helper.fail("e a de sangue é");
-            água.discard();
-            sangue.discard();
-        }
+        if (net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(net.thaumcraft.Thaumcraft.id("isaacs_head")))
+            helper.fail("ainda há a Cabeça de Isaac");
+        if (net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT.containsKey(net.thaumcraft.Thaumcraft.id("tear")))
+            helper.fail("ainda há o som da lágrima");
         helper.succeed();
     }
 
@@ -116,9 +78,9 @@ public class MortuorumCreaturesGameTest {
         helper.succeed();
     }
 
-    /** O Coração de Alma chama um dos três, e se gasta. */
+    /** O Coração de Alma chama um dos dois, e se gasta. */
     @GameTest
-    public void theSoulHeartCallsOneOfThree(GameTestHelper helper) {
+    public void theSoulHeartCallsOneOfTwo(GameTestHelper helper) {
         BlockPos chão = new BlockPos(2, 1, 2);
         helper.setBlock(chão, net.minecraft.world.level.block.Blocks.STONE);
         var quemChama = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
@@ -131,10 +93,9 @@ public class MortuorumCreaturesGameTest {
 
         var nascidos = helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class,
                 new net.minecraft.world.phys.AABB(helper.absolutePos(chão)).inflate(3.0),
-                bicho -> bicho.getType() == MortuorumEntities.ISAAC_NORMAL
-                        || bicho.getType() == MortuorumEntities.TEDDY
+                bicho -> bicho.getType() == MortuorumEntities.TEDDY
                         || bicho.getType() == MortuorumEntities.NIGHT_CRAWLER);
-        if (nascidos.size() != 1) helper.fail("devia nascer um dos três; achei " + nascidos.size());
+        if (nascidos.size() != 1) helper.fail("devia nascer um dos dois; achei " + nascidos.size());
         if (!coração.isEmpty()) helper.fail("e o coração devia gastar-se");
         for (var bicho : nascidos) bicho.discard();
         helper.succeed();

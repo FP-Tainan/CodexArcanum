@@ -947,38 +947,12 @@ public class ThaumcraftClient implements ClientModInitializer {
         net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(
                 net.thaumcraft.mortuorum.client.CreatureRenderers.TEDDY,
                 net.thaumcraft.mortuorum.client.CreatureModels::teddy);
-        net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(
-                net.thaumcraft.mortuorum.client.CreatureRenderers.ISAAC_HEAD,
-                net.thaumcraft.mortuorum.client.CreatureModels::isaacHead);
-        net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(
-                net.thaumcraft.mortuorum.client.CreatureRenderers.ISAAC,
-                () -> net.thaumcraft.mortuorum.client.CreatureRenderers.isaacLayer(false));
-        net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(
-                net.thaumcraft.mortuorum.client.CreatureRenderers.ISAAC_SEVERED,
-                () -> net.thaumcraft.mortuorum.client.CreatureRenderers.isaacLayer(true));
         ClientRegistries.entity(
                 net.thaumcraft.mortuorum.MortuorumEntities.NIGHT_CRAWLER,
                 net.thaumcraft.mortuorum.client.CreatureRenderers.NightCrawler::new);
         ClientRegistries.entity(
                 net.thaumcraft.mortuorum.MortuorumEntities.TEDDY,
                 net.thaumcraft.mortuorum.client.CreatureRenderers.Teddy::new);
-        for (var isaac : java.util.Map.of(
-                net.thaumcraft.mortuorum.MortuorumEntities.ISAAC_NORMAL, net.thaumcraft.mortuorum.IsaacEntity.Kind.NORMAL,
-                net.thaumcraft.mortuorum.MortuorumEntities.ISAAC_BLOOD, net.thaumcraft.mortuorum.IsaacEntity.Kind.BLOOD,
-                net.thaumcraft.mortuorum.MortuorumEntities.ISAAC_BODY, net.thaumcraft.mortuorum.IsaacEntity.Kind.BODY).entrySet()) {
-            var feitio = isaac.getValue();
-            ClientRegistries.entity(isaac.getKey(),
-                    contexto -> new net.thaumcraft.mortuorum.client.CreatureRenderers.Isaac(contexto, feitio));
-        }
-        ClientRegistries.entity(
-                net.thaumcraft.mortuorum.MortuorumEntities.ISAAC_HEAD,
-                net.thaumcraft.mortuorum.client.CreatureRenderers.IsaacHead::new);
-        ClientRegistries.entity(
-                net.thaumcraft.mortuorum.MortuorumEntities.TEAR,
-                net.thaumcraft.mortuorum.client.TearRenderer::new);
-        ClientRegistries.entity(
-                net.thaumcraft.mortuorum.MortuorumEntities.TEAR_BLOOD,
-                net.thaumcraft.mortuorum.client.TearRenderer::new);
         // o sangue: a figura da água, tingida do vermelho do original, e o pingo de onde está pendurado
         net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry.register(
                 net.thaumcraft.mortuorum.MortuorumFluids.BLOOD,
@@ -989,9 +963,7 @@ public class ThaumcraftClient implements ClientModInitializer {
                                 net.minecraft.resources.Identifier.withDefaultNamespace("block/water_flow"), true), null,
                         net.minecraft.client.color.block.BlockTintSources.constant(
                                 net.thaumcraft.mortuorum.BloodFluid.COLOUR)));
-        net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, 
-                net.thaumcraft.Thaumcraft.id("scythe"),
-                net.thaumcraft.mortuorum.client.ScytheItemRenderer.Unbaked.CODEC);
+        // as duas foices do ramo são desenhadas com a imagem da Foice Demoníaca, sem desenhista próprio
         // o Monólito dos Reinos Fragmentados
         net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(
                 net.thaumcraft.shattered.client.MonolithRenderer.LAYER,
