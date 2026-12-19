@@ -1,6 +1,7 @@
 {
   "pack": {
-    "pack_format": 71,
-    "description": "Thaumaturgia"
+    "description": "Thaumaturgia",
+    "min_format": 82,
+    "max_format": 129
   }
 }

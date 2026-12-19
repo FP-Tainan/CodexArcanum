@@ -16262,3 +16262,36 @@ identificador continua `thaumcraft:`, e com ele o comando `/thaumcraft`: trocá-
   confere que nenhuma criatura, item ou som do Isaac está registrado; o Coração de Alma chama um dos dois.
 - As provas de cliente do ramo deixam de fotografar o Isaac e continuam fotografando as foices, agora com a cara
   nova.
+
+### As catanas com o modelo do SlashBlade
+
+O jar chegou (SlashBlade 1.20.1-0.1.2, de Flammpfeil), e as três Lâminas de Fortaleza do Tainted Magic largaram o
+modelo de caixas feito à mão para vestir lâminas com nome do SlashBlade, com o `.obj` e a folha copiados sem mudança:
+
+| Lâmina | Lâmina do SlashBlade | Modelo | Folha |
+|---|---|---|---|
+| Taumio | Noble -Tukumo- Violet (roxa) | `agito.obj` | `a_tukumo.png` |
+| Metal do Vazio | -Haze- SakuraFox (preta) | `sange.obj` | `sange/black.png` |
+| Metal das Sombras | -Chizuru- Muramasa (preta e dourada) | `muramasa.obj` | `muramasa.png` |
+
+Cada parte do modelo vai para um lugar, como no SlashBlade:
+- na casa do inventário (e nas receitas do livro) vai o ícone dele, o grupo `item_blade`: a lâmina embainhada de
+  viés sobre o losango com a borda colorida, que vem da própria folha;
+- na mão, no chão e na moldura vai a lâmina nua (`blade` e `handle`), do mesmo tamanho e segura pelo mesmo ponto
+  da lâmina de antes, então as posições na mão não mudaram;
+- na cintura vai a bainha (`sheath`), com a lâmina dentro quando ela não está na mão. No modelo do SlashBlade a
+  bainha já está em volta da lâmina, então as duas se desenham no mesmo lugar.
+
+Os `.obj` ficam em `models/obj/slashblade_*.obj` e são lidos pelo mesmo `ObjModel` dos outros modelos do Codex
+(o SlashBlade também lê o V da textura virado). As runas da lâmina inscrita agora seguem a curva de cada lâmina:
+o lugar de cada uma é medido no próprio modelo, cortando a folha num plano e vendo onde as arestas o atravessam.
+Só a aparência mudou: dano, carga, inscrições e receitas continuam as do Tainted Magic. Os golpes, os combos e os
+poderes do SlashBlade não entraram.
+
+**Dois consertos no caminho.**
+- As runas apontavam para `minecraft:textures/misc/script.png`, que não existe: elas saíam com a textura de
+  "faltando" (quadrados vermelhos e pretos). A folha é a `thaumcraft:textures/misc/script.png`.
+- O `pack.mcmeta` declarava `pack_format` 71, e o 26.4 recusa formato de recursos acima de 64 sem `min_format` e
+  `max_format`: o jogo avisava "Error reading pack metadata" e usava um pacote de reserva. Agora ele declara de 82
+  a 129, faixa que cobre o formato de recursos (104) e o de dados (129) do 26.4, e a descrição "Thaumaturgia"
+  passa a valer.
