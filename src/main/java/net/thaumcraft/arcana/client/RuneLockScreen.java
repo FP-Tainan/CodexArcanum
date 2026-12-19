@@ -70,4 +70,50 @@ public class RuneLockScreen<M extends RuneLockMenu> extends AbstractContainerScr
             super(m, i, t, BARRIER, 176, 180);
         }
     }
+    /** O Invocador: a folha dele e, no painel do meio, os custos e se está pronto, como o {@code GuiSummoner}. */
+    public static class Summoner extends RuneLockScreen<KeystoneMenus.Summoner> {
+        public static final Identifier SUMMONER = Thaumcraft.id("textures/gui/summoner.png");
+        private static final int CINZA = 0xFF777777;
+        private static final int VERDE = 0xFF007700;
+        private static final int VERMELHO = 0xFF770000;
+
+        public Summoner(KeystoneMenus.Summoner m, Inventory i, Component t) {
+            super(m, i, t, SUMMONER, 176, 245);
+        }
+
+        @Override
+        protected void extractLabels(GuiGraphicsExtractor g) {
+            super.extractLabels(g);
+            String chamar = Component.translatable("tc.summoner.summon_cost").getString() + ":";
+            String manter = Component.translatable("tc.summoner.maintain_cost").getString() + ":";
+            boolean dá = this.menu.summonCost() <= this.menu.power();
+            int cor = dá ? VERDE : VERMELHO;
+            int recuo = this.font.width(chamar) + 25;
+            g.text(this.font, manter, this.imageWidth - recuo, this.imageHeight - 130, CINZA, false);
+            g.text(this.font, String.format(java.util.Locale.ROOT, "%.2f/s", this.menu.maintainCost()),
+                    this.imageWidth - recuo, this.imageHeight - 120, cor, false);
+            g.text(this.font, chamar, 20, this.imageHeight - 130, CINZA, false);
+            g.text(this.font, String.format(java.util.Locale.ROOT, "%.2f", this.menu.summonCost()), 20, this.imageHeight - 120, cor, false);
+            boolean pronto = this.menu.ready();
+            String fala = Component.translatable(pronto ? "tc.summoner.ready" : "tc.summoner.not_ready").getString();
+            g.text(this.font, fala, this.imageWidth / 2 - this.font.width(fala) / 2, this.imageHeight - 107, pronto ? VERDE : VERMELHO, false);
+        }
+    }
+
+    /** O Gerador Inerte: a folha do Habitat dos Flickers, como no original. */
+    public static class InertSpawner extends net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<net.thaumcraft.arcana.machine.InertSpawnerMenu> {
+        public static final Identifier FOLHA = Thaumcraft.id("textures/gui/inert_spawner.png");
+
+        public InertSpawner(net.thaumcraft.arcana.machine.InertSpawnerMenu m, Inventory i, Component t) {
+            super(m, i, t, 176, 166);
+            this.titleLabelY = -1000;
+            this.inventoryLabelY = -1000;
+        }
+
+        @Override
+        public void extractBackground(GuiGraphicsExtractor graphics) {
+            super.extractBackground(graphics);
+            graphics.blit(GuiPipeline.TEXTURED, FOLHA, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
+        }
+    }
 }

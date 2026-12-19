@@ -48,7 +48,8 @@ public class InscriptionMenu extends AbstractContainerMenu {
                  */
                 @Override
                 public boolean mayPlace(ItemStack isso) {
-                    return isso.getItem() instanceof SpellPartItem || Modifiers.dye(isso) != null;
+                    return isso.getItem() instanceof SpellPartItem || Modifiers.dye(isso) != null
+                            || net.thaumcraft.arcana.utility.CrystalPhylacteryItem.isFull(isso);
                 }
             });
         }
@@ -121,7 +122,8 @@ public class InscriptionMenu extends AbstractContainerMenu {
             casa.onQuickCraft(pilha, cópia);
         } else {
             // e da mochila para as casas da frase, se for peça ou tinta
-            if (!(pilha.getItem() instanceof SpellPartItem) && Modifiers.dye(pilha) == null) {
+            if (!(pilha.getItem() instanceof SpellPartItem) && Modifiers.dye(pilha) == null
+                    && !net.thaumcraft.arcana.utility.CrystalPhylacteryItem.isFull(pilha)) {
                 return ItemStack.EMPTY;
             }
             if (!this.moveItemStackTo(pilha, 0, InscriptionTableBlockEntity.RECIPE_SIZE, false)) {

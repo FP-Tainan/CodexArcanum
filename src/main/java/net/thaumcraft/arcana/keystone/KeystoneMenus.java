@@ -99,6 +99,62 @@ public final class KeystoneMenus {
         }
     }
 
+    /**
+     * O Invocador: os três focos, o feitiço no meio, as runas em cima e os números da tela.
+     *
+     * <p>O Shift leva os focos de mana e de carga para as casas de foco e o feitiço para a casa dele, como o
+     * {@code mergeSpecialItems} do original.
+     */
+    public static class Summoner extends RuneLockMenu {
+        private final net.minecraft.world.inventory.ContainerData dados;
+
+        public Summoner(int id, Inventory mochila) {
+            this(id, mochila, new SimpleContainer(net.thaumcraft.arcana.machine.SummonerBlockEntity.SIZE),
+                    new net.minecraft.world.inventory.SimpleContainerData(net.thaumcraft.arcana.machine.SummonerBlockEntity.DATA_SIZE));
+        }
+
+        public Summoner(int id, Inventory mochila, Container invocador, net.minecraft.world.inventory.ContainerData dados) {
+            super(TCMenus.SUMMONER, id, invocador);
+            this.dados = dados;
+            this.addDataSlots(dados);
+            for (int i = 0; i < 3; i++) {
+                this.addSlot(new OnlySlot(invocador, i, 62 + 18 * i, 28,
+                        pilha -> net.thaumcraft.arcana.ArcanaItems.FOCI.containsValue(pilha.getItem())));
+            }
+            this.addSlot(new OnlySlot(invocador, net.thaumcraft.arcana.machine.SummonerBlockEntity.SPELL, 80, 68,
+                    pilha -> pilha.is(ArcanaItems.SPELL)));
+            this.ghosts(net.thaumcraft.arcana.machine.SummonerBlockEntity.RUNE_FIRST, 62, 8);
+            this.player(mochila, 163);
+        }
+
+        /** O custo de chamar. */
+        public float summonCost() {
+            return this.dados.get(0);
+        }
+
+        /** O de manter, por segundo. */
+        public float maintainCost() {
+            return this.dados.get(1) / 100.0f;
+        }
+
+        /** O Etherium guardado. */
+        public float power() {
+            return this.dados.get(2);
+        }
+
+        public boolean ready() {
+            return this.dados.get(3) != 0;
+        }
+
+        @Override
+        protected boolean moveToBlock(ItemStack pilha) {
+            // só os focos de mana e de carga vão sozinhos para as casas de foco, como no original
+            boolean foco = pilha.is(ArcanaItems.FOCI.get("focus_mana")) || pilha.is(ArcanaItems.FOCI.get("focus_charge"));
+            if (!foco && !pilha.is(ArcanaItems.SPELL)) return false;
+            return super.moveToBlock(pilha);
+        }
+    }
+
     /** A Pedra-Vidente: o foco do raio, o foco do que ela procura, e as runas. */
     public static class Seer extends RuneLockMenu {
         public Seer(int id, Inventory mochila) {

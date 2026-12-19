@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "thaumcraft:inert_spawner",
     "thaumcraft:everstone",
     "thaumcraft:arcane_seer_stone",
     "thaumcraft:astral_barrier",

@@ -15644,3 +15644,71 @@ ar, o atril e a porta que só abre com feitiço.
 E o `ArcanaFixturesClientTest`, com três fotos: a fileira de blocos postos (fachada de tijolos, Pedra Eterna
 translúcida se refazendo, ilusões vestindo pedregulho, atril com o livro aberto), a mesma fileira sob a Visão
 Verdadeira, e a tela da porta selada com o feitiço-senha.
+
+## A outra metade do Ars Magica 2 — Fatia 16: a Filactéria, o Invocador e o Gerador Inerte (2026-12-19)
+
+A Invocação deixa de chamar só esqueleto. A Filactéria de Cristal guarda a alma de um bicho; posta ao lado da
+Invocação na Mesa de Inscrição, escolhe o que vem. O Invocador é a máquina que mantém um guardião de pé com
+Etherium, e o Gerador Inerte faz nascer o bicho da filactéria.
+
+### O que entrou
+
+| Coisa | Original | O que faz |
+|---|---|---|
+| Filactéria de Cristal | `ItemCrystalPhylactery` | Matar um bicho com a mão (não com flecha, não com feitiço de longe) enche a primeira filactéria do inventário que aceita, de 0 a 5 por cento. Cada filactéria guarda um tipo só, e chefe não entra. O líquido sobe em três alturas (um quarto, metade, cheia) e cheia ela brilha. |
+| Invocador | `BlockSummoner` / `TileEntitySummoner` | Com um feitiço de Invocação no meio, sinal de redstone e 2000 de Etherium, chama um guardião que fica perto do bloco e ataca monstros. Mantê-lo custa 7,5 por batida. Sem sinal, sem Etherium ou com o bloco quebrado, o guardião some, e o bloco ganha mil de Neutro de volta. Focos de Mana tiram 20% de cada custo; Focos de Carga puxam mais Etherium por vez. Tem as três runas de Pedra-Chave. |
+| Gerador Inerte | `BlockInertSpawner` / `TileEntityInertSpawner` | Com uma filactéria cheia dentro, sem sinal de redstone, junta 6000 de Escuro e faz nascer o bicho dela. A filactéria não se gasta. Funil põe filactéria cheia. |
+| Ritos do Gerador Inerte | `RitualShapeHelper` (corrupção) | Vida por Mana, Distorção Astral ou Fenda lançada num gerador de monstros no meio da corrupção, com Foco de Monstro e essência do Fim no chão: o gerador some e cai um Gerador Inerte. |
+
+O cristal do Invocador fica vermelho quando não pode chamar, verde quando está pronto e azul com o guardião de pé.
+
+### Receitas
+
+| Coisa | Forma |
+|---|---|
+| Filactéria de Cristal | pedra-da-lua em cima, vidro dos lados, vinteum purificado no meio e parede mágica embaixo |
+| Invocador | ouro, pó de vinteum e ouro em cima; ouro, obsidiana e ouro no meio; três obsidianas embaixo |
+
+### Fora desta fatia, por dependência
+
+- **O ritual da Transposição** (num Gerador Inerte, na cruz no anel) e a **Aura do Outro Mundo** com o
+  **Ajudante das Sombras**. A Aura só serve no Altar de Criação, que ainda espera decisão; os dois vêm com ele.
+- A **galinha de batalha** e a **vaca do inferno** continuam de fora: são bichos próprios do original e vêm com
+  os mobs, no ponto 9.
+
+### Desvios declarados
+
+1. **A cor da filactéria sai do nome do bicho.** O original usava as cores do ovo de criação, e os ovos daqui não
+   têm cor. Cada tipo ganha uma cor fixa tirada do nome dele.
+2. **A filactéria escolhe o bicho na Mesa de Inscrição e não é gasta.** O original lia o bicho da receita do
+   feitiço; aqui a Mesa não consome peças, então a filactéria cheia posta logo depois da Invocação marca o
+   feitiço e continua na mesa. Isso corrige o texto antigo da Invocação neste arquivo, que dizia que encher a
+   filactéria precisava do Invocador: no original, ela enche matando.
+3. **O bicho da filactéria vem sem enfeite.** Só o esqueleto ganha arco, armadura de mago e montaria; os outros
+   tipos vêm como nascem.
+4. **O Invocador só diz "pronto" com o custo já descontado.** O original comparava sempre com 2000, mesmo com Focos
+   de Mana dentro.
+5. **O Invocador não se inclina nem tem frente:** o modelo é simétrico e o cristal fica sempre de pé.
+6. **O guardião fica preso a oito casas do bloco** e volta para perto dele quando se afasta. O original só
+   marcava o dono.
+7. **Os efeitos das etapas do feitiço caem no guardião com um jogador de mentira como lançador**, porque o
+   Invocador não tem dono.
+8. **O Gerador Inerte prepara o bicho como um gerador de monstros normal** (equipamento e variações de cada tipo)
+   e o põe no meio da primeira face livre, na ordem baixo, cima, norte, sul, oeste, leste.
+9. **A tela do Invocador mostra o custo de chamar em números inteiros.** A tela recebe cada número em dezesseis
+   bits, e por isso só o de manter vai em centésimos.
+
+**Guardas:** o `ArcanaSummonerGameTest`, com sete:
+- a filactéria enchendo ao matar, sem mexer na de outro tipo, recusando chefe e invocação, e brilhando cheia;
+- a filactéria na Mesa marcando a Invocação, que chama a vaca;
+- o Invocador com Foco de Mana (1600), chamando o esqueleto de arco, gastando e desfazendo sem sinal com os mil
+  de Neutro de volta;
+- o Invocador chamando o bicho da filactéria e levando-o junto quando é quebrado;
+- o Gerador Inerte recusando Luz, juntando seis mil de Escuro, fazendo nascer a vaca e parando com redstone;
+- o rito da corrupção trocando o gerador de monstros pelo Gerador Inerte (e não pegando sem reagentes);
+- as receitas.
+
+E o `ArcanaSummonerClientTest`, com duas fotos: os três Invocadores (vermelho, verde e azul com o esqueleto), o
+Gerador Inerte e as filactérias na barra; e a tela do Invocador com Foco de Mana, runa e feitiço.
+
+A prova que conta os ritos passou de 24 para 27.

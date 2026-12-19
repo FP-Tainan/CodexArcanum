@@ -344,6 +344,24 @@ public final class ArcanaBlocks {
             Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Thaumcraft.id("spell_sealed_door"),
                     new BlockEntityType<>(net.thaumcraft.arcana.keystone.SpellSealedDoorBlockEntity::new, Set.of(SPELL_SEALED_DOOR)));
 
+    /** O Invocador: chama e mantém de pé o bicho do feitiço que leva, enquanto houver sinal e Etherium. */
+    public static final Block SUMMONER = register("summoner", properties ->
+            new net.thaumcraft.arcana.machine.SummonerBlock(properties
+                    .mapColor(MapColor.WOOD).strength(2.0f, 2.0f).sound(BlockSoundSets.WOOD).noOcclusion()));
+
+    public static final BlockEntityType<net.thaumcraft.arcana.machine.SummonerBlockEntity> SUMMONER_ENTITY =
+            Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Thaumcraft.id("summoner"),
+                    new BlockEntityType<>(net.thaumcraft.arcana.machine.SummonerBlockEntity::new, Set.of(SUMMONER)));
+
+    /** O Gerador Inerte: o gerador de monstros que um ritual esvaziou, e que a Filactéria enche de novo. */
+    public static final Block INERT_SPAWNER = register("inert_spawner", properties ->
+            new net.thaumcraft.arcana.machine.InertSpawnerBlock(properties
+                    .mapColor(MapColor.STONE).strength(3.0f, 3.0f).sound(BlockSoundSets.SPAWNER).noOcclusion()));
+
+    public static final BlockEntityType<net.thaumcraft.arcana.machine.InertSpawnerBlockEntity> INERT_SPAWNER_ENTITY =
+            Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Thaumcraft.id("inert_spawner"),
+                    new BlockEntityType<>(net.thaumcraft.arcana.machine.InertSpawnerBlockEntity::new, Set.of(INERT_SPAWNER)));
+
     private static BlockBehaviour.Properties illusion(BlockBehaviour.Properties properties) {
         return properties.mapColor(MapColor.WOOD).strength(3.0f, 3.0f).sound(BlockSoundSets.WOOD).noOcclusion()
                 .isSuffocating((feitio, nível, onde) -> false).isViewBlocking((feitio, nível, onde, caixa) -> false)

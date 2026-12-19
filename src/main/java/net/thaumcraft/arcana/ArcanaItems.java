@@ -387,7 +387,7 @@ public final class ArcanaItems {
 
     /** A <b>Pedra-Chave</b>, que abre as fechaduras de runas. */
     public static Item KEYSTONE;
-    public static Item RUNE_BAG, ESSENCE_BAG, JOURNAL, MAGITECH_STAFF, WORKBENCH_UPGRADE;
+    public static Item RUNE_BAG, ESSENCE_BAG, JOURNAL, MAGITECH_STAFF, WORKBENCH_UPGRADE, CRYSTAL_PHYLACTERY;
     public static final java.util.Map<Affinity, Item> AFFINITY_TOMES = new java.util.EnumMap<>(Affinity.class);
     public static final java.util.Map<SkillTree.Point, Item> INFINITY_ORBS = new java.util.EnumMap<>(SkillTree.Point.class);
 
@@ -464,6 +464,12 @@ public final class ArcanaItems {
         }
         register("spell_sealed_door", properties -> new net.minecraft.world.item.DoubleHighBlockItem(
                 ArcanaBlocks.SPELL_SEALED_DOOR, properties.useBlockDescriptionPrefix()));
+        CRYSTAL_PHYLACTERY = register("crystal_phylactery", properties -> new net.thaumcraft.arcana.utility.CrystalPhylacteryItem(
+                properties.stacksTo(1)));
+        for (net.minecraft.world.level.block.Block bloco : new net.minecraft.world.level.block.Block[]{ArcanaBlocks.SUMMONER, ArcanaBlocks.INERT_SPAWNER}) {
+            register(BuiltInRegistries.BLOCK.getKey(bloco).getPath(), properties -> new net.minecraft.world.item.BlockItem(
+                    bloco, properties.useBlockDescriptionPrefix()));
+        }
     }
 
     private ArcanaItems() {
@@ -505,6 +511,7 @@ public final class ArcanaItems {
                 .icon(() -> new ItemStack(SPELL))
                 .displayItems((parameters, output) -> {
                     ORDER.forEach(output::accept);
+                    net.thaumcraft.arcana.utility.CrystalPhylacteryItem.creativeFull().forEach(output::accept);
                     output.accept(SpellItem.write(new ItemStack(SPELL),
                             Spell.of(Shapes.SELF, Essences.HEAL)));
                     output.accept(SpellItem.write(new ItemStack(SPELL),

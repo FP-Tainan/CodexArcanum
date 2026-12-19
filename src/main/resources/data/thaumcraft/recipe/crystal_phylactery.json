@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "GPG",
+    " W "
+  ],
+  "key": {
+    "B": "thaumcraft:moonstone",
+    "G": "minecraft:glass",
+    "P": "thaumcraft:purified_vinteum",
+    "W": "thaumcraft:magic_wall"
+  },
+  "result": { "id": "thaumcraft:crystal_phylactery", "count": 1 }
+}

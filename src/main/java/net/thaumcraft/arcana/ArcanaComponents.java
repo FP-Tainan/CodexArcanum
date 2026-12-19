@@ -102,6 +102,11 @@ public final class ArcanaComponents {
             builder -> builder.persistent(com.mojang.serialization.Codec.INT)
                     .networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.VAR_INT));
 
+    /** O que a Filactéria de Cristal guarda: de que bicho é a essência, e quanto dela já tem. */
+    public static final DataComponentType<net.thaumcraft.arcana.utility.CrystalPhylacteryItem.Contents> PHYLACTERY = register("phylactery",
+            builder -> builder.persistent(net.thaumcraft.arcana.utility.CrystalPhylacteryItem.Contents.CODEC)
+                    .networkSynchronized(net.thaumcraft.arcana.utility.CrystalPhylacteryItem.Contents.STREAM_CODEC));
+
     private static <T> DataComponentType<T> register(String nome,
                                                      UnaryOperator<DataComponentType.Builder<T>> feitio) {
         return Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Thaumcraft.id(nome),

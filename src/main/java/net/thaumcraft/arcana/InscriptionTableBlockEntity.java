@@ -76,6 +76,16 @@ public class InscriptionTableBlockEntity extends BlockEntity implements Containe
             if (tinta != null && !postas.isEmpty()) {
                 var antes = postas.removeLast();
                 postas.add(new SpellValidator.Posta(antes.peça(), tinta));
+                continue;
+            }
+            // a Filactéria cheia, logo depois da Invocação, escolhe o bicho: é o reagente da receita do original
+            if (net.thaumcraft.arcana.utility.CrystalPhylacteryItem.isFull(coisa) && !postas.isEmpty()
+                    && postas.getLast().peça() == Essences.SUMMON) {
+                var bicho = net.thaumcraft.arcana.utility.CrystalPhylacteryItem.typeOf(coisa);
+                if (bicho != null) {
+                    postas.removeLast();
+                    postas.add(new SpellValidator.Posta(Essences.SUMMON, net.thaumcraft.arcana.utility.CrystalPhylacteryItem.signal(bicho)));
+                }
             }
         }
         return List.copyOf(postas);

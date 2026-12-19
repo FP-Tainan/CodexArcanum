@@ -821,6 +821,8 @@ public class ThaumcraftClient implements ClientModInitializer {
                 net.thaumcraft.arcana.client.RuneLockScreen.Seer::new);
         ClientRegistries.menu(net.thaumcraft.registry.TCMenus.SPELL_SEALED_DOOR,
                 net.thaumcraft.arcana.client.RuneLockScreen.Sealed::new);
+        ClientRegistries.menu(net.thaumcraft.registry.TCMenus.SUMMONER, net.thaumcraft.arcana.client.RuneLockScreen.Summoner::new);
+        ClientRegistries.menu(net.thaumcraft.registry.TCMenus.INERT_SPAWNER, net.thaumcraft.arcana.client.RuneLockScreen.InertSpawner::new);
         ClientRegistries.menu(net.thaumcraft.registry.TCMenus.RUNE_BAG,
                 net.thaumcraft.arcana.client.ArcanaBagScreen.Runes::new);
         ClientRegistries.menu(net.thaumcraft.registry.TCMenus.ESSENCE_BAG,
@@ -877,6 +879,7 @@ public class ThaumcraftClient implements ClientModInitializer {
         ClientRegistries.blockEntity(
                 net.thaumcraft.arcana.ArcanaBlocks.ARCANE_LECTERN_ENTITY,
                 net.thaumcraft.arcana.client.ArcaneLecternRenderer::new);
+        ClientRegistries.blockEntity(net.thaumcraft.arcana.ArcanaBlocks.SUMMONER_ENTITY, net.thaumcraft.arcana.client.SummonerRenderer::new);
         net.thaumcraft.arcana.client.MimicModel.init();
         // o livro do atril se lê na mesma tela de quando está na mão
         net.thaumcraft.arcana.utility.ArcaneLecternBlock.reader = livro -> {

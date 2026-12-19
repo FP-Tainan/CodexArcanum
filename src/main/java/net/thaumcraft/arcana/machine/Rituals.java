@@ -145,6 +145,12 @@ public final class Rituals {
         RITES.put("light", new Rite(PURIFICATION, List.of(
                 () -> new ItemStack(ArcanaItems.MATERIALS.get("moonstone")),
                 () -> new ItemStack(ArcanaItems.FOCI.get("focus_mana")))));
+        // a Vida por Mana, a Distorção Astral e a Fenda, num gerador de monstros, o esvaziam: vira o Gerador Inerte
+        for (String essência : new String[]{"life_tap", "astral_distortion", "rift"}) {
+            RITES.put(essência, new Rite(CORRUPTION, List.of(
+                    () -> new ItemStack(ArcanaItems.FOCI.get("focus_monster")),
+                    () -> new ItemStack(ArcanaItems.ESSENCES.get("ender_essence")))));
+        }
     }
 
     private Rituals() {
@@ -233,6 +239,27 @@ public final class Rituals {
         if (!check(level, rito, meio)) return 0;
         consumeReagents(level, meio);
         return HOUR * (grau + 1);
+    }
+
+
+    /**
+     * O rito do gerador de monstros: a Vida por Mana, a Distorção Astral ou a Fenda lançada num gerador no meio da
+     * corrupção, com um foco de monstro e uma essência do Fim no chão. O gerador some, o rito come reagentes e
+     * figura, e cai um Gerador Inerte no lugar.
+     *
+     * @return se o rito pegou
+     */
+    public static boolean spawner(ServerLevel level, String essência, BlockPos onde) {
+        if (!level.getBlockState(onde).is(net.minecraft.world.level.block.Blocks.SPAWNER)) return false;
+        Rite rito = RITES.get(essência);
+        if (rito == null || rito.figure() != CORRUPTION || !check(level, rito, onde)) return false;
+        level.removeBlock(onde, false);
+        consumeReagents(level, onde);
+        consumeFigure(rito, level, onde);
+        net.minecraft.world.entity.item.ItemEntity cai = new net.minecraft.world.entity.item.ItemEntity(level,
+                onde.getX() + 0.5, onde.getY() + 0.5, onde.getZ() + 0.5, new ItemStack(ArcanaBlocks.INERT_SPAWNER));
+        level.addFreshEntity(cai);
+        return true;
     }
 
     /**

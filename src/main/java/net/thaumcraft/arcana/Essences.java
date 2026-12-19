@@ -698,6 +698,13 @@ public final class Essences {
             Mana.set(gente, Mana.of(gente).withMana(Mana.of(gente).mana() + devolve));
             return true;
         }
+
+        /** Num gerador de monstros, no meio da corrupção, é um dos três ritos do Gerador Inerte. */
+        @Override
+        public boolean onBlock(ServerLevel level, Spell feitiço, LivingEntity quem, BlockPos onde,
+                               Direction face, Vec3 batida) {
+            return net.thaumcraft.arcana.machine.Rituals.spawner(level, "life_tap", onde);
+        }
     });
 
     /**
@@ -922,6 +929,13 @@ public final class Essences {
             int extra = net.thaumcraft.arcana.machine.Rituals.hourglass(level, this.name, vivo, grau(feitiço));
             vivo.addEffect(new MobEffectInstance(this.qual, duração(level, feitiço, quem) + extra, grau(feitiço)));
             return true;
+        }
+
+        /** A Distorção Astral, num gerador de monstros no meio da corrupção, é um dos ritos do Gerador Inerte. */
+        @Override
+        public boolean onBlock(ServerLevel level, Spell feitiço, LivingEntity quem, BlockPos onde,
+                               Direction face, Vec3 batida) {
+            return net.thaumcraft.arcana.machine.Rituals.spawner(level, this.name, onde);
         }
 
         /** Quanto tempo ele dura: as seiscentas batidas multiplicadas pela Duração. */
@@ -1409,6 +1423,8 @@ public final class Essences {
         @Override
         public boolean onBlock(ServerLevel level, Spell feitiço, LivingEntity quem, BlockPos onde,
                                Direction face, Vec3 batida) {
+            // num gerador de monstros, no meio da corrupção, é um dos ritos do Gerador Inerte
+            if (net.thaumcraft.arcana.machine.Rituals.spawner(level, "rift", onde)) return true;
             int nível = Math.min(1 + feitiço.count(SpellModifierKind.BUFF_POWER), 3);
             double x = onde.getX() + 0.5, y = onde.getY() + 0.5, z = onde.getZ() + 0.5;
             switch (face) {
@@ -3213,6 +3229,11 @@ public final class Essences {
          * lançar sem olhar, e é de propósito.
          */
         private boolean chama(ServerLevel level, Spell feitiço, LivingEntity quem, Vec3 onde) {
+            // a Filactéria posta ao lado da Invocação na Mesa escolhe outro bicho
+            var doFrasco = net.thaumcraft.arcana.utility.CrystalPhylacteryItem.resolve(feitiço.data("summon"));
+            if (doFrasco != null && doFrasco != net.minecraft.world.entity.EntityTypes.SKELETON) {
+                return Essences.invocaOutro(level, feitiço, quem, onde, doFrasco);
+            }
             return Essences.invoca(level, feitiço, quem, onde, Necromancy.Qual.ESQUELETO);
         }
     });
@@ -3309,6 +3330,36 @@ public final class Essences {
         if (Necromancy.temMontaria(quem)) Necromancy.monta(level, bicho, quem, prazo);
 
         // e o resto da etapa cai NELA, que é o applyStageToEntity do original
+        SpellCast.onEntity(level, feitiço, quem, bicho);
+        return true;
+    }
+
+
+    /**
+     * A Invocação com o bicho da Filactéria: o mesmo teto, prazo e apego, mas o bicho vem como é, sem arma nem
+     * panóplia — essas são do esqueleto e do necromante.
+     */
+    private static boolean invocaOutro(ServerLevel level, Spell feitiço, LivingEntity quem, Vec3 onde,
+                                       net.minecraft.world.entity.EntityType<?> tipo) {
+        int teto = Summons.TETO + feitiço.count(SpellModifierKind.SUMMON_COUNT);
+        if (!Summons.cabeMais(level, quem, teto)) {
+            if (quem instanceof net.minecraft.world.entity.player.Player gente) {
+                gente.sendSystemMessage(
+                        net.minecraft.network.chat.Component.translatable("message.thaumcraft.no_more_summons"));
+            }
+            return true;
+        }
+        var criado = tipo.create(level, net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
+        if (!(criado instanceof net.minecraft.world.entity.Mob bicho)) {
+            if (criado != null) criado.discard();
+            return false;
+        }
+        bicho.snapTo(onde.x, onde.y, onde.z, quem.getYRot(), 0.0f);
+        bicho.finalizeSpawn(level, level.getCurrentDifficultyAt(bicho.blockPosition()),
+                net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED, null);
+        int prazo = (int) feitiço.mul(level, SpellModifierKind.DURATION, Summons.PRAZO);
+        Summons.marca(level, bicho, quem, prazo);
+        level.addFreshEntity(bicho);
         SpellCast.onEntity(level, feitiço, quem, bicho);
         return true;
     }

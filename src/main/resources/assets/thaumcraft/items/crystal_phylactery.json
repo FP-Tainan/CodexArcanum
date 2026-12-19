@@ -1,0 +1,13 @@
+{
+  "model": {
+    "type": "minecraft:range_dispatch",
+    "property": "minecraft:custom_model_data",
+    "index": 0,
+    "fallback": { "type": "minecraft:model", "model": "thaumcraft:item/crystal_phylactery" },
+    "entries": [
+      { "threshold": 25.001, "model": { "type": "minecraft:model", "model": "thaumcraft:item/crystal_phylactery_quarter", "tints": [ { "type": "minecraft:custom_model_data", "index": 0, "default": -1 } ] } },
+      { "threshold": 50.001, "model": { "type": "minecraft:model", "model": "thaumcraft:item/crystal_phylactery_half", "tints": [ { "type": "minecraft:custom_model_data", "index": 0, "default": -1 } ] } },
+      { "threshold": 100.0, "model": { "type": "minecraft:model", "model": "thaumcraft:item/crystal_phylactery_full", "tints": [ { "type": "minecraft:custom_model_data", "index": 0, "default": -1 } ] } }
+    ]
+  }
+}

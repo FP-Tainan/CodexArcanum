@@ -88,6 +88,15 @@ public record Summons(UUID dono, long acabaEm, boolean montaria) {
             .persistent(CODEC)
             .buildAndRegister(Thaumcraft.id("summon"));
 
+    /**
+     * O guardião do <b>Invocador</b>: o bloco que o chamou. Ele não tem dono nem prazo — some quando o Invocador o
+     * desfaz, ou quando o Invocador não está mais lá.
+     */
+    public static final AttachmentType<net.minecraft.core.BlockPos> GUARD = AttachmentRegistry.<net.minecraft.core.BlockPos>builder()
+            .initializer(() -> null)
+            .persistent(net.minecraft.core.BlockPos.CODEC)
+            .buildAndRegister(Thaumcraft.id("summoner_guard"));
+
     /** Registra o relógio do prazo e da trela — e, de passagem, faz a classe carregar com o apego dela. */
     public static void init() {
         ServerTickEvents.END_LEVEL_TICK.register(level -> {
@@ -98,7 +107,7 @@ public record Summons(UUID dono, long acabaEm, boolean montaria) {
 
     /** Se este bicho é invocado: o {@code isSummon} do original. */
     public static boolean éInvocado(Entity quem) {
-        return quem != null && quem.hasAttached(DATA);
+        return quem != null && (quem.hasAttached(DATA) || quem.hasAttached(GUARD));
     }
 
     /** Quem chamou este bicho, se ainda está no mundo: o {@code getOwner} do original. */
@@ -217,6 +226,15 @@ public record Summons(UUID dono, long acabaEm, boolean montaria) {
      * ela se solta e fica no mundo, que é o {@code revertAI} do original.
      */
     public static void tick(ServerLevel level, Entity bicho) {
+        net.minecraft.core.BlockPos casa = bicho.getAttached(GUARD);
+        if (casa != null) {
+            // o guardião só vive enquanto o Invocador dele o reconhecer
+            if (level.isLoaded(casa) && !(level.getBlockEntity(casa) instanceof net.thaumcraft.arcana.machine.SummonerBlockEntity invocador
+                    && invocador.owns(bicho))) {
+                desfaz(level, bicho);
+            }
+            return;
+        }
         Summons dado = bicho.getAttached(DATA);
         if (dado == null) return;
 
@@ -230,6 +248,33 @@ public record Summons(UUID dono, long acabaEm, boolean montaria) {
             if (bicho.hasCustomName()) solta(bicho);
             else desfaz(level, bicho);
         }
+    }
+
+
+    /**
+     * Um guardião do Invocador: briga com os monstros como uma invocação, mas fica perto do bloco, que é o
+     * {@code setGuardSpawnLocation} do original.
+     */
+    public static void guard(ServerLevel level, Mob mob, net.minecraft.core.BlockPos casa) {
+        mob.setAttached(GUARD, casa.immutable());
+        mob.setPersistenceRequired();
+        var alvos = ((MobGoalAccessor) mob).thaumcraft$targetSelector();
+        alvos.removeAllGoals(g -> true);
+        if (mob instanceof PathfinderMob andarilho) alvos.addGoal(1, new HurtByTargetGoal(andarilho));
+        alvos.addGoal(2, new NearestAttackableTargetGoal<>(mob, Monster.class, 0, true, false, (alvo, onde) -> !éInvocado(alvo)));
+        alvos.addGoal(2, new NearestAttackableTargetGoal<>(mob, Slime.class, 0, true, false, (alvo, onde) -> !éInvocado(alvo)));
+        alvos.addGoal(2, new NearestAttackableTargetGoal<>(mob, Ghast.class, 0, true, false, (alvo, onde) -> !éInvocado(alvo)));
+        mob.setTarget(null);
+        mob.setHomeTo(casa, 8);
+        if (mob instanceof PathfinderMob andarilho) {
+            ((MobGoalAccessor) mob).thaumcraft$goalSelector()
+                    .addGoal(1, new net.minecraft.world.entity.ai.goal.MoveTowardsRestrictionGoal(andarilho, 1.0));
+        }
+    }
+
+    /** Desfaz o bicho com o dano do {@code unsummon}, como o fim do prazo. */
+    public static void unsummon(ServerLevel level, Entity bicho) {
+        desfaz(level, bicho);
     }
 
     /** Cinco mil de dano, que é mais do que qualquer bicho tem. */

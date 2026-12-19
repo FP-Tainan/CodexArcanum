@@ -160,6 +160,16 @@ public final class TCMenus {
             Registry.register(BuiltInRegistries.MENU, Thaumcraft.id("arcane_seer_stone"),
                     new MenuType<>(net.thaumcraft.arcana.keystone.KeystoneMenus.Seer::new, FeatureFlags.VANILLA_SET));
 
+    /** O Invocador. */
+    public static final MenuType<net.thaumcraft.arcana.keystone.KeystoneMenus.Summoner> SUMMONER =
+            Registry.register(BuiltInRegistries.MENU, Thaumcraft.id("summoner"),
+                    new MenuType<>(net.thaumcraft.arcana.keystone.KeystoneMenus.Summoner::new, FeatureFlags.VANILLA_SET));
+
+    /** O Gerador Inerte. */
+    public static final MenuType<net.thaumcraft.arcana.machine.InertSpawnerMenu> INERT_SPAWNER =
+            Registry.register(BuiltInRegistries.MENU, Thaumcraft.id("inert_spawner"),
+                    new MenuType<>(net.thaumcraft.arcana.machine.InertSpawnerMenu::new, FeatureFlags.VANILLA_SET));
+
     /** A Porta Selada por Feitiço. */
     public static final MenuType<net.thaumcraft.arcana.keystone.KeystoneMenus.Sealed> SPELL_SEALED_DOOR =
             Registry.register(BuiltInRegistries.MENU, Thaumcraft.id("spell_sealed_door"),
