@@ -62,6 +62,10 @@ public final class GuardianSummons {
                     && quem.level() instanceof ServerLevel level) {
                 onDryadKilled(level, quem);
             }
+            if (quem instanceof net.minecraft.world.entity.npc.villager.Villager aldeão && aldeão.isBaby()
+                    && quem.level() instanceof ServerLevel level) {
+                onVillagerChildKilled(level, aldeão);
+            }
         });
     }
 
@@ -128,6 +132,7 @@ public final class GuardianSummons {
         } else if (anel == ArcanaBlocks.GOLD_INLAY) {
             air(level, onde);
             fire(level, onde);
+            ender(level, onde);
         }
     }
 
@@ -440,5 +445,94 @@ public final class GuardianSummons {
     public static int effigyCount(ServerLevel level, BlockPos meio) {
         Map<BlockPos, Integer> contas = EFÍGIES.get(level);
         return contas == null ? 0 : contas.getOrDefault(meio, 0);
+    }
+
+
+    // ── fatia 22: a Vida e o Fim ──
+
+    /**
+     * O {@code onVillagerChildKilled}: um aldeão criança que morre <b>de noite, na lua cheia</b>, dentro de um círculo
+     * de giz de cinco por cinco com uma vela de proteção a três blocos do meio em cada um dos quatro rumos, chama o
+     * Guardião da Vida no meio do círculo. A criança pode morrer em qualquer casa de dentro do círculo.
+     */
+    public static void onVillagerChildKilled(ServerLevel level, net.minecraft.world.entity.LivingEntity criança) {
+        long hora = level.getOverworldClockTime() % 24000L;
+        if (hora < 12500L || hora > 23500L || !net.thaumcraft.occulta.wolf.Moon.cheia(level)) return;
+        lifeRite(level, criança.blockPosition());
+    }
+
+    /** O resto do {@code onVillagerChildKilled}, já de noite e na lua cheia: a casa onde a criança caiu e o círculo. */
+    public static void lifeRite(ServerLevel level, BlockPos onde) {
+        if (!level.getBlockState(onde).isAir()) return;
+        if (giz(level, onde.west())) onde = onde.east();
+        if (giz(level, onde.east())) onde = onde.west();
+        if (giz(level, onde.south())) onde = onde.north();
+        if (giz(level, onde.north())) onde = onde.south();
+        if (!chalkCircle(level, onde)) return;
+        LifeGuardianEntity guardião = new LifeGuardianEntity(ArcanaEntities.LIFE_GUARDIAN, level);
+        guardião.snapTo(onde.getX() + 0.5, onde.getY(), onde.getZ() + 0.5, 0.0f, 0.0f);
+        FILA.computeIfAbsent(level, l -> new ArrayList<>()).add(guardião);
+    }
+
+    private static boolean giz(ServerLevel level, BlockPos onde) {
+        return level.getBlockState(onde).is(ArcanaBlocks.WIZARD_CHALK);
+    }
+
+    /** O círculo da Vida: as quatro velas a três blocos e o giz em toda a volta do quadrado de cinco. */
+    public static boolean chalkCircle(ServerLevel level, BlockPos meio) {
+        for (BlockPos vela : new BlockPos[]{meio.west(3), meio.east(3), meio.north(3), meio.south(3)}) {
+            if (!level.getBlockState(vela).is(ArcanaBlocks.WARDING_CANDLE)) return false;
+        }
+        for (int i = -2; i <= 2; i++) {
+            for (int j = -2; j <= 2; j++) {
+                if ((Math.abs(i) == 2 || Math.abs(j) == 2) && !giz(level, meio.offset(i, 0, j))) return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * O Guardião do Fim: no Fim, anel de ouro com um olho do Fim e uma essência do Fim, e mais nada. A oferenda fica
+     * num Aurem Negro sobre nove blocos de carvão, com fogo a dois blocos em cada um dos quatro rumos e o céu aberto
+     * em volta. O Aurem e os fogos se apagam, e ele aparece um bloco acima.
+     */
+    static void ender(ServerLevel level, BlockPos onde) {
+        if (level.dimension() != net.minecraft.world.level.Level.END) return;
+        for (int i = -1; i <= 1; i++) {
+            for (int j = -1; j <= 1; j++) {
+                // o Fim não tem luz do céu: o céu aberto é não haver nada por cima
+                BlockPos cima = onde.offset(i, 1, j);
+                if ((i != 0 || j != 0) && level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING,
+                        cima.getX(), cima.getZ()) > cima.getY()) {
+                    return;
+                }
+            }
+        }
+        List<ItemEntity> itens = itens(level, onde);
+        if (itens.size() != 2) return;
+        boolean olho = false, essência = false;
+        for (ItemEntity item : itens) {
+            if (item.getItem().is(Items.ENDER_EYE)) olho = true;
+            else if (item.getItem().is(ArcanaItems.ESSENCES.get("ender_essence"))) essência = true;
+        }
+        if (!olho || !essência || !enderAltar(level, onde)) return;
+        for (BlockPos fogo : new BlockPos[]{onde.west(2), onde.east(2), onde.north(2), onde.south(2), onde}) {
+            level.removeBlock(fogo, false);
+        }
+        itens.forEach(ItemEntity::discard);
+        queue(level, new EnderGuardianEntity(ArcanaEntities.ENDER_GUARDIAN, level), onde);
+    }
+
+    /** O altar do Fim: o Aurem Negro na casa da oferenda, o carvão debaixo e os quatro fogos em volta. */
+    public static boolean enderAltar(ServerLevel level, BlockPos onde) {
+        for (int i = -1; i <= 1; i++) {
+            for (int j = -1; j <= 1; j++) {
+                if (!level.getBlockState(onde.offset(i, -1, j)).is(Blocks.COAL_BLOCK)) return false;
+            }
+        }
+        for (BlockPos fogo : new BlockPos[]{onde.west(2), onde.east(2), onde.north(2), onde.south(2)}) {
+            if (!level.getBlockState(fogo).is(Blocks.FIRE)) return false;
+        }
+        return level.getBlockState(onde).is(ArcanaBlocks.BLACK_AUREM);
     }
 }

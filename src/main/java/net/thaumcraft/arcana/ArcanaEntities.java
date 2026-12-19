@@ -265,6 +265,18 @@ public final class ArcanaEntities {
                             mob -> mob.defaultAttributes(net.thaumcraft.arcana.boss.AirSledEntity::attributes))
                     .sized(0.5f, 1.0f).clientTrackingRange(10));
 
+    public static final EntityType<net.thaumcraft.arcana.boss.LifeGuardianEntity> LIFE_GUARDIAN = register("life_guardian",
+            net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType.Builder.createMob(
+                            net.thaumcraft.arcana.boss.LifeGuardianEntity::new, MobCategory.MONSTER,
+                            mob -> mob.defaultAttributes(net.thaumcraft.arcana.boss.LifeGuardianEntity::attributes))
+                    .sized(1.0f, 2.0f).eyeHeight(1.5f).clientTrackingRange(10));
+
+    public static final EntityType<net.thaumcraft.arcana.boss.EnderGuardianEntity> ENDER_GUARDIAN = register("ender_guardian",
+            net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType.Builder.createMob(
+                            net.thaumcraft.arcana.boss.EnderGuardianEntity::new, MobCategory.MONSTER,
+                            mob -> mob.defaultAttributes(net.thaumcraft.arcana.boss.EnderGuardianEntity::attributes))
+                    .sized(1.0f, 3.0f).eyeHeight(2.5f).clientTrackingRange(10));
+
     private ArcanaEntities() {
     }
 

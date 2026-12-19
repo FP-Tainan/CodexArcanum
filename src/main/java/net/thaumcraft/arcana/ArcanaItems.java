@@ -540,6 +540,7 @@ public final class ArcanaItems {
         LIGHTNING_CHARM = relic("lightning_charm", properties -> new net.thaumcraft.arcana.boss.LightningCharmItem(
                 "tc.arcana.relic.lightning_charm", properties));
         registerGuardians3();
+        registerGuardians4();
     }
 
     public static Item FIRE_GUARDIAN_EARS, AIR_SLED, ARCANE_SPELLBOOK;
@@ -557,6 +558,21 @@ public final class ArcanaItems {
         AIR_SLED = relic("air_sled", properties -> new net.thaumcraft.arcana.boss.AirSledItem("tc.arcana.relic.air_sled", properties));
         ARCANE_SPELLBOOK = relic("arcane_spellbook", "tc.arcana.relic.arcane_spellbook",
                 properties -> properties.stacksTo(1).rarity(net.minecraft.world.item.Rarity.EPIC));
+    }
+
+    public static Item LIFE_WARD, ENDER_BOOTS;
+
+    /** Fatia 22: os ovos e as relíquias dos Guardiões da Vida e do Fim. */
+    private static void registerGuardians4() {
+        for (net.minecraft.world.entity.EntityType<?> tipo : java.util.List.of(ArcanaEntities.LIFE_GUARDIAN, ArcanaEntities.ENDER_GUARDIAN)) {
+            register(BuiltInRegistries.ENTITY_TYPE.getKey(tipo).getPath() + "_spawn_egg",
+                    properties -> new net.minecraft.world.item.SpawnEggItem(properties.spawns(tipo)));
+        }
+        LIFE_WARD = relic("life_ward", "tc.arcana.relic.life_ward",
+                properties -> properties.rarity(net.minecraft.world.item.Rarity.EPIC));
+        ENDER_BOOTS = relic("ender_boots", "tc.arcana.relic.ender_boots",
+                properties -> properties.humanoidArmor(net.thaumcraft.arcana.boss.GuardianRelics.ENDER_BOOTS,
+                        net.minecraft.world.item.equipment.ArmorType.BOOTS));
     }
 
     /** A relíquia como o {@code soulbindStack} do original: com Alma Presa. */

@@ -16137,3 +16137,96 @@ mandam esse aviso.
 E o `ArcanaGuardians3ClientTest`, com quatro fotos: o Fogo e o Arcano parados, entre eles um suporte de armadura
 com as Antenas e o Trenó no chão, e tudo na barra; o Ar no alto, na altura 170; o Ar girando; e o Fogo cuspindo
 fogo com o Arcano lançando.
+
+## A outra metade do Ars Magica 2 — Fatia 22: os Guardiões da Vida e do Fim (2026-12-19)
+
+Os dois últimos dos dez Guardiões, o que os chama e as duas relíquias que eles largam. Com eles, os dez estão no
+lugar.
+
+### O que entrou
+
+| Guardião | Vida / armadura | Ataques | Fraquezas |
+|---|---|---|---|
+| Vida | 200 / 0 | Cura (só ferida), Náusea (um projétil que enjoa e embaralha a cabeça; só sem aliados), Chamar Aliados e Dissipar | Nenhuma: enquanto tem aliados de pé, quem leva os golpes são eles |
+| Fim | 490 / 16 | Passo das Sombras (gira e aparece três blocos atrás do alvo), Onda do Fim, Raio do Fim (fere e teleporta ao acaso), Rugido de Outro Mundo (cega, cala e empurra a cinco vezes o raio), Proteção (fecha-se nas asas com Escudo Mágico e, no fim, apaga o fogo e se dissipa), Investida (salta e voa até o alvo, quinze de dano; se mata, se cura duzentos) e Torrente do Fim (quinze projéteis que calam, empurram e drenam mana e vida) | Magia em dobro. O mesmo golpe do jogador duas vezes seguidas não o fere, e do sexto em diante até o cura um quarto |
+
+**A Vida** chama três aliados de uma vez, a um bloco dela: elementais da terra, do fogo e da mana, e sombrios. Eles
+vêm com Velocidade, Força, Regeneração e Escudo Mágico, e encolhidos se ela já perdeu metade da vida. Duram noventa
+segundos, caem se se afastarem mais de trinta blocos dela, caem todos quando ela morre e não deixam nada. Enquanto
+há um de pé, todo golpe nela vai para um aliado ao acaso, e todos se voltam contra quem bateu. Um fio de luz verde
+a liga a cada aliado, e ela se cura dois a cada dois segundos.
+
+**O Fim** não se fere na queda e cai devagar. Um enderman que o fira morre na hora e o cura dez. Se cair do mundo,
+volta para onde apareceu e esquece a luta. As asas batem no passo de cada golpe, e o corpo sobe e desce com elas.
+
+**O chamado** (`GuardianSummons`):
+- **Guardião da Vida**: um aldeão criança que morre **de noite, na lua cheia**, dentro de um círculo de giz de cinco
+  por cinco com uma vela de proteção a três blocos do meio em cada um dos quatro lados. A criança pode morrer em
+  qualquer casa de dentro do círculo; a Vida aparece no meio.
+- **Guardião do Fim**: **no Fim**, um anel de ouro com só um olho do Fim e uma essência do Fim dentro, em cima de
+  um Aurem Negro sobre nove blocos de carvão, com fogo a dois blocos em cada um dos quatro lados e nada por cima
+  em volta. O Aurem e os fogos se apagam quando ele vem.
+
+**As relíquias**, que saem três vezes em dez, sempre com jogador, e já com Alma Presa:
+- **Guarda da Vida**: na barra de atalhos (ou na outra mão), cada uma dá um ponto de absorção a cada quatro
+  segundos, até vinte.
+- **Botas do Fim**: calçadas, agachar **vira o mundo**: a gravidade de quem as usa passa a puxar para cima, o teto
+  vira chão, o pulo é para baixo e o corpo é desenhado de ponta-cabeça. Agachar de novo desvira; tirar as botas ou
+  passar do teto do mundo também.
+
+O saque de cada Guardião:
+- o orbe de infinidade verde (Vida) ou vermelho (Fim), só para quem o matou;
+- de zero a três essências do seu elemento;
+- a relíquia.
+
+Também entraram dois ovos, com as cores do original, os sons dos dois e os ícones das duas relíquias (a Guarda é
+animada, como no original).
+
+**O desenho.** A Vida é a pirâmide de degraus com as quatro colunas, que gira devagar e sobe e desce, e as quatro
+rodas de fora, que rodam cada uma no seu eixo. O Fim é o esqueleto de asas de três peças, com a cabeça, os braços
+longos e a cauda, desenhado meio transparente; cada golpe tem a sua animação, fase por fase como no original.
+
+### Desvios declarados
+
+1. **O golpe na Vida vai inteiro para o aliado.** O original zerava o dano antes de o passar adiante, e o aliado
+   não sentia nada.
+2. **Os aliados não são guardados no mundo.** Depois de sair e voltar, os que sobraram viram bichos comuns, mas
+   continuam sem deixar nada.
+3. **Os golpes do Fim sempre voltam a ficar parados.** No original, a Onda e o Raio do Fim deixavam a ação presa
+   no golpe.
+4. **As asas batem pelo relógio do desenho.** O original contava pelo relógio do servidor.
+5. **A Guarda da Vida vale também na outra mão, e abre o teto de absorção até vinte enquanto está na barra.** O
+   jogo de hoje tem um teto de absorção que o original não tinha.
+6. **As Botas do Fim viram o mundo no aperto do agachar**, e não a cada batida com ele apertado, como no original.
+   A virada é a gravidade ao contrário: o teto conta como chão, o pulo vai para baixo e os olhos descem para onde
+   a cabeça fica. **A tela não vira**: só o corpo é desenhado de ponta-cabeça. Num servidor que não deixa voar,
+   cair para cima por mais de quatro segundos pode derrubar o jogador.
+7. **O céu aberto do altar do Fim é não haver nada por cima.** O original olhava a luz do céu, e o Fim não tem
+   luz do céu.
+8. **A Vida aparece no meio da casa do círculo.** O original a punha no canto.
+9. **A frase da Guarda da Vida é uma só**, juntando as duas linhas do original.
+10. **A fraqueza do Fim à magia** vale para os danos de magia do jogo e os de feitiço.
+11. **O Reflexo de Feitiço do Fim não faz nada**, como em todo o Codex.
+12. **O Guardião do Ar volta ao tamanho do original.** Na fatia 21 ele saiu desenhado a seis décimos.
+
+### Guardas
+
+O `ArcanaGuardians4GameTest`, com catorze:
+- vida, armadura e tamanho dos dois;
+- os aliados levando o golpe da Vida e se voltando contra quem bateu; sem aliados, ela se fere;
+- o aliado longe demais caindo, e os que sobram caindo com ela;
+- o chamado de três aliados na batida dezesseis, encolhidos com ela ferida pela metade, e o descanso depois;
+- o mesmo golpe do jogador sem ferir o Fim, o sexto o curando, e a magia em dobro;
+- o enderman morrendo e o curando, e a volta para onde nasceu ao cair do mundo;
+- a Proteção só depois de um golpe, com Escudo Mágico e as asas fechadas, apagando o fogo no fim;
+- a Onda do Fim pegando o alvo;
+- o círculo de giz chamando a Vida no meio, e nada sem uma vela ou fora da lua cheia;
+- o altar do Fim chamando o Fim só no Fim, com a oferenda certa;
+- a Guarda da Vida dando absorção, até vinte, e o teto fechando sem ela;
+- as Botas do Fim virando e desvirando no agachar, os olhos descendo, e tudo voltando sem elas;
+- o saque dos dois;
+- a aba, com os ovos e as relíquias com Alma Presa.
+
+E o `ArcanaGuardians4ClientTest`, com quatro fotos: a Vida e o Fim parados, entre eles um suporte de armadura com
+as Botas do Fim, e tudo na barra; a Vida chamando e o Fim rugindo; o Fim protegido nas asas; e o jogador de
+ponta-cabeça, de pé no teto, com as Botas.

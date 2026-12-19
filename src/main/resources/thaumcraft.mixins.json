@@ -3,6 +3,9 @@
   "package": "net.thaumcraft.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "EntityEnderBootsMixin",
+    "LivingEntityEnderBootsMixin",
+    "PlayerEnderBootsMixin",
     "EnderManAffinityMixin",
     "EnderManFlickerMixin",
     "LivingEntityAffinityMixin",
@@ -64,6 +67,7 @@
     "PlayerVampireFlyMixin"
   ],
   "client": [
+    "AvatarRendererEnderBootsMixin",
     "ItemInHandRendererMixin",
     "GameRendererWarpMixin",
     "FogRendererWarpMixin",

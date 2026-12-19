@@ -50,6 +50,8 @@ public final class ArcanaMobRenderers {
     public static final ModelLayerLocation FIRE_GUARDIAN = new ModelLayerLocation(Thaumcraft.id("fire_guardian"), "main");
     public static final ModelLayerLocation AIR_GUARDIAN = new ModelLayerLocation(Thaumcraft.id("air_guardian"), "main");
     public static final ModelLayerLocation ARCANE_GUARDIAN = new ModelLayerLocation(Thaumcraft.id("arcane_guardian"), "main");
+    public static final ModelLayerLocation LIFE_GUARDIAN = new ModelLayerLocation(Thaumcraft.id("life_guardian"), "main");
+    public static final ModelLayerLocation ENDER_GUARDIAN = new ModelLayerLocation(Thaumcraft.id("ender_guardian"), "main");
 
     private ArcanaMobRenderers() {
     }
@@ -131,14 +133,34 @@ public final class ArcanaMobRenderers {
         ClientRegistries.entity(ArcanaEntities.FIRE_GUARDIAN, c -> new net.thaumcraft.arcana.client.boss.GuardianRenderer<>(c,
                 new net.thaumcraft.arcana.client.boss.FireGuardianModel(c.bakeLayer(FIRE_GUARDIAN)), pele("fire_guardian"), 1.0f));
         ClientRegistries.entity(ArcanaEntities.AIR_GUARDIAN, c -> new net.thaumcraft.arcana.client.boss.GuardianRenderer<>(c,
-                new net.thaumcraft.arcana.client.boss.AirGuardianModel(c.bakeLayer(AIR_GUARDIAN)), pele("air_guardian"), 0.6f));
+                new net.thaumcraft.arcana.client.boss.AirGuardianModel(c.bakeLayer(AIR_GUARDIAN)), pele("air_guardian"), 1.0f));
         ClientRegistries.entity(ArcanaEntities.ARCANE_GUARDIAN, c -> new net.thaumcraft.arcana.client.boss.GuardianRenderer<>(c,
                 new net.thaumcraft.arcana.client.boss.ArcaneGuardianModel(c.bakeLayer(ARCANE_GUARDIAN)), pele("arcane_guardian"), 1.0f));
         ClientRegistries.entity(ArcanaEntities.WHIRLWIND, net.minecraft.client.renderer.entity.NoopRenderer::new);
         ClientRegistries.entity(ArcanaEntities.AIR_SLED, net.thaumcraft.arcana.client.boss.AirSledRenderer::new);
         net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer.register(net.thaumcraft.arcana.client.boss.RelicArmorRenderers.Renderer::fire,
                 net.thaumcraft.arcana.ArcanaItems.FIRE_GUARDIAN_EARS);
+
+        // fatia 22: os Guardiões da Vida e do Fim, e a câmera de quem vira o mundo com as Botas do Fim
+        ModelLayerRegistry.registerModelLayer(LIFE_GUARDIAN, net.thaumcraft.arcana.client.boss.LifeGuardianModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(ENDER_GUARDIAN, net.thaumcraft.arcana.client.boss.EnderGuardianModel::createBodyLayer);
+        ClientRegistries.entity(ArcanaEntities.LIFE_GUARDIAN, c -> new net.thaumcraft.arcana.client.boss.GuardianRenderer<>(c,
+                new net.thaumcraft.arcana.client.boss.LifeGuardianModel(c.bakeLayer(LIFE_GUARDIAN)), pele("life_guardian"), 1.0f));
+        ClientRegistries.entity(ArcanaEntities.ENDER_GUARDIAN, c -> new net.thaumcraft.arcana.client.boss.GuardianRenderer<>(c,
+                new net.thaumcraft.arcana.client.boss.EnderGuardianModel(c.bakeLayer(ENDER_GUARDIAN)), pele("ender_guardian"), 1.0f));
+        net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(minecraft -> {
+            // a gravidade virada chega do servidor; os olhos descem quando ela chega
+            var eu = minecraft.player;
+            if (eu == null) return;
+            boolean virado = net.thaumcraft.arcana.boss.GuardianRelics.flipped(eu);
+            if (virado != eraVirado) {
+                eraVirado = virado;
+                eu.refreshDimensions();
+            }
+        });
     }
+
+    private static boolean eraVirado;
 
     /** O bípede do 1.7.10, com os braços de zumbi quando é o {@code ModelZombie}. */
     public static class Modelo extends HumanoidModel<HumanoidRenderState> {

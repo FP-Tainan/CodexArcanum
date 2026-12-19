@@ -1,4 +1,81 @@
 {
+  "arcana_life_guardian_death": {
+    "category": "hostile",
+    "sounds": [
+      "thaumcraft:arcana/life_guardian/death"
+    ],
+    "subtitle": "subtitles.thaumcraft.arcana_life_guardian_death"
+  },
+  "arcana_life_guardian_heal": {
+    "category": "hostile",
+    "sounds": [
+      "thaumcraft:arcana/life_guardian/heal"
+    ],
+    "subtitle": "subtitles.thaumcraft.arcana_life_guardian_heal"
+  },
+  "arcana_life_guardian_hit": {
+    "category": "hostile",
+    "sounds": [
+      "thaumcraft:arcana/life_guardian/hit"
+    ],
+    "subtitle": "subtitles.thaumcraft.arcana_life_guardian_hit"
+  },
+  "arcana_life_guardian_idle": {
+    "category": "hostile",
+    "sounds": [
+      "thaumcraft:arcana/life_guardian/idle"
+    ],
+    "subtitle": "subtitles.thaumcraft.arcana_life_guardian_idle"
+  },
+  "arcana_life_guardian_summon": {
+    "category": "hostile",
+    "sounds": [
+      "thaumcraft:arcana/life_guardian/summon"
+    ],
+    "subtitle": "subtitles.thaumcraft.arcana_life_guardian_summon"
+  },
+  "arcana_ender_guardian_attack": {
+    "category": "hostile",
+    "sounds": [
+      "thaumcraft:arcana/ender_guardian/attack"
+    ],
+    "subtitle": "subtitles.thaumcraft.arcana_ender_guardian_attack"
+  },
+  "arcana_ender_guardian_death": {
+    "category": "hostile",
+    "sounds": [
+      "thaumcraft:arcana/ender_guardian/death"
+    ],
+    "subtitle": "subtitles.thaumcraft.arcana_ender_guardian_death"
+  },
+  "arcana_ender_guardian_flap": {
+    "category": "hostile",
+    "sounds": [
+      "thaumcraft:arcana/ender_guardian/flap"
+    ],
+    "subtitle": "subtitles.thaumcraft.arcana_ender_guardian_flap"
+  },
+  "arcana_ender_guardian_hit": {
+    "category": "hostile",
+    "sounds": [
+      "thaumcraft:arcana/ender_guardian/hit"
+    ],
+    "subtitle": "subtitles.thaumcraft.arcana_ender_guardian_hit"
+  },
+  "arcana_ender_guardian_idle": {
+    "category": "hostile",
+    "sounds": [
+      "thaumcraft:arcana/ender_guardian/idle"
+    ],
+    "subtitle": "subtitles.thaumcraft.arcana_ender_guardian_idle"
+  },
+  "arcana_ender_guardian_roar": {
+    "category": "hostile",
+    "sounds": [
+      "thaumcraft:arcana/ender_guardian/roar"
+    ],
+    "subtitle": "subtitles.thaumcraft.arcana_ender_guardian_roar"
+  },
   "arcana_fire_guardian_attack": {
     "category": "hostile",
     "sounds": [

@@ -21,4 +21,7 @@ public class GuardianRenderState extends LivingEntityRenderState {
     public boolean debaixo;
     /** Para onde a runa do Guardião Arcano está virada, em radianos. */
     public float runa;
+    /** O Guardião do Fim: o relógio das asas (com a fração da batida), o passo delas, e se batem agora. */
+    public float asas, passoAsas;
+    public boolean asasBatem;
 }
