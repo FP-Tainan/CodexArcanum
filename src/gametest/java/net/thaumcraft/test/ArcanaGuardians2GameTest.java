@@ -145,9 +145,10 @@ public class ArcanaGuardians2GameTest {
         IronGolem alvo = quieto(helper, EntityTypes.IRON_GOLEM, MEIO.offset(2, 0, 2));
         ThrownRelicEntity foice = ThrownRelicEntity.sickle(level, natureza, 0.3);
         foice.setPos(alvo.getX(), alvo.getY() + 1.0, alvo.getZ() - 2.2);
-        foice.setDeltaMovement(0.0, 0.0, 0.5);
+        // devagar, para ela não sair da área da prova: num pedaço de mundo parado ela não anda e nunca volta
+        foice.setDeltaMovement(0.0, 0.0, 0.15);
         level.addFreshEntity(foice);
-        helper.runAfterDelay(10, () -> {
+        helper.runAfterDelay(25, () -> {
             if (natureza.hasSickle()) helper.fail("com a foice no ar, a mão fica vazia");
             if (alvo.getHealth() != 88.0f) helper.fail("doze de espinho no golem, uma vez só, ficou com " + alvo.getHealth());
         });
