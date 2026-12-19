@@ -14880,3 +14880,20 @@ conta agora nove focos. E o `ArcanaRefinerClientTest`, com quatro fotos.
 punham a câmera em terceira pessoa, de frente, para se ver o calçado e o cinto, e não a devolviam: todas as
 fotos de mundo das provas que vinham depois — as do Ars Magica inteiras — saíam com o jogador de frente a
 tapar tudo. Os dois voltam agora à primeira pessoa no fim, como os outros já faziam.
+
+## Rodar só parte dos testes (2026-12-18)
+
+A suíte de cliente inteira leva uns **28 minutos**, e rodar tudo a cada fatia gastava tempo à toa. Agora o
+`build.gradle` aceita duas propriedades:
+
+- `./gradlew runClientGameTest -PtestesCliente=ArcanaRefiner` roda só os testes de cliente cuja classe começa
+  com `ArcanaRefiner`. Dá para passar vários nomes separados por vírgula, e `Arcana` pega todos os do Ars
+  Magica. O teste do Refinador sozinho leva **um minuto**.
+- `./gradlew runGameTest -PtestesServidor=ArcanaRefiner` faz o mesmo com os de servidor.
+
+Sem a propriedade, roda tudo, como antes. Os de cliente não têm filtro no Fabric, então o build corta a lista
+de classes no `fabric.mod.json` dos testes; um nome que não pega nenhuma classe dá erro em vez de rodar nada.
+
+**O combinado:** a cada fatia, os testes de servidor inteiros (um minuto, e os gerais deles conferem textura,
+nome e aba de tudo o que é novo) e só os de cliente novos. A suíte de cliente inteira fica para quando for
+pedida ou para mudanças grandes, como subir a versão do Minecraft.
