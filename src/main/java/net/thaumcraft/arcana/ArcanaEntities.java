@@ -202,6 +202,39 @@ public final class ArcanaEntities {
                             net.thaumcraft.arcana.boss.ShockwaveEntity::new, MobCategory.MISC)
                     .sized(3.0f, 0.2f).clientTrackingRange(8).updateInterval(2));
 
+    /** O <b>Guardião da Natureza</b>, o gigante de folhas com a foice e o escudo. */
+    public static final EntityType<net.thaumcraft.arcana.boss.NatureGuardianEntity> NATURE_GUARDIAN = register("nature_guardian",
+            net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType.Builder.createMob(
+                            net.thaumcraft.arcana.boss.NatureGuardianEntity::new, MobCategory.MONSTER,
+                            mob -> mob.defaultAttributes(net.thaumcraft.arcana.boss.NatureGuardianEntity::attributes))
+                    .sized(1.65f, 4.75f).clientTrackingRange(10));
+
+    /** O <b>Guardião do Inverno</b>, de braços soltos. */
+    public static final EntityType<net.thaumcraft.arcana.boss.WinterGuardianEntity> WINTER_GUARDIAN = register("winter_guardian",
+            net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType.Builder.createMob(
+                            net.thaumcraft.arcana.boss.WinterGuardianEntity::new, MobCategory.MONSTER,
+                            mob -> mob.defaultAttributes(net.thaumcraft.arcana.boss.WinterGuardianEntity::attributes))
+                    .sized(1.25f, 3.25f).clientTrackingRange(10));
+
+    /** O <b>Guardião do Raio</b>. */
+    public static final EntityType<net.thaumcraft.arcana.boss.LightningGuardianEntity> LIGHTNING_GUARDIAN = register("lightning_guardian",
+            net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType.Builder.createMob(
+                            net.thaumcraft.arcana.boss.LightningGuardianEntity::new, MobCategory.MONSTER,
+                            mob -> mob.defaultAttributes(net.thaumcraft.arcana.boss.LightningGuardianEntity::attributes))
+                    .sized(1.75f, 3.0f).eyeHeight(2.0f).clientTrackingRange(10));
+
+    /** A foice da Natureza no ar. */
+    public static final EntityType<net.thaumcraft.arcana.boss.ThrownRelicEntity> THROWN_SICKLE = register("thrown_sickle",
+            EntityType.Builder.<net.thaumcraft.arcana.boss.ThrownRelicEntity>of(
+                            net.thaumcraft.arcana.boss.ThrownRelicEntity::new, MobCategory.MISC)
+                    .sized(0.5f, 0.5f).clientTrackingRange(8).updateInterval(1));
+
+    /** O braço do Inverno no ar. */
+    public static final EntityType<net.thaumcraft.arcana.boss.ThrownRelicEntity> WINTER_ARM = register("winter_arm",
+            EntityType.Builder.<net.thaumcraft.arcana.boss.ThrownRelicEntity>of(
+                            net.thaumcraft.arcana.boss.ThrownRelicEntity::new, MobCategory.MISC)
+                    .sized(0.25f, 0.25f).clientTrackingRange(8).updateInterval(1));
+
     private ArcanaEntities() {
     }
 

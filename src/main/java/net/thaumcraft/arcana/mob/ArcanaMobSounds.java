@@ -23,6 +23,23 @@ public final class ArcanaMobSounds {
     public static final SoundEvent WATER_GUARDIAN_DEATH = register("arcana_water_guardian_death");
     public static final SoundEvent NATURE_GUARDIAN_WHIRL = register("arcana_nature_guardian_whirl");
     public static final SoundEvent EARTH_ARMOR_PUNCH = register("arcana_earth_armor_punch");
+    // fatia 20: os Guardiões da Natureza, do Inverno e do Raio
+    public static final SoundEvent NATURE_GUARDIAN_IDLE = register("arcana_nature_guardian_idle");
+    public static final SoundEvent NATURE_GUARDIAN_HIT = register("arcana_nature_guardian_hit");
+    public static final SoundEvent NATURE_GUARDIAN_DEATH = register("arcana_nature_guardian_death");
+    public static final SoundEvent NATURE_GUARDIAN_ATTACK = register("arcana_nature_guardian_attack");
+    public static final SoundEvent WINTER_GUARDIAN_IDLE = register("arcana_winter_guardian_idle");
+    public static final SoundEvent WINTER_GUARDIAN_HIT = register("arcana_winter_guardian_hit");
+    public static final SoundEvent WINTER_GUARDIAN_DEATH = register("arcana_winter_guardian_death");
+    public static final SoundEvent WINTER_GUARDIAN_ATTACK = register("arcana_winter_guardian_attack");
+    public static final SoundEvent WINTER_GUARDIAN_LAUNCH_ARM = register("arcana_winter_guardian_launch_arm");
+    public static final SoundEvent LIGHTNING_GUARDIAN_IDLE = register("arcana_lightning_guardian_idle");
+    public static final SoundEvent LIGHTNING_GUARDIAN_HIT = register("arcana_lightning_guardian_hit");
+    public static final SoundEvent LIGHTNING_GUARDIAN_DEATH = register("arcana_lightning_guardian_death");
+    public static final SoundEvent LIGHTNING_GUARDIAN_ATTACK = register("arcana_lightning_guardian_attack");
+    public static final SoundEvent LIGHTNING_GUARDIAN_STATIC = register("arcana_lightning_guardian_static");
+    public static final SoundEvent LIGHTNING_GUARDIAN_ROD = register("arcana_lightning_guardian_rod");
+    public static final SoundEvent LIGHTNING_GUARDIAN_ROD_START = register("arcana_lightning_guardian_rod_start");
 
     private ArcanaMobSounds() {
     }

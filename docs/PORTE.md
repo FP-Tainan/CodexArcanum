@@ -15943,3 +15943,98 @@ O `ArcanaGuardiansGameTest`, com dezesseis:
 
 E o `ArcanaGuardiansClientTest`, com duas fotos: os dois Guardiões parados, um suporte de armadura com as duas
 relíquias, os três anéis no chão e tudo na barra; e depois a Terra na Pancada e a Água girando.
+
+## A outra metade do Ars Magica 2 — Fatia 20: os Guardiões da Natureza, do Inverno e do Raio (2026-12-19)
+
+Mais três dos dez Guardiões, o que os chama e as três relíquias que eles largam.
+
+### O que entrou
+
+| Guardião | Vida / armadura | Ataques | Fraquezas |
+|---|---|---|---|
+| Natureza | 500 / 20 | Foice atirada (doze de espinho em cada criatura, uma vez só, e volta para a mão), Giro (oito em volta), Golpe de foice (doze), Empurrão de escudo (joga longe e fere dois) e Dissipar | Fogo em dobro; gelo vale uma vez e meia |
+| Inverno | 290 / 23 | Braço atirado (agarra, fere três, congela, enfraquece, cansa, tira um décimo da mana e traz a vítima), Pancada de gelo, Golpe (seis de gelo), a aura que congela quem está colado nele a cada cinco segundos, e Dissipar | Fogo em dobro; o gelo não fere; na chuva, num bioma frio, ele se cura |
+| Raio | 250 / 18 | Raio (três, só com o alvo à vista; derruba quem voa e desmonta), Estática (oito de raio a oito blocos, de tempos em tempos), Runa de raio, Embaralhar Sinapses, Para-raios (só com três quartos da vida ou menos: ergue o alvo seis blocos, castiga com raio e joga para baixo) e Dissipar | Magia em dobro; afogamento vale quatro vezes; o raio cura |
+
+Sem a foice, a Natureza não golpeia, não gira e não atira, mas ainda empurra com o escudo. Sem os dois braços,
+o Inverno espera um segundo antes de tentar de novo.
+
+**O chamado** (`GuardianSummons`):
+- **Guardião da Natureza**: cinco Dríades mortas por jogador, sem passar vinte segundos entre uma e outra. Ele
+  aparece onde caiu a quinta.
+- **Guardião do Inverno**: a **efígie de gelo**, um anel de oito incrustações iguais com dois blocos de topázio
+  azul e um de gelo em cima, no meio. De tempos em tempos (de três a sete segundos) a incrustação do canto olha a
+  efígie, que consome o boneco de neve mais perto. Depois de três, no olhar seguinte, se o bioma é frio ou de
+  neve e o céu está aberto em volta, a efígie some e o Guardião chega.
+- **Guardião do Raio**: a **efígie de raio**, uma bateria de mana com duas grades de ferro em cima, no meio do
+  anel. Só na chuva: cada olhar conta um e troveja tantas vezes quanto a conta. No terceiro, com o céu aberto, a
+  efígie some, o Guardião chega e começa a trovoada.
+
+**As relíquias**, que saem três vezes em dez, já com Alma Presa:
+- **Foice da Natureza**: arma de sete de ataque. Com 250 de mana, o clique a atira: ela fere dez de espinho em cada
+  um que encontra, colhe folhas, flores e plantações por onde passa e volta para o inventário. Quebrando folhas,
+  ela colhe as folhas em volta a cinco de mana cada.
+- **Garra do Inverno**: arma de seis de ataque que congela quem acerta. Com 250 de mana, o clique a atira: ela
+  agarra o primeiro que encontra e o traz.
+- **Amuleto do Raio**: agachado, o clique liga e desliga. Ligado, no inventário, ele puxa os itens soltos a até
+  dezesseis blocos (cinco na altura), sem erguê-los.
+
+O saque de cada Guardião:
+- o orbe de infinidade vermelho (Natureza e Inverno) ou verde (Raio), só para quem o matou;
+- de zero a três essências do seu elemento;
+- a relíquia; a Foice e o Amuleto exigem jogador, a Garra não.
+
+Também entraram três ovos, com as cores do original, e os sons de cada um.
+
+**O desenho.** A Natureza tem as dezesseis gavinhas girando e a foice que some quando está no ar. O Inverno tem
+as peças em órbita e cada braço só aparece se ele o tem. O Raio flutua, com a cauda de raio, e ganhou o
+`Keyframes`, um porte do `Animator` do original, para as nove ações dele, mais uma camada de brilho por cima.
+
+### Desvios declarados
+
+1. **Uma entidade só para a foice e o braço no ar.** A arma que o jogador atira volta como saiu, com nome e
+   encantos.
+2. **Se quem atirou sai do mundo, a relíquia cai no chão** onde estava, para não se perder.
+3. **A Foice e a Garra têm o ritmo de uma espada.**
+4. **O brilho do Amuleto é o próprio estado.** O original guardava uma marca e desenhava o brilho por cima.
+5. **A conta das Dríades vale para qualquer morte causada por jogador**, não só para o golpe direto.
+6. **As contas das efígies não são salvas.** O original as guardava no metadado do gelo e da grade.
+7. **A efígie de gelo consome o boneco de neve vivo mais perto.** O original pegava o primeiro da lista, que podia
+   ser um já morto.
+8. **O Inverno aceita bioma frio ou de neve.**
+9. **O Raio usa o som de ataque comum.** O original apontava para um "attack_static" que não existia.
+10. **A foice no ar gira em volta do próprio meio.**
+11. **Os braços da Natureza não balançam quando ela está parada.**
+12. **O raio de verdade do Para-raios cai onde o alvo estiver.**
+
+### Guardas
+
+O `ArcanaGuardians2GameTest`, com dezessete:
+- vida, armadura e tamanho dos três;
+- as fraquezas: o fogo e o gelo na Natureza, o gelo sem efeito e o fogo em dobro no Inverno, a magia em dobro, o
+  afogamento em quatro e o raio curando no Raio;
+- a Natureza sem a foice recusando o golpe, o giro e o arremesso, mas não o escudo;
+- a foice no ar ferindo uma vez só e voltando para a mão;
+- a Foice do jogador: sem mana fica na mão, com mana sai voando e gasta 250, e volta para o inventário com Alma
+  Presa;
+- o braço do Inverno agarrando, ferindo, congelando e trazendo a vítima;
+- a aura do Inverno e a cura na neve com chuva;
+- a Estática ferindo em volta sem ferir o próprio Guardião;
+- o Para-raios: recusado com a vida cheia, erguendo o alvo seis blocos sem gravidade e devolvendo a gravidade ao
+  parar;
+- as Dríades: só as mortas por jogador contam, vinte segundos zeram a conta e a quinta chama a Natureza no lugar
+  certo;
+- a efígie de gelo: o canto do anel olhando de tempos em tempos, três bonecos consumidos, nada fora do frio e o
+  Inverno no frio;
+- a efígie de raio: nada sem chuva e o Raio no terceiro olhar;
+- a Garra congelando, e a Foice colhendo as folhas enquanto há mana;
+- o Amuleto ligando só agachado e puxando os itens;
+- o saque dos três;
+- a aba, com os ovos e as relíquias com Alma Presa.
+
+As provas da fatia 19 passaram a tirar da fila só os Guardiões da própria área: com mais provas rodando juntas,
+uma prova levava o Guardião chamado por outra.
+
+E o `ArcanaGuardians2ClientTest`, com quatro fotos: os três Guardiões parados e tudo na barra; o Raio de perto;
+depois a foice e o braço parados no ar (com os donos sem eles), a Natureza no escudo, o Inverno atirando e o Raio
+no Para-raios; e o Raio de perto em ação.

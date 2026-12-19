@@ -56,6 +56,12 @@ public final class GuardianSummons {
             if (quem instanceof ItemEntity item && vigia(item.getItem())) VIGIADOS.add(item);
         });
         ServerTickEvents.END_LEVEL_TICK.register(GuardianSummons::tick);
+        net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DEATH.register((quem, fonte) -> {
+            if (quem instanceof net.thaumcraft.arcana.mob.DryadEntity && fonte.getEntity() instanceof net.minecraft.world.entity.player.Player
+                    && quem.level() instanceof ServerLevel level) {
+                onDryadKilled(level, quem);
+            }
+        });
     }
 
     /** As oferendas que o original vigiava: barco, balde d'água, essência, material, esmeralda e olho do Fim. */
@@ -209,9 +215,143 @@ public final class GuardianSummons {
         return fila == null ? List.of() : fila;
     }
 
+    /** Só para as provas: tira da fila só os Guardiões daquela área, sem mexer nos das outras provas. */
+    public static List<GuardianEntity> takeQueued(ServerLevel level, AABB área) {
+        List<GuardianEntity> fila = FILA.get(level);
+        if (fila == null) return List.of();
+        List<GuardianEntity> achou = new ArrayList<>();
+        fila.removeIf(quem -> área.contains(quem.position()) && achou.add(quem));
+        return achou;
+    }
+
     /** Só para as provas: se este item ainda está sendo vigiado. */
     public static boolean watched(ItemEntity item) {
         return VIGIADOS.contains(item);
     }
 
+
+    // ── fatia 20: as Dríades e as efígies ──
+
+    /** Quantas Dríades morreram em seguida em cada mundo, e quando foi a última. */
+    private static final Map<ServerLevel, long[]> DRÍADES = new WeakHashMap<>();
+    /** As efígies em andamento: quantos bonecos de neve (ou trovões) cada uma já consumiu. */
+    private static final Map<ServerLevel, Map<BlockPos, Integer>> EFÍGIES = new WeakHashMap<>();
+
+    /**
+     * O {@code onDryadKilled}: cada Dríade morta por um jogador conta uma; vinte segundos sem morte zeram a conta.
+     * Na quinta, o Guardião da Natureza aparece onde caiu a última.
+     */
+    public static void onDryadKilled(ServerLevel level, net.minecraft.world.entity.LivingEntity dríade) {
+        long agora = level.getGameTime();
+        long[] conta = DRÍADES.computeIfAbsent(level, l -> new long[]{0L, agora});
+        if (agora - conta[1] >= 400L) conta[0] = 0L;
+        conta[1] = agora;
+        conta[0]++;
+        if (conta[0] >= 5L) {
+            conta[0] = 0L;
+            NatureGuardianEntity guardião = ArcanaEntities.NATURE_GUARDIAN.create(level, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
+            if (guardião == null) return;
+            guardião.snapTo(dríade.getX(), dríade.getY(), dríade.getZ(), 0.0f, 0.0f);
+            FILA.computeIfAbsent(level, l -> new ArrayList<>()).add(guardião);
+        }
+    }
+
+    /** Só para as provas: quantas Dríades contam agora. */
+    public static int dryadsKilled(ServerLevel level) {
+        long[] conta = DRÍADES.get(level);
+        return conta == null ? 0 : (int) conta[0];
+    }
+
+    /**
+     * O {@code checkPattern} da incrustação: a do canto de cima à esquerda de um anel (a curva para o sul e o
+     * leste) olha, de tempos em tempos, se o anel em volta está inteiro e se no meio há uma efígie.
+     */
+    public static void checkEffigy(ServerLevel level, BlockPos canto, Block anel) {
+        for (int i = 0; i <= 2; i++) {
+            for (int j = 0; j <= 2; j++) {
+                if ((i != 1 || j != 1) && !level.getBlockState(canto.offset(i, 0, j)).is(anel)) return;
+            }
+        }
+        BlockPos meio = canto.offset(1, 0, 1);
+        if (!iceEffigy(level, meio)) lightningEffigy(level, meio);
+    }
+
+    /**
+     * A <b>efígie de gelo</b>: dois blocos de topázio azul e um de gelo em cima. A cada vez, consome o boneco de neve
+     * mais perto (a até nove blocos); no quarto olhar depois de três, se o bioma é frio e o céu está aberto em
+     * volta, a efígie some e o Guardião do Inverno aparece.
+     */
+    static boolean iceEffigy(ServerLevel level, BlockPos meio) {
+        Block topázio = ArcanaBlocks.MATERIAL_BLOCKS.get("blue_topaz");
+        if (!level.getBlockState(meio).is(topázio) || !level.getBlockState(meio.above()).is(topázio)
+                || !level.getBlockState(meio.above(2)).is(Blocks.ICE)) return false;
+        Map<BlockPos, Integer> contas = EFÍGIES.computeIfAbsent(level, l -> new java.util.HashMap<>());
+        int feitos = contas.getOrDefault(meio, 0);
+        if (feitos >= 3) {
+            Holder<Biome> bioma = level.getBiome(meio);
+            if (!bioma.is(net.fabricmc.fabric.api.tag.convention.v2.ConventionalBiomeTags.IS_COLD)
+                    && !bioma.is(net.fabricmc.fabric.api.tag.convention.v2.ConventionalBiomeTags.IS_SNOWY)) return true;
+            if (!céuAberto(level, meio)) return true;
+            contas.remove(meio);
+            apaga(level, meio);
+            WinterGuardianEntity guardião = ArcanaEntities.WINTER_GUARDIAN.create(level, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
+            if (guardião != null) queue(level, guardião, meio);
+            return true;
+        }
+        AABB área = new AABB(meio.getX() - 10, meio.getY() - 2, meio.getZ() - 10, meio.getX() + 9, meio.getY() + 4, meio.getZ() + 9);
+        List<net.minecraft.world.entity.animal.golem.SnowGolem> bonecos =
+                level.getEntitiesOfClass(net.minecraft.world.entity.animal.golem.SnowGolem.class, área, net.minecraft.world.entity.LivingEntity::isAlive);
+        if (!bonecos.isEmpty()) {
+            net.minecraft.world.phys.Vec3 centro = net.minecraft.world.phys.Vec3.atBottomCenterOf(meio);
+            bonecos.stream().min(java.util.Comparator.comparingDouble(b -> b.distanceToSqr(centro))).orElseThrow().kill(level);
+            contas.put(meio.immutable(), feitos + 1);
+        }
+        return true;
+    }
+
+    /**
+     * A <b>efígie de raio</b>: uma bateria de mana com duas grades de ferro em cima, na chuva. Cada olhar chama um
+     * trovão a mais; no terceiro, se o céu está aberto em volta, a efígie some, o Guardião do Raio aparece e o céu
+     * troveja.
+     */
+    static boolean lightningEffigy(ServerLevel level, BlockPos meio) {
+        if (!level.isRaining()) return false;
+        if (!level.getBlockState(meio).is(ArcanaBlocks.MANA_BATTERY) || !level.getBlockState(meio.above()).is(Blocks.IRON_BARS)
+                || !level.getBlockState(meio.above(2)).is(Blocks.IRON_BARS)) return false;
+        Map<BlockPos, Integer> contas = EFÍGIES.computeIfAbsent(level, l -> new java.util.HashMap<>());
+        int feitos = contas.getOrDefault(meio, 0) + 1;
+        contas.put(meio.immutable(), feitos);
+        for (int i = 0; i < feitos; i++) {
+            level.playSound(null, meio, net.minecraft.sounds.SoundEvents.LIGHTNING_BOLT_THUNDER, net.minecraft.sounds.SoundSource.WEATHER,
+                    1.0f, level.getRandom().nextFloat() + 0.5f);
+        }
+        if (feitos >= 3 && céuAberto(level, meio)) {
+            contas.remove(meio);
+            apaga(level, meio);
+            LightningGuardianEntity guardião = ArcanaEntities.LIGHTNING_GUARDIAN.create(level, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
+            if (guardião != null) queue(level, guardião, meio);
+            level.setThunderLevel(1.0f);
+        }
+        return true;
+    }
+
+    /** As oito casas em volta, um bloco acima da base da efígie, veem o céu. */
+    private static boolean céuAberto(ServerLevel level, BlockPos meio) {
+        for (int i = -1; i <= 1; i++) {
+            for (int j = -1; j <= 1; j++) {
+                if ((i != 0 || j != 0) && !level.canSeeSky(meio.offset(i, 1, j))) return false;
+            }
+        }
+        return true;
+    }
+
+    private static void apaga(ServerLevel level, BlockPos meio) {
+        for (int k = 0; k <= 2; k++) level.removeBlock(meio.above(k), false);
+    }
+
+    /** Só para as provas: quantos bonecos ou trovões a efígie daquele meio já consumiu. */
+    public static int effigyCount(ServerLevel level, BlockPos meio) {
+        Map<BlockPos, Integer> contas = EFÍGIES.get(level);
+        return contas == null ? 0 : contas.getOrDefault(meio, 0);
+    }
 }

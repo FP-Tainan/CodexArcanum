@@ -39,6 +39,11 @@ public class GuardianRenderer<T extends GuardianEntity, M extends EntityModel<Gu
             estado.pedra = terra.showsRock();
         }
         if (bicho instanceof WaterGuardianEntity água) estado.cópia = água.isClone();
+        if (bicho instanceof net.thaumcraft.arcana.boss.NatureGuardianEntity natureza) estado.foice = natureza.hasSickle();
+        if (bicho instanceof net.thaumcraft.arcana.boss.WinterGuardianEntity inverno) {
+            estado.braçoE = inverno.hasLeftArm();
+            estado.braçoD = inverno.hasRightArm();
+        }
     }
 
     /** O Guardião da Terra é desenhado uma vez e meia maior, como o {@code glScalef(1.5)} do modelo dele. */

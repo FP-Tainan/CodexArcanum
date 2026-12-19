@@ -494,7 +494,11 @@ public final class ArcanaItems {
     public static Item EARTH_GUARDIAN_ARMOR, WATER_GUARDIAN_ORBS;
 
     private static Item relic(String nome, String frase, Function<Item.Properties, Item.Properties> ajuste) {
-        Item item = register(nome, properties -> new net.thaumcraft.arcana.boss.GuardianRelicItem(frase, ajuste.apply(properties)));
+        return relic(nome, properties -> new net.thaumcraft.arcana.boss.GuardianRelicItem(frase, ajuste.apply(properties)));
+    }
+
+    private static Item relic(String nome, Function<Item.Properties, Item> fábrica) {
+        Item item = register(nome, fábrica);
         ORDER.remove(item);
         RELICS.add(item);
         return item;
@@ -517,6 +521,24 @@ public final class ArcanaItems {
         WATER_GUARDIAN_ORBS = relic("water_guardian_orbs", "tc.arcana.relic.water_guardian_orbs",
                 properties -> properties.humanoidArmor(net.thaumcraft.arcana.boss.GuardianRelics.WATER_ORBS,
                         net.minecraft.world.item.equipment.ArmorType.LEGGINGS));
+        registerGuardians2();
+    }
+
+    public static Item NATURE_GUARDIAN_SCYTHE, WINTER_GUARDIAN_ARM, LIGHTNING_CHARM;
+
+    /** Fatia 20: os ovos e as relíquias dos Guardiões da Natureza, do Inverno e do Raio. */
+    private static void registerGuardians2() {
+        for (net.minecraft.world.entity.EntityType<?> tipo : java.util.List.of(ArcanaEntities.NATURE_GUARDIAN,
+                ArcanaEntities.WINTER_GUARDIAN, ArcanaEntities.LIGHTNING_GUARDIAN)) {
+            register(BuiltInRegistries.ENTITY_TYPE.getKey(tipo).getPath() + "_spawn_egg",
+                    properties -> new net.minecraft.world.item.SpawnEggItem(properties.spawns(tipo)));
+        }
+        NATURE_GUARDIAN_SCYTHE = relic("nature_guardian_scythe", properties -> new net.thaumcraft.arcana.boss.ThrowableRelicItem(
+                "tc.arcana.relic.nature_guardian_scythe", false, properties));
+        WINTER_GUARDIAN_ARM = relic("winter_guardian_arm", properties -> new net.thaumcraft.arcana.boss.ThrowableRelicItem(
+                "tc.arcana.relic.winter_guardian_arm", true, properties));
+        LIGHTNING_CHARM = relic("lightning_charm", properties -> new net.thaumcraft.arcana.boss.LightningCharmItem(
+                "tc.arcana.relic.lightning_charm", properties));
     }
 
     /** A relíquia como o {@code soulbindStack} do original: com Alma Presa. */

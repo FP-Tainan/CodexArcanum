@@ -396,4 +396,101 @@ public final class GuardianGoals {
             if (this.dono.ticksInAction() % 50 == 0) tocar(this.dono, this.giro);
         }
     }
+
+    /**
+     * O {@code EntityAIShieldBash}: o Guardião vai até o alvo e, a quatro blocos, bate com o escudo. Da décima
+     * terceira batida em diante joga tudo o que está à frente dele quatro blocos para longe, com dois de dano.
+     */
+    public static class ShieldBash extends Base {
+        private final double passo;
+        private LivingEntity alvo;
+
+        public ShieldBash(GuardianEntity dono, double passo) {
+            super(dono, EnumSet.of(Flag.MOVE));
+            this.passo = passo;
+        }
+
+        @Override
+        public boolean canUse() {
+            if (this.esperando() || this.dono.action() != GuardianAction.IDLE || !this.dono.isActionValid(GuardianAction.SHIELD_BASH)) return false;
+            LivingEntity quem = this.dono.getTarget();
+            if (quem == null || !quem.isAlive()) return false;
+            this.alvo = quem;
+            return true;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return this.alvoVivo()
+                    && (this.dono.action() != GuardianAction.SHIELD_BASH || this.dono.ticksInAction() <= GuardianAction.SHIELD_BASH.maxTime());
+        }
+
+        @Override
+        public void stop() {
+            this.dono.setAction(GuardianAction.IDLE);
+            this.espera(10);
+            this.alvo = null;
+        }
+
+        @Override
+        public void tick() {
+            if (this.alvo == null) return;
+            this.dono.getLookControl().setLookAt(this.alvo, 30.0f, 30.0f);
+            this.dono.getNavigation().moveTo(this.alvo, this.passo);
+            if (this.dono.distanceToSqr(this.alvo) < 16.0 && this.dono.action() != GuardianAction.SHIELD_BASH) {
+                this.dono.setAction(GuardianAction.SHIELD_BASH);
+            }
+            if (this.dono.action() == GuardianAction.SHIELD_BASH && this.dono.ticksInAction() > 12
+                    && this.dono.level() instanceof ServerLevel level) {
+                som(this.dono);
+                Vec3 frente = Vec3.directionFromRotation(0.0f, this.dono.getYRot()).scale(2.0);
+                AABB área = this.dono.getBoundingBox().move(frente.x, 0.0, frente.z).inflate(2.5, 2.0, 2.5);
+                for (LivingEntity quem : level.getEntitiesOfClass(LivingEntity.class, área)) {
+                    if (quem == this.dono) continue;
+                    double ângulo = Math.atan2(quem.getZ() - this.dono.getZ(), quem.getX() - this.dono.getX());
+                    quem.setDeltaMovement(4.0 * Math.cos(ângulo), 0.325, 4.0 * Math.sin(ângulo));
+                    quem.needsSync = true;
+                    quem.hurtServer(level, level.damageSources().mobAttack(this.dono), 2.0f);
+                }
+            }
+        }
+    }
+
+    /**
+     * O {@code AIAnimation} da biblioteca de animação que o Guardião do Raio usava: quando a IA pede, ele entra
+     * na ação e fica nela um tanto de batidas; ao sair, volta a ficar parado.
+     */
+    public abstract static class Animated extends Base {
+        private final GuardianAction ação;
+        private final int duração;
+
+        protected Animated(GuardianEntity dono, GuardianAction ação, int duração) {
+            super(dono, EnumSet.of(Flag.MOVE, Flag.LOOK));
+            this.ação = ação;
+            this.duração = duração;
+        }
+
+        /** O {@code shouldAnimate}. */
+        protected abstract boolean shouldAnimate();
+
+        @Override
+        public boolean canUse() {
+            return this.dono.action() == GuardianAction.IDLE && this.shouldAnimate();
+        }
+
+        @Override
+        public void start() {
+            this.dono.setAction(this.ação);
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return this.dono.action() == this.ação && this.dono.ticksInAction() < this.duração;
+        }
+
+        @Override
+        public void stop() {
+            this.dono.setAction(GuardianAction.IDLE);
+        }
+    }
 }

@@ -43,6 +43,25 @@ public class InlayBlock extends RailBlock {
         return this.tipo;
     }
 
+    /** O {@code tickRate}: de três a sete segundos entre um olhar e outro. */
+    private static int espera(net.minecraft.util.RandomSource sorte) {
+        return 60 + sorte.nextInt(80);
+    }
+
+    @Override
+    protected void onPlace(BlockState estado, Level level, BlockPos onde, BlockState antes, boolean pistão) {
+        super.onPlace(estado, level, onde, antes, pistão);
+        if (!level.isClientSide() && !antes.is(this)) level.scheduleTick(onde, this, espera(level.getRandom()));
+    }
+
+    /** A incrustação do canto de um anel olha, de tempos em tempos, se há uma efígie no meio. */
+    @Override
+    protected void tick(BlockState estado, net.minecraft.server.level.ServerLevel level, BlockPos onde, net.minecraft.util.RandomSource sorte) {
+        super.tick(estado, level, onde, sorte);
+        if (estado.getValue(SHAPE) == RailShape.SOUTH_EAST) GuardianSummons.checkEffigy(level, onde, this);
+        level.scheduleTick(onde, this, espera(sorte));
+    }
+
     @Override
     protected void entityInside(BlockState estado, Level level, BlockPos onde, Entity quem, InsideBlockEffectApplier efeitos,
                                 boolean exato) {

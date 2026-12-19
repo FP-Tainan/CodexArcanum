@@ -233,7 +233,7 @@ public class ArcanaGuardiansGameTest {
         if (!GuardianSummons.watched(itens.get(0))) helper.fail("a esmeralda é vigiada");
         BlockPos onde = helper.absolutePos(MEIO);
         helper.onEachTick(() -> {
-            List<GuardianEntity> fila = GuardianSummons.takeQueued(level);
+            List<GuardianEntity> fila = GuardianSummons.takeQueued(level, helper.getBounds());
             if (fila.isEmpty()) return;
             GuardianEntity veio = fila.get(0);
             if (!(veio instanceof EarthGuardianEntity)) helper.fail("veio o Guardião errado: " + veio);
@@ -253,7 +253,7 @@ public class ArcanaGuardiansGameTest {
                 joga(helper, new ItemStack(ArcanaItems.MATERIALS.get("blue_topaz"))),
                 joga(helper, new ItemStack(ArcanaItems.MATERIALS.get("chimerite"))));
         GuardianSummons.onItemInRing(level, helper.absolutePos(MEIO), ArcanaBlocks.IRON_INLAY);
-        if (!GuardianSummons.takeQueued(level).isEmpty()) helper.fail("sem as tochas não vem ninguém");
+        if (!GuardianSummons.takeQueued(level, helper.getBounds()).isEmpty()) helper.fail("sem as tochas não vem ninguém");
         if (itens.stream().anyMatch(ItemEntity::isRemoved)) helper.fail("e as pedras ficam");
         helper.succeed();
     }
@@ -276,15 +276,15 @@ public class ArcanaGuardiansGameTest {
             tempo.setRaining(false);
             level.setRainLevel(0.0f);
             GuardianSummons.onItemInRing(level, onde, ArcanaBlocks.REDSTONE_INLAY);
-            seco = GuardianSummons.takeQueued(level);
+            seco = GuardianSummons.takeQueued(level, helper.getBounds());
             tempo.setRaining(true);
             level.setRainLevel(1.0f);
             GuardianSummons.onItemInRing(level, onde, ArcanaBlocks.REDSTONE_INLAY);
-            List<GuardianEntity> naPlanície = GuardianSummons.takeQueued(level);
+            List<GuardianEntity> naPlanície = GuardianSummons.takeQueued(level, helper.getBounds());
             if (!naPlanície.isEmpty()) helper.fail("fora de um bioma de água, a chuva não basta");
             FillBiomeCommand.fill(level, onde.offset(-2, -2, -2), onde.offset(2, 3, 2), rio);
             GuardianSummons.onItemInRing(level, onde, ArcanaBlocks.REDSTONE_INLAY);
-            molhado = GuardianSummons.takeQueued(level);
+            molhado = GuardianSummons.takeQueued(level, helper.getBounds());
         } finally {
             tempo.setRaining(chovia);
             level.setRainLevel(nível);

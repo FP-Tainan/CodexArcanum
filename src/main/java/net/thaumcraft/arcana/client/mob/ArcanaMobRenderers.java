@@ -44,6 +44,9 @@ public final class ArcanaMobRenderers {
     public static final ModelLayerLocation HELL_COW = new ModelLayerLocation(Thaumcraft.id("hell_cow"), "main");
     public static final ModelLayerLocation EARTH_GUARDIAN = new ModelLayerLocation(Thaumcraft.id("earth_guardian"), "main");
     public static final ModelLayerLocation WATER_GUARDIAN = new ModelLayerLocation(Thaumcraft.id("water_guardian"), "main");
+    public static final ModelLayerLocation NATURE_GUARDIAN = new ModelLayerLocation(Thaumcraft.id("nature_guardian"), "main");
+    public static final ModelLayerLocation WINTER_GUARDIAN = new ModelLayerLocation(Thaumcraft.id("winter_guardian"), "main");
+    public static final ModelLayerLocation LIGHTNING_GUARDIAN = new ModelLayerLocation(Thaumcraft.id("lightning_guardian"), "main");
 
     private ArcanaMobRenderers() {
     }
@@ -97,6 +100,22 @@ public final class ArcanaMobRenderers {
                 net.thaumcraft.arcana.ArcanaItems.EARTH_GUARDIAN_ARMOR);
         net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer.register(net.thaumcraft.arcana.client.boss.RelicArmorRenderers.Renderer::water,
                 net.thaumcraft.arcana.ArcanaItems.WATER_GUARDIAN_ORBS);
+
+        // fatia 20: os Guardiões da Natureza, do Inverno e do Raio, a foice e o braço no ar
+        ModelLayerRegistry.registerModelLayer(NATURE_GUARDIAN, net.thaumcraft.arcana.client.boss.NatureGuardianModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(WINTER_GUARDIAN, net.thaumcraft.arcana.client.boss.WinterGuardianModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(LIGHTNING_GUARDIAN, net.thaumcraft.arcana.client.boss.LightningGuardianModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(net.thaumcraft.arcana.client.boss.ThrownRelicRenderer.SICKLE,
+                net.thaumcraft.arcana.client.boss.ThrownRelicRenderer::sickleLayer);
+        ModelLayerRegistry.registerModelLayer(net.thaumcraft.arcana.client.boss.ThrownRelicRenderer.ARM,
+                net.thaumcraft.arcana.client.boss.ThrownRelicRenderer::armLayer);
+        ClientRegistries.entity(ArcanaEntities.NATURE_GUARDIAN, c -> new net.thaumcraft.arcana.client.boss.GuardianRenderer<>(c,
+                new net.thaumcraft.arcana.client.boss.NatureGuardianModel(c.bakeLayer(NATURE_GUARDIAN)), pele("nature_guardian"), 1.0f));
+        ClientRegistries.entity(ArcanaEntities.WINTER_GUARDIAN, c -> new net.thaumcraft.arcana.client.boss.GuardianRenderer<>(c,
+                new net.thaumcraft.arcana.client.boss.WinterGuardianModel(c.bakeLayer(WINTER_GUARDIAN)), pele("winter_guardian"), 1.0f));
+        ClientRegistries.entity(ArcanaEntities.LIGHTNING_GUARDIAN, c -> new net.thaumcraft.arcana.client.boss.LightningGuardianRenderer(c, LIGHTNING_GUARDIAN));
+        ClientRegistries.entity(ArcanaEntities.THROWN_SICKLE, net.thaumcraft.arcana.client.boss.ThrownRelicRenderer::new);
+        ClientRegistries.entity(ArcanaEntities.WINTER_ARM, net.thaumcraft.arcana.client.boss.ThrownRelicRenderer::new);
     }
 
     /** O bípede do 1.7.10, com os braços de zumbi quando é o {@code ModelZombie}. */

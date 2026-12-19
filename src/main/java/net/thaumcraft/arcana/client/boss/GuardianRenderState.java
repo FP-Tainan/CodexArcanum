@@ -13,4 +13,8 @@ public class GuardianRenderState extends LivingEntityRenderState {
     public boolean pedra;
     /** O Guardião da Água: se é uma cópia, que gira os orbes para o outro lado. */
     public boolean cópia;
+    /** O Guardião da Natureza: se a foice está na mão. */
+    public boolean foice = true;
+    /** O Guardião do Inverno: os braços que não estão no ar. */
+    public boolean braçoE = true, braçoD = true;
 }
