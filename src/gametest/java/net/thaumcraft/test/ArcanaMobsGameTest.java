@@ -196,33 +196,46 @@ public class ArcanaMobsGameTest {
         helper.succeed();
     }
 
-    /** O que cada um larga morto por gente: o de Mana larga bolo; o Creeper de Mana, bolo; os outros, quase nada. */
+    /**
+     * O que cada um larga morto por gente: a Dríade, às vezes essência de vida; o de Mana, de zero a dois bolos e
+     * raramente essência arcana; o Creeper de Mana, bolo só para gente; os outros, nada.
+     */
     @GameTest
     public void theyDropWhatTheOriginalDropped(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         ServerPlayer quem = helper.makeMockServerPlayerInLevel();
+        int comVida = 0;
+        for (int i = 0; i < 100; i++) {
+            if (larga(level, quieto(helper, ArcanaEntities.DRYAD, MEIO), quem).stream()
+                    .anyMatch(c -> c.is(ArcanaItems.ESSENCES.get("life_essence")))) comVida++;
+        }
+        if (comVida == 0 || comVida > 40) helper.fail("a Dríade larga essência de vida uma vez em dez, deu " + comVida + " em 100");
         boolean bolo = false;
         for (int i = 0; i < 20 && !bolo; i++) {
             bolo = larga(level, quieto(helper, ArcanaEntities.MANA_CREEPER, MEIO), quem).stream()
                     .anyMatch(c -> c.is(ArcanaItems.MANA_CAKE));
         }
         if (!bolo) helper.fail("o Creeper de Mana larga bolo de mana a quem o mata");
-        boolean doElemental = false;
-        for (int i = 0; i < 40 && !doElemental; i++) {
-            doElemental = larga(level, quieto(helper, ArcanaEntities.MANA_ELEMENTAL, MEIO), quem).stream()
-                    .anyMatch(c -> c.is(ArcanaItems.MANA_CAKE));
+        if (!larga(level, quieto(helper, ArcanaEntities.MANA_CREEPER, MEIO), null).isEmpty())
+            helper.fail("e não larga nada se ninguém o matou");
+        java.util.Set<Integer> bolos = new java.util.HashSet<>();
+        int arcana = 0;
+        for (int i = 0; i < 60; i++) {
+            List<ItemStack> saiu = larga(level, quieto(helper, ArcanaEntities.MANA_ELEMENTAL, MEIO), quem);
+            bolos.add(saiu.stream().filter(c -> c.is(ArcanaItems.MANA_CAKE)).mapToInt(ItemStack::getCount).sum());
+            if (saiu.stream().anyMatch(c -> c.is(ArcanaItems.ESSENCES.get("arcane_essence")))) arcana++;
         }
-        if (!doElemental) helper.fail("o Elemental de Mana larga bolo de mana");
+        if (!bolos.contains(0) || bolos.stream().noneMatch(n -> n >= 2)) helper.fail("o de Mana larga de zero a dois bolos: " + bolos);
+        if (arcana > 15) helper.fail("e a essência arcana é rara, deu " + arcana + " em 60");
         for (EntityType<? extends Mob> nada : List.of(ArcanaEntities.DARKLING, ArcanaEntities.EARTH_ELEMENTAL,
                 ArcanaEntities.FIRE_ELEMENTAL)) {
             if (!larga(level, quieto(helper, nada, MEIO), quem).isEmpty()) helper.fail(nada + " não larga nada");
         }
-        helper.killAllEntitiesOfClass(Mob.class);
         helper.succeed();
     }
 
     private static List<ItemStack> larga(ServerLevel level, LivingEntity bicho, ServerPlayer quem) {
-        var fonte = level.damageSources().playerAttack(quem);
+        var fonte = quem == null ? level.damageSources().generic() : level.damageSources().playerAttack(quem);
         var params = new LootParams.Builder(level)
                 .withParameter(LootContextParams.THIS_ENTITY, bicho)
                 .withParameter(LootContextParams.ORIGIN, bicho.position())
