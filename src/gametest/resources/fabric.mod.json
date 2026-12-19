@@ -44,6 +44,7 @@
       "net.thaumcraft.test.ArcanaGuardians2GameTest",
       "net.thaumcraft.test.ArcanaGuardians3GameTest",
       "net.thaumcraft.test.ArcanaGuardians4GameTest",
+      "net.thaumcraft.test.MobAttributesGameTest",
       "net.thaumcraft.test.ArcanaRepairGameTest",
       "net.thaumcraft.test.ArcanaSecretsGameTest",
       "net.thaumcraft.test.ArcanaSkillTreeGameTest",

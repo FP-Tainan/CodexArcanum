@@ -26,9 +26,13 @@ public class DryadEntity extends PathfinderMob {
         super(tipo, level);
     }
 
-    /** Vinte de vida e a velocidade de base do 1.7.10, que o original não mexia. */
+    /**
+     * Vinte de vida e a velocidade de base do 1.7.10, que o original não mexia. E o alcance da isca, que o jogo de
+     * hoje lê num atributo: sem ele, a Dríade derruba o servidor na primeira vez que procura quem segura uma muda.
+     * Os dez blocos são os dos animais do jogo.
+     */
     public static AttributeSupplier.Builder attributes() {
-        return PathfinderMob.createMobAttributes();
+        return PathfinderMob.createMobAttributes().add(net.minecraft.world.entity.ai.attributes.Attributes.TEMPT_RANGE, 10.0);
     }
 
     @Override
