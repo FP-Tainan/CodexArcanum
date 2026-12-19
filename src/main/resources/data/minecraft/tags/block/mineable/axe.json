@@ -1,5 +1,10 @@
 {
   "values": [
+    "thaumcraft:spell_sealed_door",
+    "thaumcraft:arcane_lectern",
+    "thaumcraft:slipstream_generator",
+    "thaumcraft:ethereal_illusion_block",
+    "thaumcraft:illusion_block",
     "thaumcraft:magicians_workbench",
     "thaumcraft:keystone_chest",
     "thaumcraft:keystone_trapdoor",

@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "thaumcraft:everstone",
     "thaumcraft:arcane_seer_stone",
     "thaumcraft:astral_barrier",
     "thaumcraft:keystone_receptacle",

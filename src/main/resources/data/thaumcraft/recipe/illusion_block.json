@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BRB",
+    "R R",
+    "BRB"
+  ],
+  "key": {
+    "B": "thaumcraft:chimerite",
+    "R": "thaumcraft:rune_black"
+  },
+  "result": { "id": "thaumcraft:illusion_block", "count": 4 }
+}

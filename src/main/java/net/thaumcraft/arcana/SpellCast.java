@@ -123,6 +123,9 @@ public final class SpellCast {
                                  Direction face, Vec3 batida) {
         Spell.Stage etapa = feitiço.first();
         if (etapa == null) return Result.MALFORMED;
+        // a Porta Selada por Feitiço ouve as essências que caem nela
+        var porta = net.thaumcraft.arcana.keystone.SpellSealedDoorBlockEntity.at(level, onde);
+        if (porta != null) porta.hear(etapa.essences());
 
         boolean pegou = false;
         for (SpellPart.Essence essência : etapa.essences()) {

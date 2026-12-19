@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "V",
+    "S"
+  ],
+  "key": {
+    "V": "thaumcraft:vinteum_dust",
+    "S": "minecraft:stick"
+  },
+  "result": { "id": "thaumcraft:vinteum_torch", "count": 4 }
+}

@@ -819,6 +819,8 @@ public class ThaumcraftClient implements ClientModInitializer {
                 net.thaumcraft.arcana.client.RuneLockScreen.Barrier::new);
         ClientRegistries.menu(net.thaumcraft.registry.TCMenus.SEER_STONE,
                 net.thaumcraft.arcana.client.RuneLockScreen.Seer::new);
+        ClientRegistries.menu(net.thaumcraft.registry.TCMenus.SPELL_SEALED_DOOR,
+                net.thaumcraft.arcana.client.RuneLockScreen.Sealed::new);
         ClientRegistries.menu(net.thaumcraft.registry.TCMenus.RUNE_BAG,
                 net.thaumcraft.arcana.client.ArcanaBagScreen.Runes::new);
         ClientRegistries.menu(net.thaumcraft.registry.TCMenus.ESSENCE_BAG,
@@ -872,6 +874,20 @@ public class ThaumcraftClient implements ClientModInitializer {
         ClientRegistries.blockEntity(
                 net.thaumcraft.arcana.ArcanaBlocks.SEER_STONE_ENTITY,
                 net.thaumcraft.arcana.client.keystone.SeerStoneRenderer::new);
+        ClientRegistries.blockEntity(
+                net.thaumcraft.arcana.ArcanaBlocks.ARCANE_LECTERN_ENTITY,
+                net.thaumcraft.arcana.client.ArcaneLecternRenderer::new);
+        net.thaumcraft.arcana.client.MimicModel.init();
+        // o livro do atril se lê na mesma tela de quando está na mão
+        net.thaumcraft.arcana.utility.ArcaneLecternBlock.reader = livro -> {
+            var minecraft = net.minecraft.client.Minecraft.getInstance();
+            if (livro.is(net.thaumcraft.registry.TCItems.THAUMONOMICON)) {
+                minecraft.setScreenAndShow(new net.thaumcraft.client.gui.ThaumonomiconScreen());
+                return;
+            }
+            var páginas = net.minecraft.client.gui.screens.inventory.BookViewScreen.BookAccess.fromItem(livro);
+            if (páginas != null) minecraft.setScreenAndShow(new net.minecraft.client.gui.screens.inventory.BookViewScreen(páginas));
+        };
         net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE,
                 Thaumcraft.id("flicker_habitat"), net.thaumcraft.arcana.client.flicker.FlickerItemRenderers.Habitat.Unbaked.CODEC);
         net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE,

@@ -160,6 +160,11 @@ public final class TCMenus {
             Registry.register(BuiltInRegistries.MENU, Thaumcraft.id("arcane_seer_stone"),
                     new MenuType<>(net.thaumcraft.arcana.keystone.KeystoneMenus.Seer::new, FeatureFlags.VANILLA_SET));
 
+    /** A Porta Selada por Feitiço. */
+    public static final MenuType<net.thaumcraft.arcana.keystone.KeystoneMenus.Sealed> SPELL_SEALED_DOOR =
+            Registry.register(BuiltInRegistries.MENU, Thaumcraft.id("spell_sealed_door"),
+                    new MenuType<>(net.thaumcraft.arcana.keystone.KeystoneMenus.Sealed::new, FeatureFlags.VANILLA_SET));
+
     public static final MenuType<net.thaumcraft.arcana.utility.ArcanaBagMenu.Runes> RUNE_BAG =
             Registry.register(BuiltInRegistries.MENU, Thaumcraft.id("rune_bag"),
                     new MenuType<>(net.thaumcraft.arcana.utility.ArcanaBagMenu.Runes::new, FeatureFlags.VANILLA_SET));

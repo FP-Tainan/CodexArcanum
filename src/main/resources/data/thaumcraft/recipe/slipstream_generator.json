@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WWW",
+    "FAF",
+    "WWW"
+  ],
+  "key": {
+    "W": "thaumcraft:witchwood_log",
+    "F": "minecraft:feather",
+    "A": "thaumcraft:air_essence"
+  },
+  "result": { "id": "thaumcraft:slipstream_generator", "count": 1 }
+}

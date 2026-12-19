@@ -85,6 +85,20 @@ public final class KeystoneMenus {
         }
     }
 
+    /** A Porta Selada por Feitiço: o feitiço-senha embaixo, e as runas em cima. */
+    public static class Sealed extends RuneLockMenu {
+        public Sealed(int id, Inventory mochila) {
+            this(id, mochila, new SimpleContainer(4));
+        }
+
+        public Sealed(int id, Inventory mochila, Container porta) {
+            super(TCMenus.SPELL_SEALED_DOOR, id, porta);
+            this.addSlot(new OnlySlot(porta, SpellSealedDoorBlockEntity.SPELL, 80, 48, pilha -> pilha.is(ArcanaItems.SPELL)));
+            this.ghosts(0, 62, 8);
+            this.player(mochila, 98);
+        }
+    }
+
     /** A Pedra-Vidente: o foco do raio, o foco do que ela procura, e as runas. */
     public static class Seer extends RuneLockMenu {
         public Seer(int id, Inventory mochila) {

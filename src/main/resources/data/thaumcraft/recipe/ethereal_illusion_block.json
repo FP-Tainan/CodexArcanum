@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BRB",
+    "RGR",
+    "BRB"
+  ],
+  "key": {
+    "B": "thaumcraft:chimerite",
+    "R": "thaumcraft:rune_black",
+    "G": "minecraft:glass"
+  },
+  "result": { "id": "thaumcraft:ethereal_illusion_block", "count": 4 }
+}

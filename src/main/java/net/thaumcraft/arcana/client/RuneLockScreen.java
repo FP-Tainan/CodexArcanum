@@ -65,4 +65,9 @@ public class RuneLockScreen<M extends RuneLockMenu> extends AbstractContainerScr
             super(m, i, t, SEER, 176, 180);
         }
     }
+    public static class Sealed extends RuneLockScreen<KeystoneMenus.Sealed> {
+        public Sealed(KeystoneMenus.Sealed m, Inventory i, Component t) {
+            super(m, i, t, BARRIER, 176, 180);
+        }
+    }
 }

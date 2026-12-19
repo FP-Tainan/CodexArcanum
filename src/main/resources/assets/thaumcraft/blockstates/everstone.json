@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "solid=true": { "model": "thaumcraft:block/everstone" },
+    "solid=false": { "model": "thaumcraft:block/everstone" }
+  }
+}

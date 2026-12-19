@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "CSC",
+    " B "
+  ],
+  "key": {
+    "B": "thaumcraft:blue_topaz",
+    "C": "thaumcraft:chimerite",
+    "S": "minecraft:stone"
+  },
+  "result": { "id": "thaumcraft:everstone", "count": 1 }
+}

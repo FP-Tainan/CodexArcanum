@@ -455,6 +455,15 @@ public final class ArcanaItems {
         register("magicians_workbench", properties -> new net.minecraft.world.item.BlockItem(
                 ArcanaBlocks.MAGICIANS_WORKBENCH, properties.useBlockDescriptionPrefix()));
         WORKBENCH_UPGRADE = register("workbench_upgrade", Item::new);
+        register("vinteum_torch", properties -> new net.minecraft.world.item.StandingAndWallBlockItem(ArcanaBlocks.VINTEUM_TORCH,
+                ArcanaBlocks.VINTEUM_WALL_TORCH, net.minecraft.core.Direction.DOWN, properties.useBlockDescriptionPrefix()));
+        for (net.minecraft.world.level.block.Block bloco : new net.minecraft.world.level.block.Block[]{ArcanaBlocks.EVERSTONE, ArcanaBlocks.ILLUSION_BLOCK, ArcanaBlocks.ETHEREAL_ILLUSION_BLOCK,
+                ArcanaBlocks.SLIPSTREAM_GENERATOR, ArcanaBlocks.ARCANE_LECTERN}) {
+            register(BuiltInRegistries.BLOCK.getKey(bloco).getPath(), properties -> new net.minecraft.world.item.BlockItem(
+                    bloco, properties.useBlockDescriptionPrefix()));
+        }
+        register("spell_sealed_door", properties -> new net.minecraft.world.item.DoubleHighBlockItem(
+                ArcanaBlocks.SPELL_SEALED_DOOR, properties.useBlockDescriptionPrefix()));
     }
 
     private ArcanaItems() {

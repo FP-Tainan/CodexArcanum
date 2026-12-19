@@ -60,6 +60,9 @@ public final class Arcana {
         ManaClock.init();
         net.thaumcraft.arcana.flicker.MoonstoneMeteors.init();
         net.thaumcraft.arcana.armor.Imbuements.init();
+        // a Pedra Eterna: quem a quebra no modo de sobrevivência só a faz sumir por um tempo
+        net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.BEFORE.register((nível, quem, onde, feitio, entidade) ->
+                net.thaumcraft.arcana.utility.EverstoneBlock.beforeBreak(nível, quem, onde, feitio));
 
         // a aba do ramo no livro: sem ela o ramo existia e ninguém dava por ele
         net.thaumcraft.api.ThaumcraftApi.category(CATEGORY,

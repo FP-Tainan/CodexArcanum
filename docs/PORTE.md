@@ -15570,3 +15570,77 @@ de ouro).
 
 E o `ArcanaUtilityClientTest`, com três fotos: as bancadas postas e os itens novos na barra, a tela da bancada
 melhorada (com duas grades montadas, duas lembranças e uma trancada) e a tela da bolsa de runas.
+
+## A outra metade do Ars Magica 2 — Fatia 15: os blocos de casa (2026-12-19)
+
+Os blocos que um mago põe na casa dele: a tocha, a pedra que volta sozinha, as paredes de mentira, o elevador de
+ar, o atril e a porta que só abre com feitiço.
+
+### Os blocos
+
+| Bloco | Original | O que faz |
+|---|---|---|
+| Tocha de Vinteum | `BlockVinteumTorch` | Tocha de luz 14, de pé ou na parede, com faíscas azuis subindo. |
+| Pedra Eterna | `BlockEverstone` | Quebrada fora do modo criativo, perde o corpo e se refaz em 180 batidas. A redstone a abre junto com as vizinhas (quinas inclusive) e ela só volta quando o sinal some. Com um bloco inteiro na mão, veste a cara dele (e a dureza); a Chave de Cristal tira a fachada e, sem fachada, arranca a pedra. |
+| Bloco de Ilusão | `BlockIllusionBlock` | Veste o primeiro bloco inteiro que achar em até 8 casas para onde olha; quem tem Visão Verdadeira vê a figura própria e passa através. |
+| Bloco de Ilusão Etéreo | o mesmo, metadado 1 | Igual, mas ninguém esbarra nele. |
+| Gerador de Corrente | `BlockSlipstreamGenerator` | Gasta Etherium para levar quem está até 50 casas acima dele: segura a queda; olhando para cima sobe, para baixo desce, e agachado fica parado no ar. |
+| Atril Arcano | `BlockArcaneLectern` (o `Lectern`) | Guarda um livro escrito ou o Thaumonomicon e o abre na tela de leitura. Agachado, o livro sai. |
+| Porta Selada por Feitiço | `BlockSpellSealedDoor` | Porta de Pedra-Chave com um feitiço-senha: as essências lançadas nela, na ordem do feitiço e sem pausa de meio segundo entre elas, a abrem por dois segundos (40 batidas). |
+
+### Receitas
+
+| Bloco | Forma |
+|---|---|
+| Tocha de Vinteum ×4 | pó de vinteum sobre graveto |
+| Pedra Eterna | topázio azul em cima e embaixo, quimerita dos lados, pedra no meio |
+| Bloco de Ilusão ×4 | quimerita nas quinas e runa preta nos lados |
+| Bloco de Ilusão Etéreo ×4 | o mesmo com vidro no meio |
+| Gerador de Corrente | troncos de bruxa em cima e embaixo, penas dos lados e essência de ar no meio |
+| Atril Arcano | três lajes sobre uma tábua |
+| Porta Selada por Feitiço | os três focos em volta da porta de Pedra-Chave |
+
+### Fora desta fatia
+
+- A 16 traz o Invocador, a Filactéria, o Gerador Inerte, o ritual da Transposição e a Aura do Outro Mundo.
+- O atril não serve de altar ainda: o chamado do Guardião Arcano (o livro no atril, as estantes e a essência
+  arcana) vem com os Guardiões, no ponto 10.
+
+### Desvios declarados
+
+1. **A Pedra Eterna aguenta explosão como pedra (3), não como bedrock.** Quando o fogo a atinge, ela só perde o
+   corpo e fica no lugar; por isso o que está atrás dela fica protegido só como atrás de pedra.
+2. **A fachada é o feitio padrão do bloco** (um tronco fica de pé) e só aceita blocos inteiros sem entidade, como
+   pedra, tijolo e madeira. O original guardava o metadado do item.
+3. **A Pedra Eterna não sai pelo Cavar**: o original não deixava ninguém a quebrar de jeito nenhum fora do modo
+   criativo, e o Cavar daqui não passa pelo jogador. Quebrada, ela não deixa nada; só a Chave de Cristal a devolve.
+4. **A ilusão não copia a luz nem a resistência a explosão** do bloco imitado, só a figura, as lascas e a
+   dureza. Se o bloco imitado muda, a ilusão só se redesenha quando o pedaço dela for redesenhado por outro motivo.
+5. **A Visão Verdadeira redesenha os arredores (quatro pedaços para cada lado)** quando chega e quando sai. As
+   ilusões etéreas não se revelam: continuam com a figura do que imitam, como no original.
+6. **O Gerador de Corrente move quem está no cliente**, como o original, e o servidor só gasta o Etherium e zera
+   a queda; para o servidor não expulsar quem voa assim, o contador de voo também é zerado.
+7. **O atril não tem o livro arcano do Ars Magica** (o Compêndio): no lugar, aceita o Thaumonomicon. As opções de
+   exigir livro, de "poder demais" e de mostrar o item em cima não vieram.
+8. **O pódio é um modelo de bloco** tirado do `ModelArchmagePodium`, com o tampo inclinado; só o livro é
+   desenhado à parte.
+9. **A Porta Selada funciona.** No original, a porta guardava a senha mas nada lhe dizia quais essências caíam
+   nela. Aqui o lançamento em bloco conta as essências de cada etapa. A figura é a da porta de Pedra-Chave, como
+   no original, e nem a mão nem a redstone a abrem.
+
+**Guardas:** o `ArcanaFixturesGameTest`, com onze:
+- a tocha com luz 14 e o item que vai de pé e na parede;
+- a Pedra Eterna quebrada, atravessável, recusada pelo Cavar e inteira de novo depois das 180 batidas;
+- a parede aberta pela redstone, quinas inclusive, e refeita só depois que o sinal some;
+- a fachada de obsidiana, com a dureza dela, tirada pela Chave de Cristal, que depois arranca a pedra;
+- a explosão que só quebra;
+- a ilusão pulando o vidro e vestindo a obsidiana, com a dureza dela, e a Visão Verdadeira passando através;
+- o gerador levando quem está em cima, gastando um quarto e zerando a queda;
+- o atril recusando terra, guardando o Thaumonomicon e devolvendo-o agachado;
+- a porta abrindo com o feitiço certo e fechando sozinha, sem abrir pela mão nem pela redstone;
+- a porta exigindo a ordem do feitiço;
+- as receitas.
+
+E o `ArcanaFixturesClientTest`, com três fotos: a fileira de blocos postos (fachada de tijolos, Pedra Eterna
+translúcida se refazendo, ilusões vestindo pedregulho, atril com o livro aberto), a mesma fileira sob a Visão
+Verdadeira, e a tela da porta selada com o feitiço-senha.

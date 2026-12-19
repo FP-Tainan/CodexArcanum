@@ -330,6 +330,8 @@ public final class Essences {
                                Direction face, Vec3 batida) {
             var feitio = level.getBlockState(onde);
             if (feitio.isAir()) return false;
+            // a Pedra Eterna está na lista do que o Cavar não leva, como no original
+            if (feitio.is(ArcanaBlocks.EVERSTONE)) return false;
             float dureza = feitio.getDestroySpeed(level, onde);
             if (dureza < 0.0f) return false;
 

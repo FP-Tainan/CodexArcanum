@@ -288,6 +288,68 @@ public final class ArcanaBlocks {
             Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Thaumcraft.id("magicians_workbench"),
                     new BlockEntityType<>(net.thaumcraft.arcana.utility.MagiciansWorkbenchBlockEntity::new, Set.of(MAGICIANS_WORKBENCH)));
 
+    /** A <b>Tocha de Vinteum</b>: luz quatorze, de pé e na parede. */
+    public static final Block VINTEUM_TORCH = register("vinteum_torch", properties ->
+            new net.thaumcraft.arcana.utility.VinteumTorchBlock(properties.noCollision().instabreak().lightLevel(feitio -> 14)
+                    .sound(BlockSoundSets.WOOD).pushReaction(PushReaction.POPPED)));
+
+    public static final Block VINTEUM_WALL_TORCH = register("vinteum_wall_torch", properties ->
+            new net.thaumcraft.arcana.utility.VinteumTorchBlock.Wall(properties.noCollision().instabreak().lightLevel(feitio -> 14)
+                    .sound(BlockSoundSets.WOOD).pushReaction(PushReaction.POPPED)
+                    .overrideLootTable(VINTEUM_TORCH.getLootTable()).overrideDescription(VINTEUM_TORCH.getDescriptionId())));
+
+    /** A <b>Pedra Eterna</b>: quebra e se refaz. */
+    public static final Block EVERSTONE = register("everstone", properties ->
+            new net.thaumcraft.arcana.utility.EverstoneBlock(properties
+                    .mapColor(MapColor.STONE).strength(3.0f, 3.0f).requiresCorrectToolForDrops().pushReaction(PushReaction.IMMOVEABLE)
+                    .isSuffocating((feitio, nível, onde) -> feitio.getValue(net.thaumcraft.arcana.utility.EverstoneBlock.SOLID))
+                    .isViewBlocking((feitio, nível, onde, caixa) -> feitio.getValue(net.thaumcraft.arcana.utility.EverstoneBlock.SOLID))));
+
+    public static final BlockEntityType<net.thaumcraft.arcana.utility.EverstoneBlockEntity> EVERSTONE_ENTITY =
+            Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Thaumcraft.id("everstone"),
+                    new BlockEntityType<>(net.thaumcraft.arcana.utility.EverstoneBlockEntity::new, Set.of(EVERSTONE)));
+
+    /** O <b>Bloco de Ilusão</b> e o <b>etéreo</b>, que ninguém esbarra. */
+    public static final Block ILLUSION_BLOCK = register("illusion_block", properties ->
+            new net.thaumcraft.arcana.utility.IllusionBlock(false, illusion(properties)));
+
+    public static final Block ETHEREAL_ILLUSION_BLOCK = register("ethereal_illusion_block", properties ->
+            new net.thaumcraft.arcana.utility.IllusionBlock(true, illusion(properties)));
+
+    /** O <b>Gerador de Corrente</b>. */
+    public static final Block SLIPSTREAM_GENERATOR = register("slipstream_generator", properties ->
+            new net.thaumcraft.arcana.utility.SlipstreamGeneratorBlock(properties
+                    .mapColor(MapColor.WOOD).strength(2.0f, 2.0f).sound(BlockSoundSets.WOOD).noOcclusion()));
+
+    public static final BlockEntityType<net.thaumcraft.arcana.utility.SlipstreamGeneratorBlockEntity> SLIPSTREAM_GENERATOR_ENTITY =
+            Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Thaumcraft.id("slipstream_generator"),
+                    new BlockEntityType<>(net.thaumcraft.arcana.utility.SlipstreamGeneratorBlockEntity::new, Set.of(SLIPSTREAM_GENERATOR)));
+
+    /** O <b>Atril Arcano</b>: o pódio do arquimago. */
+    public static final Block ARCANE_LECTERN = register("arcane_lectern", properties ->
+            new net.thaumcraft.arcana.utility.ArcaneLecternBlock(properties
+                    .mapColor(MapColor.WOOD).strength(2.0f, 2.0f).sound(BlockSoundSets.WOOD).noOcclusion()));
+
+    public static final BlockEntityType<net.thaumcraft.arcana.utility.ArcaneLecternBlockEntity> ARCANE_LECTERN_ENTITY =
+            Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Thaumcraft.id("arcane_lectern"),
+                    new BlockEntityType<>(net.thaumcraft.arcana.utility.ArcaneLecternBlockEntity::new, Set.of(ARCANE_LECTERN)));
+
+    /** A <b>Porta Selada por Feitiço</b>. */
+    public static final Block SPELL_SEALED_DOOR = register("spell_sealed_door", properties ->
+            new net.thaumcraft.arcana.keystone.SpellSealedDoorBlock(properties
+                    .mapColor(MapColor.WOOD).strength(2.5f, 2.0f).sound(BlockSoundSets.WOOD)
+                    .noOcclusion().ignitedByLava().pushReaction(PushReaction.IMMOVEABLE)));
+
+    public static final BlockEntityType<net.thaumcraft.arcana.keystone.SpellSealedDoorBlockEntity> SPELL_SEALED_DOOR_ENTITY =
+            Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Thaumcraft.id("spell_sealed_door"),
+                    new BlockEntityType<>(net.thaumcraft.arcana.keystone.SpellSealedDoorBlockEntity::new, Set.of(SPELL_SEALED_DOOR)));
+
+    private static BlockBehaviour.Properties illusion(BlockBehaviour.Properties properties) {
+        return properties.mapColor(MapColor.WOOD).strength(3.0f, 3.0f).sound(BlockSoundSets.WOOD).noOcclusion()
+                .isSuffocating((feitio, nível, onde) -> false).isViewBlocking((feitio, nível, onde, caixa) -> false)
+                .isRedstoneConductor((feitio, nível, onde) -> false);
+    }
+
     /** O <b>Aurem Negro</b>: a fonte que come vida e dá Trevas. Sem corpo — atravessa-se. */
     public static final Block BLACK_AUREM = register("black_aurem", properties ->
             new net.thaumcraft.arcana.machine.BlackAuremBlock(properties

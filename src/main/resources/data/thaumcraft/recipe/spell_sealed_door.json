@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "SKS",
+    " L "
+  ],
+  "key": {
+    "G": "thaumcraft:focus_greater",
+    "S": "thaumcraft:focus_standard",
+    "L": "thaumcraft:focus_lesser",
+    "K": "thaumcraft:keystone_door"
+  },
+  "result": { "id": "thaumcraft:spell_sealed_door", "count": 1 }
+}

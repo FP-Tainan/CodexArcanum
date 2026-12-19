@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "facing=down": { "model": "thaumcraft:block/illusion_block" },
+    "facing=up": { "model": "thaumcraft:block/illusion_block" },
+    "facing=north": { "model": "thaumcraft:block/illusion_block" },
+    "facing=south": { "model": "thaumcraft:block/illusion_block" },
+    "facing=west": { "model": "thaumcraft:block/illusion_block" },
+    "facing=east": { "model": "thaumcraft:block/illusion_block" }
+  }
+}
