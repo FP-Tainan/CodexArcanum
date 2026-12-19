@@ -16335,3 +16335,141 @@ Aqui cada tinta dá a sua própria cor.
 sem corpo e sem nada a cair; ela só vai para o ar; a Cor a tinge, e uma tinta fora das dezesseis dá branca;
 a tinta troca a cor sem se gastar; em quem leva, Iluminado de seiscentas batidas e grau pelo Reforço; a luz do
 Iluminado acende 8, 12 e 15; e as botas do Passo de Luz deixam a luz na cabeça e nenhuma tocha nos pés.
+
+### A Receita de Feitiço e o Altar de Criação
+
+**A Mesa de Inscrição não dá mais o feitiço de graça.** O porte, enquanto não tinha o altar, deixava a Mesa
+escrever o feitiço pronto na casa de saída. Agora ela tem uma casa nova, a do **livro**: com um **Livro e Pena**
+ali, a casa de saída mostra a **Receita de Feitiço** — um livro escrito, o `spellRecipe` do original — e
+tirá-la gasta o livro e põe nela o nome de quem a tirou. As peças continuam na Mesa. Sem livro, a Mesa avisa
+("Ponha um Livro e Pena"); com uma peça que o altar não faz, avisa também, e nada sai. Funis não tiram a Receita.
+
+A Receita tem as **três partes** do original: a **combinação** (a frase, etapa por etapa), a **lista de
+materiais** (cada coisa uma vez, com quantas, o Etherium somado por tipo; começa na Runa em Branco e acaba no
+Pergaminho) e as **afinidades** (em porcentagem, das Essências). O feitiço vai guardado nela como componente
+(`spell_recipe`), além das páginas.
+
+**A tabela dos reagentes** (`SpellRecipes`) é a do original, peça por peça, lida das classes de cada componente
+(o `getRecipeItems`). As trocas de item são as óbvias da 1.7 para a 26.4: peixe cru → bacalhau, laje de pedra →
+laje de pedra lisa, lã/cama/corante por cor, muda de carvalho onde o original pedia a do metadado 0, e assim
+por diante. Pedem **Etherium** as peças que o original marcava com `PowerTypes` (luz 1, neutro 2, trevas 4,
+somados quando aceitam mais de um). Os nomes pt-BR seguem o resto do porte.
+
+O **Altar de Criação** (`BlockCraftingAltar`, aqui `crafting_altar`, receita pó de vinteum sobre pedra):
+- **a figura**: as duas do original, `craftingAltar` (pilares leste-oeste) e `craftingAltar_alt` (norte-sul),
+  com o altar no alto e o piso quatro blocos abaixo. As escadas conferem o lado e a metade, as alavancas a
+  parede e o lado; o ar do poço não se confere, como lá;
+- **os oito materiais** e o que somam ao teto: carvalho, pedregulho e arenito 1; tijolo de pedra, tijolo e
+  bruxamadeira 2; quartzo e tijolo do Nether 3. **Os dez aumentos**: vidro 1, carvão 2, redstone 3, ferro 4,
+  lápis 5, ouro 6, diamante 7, esmeralda 8, pedra-da-lua 9, pedra-do-sol 10;
+- **o púlpito** é o Atril Arcano, num dos quatro cantos de baixo, com a alavanca no pilar do outro canto do
+  mesmo lado;
+- confere a figura **a cada 200 batidas** parado e **a cada 50** fazendo, e logo na primeira;
+- **acorda** com uma Runa em Branco sozinha no poço (a caixa de cinco por cinco, três andares abaixo dele);
+- **aceita**, a cada batida, uma coisa que seja a vez no guia; o resto fica no chão. Toca o
+  `component_added` do original;
+- o **Etherium**: com a alavanca ligada, puxa até cem por batida do tipo que a peça aceita, e ao fechar
+  **desliga a alavanca sozinho**. Desligar no meio perde o que já foi puxado, como lá. Reserva de 500 de cada
+  tipo, pedida à rede a 250;
+- a **Filactéria cheia** jogada na Invocação escolhe o bicho do feitiço;
+- **passou do teto** (peças fechadas acima do aumento mais o material) depois de cem batidas: **explode**, com
+  força cinco, como lá;
+- o **Pergaminho de Feitiço** (graveto, papel, graveto), jogado depois de tudo, faz o feitiço cair embaixo do
+  altar, com o nome que a Receita ganhou na bigorna. Toca o `create_spell` do original;
+- **clicar** no altar desfaz o feitiço em andamento e devolve o que ele comeu, menos o Etherium. Com o Cajado
+  Magitec ou a Chave de Cristal na mão, não;
+- **o púlpito mostra**: o próximo reagente gira acima do livro (a alavanca, na vez do Etherium; o Pergaminho, no
+  fim); o livro fica **vermelho** quando o feitiço passa do teto; e o altar acordado sem livro põe ali um livro
+  fantasma, vermelho e piscando;
+- **a cara**: sem figura, pedra com as runas correndo (`CasterRuneSide` e `RuneStone` do original, a animada);
+  montado, ele se veste com o bloco cheio do material da figura e só as runas ficam por cima, como o
+  `getAltarMimicBlock`.
+
+Os **Catalisadores de Vínculo** (um por ferramenta: a ferramenta de ouro cercada de gosma e pó de vinteum; a
+espada pede vinteum purificado) são o reagente dos Vínculos. O ícone é o da ferramenta vinculada com a moldura
+do `bindingCatalyst.png`.
+
+**Desvios declarados**, quase todos consertos de defeitos do original:
+1. **o Etherium sai do tipo que a peça aceita** e só no quanto ela pede. O original pegava o último tipo que
+   houvesse na reserva, aceitasse a peça ou não;
+2. **um monte com mais do que a vez pede dá só uma coisa**, e o resto fica no chão. A Runa em Branco e o
+   Pergaminho também gastam só um;
+3. **o Pergaminho só fecha o feitiço com o guia completo**. No original ele fechava pela metade;
+4. **a Filactéria vale só para o feitiço em que foi jogada**; no original ela ficava presa ao altar;
+5. **o feitiço em andamento sobrevive a salvar e carregar** o mundo; o original o lia corrompido;
+6. **o Catalisador do arco** tem receita (arco no meio da gosma e do vinteum). O original tinha o item e
+   nenhuma receita;
+7. **a Cor pede a tinta da cor escolhida na Mesa**, que é onde o porte escolhe a cor. O original pedia a tinta
+   no altar e tirava a cor dela;
+8. **Legião e Erguer os Mortos**, que só existem no porte, ganharam receita: Legião pede pedra-da-lua, uma
+   Filactéria vazia, osso e 1000 de Etherium das trevas; Erguer os Mortos, osso, carne podre, essência da vida,
+   essência do fim e 1500 das trevas;
+9. **Náusea e Embaralhar Sinapses** não se fazem no altar, como no original, que as deixou sem receita: com
+   uma delas na frase, a Mesa avisa e não escreve a Receita. Ficam para os feitiços dos monstros.
+
+**Guardas** (`ArcanaAltarGameTest`, 10 provas): toda peça tem receita menos Náusea e Embaralhar; cada Vínculo
+pede o seu Catalisador; a Cor pede a tinta certa e não outra; a Receita tem as três partes, e a lista começa na
+Runa e acaba no Pergaminho; as duas figuras são achadas, com o teto certo (3 e 13), e uma escada virada, uma
+alavanca no chão ou um aumento diferente as desfazem; o **caminho inteiro**, da Runa ao feitiço, com um passo
+de Etherium e a alavanca desligada pelo altar, o nome da bigorna e uma Runa só gasta das três; o que não é a vez
+fica no chão e clicar no altar devolve o que foi comido; o púlpito mostra o próximo e avisa o feitiço grande
+demais; e a Invocação aceita a Filactéria cheia e não a vazia. As provas da Mesa, da Cor e da Filactéria na
+Mesa passaram a pôr o Livro e Pena e a ler a Receita.
+
+### A Aura do Outro Mundo e o Ajudante das Sombras
+
+A **Aura do Outro Mundo** (`BlockOtherworldAura`, aqui `otherworld_aura`) não tem receita: sai do **ritual do
+Outro Mundo**, a Transposição lançada num **Gerador Inerte** no meio da **cruz no anel** de giz, com seis coisas
+no chão — pó de vinteum purificado, capuz, manto, calças e botas de mago e um foco de jogador. O rito come os
+reagentes e o giz, e a Aura fica sendo **de quem lançou**. Posta à mão (pelo modo criativo), é de quem a pôs.
+
+- dureza 2, **sem corpo**, luz quinze, a mira de meio bloco; quebrada, **não deixa nada**;
+- o desenho é o do original: cinco quadros do `sc_auto` virados para a câmera, de 1,25 a 0,25, girando um para
+  cada lado e pulsando, tingidos de magenta e acesos no escuro;
+- Etherium **das trevas ou neutro**, reserva de 200, pede 100; não passa adiante.
+
+Quando um Altar de Criação **acorda**, ele chama **a primeira Aura** a até dez blocos dele; só uma ajuda cada
+altar. A Aura guarda os baús (tudo o que guarda coisas) **a até seis blocos** e, enquanto o altar trabalha:
+- gasta **1,25 de Etherium por batida**. Sem ele, o Ajudante some, e **o que levava some com ele**;
+- a cada vinte batidas olha o que o altar quer agora. Reagente: acha o primeiro baú que o tenha e manda o
+  Ajudante buscar; não achando, avisa e tenta de novo em vinte batidas, sem gastar. Etherium: manda ligar a
+  alavanca, e espera cem batidas. Fim do guia: busca o **Pergaminho**;
+- o altar dormindo, ela dorme e manda o Ajudante embora.
+
+O **Ajudante das Sombras** (`EntityShadowHelper`, aqui `shadow_helper`) é o bípede do jogo com a **pele de quem
+fez a Aura**, a 35% de opacidade, que leva na mão o que busca e um papel quando não busca nada. Ele anda até o
+baú, abre a tampa, tira **uma** coisa, espera um segundo, fecha, leva ao poço (dois blocos abaixo do altar),
+joga, espera mais um segundo e pede a próxima. Na vez do Etherium, anda até a alavanca e a liga. Abre portas.
+Não luta, não foge, não some de longe, não deixa nada ao morrer e **não se guarda**: ao carregar o mundo, some.
+
+**Desvios declarados**:
+1. **o Ajudante que morre é chamado outra vez** na próxima volta. No original a Aura parava até o altar dormir;
+2. **os baús são lidos pelo mesmo teste do altar** (o que o altar aceita, o Ajudante busca). O original exigia
+   a igualdade estrita do metadado e nunca achava, por exemplo, o mapa vazio do Retorno;
+3. **o Ajudante tira do baú o que entrega**. O original tirava um e entregava a pilha da receita, criando
+   coisas do nada;
+4. **perdido**, depois de trinta segundos sem chegar, ele larga o que levava e pede outra vez;
+5. o passo é **0,3**, um pouco mais rápido do que um zumbi; o do original, na conta da 1.7, era bem mais
+   ligeiro.
+
+### Os rituais do Retorno
+
+Na **cruz no anel** em volta dos pés de quem leva o Retorno, ele não volta à marca: vira ritual. O que está no
+chão conta numa roda de nove por nove, **na ordem em que foi jogado**.
+- **ao Portal**: três runas e nada mais. Quem leva vai ao **Receptáculo** deste mundo cujas runas dão a mesma
+  chave, chegando como pelo Portal. O rito come as runas e o giz. Sem Receptáculo que combine, avisa ("Nenhum
+  portal tem essas runas") e não gasta nada;
+- **chamar outro**: pó de vinteum e as runas de alguém. **Cada jogador tem três runas**, tiradas do número dele
+  e sempre as mesmas; a **Visão Verdadeira** as mostra acima da barra de quem olha para ele. O chamado vem ao
+  meio da cruz, **de qualquer mundo**. O rito come o que estiver no chão e deixa o giz. A si mesmo ninguém chama.
+
+**Desvios declarados**: o "chamar outro" do original estava quebrado duas vezes — a conta saía do nome e só
+acertava combinações de uma runa, e o rito levava quem lançava em vez do chamado. Aqui ele faz o que o compêndio
+diz. E o "ao Portal" do original travava o servidor quando nenhum Receptáculo combinava; aqui ele avisa.
+
+**Guardas** (`ArcanaOtherworldGameTest`, 9 provas): a Transposição faz a Aura do dono, come reagentes e giz; sem
+as botas não pega e nada se gasta; o **caminho inteiro sem mão nenhuma** — a Runa acorda o altar, o altar acorda
+a Aura, o Ajudante busca cada reagente no baú, liga a alavanca e traz o Pergaminho, e o feitiço sai com o baú
+vazio; o Ajudante vem com a cara do dono e some com o altar desfeito; sem Etherium não vem; o Retorno com três
+runas leva ao Portal certo e come runas e giz; fora de ordem não acha Portal e nada se gasta; o pó de vinteum com
+as runas de alguém o chama de longe e deixa o giz; e as runas de cada um são sempre as mesmas, ditas pela Visão.

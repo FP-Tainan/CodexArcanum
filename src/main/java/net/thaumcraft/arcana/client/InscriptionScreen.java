@@ -54,6 +54,11 @@ public class InscriptionScreen extends AbstractContainerScreen<InscriptionMenu> 
             casa(g, x + InscriptionMenu.RECIPE_X + i * 18 - 1, y + InscriptionMenu.RECIPE_Y - 1);
         }
         casa(g, x + InscriptionMenu.RESULT_X - 1, y + InscriptionMenu.RESULT_Y - 1);
+        casa(g, x + InscriptionMenu.BOOK_X - 1, y + InscriptionMenu.RESULT_Y - 1);
+        // a seta do livro para a receita
+        int setaX = x + InscriptionMenu.BOOK_X + 20, setaY = y + InscriptionMenu.RESULT_Y + 7;
+        g.fill(setaX, setaY, setaX + 10, setaY + 2, BORDA_ESCURA);
+        for (int i = 0; i < 4; i++) g.fill(setaX + 10 + i, setaY - 3 + i, setaX + 11 + i, setaY + 5 - i, BORDA_ESCURA);
 
         for (int linha = 0; linha < 3; linha++) {
             for (int coluna = 0; coluna < 9; coluna++) {
@@ -85,8 +90,18 @@ public class InscriptionScreen extends AbstractContainerScreen<InscriptionMenu> 
             fala = leitura.why();
             cor = ERRO;
         } else if (leitura.ok()) {
-            fala = Component.translatable("tc.spell.validate.good");
-            cor = BOM;
+            var feitiço = SpellValidator.buildWithData(this.menu.postas());
+            if (net.thaumcraft.arcana.altar.SpellRecipes.guide(feitiço) == null) {
+                // uma peça sem receita no original (o Embaralhar Sinapses, a Náusea) não se faz no altar
+                fala = Component.translatable("tc.inscription.not_in_altar");
+                cor = ERRO;
+            } else if (!this.menu.getSlot(InscriptionTableBlockEntity.BOOK).hasItem()) {
+                fala = Component.translatable("tc.inscription.needs_book");
+                cor = CALADO;
+            } else {
+                fala = Component.translatable("tc.spell.validate.good");
+                cor = BOM;
+            }
         } else {
             fala = Component.translatable("tc.spell.validate.nothing");
             cor = CALADO;

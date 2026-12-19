@@ -145,7 +145,45 @@ public final class ArcanaTable {
                 .icon(() -> new ItemStack(ArcanaItems.BOUND.get(BoundToolItem.Kind.PICKAXE)))
                 .parents("AA_SHAPES")
                 .pages(Page.text("tc.research_page.AA_BINDING.1"),
-                        Page.text("tc.research_page.AA_BINDING.2"))
+                        Page.text("tc.research_page.AA_BINDING.2"),
+                        Page.crafting("AABindingCatalyst"))
+                .register();
+
+        // o Altar de Criação: onde a receita vira feitiço
+        ThaumcraftApi.research("AA_CRAFTING_ALTAR", Arcana.CATEGORY)
+                .aspects(new AspectList().add(Aspects.MAGIC, 5).add(Aspects.CRAFT, 4).add(Aspects.ENERGY, 3))
+                .at(-2, -2)
+                .icon(() -> new ItemStack(ArcanaBlocks.CRAFTING_ALTAR))
+                .parents("AA_INSCRIPTION")
+                .pages(Page.text("tc.research_page.AA_CRAFTING_ALTAR.1"),
+                        Page.crafting("AACraftingAltar"),
+                        Page.text("tc.research_page.AA_CRAFTING_ALTAR.2"),
+                        Page.text("tc.research_page.AA_CRAFTING_ALTAR.3"),
+                        Page.text("tc.research_page.AA_CRAFTING_ALTAR.4"),
+                        Page.crafting("AASpellParchment"),
+                        Page.text("tc.research_page.AA_CRAFTING_ALTAR.5"))
+                .register();
+
+        // a Aura do Outro Mundo: o ritual da Transposição e o Ajudante das Sombras
+        ThaumcraftApi.research("AA_OTHERWORLD", Arcana.CATEGORY)
+                .aspects(new AspectList().add(Aspects.MAGIC, 4).add(Aspects.DARKNESS, 4).add(Aspects.SOUL, 3))
+                .at(-4, -2)
+                .icon(() -> new ItemStack(ArcanaBlocks.OTHERWORLD_AURA))
+                .parents("AA_CRAFTING_ALTAR")
+                .pages(Page.text("tc.research_page.AA_OTHERWORLD.1"),
+                        Page.text("tc.research_page.AA_OTHERWORLD.2"),
+                        Page.text("tc.research_page.AA_OTHERWORLD.3"))
+                .register();
+
+        // os rituais do Retorno, na mesma cruz no anel
+        ThaumcraftApi.research("AA_RECALL_RITUALS", Arcana.CATEGORY)
+                .aspects(new AspectList().add(Aspects.MAGIC, 4).add(Aspects.TRAVEL, 4).add(Aspects.ELDRITCH, 3))
+                .at(-4, 0)
+                .icon(() -> new ItemStack(ArcanaItems.itemOf(Essences.RECALL)))
+                .parents("AA_OTHERWORLD")
+                .round()
+                .pages(Page.text("tc.research_page.AA_RECALL_RITUALS.1"),
+                        Page.text("tc.research_page.AA_RECALL_RITUALS.2"))
                 .register();
     }
 
@@ -166,6 +204,23 @@ public final class ArcanaTable {
                         java.util.List.of(vidro), java.util.List.of(pedra), java.util.List.of(vidro),
                         java.util.List.of(pedra), java.util.List.of(livro), java.util.List.of(pedra),
                         java.util.List.of(pedra), java.util.List.of(pedra), java.util.List.of(pedra))));
+
+        var vinteum = new ItemStack(ArcanaItems.MATERIALS.get("vinteum_dust"));
+        ThaumcraftApi.bookRecipe("AACraftingAltar", ThaumcraftApi.crafting(
+                () -> new ItemStack(ArcanaBlocks.CRAFTING_ALTAR), 1, 2, java.util.List.of(
+                        java.util.List.of(vinteum), java.util.List.of(pedra))));
+        var graveto = new ItemStack(net.minecraft.world.item.Items.STICK);
+        ThaumcraftApi.bookRecipe("AASpellParchment", ThaumcraftApi.crafting(
+                () -> new ItemStack(ArcanaItems.SPELL_PARCHMENT), 1, 3, java.util.List.of(
+                        java.util.List.of(graveto), java.util.List.of(new ItemStack(net.minecraft.world.item.Items.PAPER)),
+                        java.util.List.of(graveto))));
+        var gosma = new ItemStack(net.minecraft.world.item.Items.SLIME_BALL);
+        ThaumcraftApi.bookRecipe("AABindingCatalyst", ThaumcraftApi.crafting(
+                () -> new ItemStack(ArcanaItems.BINDING_CATALYSTS.get(BoundToolItem.Kind.PICKAXE)), 3, 3, java.util.List.of(
+                        java.util.List.of(gosma), java.util.List.of(vinteum), java.util.List.of(gosma),
+                        java.util.List.of(gosma), java.util.List.of(new ItemStack(net.minecraft.world.item.Items.GOLDEN_PICKAXE)),
+                        java.util.List.of(gosma),
+                        java.util.List.of(gosma), java.util.List.of(vinteum), java.util.List.of(gosma))));
 
         var papel = new ItemStack(net.minecraft.world.item.Items.PAPER);
         var tinta = new ItemStack(net.minecraft.world.item.Items.INK_SAC);

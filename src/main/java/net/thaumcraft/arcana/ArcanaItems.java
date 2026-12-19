@@ -227,6 +227,16 @@ public final class ArcanaItems {
      * <p>Elas não se fabricam — quem as faz é a Forma do Vínculo, e quem as desfaz é a mana acabar. Não
      * empilham, porque cada uma leva dentro de si o feitiço que era.
      */
+    /**
+     * Os <b>Catalisadores de Vínculo</b>: o {@code ItemBindingCatalyst}, que eram seis metadados de um item.
+     * O Vínculo pede um no fim da receita, e é ele que escolhe a ferramenta.
+     */
+    public static final java.util.Map<BoundToolItem.Kind, Item> BINDING_CATALYSTS =
+            new java.util.EnumMap<>(BoundToolItem.Kind.class);
+
+    /** O <b>Pergaminho de Feitiço</b>: jogado no Altar de Criação, ele fecha o feitiço. */
+    public static Item SPELL_PARCHMENT;
+
     public static final java.util.Map<BoundToolItem.Kind, Item> BOUND =
             new java.util.EnumMap<>(BoundToolItem.Kind.class);
 
@@ -238,6 +248,11 @@ public final class ArcanaItems {
                     : register(qual.id(), properties -> new BoundToolItem(feitio(qual, properties), qual));
             BOUND.put(qual, item);
         }
+        // os Catalisadores de Vínculo: o último reagente do Vínculo no Altar de Criação, um por ferramenta
+        for (BoundToolItem.Kind qual : BoundToolItem.Kind.values()) {
+            BINDING_CATALYSTS.put(qual, register("binding_catalyst_" + qual.name().toLowerCase(java.util.Locale.ROOT), Item::new));
+        }
+        SPELL_PARCHMENT = register("spell_parchment", Item::new);
     }
 
     /**
@@ -460,7 +475,8 @@ public final class ArcanaItems {
         register("vinteum_torch", properties -> new net.minecraft.world.item.StandingAndWallBlockItem(ArcanaBlocks.VINTEUM_TORCH,
                 ArcanaBlocks.VINTEUM_WALL_TORCH, net.minecraft.core.Direction.DOWN, properties.useBlockDescriptionPrefix()));
         for (net.minecraft.world.level.block.Block bloco : new net.minecraft.world.level.block.Block[]{ArcanaBlocks.EVERSTONE, ArcanaBlocks.ILLUSION_BLOCK, ArcanaBlocks.ETHEREAL_ILLUSION_BLOCK,
-                ArcanaBlocks.SLIPSTREAM_GENERATOR, ArcanaBlocks.ARCANE_LECTERN}) {
+                ArcanaBlocks.SLIPSTREAM_GENERATOR, ArcanaBlocks.ARCANE_LECTERN, ArcanaBlocks.CRAFTING_ALTAR,
+                ArcanaBlocks.OTHERWORLD_AURA}) {
             register(BuiltInRegistries.BLOCK.getKey(bloco).getPath(), properties -> new net.minecraft.world.item.BlockItem(
                     bloco, properties.useBlockDescriptionPrefix()));
         }

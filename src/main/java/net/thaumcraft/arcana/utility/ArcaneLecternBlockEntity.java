@@ -60,6 +60,39 @@ public class ArcaneLecternBlockEntity extends BlockEntity {
         }
     }
 
+    // ------------------------------------------------------------------ o que o Altar de Criação mostra nele
+
+    /** O próximo reagente do altar, que flutua em cima do livro: o {@code tooltipStack} do original. */
+    private ItemStack next = ItemStack.EMPTY;
+    /** O altar está fazendo um feitiço e não há livro: o livro fantasma, vermelho. */
+    private boolean needsBook;
+    /** O feitiço do livro tem mais peças do que o altar aguenta: o livro tingido de vermelho. */
+    private boolean overpowered;
+
+    public ItemStack next() {
+        return this.next;
+    }
+
+    public boolean needsBook() {
+        return this.needsBook;
+    }
+
+    public boolean overpowered() {
+        return this.overpowered;
+    }
+
+    /** O altar avisa o que mostrar; só manda ao cliente quando muda. */
+    public void setAltarDisplay(ItemStack próximo, boolean semLivro, boolean demais) {
+        if (ItemStack.matches(this.next, próximo) && this.needsBook == semLivro && this.overpowered == demais) return;
+        this.next = próximo.copyWithCount(Math.min(1, próximo.getCount()));
+        this.needsBook = semLivro;
+        this.overpowered = demais;
+        this.setChanged();
+        if (this.level != null && !this.level.isClientSide()) {
+            this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), Block.UPDATE_CLIENTS);
+        }
+    }
+
     /** O {@code updateBookRender}: abre e folheia ao acaso. */
     public void clientTick(Level level) {
         RandomSource sorte = level.getRandom();
@@ -82,12 +115,18 @@ public class ArcaneLecternBlockEntity extends BlockEntity {
     protected void loadAdditional(ValueInput entrada) {
         super.loadAdditional(entrada);
         this.book = entrada.read("book", ItemStack.CODEC).orElse(ItemStack.EMPTY);
+        this.next = entrada.read("altar_next", ItemStack.CODEC).orElse(ItemStack.EMPTY);
+        this.needsBook = entrada.getBooleanOr("altar_needs_book", false);
+        this.overpowered = entrada.getBooleanOr("altar_overpowered", false);
     }
 
     @Override
     protected void saveAdditional(ValueOutput saída) {
         super.saveAdditional(saída);
         if (!this.book.isEmpty()) saída.store("book", ItemStack.CODEC, this.book);
+        if (!this.next.isEmpty()) saída.store("altar_next", ItemStack.CODEC, this.next);
+        if (this.needsBook) saída.putBoolean("altar_needs_book", true);
+        if (this.overpowered) saída.putBoolean("altar_overpowered", true);
     }
 
     @Override

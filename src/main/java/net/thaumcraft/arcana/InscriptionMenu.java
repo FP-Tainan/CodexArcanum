@@ -25,9 +25,12 @@ public class InscriptionMenu extends AbstractContainerMenu {
     public static final int RECIPE_X = 8;
     public static final int RECIPE_Y = 22;
 
-    /** E onde fica a casa do feitiço. */
-    public static final int RESULT_X = 80;
+    /** E onde fica a casa da receita. */
+    public static final int RESULT_X = 98;
     public static final int RESULT_Y = 52;
+
+    /** E a do Livro e Pena, à esquerda dela. */
+    public static final int BOOK_X = 62;
 
     public InscriptionMenu(int id, Inventory mochila) {
         this(id, mochila, new SimpleContainer(InscriptionTableBlockEntity.SIZE));
@@ -62,12 +65,21 @@ public class InscriptionMenu extends AbstractContainerMenu {
             }
 
             /**
-             * Tirar o feitiço não gasta a frase: ela fica escrita, e a mesa escreve outro igual na hora.
+             * Tirar a receita não gasta a frase: ela fica escrita, e a mesa escreve outra igual se houver mais
+             * livro. O que se gasta é um Livro e Pena.
              */
             @Override
             public void onTake(Player quem, ItemStack isso) {
-                if (mesa instanceof InscriptionTableBlockEntity tábua) tábua.reread();
+                if (mesa instanceof InscriptionTableBlockEntity tábua) tábua.taken(quem, isso);
                 super.onTake(quem, isso);
+            }
+        });
+
+        // a casa do Livro e Pena em que a receita se escreve
+        this.addSlot(new Slot(mesa, InscriptionTableBlockEntity.BOOK, BOOK_X, RESULT_Y, Slot.Section.CONTAINER) {
+            @Override
+            public boolean mayPlace(ItemStack isso) {
+                return isso.is(net.minecraft.world.item.Items.WRITABLE_BOOK);
             }
         });
 
@@ -117,9 +129,18 @@ public class InscriptionMenu extends AbstractContainerMenu {
         ItemStack cópia = pilha.copy();
 
         if (qual < mesaFim) {
-            // da mesa para a mochila
+            // da mesa para a mochila; a receita leva o nome de quem a tirou antes de sair da casa
+            if (qual == InscriptionTableBlockEntity.RESULT) {
+                InscriptionTableBlockEntity.sign(quem, pilha);
+                cópia = pilha.copy();
+            }
             if (!this.moveItemStackTo(pilha, mesaFim, this.slots.size(), true)) return ItemStack.EMPTY;
             casa.onQuickCraft(pilha, cópia);
+        } else if (pilha.is(net.minecraft.world.item.Items.WRITABLE_BOOK)) {
+            // o Livro e Pena vai para a casa dele
+            if (!this.moveItemStackTo(pilha, InscriptionTableBlockEntity.BOOK, InscriptionTableBlockEntity.BOOK + 1, false)) {
+                return ItemStack.EMPTY;
+            }
         } else {
             // e da mochila para as casas da frase, se for peça ou tinta
             if (!(pilha.getItem() instanceof SpellPartItem) && Modifiers.dye(pilha) == null

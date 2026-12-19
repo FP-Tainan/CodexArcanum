@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SVS",
+    "SAS",
+    "SVS"
+  ],
+  "key": { "S": "#c:slime_balls", "V": "thaumcraft:vinteum_dust", "A": "minecraft:golden_shovel" },
+  "result": { "id": "thaumcraft:binding_catalyst_shovel", "count": 1 }
+}

@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "formed=false": { "model": "thaumcraft:block/crafting_altar" },
+    "formed=true": { "model": "thaumcraft:block/crafting_altar_formed" }
+  }
+}

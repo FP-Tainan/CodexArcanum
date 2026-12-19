@@ -1846,6 +1846,10 @@ public final class Essences {
             if (!(alvo instanceof LivingEntity vivo)) return false;
             if (ArcanaEffects.blocksTeleport(quem) || ArcanaEffects.blocksTeleport(vivo)) return true;
 
+            // na cruz no anel, o Retorno é ritual: ao Portal, ou chamar alguém; e não volta para a marca
+            Boolean rito = net.thaumcraft.arcana.machine.Rituals.recall(level, gente, vivo);
+            if (rito != null) return rito;
+
             MarkData marca = MarkData.of(gente);
             if (!marca.posta()) {
                 gente.sendSystemMessage(net.minecraft.network.chat.Component.translatable("tc.spell.no_mark"));
@@ -1910,6 +1914,14 @@ public final class Essences {
             level.sendParticles(ParticleTypes.PORTAL, dele.x, dele.y + 1.0, dele.z, 16, 0.4, 0.8, 0.4, 0.1);
             level.sendParticles(ParticleTypes.PORTAL, meu.x, meu.y + 1.0, meu.z, 16, 0.4, 0.8, 0.4, 0.1);
             return true;
+        }
+
+        /** Num bloco, só o ritual do Outro Mundo: o Gerador Inerte na cruz no anel vira a Aura. */
+        @Override
+        public boolean onBlock(ServerLevel level, Spell feitiço, LivingEntity quem, BlockPos onde,
+                               Direction face, Vec3 batida) {
+            return quem instanceof net.minecraft.world.entity.player.Player gente
+                    && net.thaumcraft.arcana.machine.Rituals.otherworld(level, gente, onde);
         }
     });
 

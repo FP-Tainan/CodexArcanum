@@ -334,6 +334,25 @@ public final class ArcanaBlocks {
             Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Thaumcraft.id("arcane_lectern"),
                     new BlockEntityType<>(net.thaumcraft.arcana.utility.ArcaneLecternBlockEntity::new, Set.of(ARCANE_LECTERN)));
 
+    /** O <b>Altar de Criação</b>: pedra, dureza 2, como o {@code BlockCraftingAltar}. */
+    public static final Block CRAFTING_ALTAR = register("crafting_altar", properties ->
+            new net.thaumcraft.arcana.altar.CraftingAltarBlock(properties
+                    .mapColor(MapColor.STONE).strength(2.0f, 2.0f).sound(BlockSoundSets.STONE).noOcclusion()));
+
+    public static final BlockEntityType<net.thaumcraft.arcana.altar.CraftingAltarBlockEntity> CRAFTING_ALTAR_ENTITY =
+            Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Thaumcraft.id("crafting_altar"),
+                    new BlockEntityType<>(net.thaumcraft.arcana.altar.CraftingAltarBlockEntity::new, Set.of(CRAFTING_ALTAR)));
+
+    /** A <b>Aura do Outro Mundo</b>: dureza 2, sem corpo, luz quinze, e quebrada não deixa nada. */
+    public static final Block OTHERWORLD_AURA = register("otherworld_aura", properties ->
+            new net.thaumcraft.arcana.altar.OtherworldAuraBlock(properties
+                    .mapColor(MapColor.COLOR_MAGENTA).strength(2.0f, 2.0f).noCollision().noOcclusion()
+                    .lightLevel(estado -> 15).noLootTable().sound(BlockSoundSets.GLASS)));
+
+    public static final BlockEntityType<net.thaumcraft.arcana.altar.OtherworldAuraBlockEntity> OTHERWORLD_AURA_ENTITY =
+            Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Thaumcraft.id("otherworld_aura"),
+                    new BlockEntityType<>(net.thaumcraft.arcana.altar.OtherworldAuraBlockEntity::new, Set.of(OTHERWORLD_AURA)));
+
     /** A <b>Porta Selada por Feitiço</b>. */
     public static final Block SPELL_SEALED_DOOR = register("spell_sealed_door", properties ->
             new net.thaumcraft.arcana.keystone.SpellSealedDoorBlock(properties

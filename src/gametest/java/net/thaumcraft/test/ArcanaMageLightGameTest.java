@@ -163,20 +163,32 @@ public class ArcanaMageLightGameTest {
     }
 
     /** As botas do Passo de Luz deixam uma Luz de Mago branca na altura da cabeça, no escuro. */
-    @GameTest
+    @GameTest(maxTicks = 200)
     public void theLightStepLeavesMageLights(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
+        // uma cela de pedra fechada: a luz das provas vizinhas não entra, e o escuro é certo
+        for (int x = 1; x <= 3; x++) {
+            for (int y = 0; y <= 3; y++) {
+                for (int z = 1; z <= 3; z++) {
+                    boolean oco = x == 2 && z == 2 && (y == 1 || y == 2);
+                    helper.setBlock(new BlockPos(x, y, z), oco ? Blocks.AIR : Blocks.STONE);
+                }
+            }
+        }
         ServerPlayer quem = gente(helper);
         BlockPos onde = helper.absolutePos(new BlockPos(2, 1, 2));
         quem.snapTo(onde.getX() + 0.5, onde.getY(), onde.getZ() + 0.5, 0.0f, 0.0f);
         ItemStack botas = new ItemStack(Items.IRON_BOOTS);
         botas.set(ArcanaComponents.IMBUEMENTS, List.of(Imbuement.LIGHTSTEP.id()));
         quem.setItemSlot(EquipmentSlot.FEET, botas);
-        Imbuements.tick(quem);
-        BlockState luz = level.getBlockState(onde.above());
-        helper.assertTrue(luz.is(ArcanaBlocks.MAGE_LIGHT), "uma Luz de Mago na cabeça: " + luz);
-        helper.assertTrue(luz.getValue(MageLightBlock.COLOR) == DyeColor.WHITE, "branca");
-        helper.assertFalse(level.getBlockState(onde).is(Blocks.TORCH), "e nada de tocha no pé");
-        helper.succeed();
+        // espera a luz assentar na cela fechada: com a suíte inteira rodando, a luz do mundo demora
+        helper.succeedWhen(() -> {
+            helper.assertTrue(level.getMaxLocalRawBrightness(onde.above()) < 7, "a cela está escura");
+            Imbuements.tick(quem);
+            BlockState luz = level.getBlockState(onde.above());
+            helper.assertTrue(luz.is(ArcanaBlocks.MAGE_LIGHT), "uma Luz de Mago na cabeça: " + luz);
+            helper.assertTrue(luz.getValue(MageLightBlock.COLOR) == DyeColor.WHITE, "branca");
+            helper.assertFalse(level.getBlockState(onde).is(Blocks.TORCH), "e nada de tocha no pé");
+        });
     }
 }

@@ -60,6 +60,8 @@ public final class Arcana {
         ManaClock.init();
         net.thaumcraft.arcana.flicker.MoonstoneMeteors.init();
         net.thaumcraft.arcana.armor.Imbuements.init();
+        // a Visão Verdadeira mostra as runas de cada jogador, as que o Retorno pede para chamá-lo
+        net.thaumcraft.arcana.keystone.RuneSight.init();
         // a Filactéria de Cristal guarda um pouco de quem morre pela mão de quem a leva
         net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DEATH.register(
                 net.thaumcraft.arcana.utility.CrystalPhylacteryItem::onDeath);

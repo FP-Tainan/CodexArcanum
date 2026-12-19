@@ -286,8 +286,16 @@ public final class ArcanaEntities {
         return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, builder.build(key));
     }
 
+    /** O <b>Ajudante das Sombras</b> da Aura do Outro Mundo. */
+    public static final EntityType<net.thaumcraft.arcana.altar.ShadowHelperEntity> SHADOW_HELPER = register("shadow_helper",
+            EntityType.Builder.<net.thaumcraft.arcana.altar.ShadowHelperEntity>of(
+                    net.thaumcraft.arcana.altar.ShadowHelperEntity::new, net.minecraft.world.entity.MobCategory.MISC)
+                    .sized(0.6f, 1.8f).clientTrackingRange(8));
+
     /** Sem uso fora do porte: obriga a classe a ser carregada, e com ela o Projétil a se registrar. */
     public static void init() {
+        net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry.register(SHADOW_HELPER,
+                net.thaumcraft.arcana.altar.ShadowHelperEntity.attributes());
         net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry.register(FLICKER,
                 net.thaumcraft.arcana.flicker.FlickerEntity.attributes());
         net.thaumcraft.arcana.mob.ArcanaMobs.init();

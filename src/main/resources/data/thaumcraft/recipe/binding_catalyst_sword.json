@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SVS",
+    "SAS",
+    "SVS"
+  ],
+  "key": { "S": "#c:slime_balls", "V": "thaumcraft:purified_vinteum", "A": "minecraft:golden_sword" },
+  "result": { "id": "thaumcraft:binding_catalyst_sword", "count": 1 }
+}

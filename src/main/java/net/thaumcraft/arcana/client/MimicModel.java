@@ -28,6 +28,8 @@ import java.util.function.Predicate;
 /**
  * Os blocos que vestem a cara de outro: a <b>Pedra Eterna</b> com fachada e os <b>Blocos de Ilusão</b>.
  *
+ * <p>O <b>Altar de Criação</b> montado também: desenha o bloco cheio do material da figura e as runas por cima.
+ *
  * <p>O modelo de base (a figura própria do bloco) fica por baixo; quando há o que imitar, desenha-se o modelo do
  * outro bloco no lugar deste, com a tinta dele (a grama continua verde). A Pedra Eterna quebrada é desenhada
  * translúcida, na opacidade do relógio dela; a ilusão, para quem tem a Visão Verdadeira, mostra a figura própria.
@@ -66,7 +68,8 @@ public class MimicModel implements BlockStateModel {
     }
 
     private static boolean mimics(BlockState feitio) {
-        return feitio.is(ArcanaBlocks.EVERSTONE) || feitio.getBlock() instanceof IllusionBlock;
+        return feitio.is(ArcanaBlocks.EVERSTONE) || feitio.getBlock() instanceof IllusionBlock
+                || feitio.is(ArcanaBlocks.CRAFTING_ALTAR);
     }
 
     private static BlockStateModel modelOf(BlockState feitio) {
@@ -91,6 +94,15 @@ public class MimicModel implements BlockStateModel {
     @Override
     public void emitQuads(QuadEmitter emitter, BlockAndTintGetter level, BlockPos onde, BlockState feitio, RandomSource sorte,
                           Predicate<Direction> cullTest) {
+        if (feitio.is(ArcanaBlocks.CRAFTING_ALTAR)) {
+            // o altar montado: o bloco do material da figura por baixo, e as runas por cima
+            if (level.getBlockEntityRenderData(onde) instanceof net.thaumcraft.arcana.altar.CraftingAltarBlockEntity.Look olhar
+                    && olhar.material() != null) {
+                modelOf(olhar.material()).emitQuads(emitter, level, onde, olhar.material(), sorte, cullTest);
+            }
+            this.parent.emitQuads(emitter, level, onde, feitio, sorte, cullTest);
+            return;
+        }
         BlockState outro = drawn(level, onde, feitio);
         BlockStateModel modelo = outro != null ? modelOf(outro) : this.parent;
         BlockState comoQuem = outro != null ? outro : feitio;

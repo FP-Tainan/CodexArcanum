@@ -1,4 +1,25 @@
 {
+  "arcana_altar_component_added": {
+    "category": "blocks",
+    "sounds": [
+      "thaumcraft:arcana/altar/component_added"
+    ],
+    "subtitle": "subtitles.thaumcraft.arcana_altar_component_added"
+  },
+  "arcana_altar_create_spell": {
+    "category": "blocks",
+    "sounds": [
+      "thaumcraft:arcana/altar/create_spell"
+    ],
+    "subtitle": "subtitles.thaumcraft.arcana_altar_create_spell"
+  },
+  "arcana_inscription_take_book": {
+    "category": "blocks",
+    "sounds": [
+      "thaumcraft:arcana/altar/take_book"
+    ],
+    "subtitle": "subtitles.thaumcraft.arcana_inscription_take_book"
+  },
   "arcana_life_guardian_death": {
     "category": "hostile",
     "sounds": [

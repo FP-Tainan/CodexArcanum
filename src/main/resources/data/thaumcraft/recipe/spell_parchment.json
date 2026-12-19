@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S",
+    "P",
+    "S"
+  ],
+  "key": { "S": "minecraft:stick", "P": "minecraft:paper" },
+  "result": { "id": "thaumcraft:spell_parchment", "count": 1 }
+}

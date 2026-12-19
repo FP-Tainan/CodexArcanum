@@ -92,11 +92,12 @@ public class ArcanaSummonerGameTest {
         BlockPos mesa = new BlockPos(1, 2, 1);
         helper.setBlock(mesa, ArcanaBlocks.INSCRIPTION_TABLE);
         InscriptionTableBlockEntity tábua = helper.getBlockEntity(mesa, InscriptionTableBlockEntity.class);
+        tábua.setItem(InscriptionTableBlockEntity.BOOK, new ItemStack(net.minecraft.world.item.Items.WRITABLE_BOOK));
         tábua.setItem(0, new ItemStack(ArcanaItems.itemOf(Shapes.TOUCH)));
         tábua.setItem(1, new ItemStack(ArcanaItems.itemOf(Essences.SUMMON)));
         tábua.setItem(2, cheia(EntityTypes.COW));
         ItemStack saiu = tábua.getItem(InscriptionTableBlockEntity.RESULT);
-        Spell feitiço = SpellItem.spellOf(saiu);
+        Spell feitiço = net.thaumcraft.arcana.altar.SpellRecipeBook.read(saiu);
         helper.assertTrue(feitiço != null && feitiço.data("summon") != null, "a frase guardou o bicho: " + tábua.reading());
         helper.assertTrue(SummonerBlockEntity.creatureOf(feitiço) == EntityTypes.COW, "e é a vaca");
 

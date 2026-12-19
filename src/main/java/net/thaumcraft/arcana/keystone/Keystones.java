@@ -98,6 +98,28 @@ public final class Keystones {
         return lista;
     }
 
+    /**
+     * As <b>três runas de um jogador</b>, as que o Retorno pede para chamá-lo: tiradas do número dele, sempre as
+     * mesmas, e só das dezesseis de cor. A Visão Verdadeira as mostra.
+     *
+     * <p>No original a conta saía do nome e só acertava combinações de uma runa, e o rito chamava quem lançava em
+     * vez do chamado: aqui ele faz o que o compêndio diz.
+     */
+    public static List<ItemStack> playerRunes(java.util.UUID número) {
+        long bits = número.getMostSignificantBits() ^ número.getLeastSignificantBits();
+        List<ItemStack> runas = new ArrayList<>(RUNES);
+        for (int casa = 0; casa < RUNES; casa++) {
+            int i = (int) ((bits >>> (casa * 4)) & 15);
+            runas.add(new ItemStack(ArcanaItems.RUNES.get(DyeColor.byId(i))));
+        }
+        return runas;
+    }
+
+    /** A chave das runas de um jogador. */
+    public static long playerKey(java.util.UUID número) {
+        return key(playerRunes(número));
+    }
+
     public static long keyOf(ItemStack pedra) {
         return pedra.is(ArcanaItems.KEYSTONE) ? key(runesOf(pedra)) : 0L;
     }

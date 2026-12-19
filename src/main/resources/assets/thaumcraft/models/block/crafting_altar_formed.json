@@ -1,0 +1,21 @@
+{
+  "textures": {
+    "runes": "thaumcraft:block/rune_stone",
+    "particle": "thaumcraft:block/caster_rune_side"
+  },
+  "elements": [
+    {
+      "from": [-0.01, -0.01, -0.01],
+      "to": [16.01, 16.01, 16.01],
+      "shade": false,
+      "faces": {
+        "down": { "texture": "#runes" },
+        "up": { "texture": "#runes" },
+        "north": { "texture": "#runes" },
+        "south": { "texture": "#runes" },
+        "west": { "texture": "#runes" },
+        "east": { "texture": "#runes" }
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "V",
+    "S"
+  ],
+  "key": { "V": "thaumcraft:vinteum_dust", "S": "minecraft:stone" },
+  "result": { "id": "thaumcraft:crafting_altar", "count": 1 }
+}

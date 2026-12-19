@@ -62,6 +62,11 @@ public final class ArcanaMobSounds {
     public static final SoundEvent ENDER_GUARDIAN_ROAR = register("arcana_ender_guardian_roar");
     public static final SoundEvent ENDER_GUARDIAN_FLAP = register("arcana_ender_guardian_flap");
 
+    // o Altar de Criação e a Mesa de Inscrição: os sons de misc/craftingaltar e misc/inscriptiontable
+    public static final SoundEvent ALTAR_COMPONENT_ADDED = register("arcana_altar_component_added");
+    public static final SoundEvent ALTAR_CREATE_SPELL = register("arcana_altar_create_spell");
+    public static final SoundEvent INSCRIPTION_TAKE_BOOK = register("arcana_inscription_take_book");
+
     private ArcanaMobSounds() {
     }
 

@@ -145,6 +145,14 @@ public final class Rituals {
         RITES.put("light", new Rite(PURIFICATION, List.of(
                 () -> new ItemStack(ArcanaItems.MATERIALS.get("moonstone")),
                 () -> new ItemStack(ArcanaItems.FOCI.get("focus_mana")))));
+        // a Transposição num Gerador Inerte, na cruz no anel: vira a Aura do Outro Mundo
+        RITES.put("transplace", new Rite(RINGED_CROSS, List.of(
+                () -> new ItemStack(ArcanaItems.MATERIALS.get("purified_vinteum")),
+                () -> new ItemStack(ArcanaItems.MAGE_HOOD),
+                () -> new ItemStack(ArcanaItems.MAGE_ROBES),
+                () -> new ItemStack(ArcanaItems.MAGE_LEGGINGS),
+                () -> new ItemStack(ArcanaItems.MAGE_BOOTS),
+                () -> new ItemStack(ArcanaItems.FOCI.get("focus_player")))));
         // a Vida por Mana, a Distorção Astral e a Fenda, num gerador de monstros, o esvaziam: vira o Gerador Inerte
         for (String essência : new String[]{"life_tap", "astral_distortion", "rift"}) {
             RITES.put(essência, new Rite(CORRUPTION, List.of(
@@ -186,9 +194,120 @@ public final class Rituals {
 
     /** Os montes caídos na roda: sete por sete, no andar do meio. */
     public static List<ItemEntity> onTheGround(Level level, BlockPos meio) {
-        AABB roda = new AABB(meio.getX() - RADIUS, meio.getY(), meio.getZ() - RADIUS,
-                meio.getX() + RADIUS + 1, meio.getY() + 1, meio.getZ() + RADIUS + 1);
-        return level.getEntitiesOfClass(ItemEntity.class, roda, ItemEntity::isAlive);
+        return onTheGround(level, meio, RADIUS);
+    }
+
+    /**
+     * Os montes caídos numa roda de outro raio, do mais velho para o mais novo: a ordem em que foram jogados,
+     * que é a das runas do Retorno.
+     */
+    public static List<ItemEntity> onTheGround(Level level, BlockPos meio, int raio) {
+        AABB roda = new AABB(meio.getX() - raio, meio.getY(), meio.getZ() - raio,
+                meio.getX() + raio + 1, meio.getY() + 1, meio.getZ() + raio + 1);
+        List<ItemEntity> montes = new ArrayList<>(level.getEntitiesOfClass(ItemEntity.class, roda, ItemEntity::isAlive));
+        montes.sort(java.util.Comparator.comparingInt((ItemEntity monte) -> monte.tickCount).reversed());
+        return montes;
+    }
+
+    /** O raio do Retorno: a largura da cruz no anel, como no original. */
+    public static final int RECALL_RADIUS = 4;
+
+    /**
+     * Os rituais do <b>Retorno</b>, na cruz no anel em volta dos pés de quem leva o feitiço:
+     * <ul>
+     *   <li><b>ao Portal</b>: três runas no chão e nenhum pó de vinteum. Quem leva vai ao Receptáculo deste mundo
+     *       cujas runas dão a mesma chave, na ordem em que foram jogadas. O rito come as runas e o giz;
+     *   <li><b>chamar outro</b>: pó de vinteum e as runas de alguém. Quem tem essas runas — cada jogador tem três,
+     *       que a Visão Verdadeira mostra — vem ao meio da cruz, de qualquer mundo. O rito come o que estiver no
+     *       chão e deixa o giz.
+     * </ul>
+     *
+     * @return {@code null} se não houver cruz desenhada (o Retorno segue para a marca); senão, se o rito pegou
+     */
+    public static @org.jetbrains.annotations.Nullable Boolean recall(ServerLevel level, net.minecraft.world.entity.player.Player quem,
+                                                                     net.minecraft.world.entity.LivingEntity alvo) {
+        BlockPos meio = BlockPos.containing(alvo.getX(), alvo.getY(), alvo.getZ());
+        if (!RINGED_CROSS.checkStructure(level, meio)) return null;
+        List<ItemEntity> montes = onTheGround(level, meio, RECALL_RADIUS);
+        Item vinteum = ArcanaItems.MATERIALS.get("vinteum_dust");
+        boolean chamar = montes.stream().anyMatch(monte -> monte.getItem().is(vinteum));
+        List<ItemStack> runas = new ArrayList<>();
+        for (ItemEntity monte : montes) {
+            if (net.thaumcraft.arcana.keystone.Keystones.isRune(monte.getItem())) runas.add(monte.getItem());
+        }
+        long chave = net.thaumcraft.arcana.keystone.Keystones.key(runas);
+        if (!chamar) {
+            if (montes.size() != 3 || runas.size() != 3) return false;
+            BlockPos portal = null;
+            for (BlockPos p : net.thaumcraft.arcana.keystone.KeystoneReceptacleBlockEntity.portals(level)) {
+                if (level.getBlockEntity(p) instanceof net.thaumcraft.arcana.keystone.KeystoneReceptacleBlockEntity lá
+                        && net.thaumcraft.arcana.keystone.Keystones.key(lá.runes()) == chave) {
+                    portal = p;
+                    break;
+                }
+            }
+            if (portal == null) {
+                quem.sendSystemMessage(net.minecraft.network.chat.Component.translatable("tc.spell.no_matching_gate"));
+                return false;
+            }
+            for (ItemEntity monte : montes) monte.discard();
+            consumeFigure(new Rite(RINGED_CROSS, List.of()), level, meio);
+            float olhar = level.getBlockEntity(portal) instanceof net.thaumcraft.arcana.keystone.KeystoneReceptacleBlockEntity lá
+                    ? lá.facing().toYRot() : alvo.getYRot();
+            alvo.teleportTo(level, portal.getX() + 0.5, portal.getY() - alvo.getBbHeight(), portal.getZ() + 0.5,
+                    java.util.Set.of(), olhar, alvo.getXRot(), false);
+            alvo.resetFallDistance();
+            level.playSound(null, portal, net.minecraft.sounds.SoundEvents.ENDERMAN_TELEPORT,
+                    net.minecraft.sounds.SoundSource.PLAYERS, 1.0f, 1.0f);
+            return true;
+        }
+        if (runas.isEmpty()) return false;
+        net.minecraft.server.level.ServerPlayer achado = null;
+        for (net.minecraft.server.level.ServerPlayer gente : level.getServer().getPlayerList().getPlayers()) {
+            if (net.thaumcraft.arcana.keystone.Keystones.playerKey(gente.getUUID()) == chave) {
+                achado = gente;
+                break;
+            }
+        }
+        if (achado == null) {
+            quem.sendSystemMessage(net.minecraft.network.chat.Component.translatable("tc.spell.no_matching_player"));
+            return false;
+        }
+        if (achado == quem) {
+            quem.sendSystemMessage(net.minecraft.network.chat.Component.translatable("tc.spell.cant_summon_self"));
+            return false;
+        }
+        for (ItemEntity monte : montes) monte.discard();
+        achado.teleportTo(level, meio.getX() + 0.5, meio.getY(), meio.getZ() + 0.5, java.util.Set.of(),
+                achado.getYRot(), achado.getXRot(), false);
+        achado.resetFallDistance();
+        level.playSound(null, meio, net.minecraft.sounds.SoundEvents.ENDERMAN_TELEPORT,
+                net.minecraft.sounds.SoundSource.PLAYERS, 1.0f, 1.0f);
+        return true;
+    }
+
+    /**
+     * O ritual do Outro Mundo: a Transposição lançada num Gerador Inerte no meio da cruz no anel, com pó de
+     * vinteum purificado, as quatro peças da roupa de mago e um foco de jogador no chão. O rito come reagentes e
+     * giz, e o gerador vira a <b>Aura do Outro Mundo</b>, de quem lançou.
+     *
+     * @return se o rito pegou
+     */
+    public static boolean otherworld(ServerLevel level, net.minecraft.world.entity.player.Player quem, BlockPos onde) {
+        if (!level.getBlockState(onde).is(ArcanaBlocks.INERT_SPAWNER)) return false;
+        Rite rito = RITES.get("transplace");
+        if (!check(level, rito, onde)) return false;
+        consumeReagents(level, onde);
+        consumeFigure(rito, level, onde);
+        level.setBlockAndUpdate(onde, ArcanaBlocks.OTHERWORLD_AURA.defaultBlockState());
+        if (level.getBlockEntity(onde) instanceof net.thaumcraft.arcana.altar.OtherworldAuraBlockEntity aura) {
+            aura.setOwner(quem.getGameProfile().name());
+        }
+        level.sendParticles(net.minecraft.core.particles.ParticleTypes.WITCH, onde.getX() + 0.5, onde.getY() + 0.5,
+                onde.getZ() + 0.5, 40, 0.5, 0.5, 0.5, 0.05);
+        level.playSound(null, onde, net.minecraft.sounds.SoundEvents.ENDERMAN_TELEPORT,
+                net.minecraft.sounds.SoundSource.BLOCKS, 1.0f, 0.6f);
+        return true;
     }
 
     /** Um monte para cada reagente, e nenhum a mais. */

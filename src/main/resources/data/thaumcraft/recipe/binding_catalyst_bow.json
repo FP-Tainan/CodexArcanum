@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SVS",
+    "SAS",
+    "SVS"
+  ],
+  "key": { "S": "#c:slime_balls", "V": "thaumcraft:vinteum_dust", "A": "minecraft:bow" },
+  "result": { "id": "thaumcraft:binding_catalyst_bow", "count": 1 }
+}

@@ -19,6 +19,14 @@ public final class ArcanaComponents {
             builder -> builder.persistent(Spell.CODEC).networkSynchronized(Spell.STREAM_CODEC));
 
     /**
+     * O feitiço de uma <b>Receita de Feitiço</b>: o livro que a Mesa de Inscrição escreve e o Altar de Criação
+     * lê no púlpito. No original são os {@code spell_combo}, {@code output_combo} e companhia do NBT do livro;
+     * aqui é a frase, e o altar tira dela o que pedir.
+     */
+    public static final DataComponentType<Spell> SPELL_RECIPE = register("spell_recipe",
+            builder -> builder.persistent(Spell.CODEC).networkSynchronized(Spell.STREAM_CODEC));
+
+    /**
      * O bloco que o <b>Colocar Bloco</b> aprendeu a pôr.
      *
      * <p>No original é um par de números no NBT da varinha ({@code PlaceBlockID} e {@code PlaceMeta}); aqui é

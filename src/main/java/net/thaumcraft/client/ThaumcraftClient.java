@@ -881,6 +881,10 @@ public class ThaumcraftClient implements ClientModInitializer {
                 net.thaumcraft.arcana.ArcanaBlocks.ARCANE_LECTERN_ENTITY,
                 net.thaumcraft.arcana.client.ArcaneLecternRenderer::new);
         ClientRegistries.blockEntity(net.thaumcraft.arcana.ArcanaBlocks.SUMMONER_ENTITY, net.thaumcraft.arcana.client.SummonerRenderer::new);
+        ClientRegistries.blockEntity(net.thaumcraft.arcana.ArcanaBlocks.OTHERWORLD_AURA_ENTITY,
+                net.thaumcraft.arcana.client.OtherworldAuraRenderer::new);
+        ClientRegistries.entity(net.thaumcraft.arcana.ArcanaEntities.SHADOW_HELPER,
+                net.thaumcraft.arcana.client.ShadowHelperRenderer::new);
         net.thaumcraft.arcana.client.MimicModel.init();
         // o livro do atril se lê na mesma tela de quando está na mão
         net.thaumcraft.arcana.utility.ArcaneLecternBlock.reader = livro -> {

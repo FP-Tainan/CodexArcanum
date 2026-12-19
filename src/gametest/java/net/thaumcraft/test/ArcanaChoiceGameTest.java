@@ -116,6 +116,7 @@ public class ArcanaChoiceGameTest {
             return;
         }
 
+        tábua.setItem(InscriptionTableBlockEntity.BOOK, new ItemStack(net.minecraft.world.item.Items.WRITABLE_BOOK));
         tábua.setItem(0, new ItemStack(ArcanaItems.itemOf(Shapes.PROJECTILE)));
         tábua.setItem(1, new ItemStack(ArcanaItems.itemOf(Essences.FIRE_DAMAGE)));
         tábua.setItem(2, new ItemStack(ArcanaItems.itemOf(Modifiers.COLOUR)));
@@ -131,7 +132,7 @@ public class ArcanaChoiceGameTest {
             helper.fail("e sair feitiço");
             return;
         }
-        Integer cor = SpellItem.spellOf(saiu).data(Modifiers.COLOUR.name());
+        Integer cor = net.thaumcraft.arcana.altar.SpellRecipeBook.read(saiu).data(Modifiers.COLOUR.name());
         if (cor == null || cor != 4312372) helper.fail("com o verde-limão do original, e deu " + cor);
         helper.succeed();
     }

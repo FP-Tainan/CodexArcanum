@@ -22,21 +22,26 @@ import java.util.List;
 /**
  * A <b>Mesa de Inscrição</b>: a {@code TileEntityInscriptionTable} do Ars Magica 2.
  *
- * <p>É onde um feitiço deixa de ser ideia e vira coisa. Põem-se as peças em fila — a Forma primeiro, depois as
- * Essências e os Modificadores dela —, e a mesa lê a frase, diz se ela faz sentido, e escreve o feitiço.
+ * <p>É onde um feitiço deixa de ser ideia e vira <b>receita</b>. Põem-se as peças em fila — a Forma primeiro,
+ * depois as Essências e os Modificadores dela —, e a mesa lê a frase e diz se ela faz sentido. Com um <b>Livro e
+ * Pena</b> na casa do livro, ela escreve a <b>Receita de Feitiço</b>: o livro que vai no púlpito do Altar de
+ * Criação, onde o feitiço é feito de fato. É o caminho do original, onde a mesa só escreve e quem faz é o altar.
  *
  * <p><b>Ela não gasta as peças.</b> No original elas nem sequer são coisas: são <i>perícias</i>, aprendidas
- * numa árvore, e quem as sabe escreve com elas quantos feitiços quiser. Aqui viraram itens — porque a árvore
- * não está portada — mas o espírito fica: a mesa lê e devolve.
+ * numa árvore, e quem as sabe escreve com elas quantos feitiços quiser. Aqui viraram itens, mas o espírito
+ * fica: a mesa lê e devolve. O que ela gasta é o livro.
  */
 public class InscriptionTableBlockEntity extends BlockEntity implements Container, MenuProvider {
     /** Quantas peças cabem numa frase: as nove casas da mesa. */
     public static final int RECIPE_SIZE = 9;
 
-    /** E a casa de onde sai o feitiço escrito. */
+    /** E a casa de onde sai a receita escrita. */
     public static final int RESULT = RECIPE_SIZE;
 
-    public static final int SIZE = RECIPE_SIZE + 1;
+    /** E a do Livro e Pena em que ela se escreve. */
+    public static final int BOOK = RECIPE_SIZE + 1;
+
+    public static final int SIZE = RECIPE_SIZE + 2;
 
     private final NonNullList<ItemStack> itens = NonNullList.withSize(SIZE, ItemStack.EMPTY);
 
@@ -97,23 +102,44 @@ public class InscriptionTableBlockEntity extends BlockEntity implements Containe
     }
 
     /**
-     * Relê a frase e escreve — ou apaga — o feitiço da casa de saída.
+     * Relê a frase e escreve — ou apaga — a receita da casa de saída.
      *
      * <p>Corre a cada mexida numa casa, que é o que faz a mesa responder enquanto se escreve em vez de só no
-     * fim.
+     * fim. Só escreve com a frase boa, com um Livro e Pena na casa do livro, e se toda peça da frase se fizer
+     * no altar.
      */
     public void reread() {
         List<SpellValidator.Posta> postas = this.postas();
         this.leitura = SpellValidator.validateWithData(postas);
 
-        if (!this.leitura.ok()) {
+        if (!this.leitura.ok() || !this.itens.get(BOOK).is(net.minecraft.world.item.Items.WRITABLE_BOOK)) {
             this.itens.set(RESULT, ItemStack.EMPTY);
         } else {
             Spell feitiço = SpellValidator.buildWithData(postas);
-            this.itens.set(RESULT,
-                    SpellItem.write(new ItemStack(ArcanaItems.SPELL), feitiço));
+            this.itens.set(RESULT, net.thaumcraft.arcana.altar.SpellRecipes.guide(feitiço) == null
+                    ? ItemStack.EMPTY : net.thaumcraft.arcana.altar.SpellRecipeBook.write(feitiço, ""));
         }
         this.setChanged();
+    }
+
+    /**
+     * A receita foi tirada: ela leva o nome de quem a tirou, como o livro do original, e gasta um Livro e Pena.
+     * A frase fica, pronta para outra receita.
+     */
+    public void taken(Player quem, ItemStack receita) {
+        sign(quem, receita);
+        this.itens.get(BOOK).shrink(1);
+        this.reread();
+    }
+
+    /** Põe o nome de quem a tirou na capa da receita. */
+    public static void sign(Player quem, ItemStack receita) {
+        var dentro = receita.get(net.minecraft.core.component.DataComponents.WRITTEN_BOOK_CONTENT);
+        if (dentro != null && dentro.author().isEmpty()) {
+            receita.set(net.minecraft.core.component.DataComponents.WRITTEN_BOOK_CONTENT,
+                    new net.minecraft.world.item.component.WrittenBookContent(dentro.title(),
+                            quem.getName().getString(), dentro.generation(), dentro.pages(), dentro.resolved()));
+        }
     }
 
     // ------------------------------------------------------------------ o baú
@@ -162,10 +188,17 @@ public class InscriptionTableBlockEntity extends BlockEntity implements Containe
         this.leitura = SpellValidator.Result.EMPTY;
     }
 
-    /** Só peças de feitiço entram nas casas da frase. */
+    /** Só peças de feitiço entram nas casas da frase, e só Livro e Pena na do livro. */
     @Override
     public boolean canPlaceItem(int qual, ItemStack isso) {
+        if (qual == BOOK) return isso.is(net.minecraft.world.item.Items.WRITABLE_BOOK);
         return qual != RESULT && isso.getItem() instanceof SpellPartItem;
+    }
+
+    /** A receita só sai pela mão: um funil que a puxasse não gastaria o livro. */
+    @Override
+    public boolean canTakeItem(Container destino, int qual, ItemStack isso) {
+        return qual != RESULT;
     }
 
     // ------------------------------------------------------------------ a tela

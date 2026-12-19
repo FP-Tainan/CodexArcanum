@@ -110,7 +110,9 @@ public class OccultaGhostGameTest {
         tinha = vestido.getHealth();
         if (!espectro.doHurtTarget(level, vestido)) helper.fail("e devia pegar no de netherita também");
         float perdeuVestido = tinha - vestido.getHealth();
-        if (Math.abs(perdeuVestido - perdeuPelado) > 0.01f) {
+        // cada um perde a sua parte da vida inteira: um zumbi líder nasce com mais vida, e perde mais
+        float deviaVestido = vestido.getMaxHealth() * SpectreEntity.QUANTO;
+        if (Math.abs(perdeuVestido - deviaVestido) > 0.01f) {
             helper.fail("a armadura não devia valer nada: pelado " + perdeuPelado
                     + ", de netherita " + perdeuVestido);
         }

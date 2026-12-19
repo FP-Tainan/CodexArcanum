@@ -13,6 +13,9 @@ import net.thaumcraft.arcana.Modifiers;
 import net.thaumcraft.arcana.Shapes;
 import net.thaumcraft.arcana.Spell;
 import net.thaumcraft.arcana.SpellItem;
+import net.thaumcraft.arcana.altar.SpellRecipeBook;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.Items;
 import net.thaumcraft.arcana.SpellPart;
 import net.thaumcraft.arcana.SpellPartItem;
 import net.thaumcraft.arcana.SpellParts;
@@ -166,7 +169,10 @@ public class ArcanaInscriptionGameTest {
 
     // ------------------------------------------------------------------ a mesa
 
-    /** A mesa lê a frase das casas e escreve o feitiço na casa de saída. */
+    /**
+     * A mesa lê a frase das casas e, com um Livro e Pena na casa do livro, escreve a <b>Receita</b> do feitiço
+     * na casa de saída: o feitiço mesmo sai do Altar de Criação.
+     */
     @GameTest(maxTicks = 60)
     public void theTableWritesTheSpell(GameTestHelper helper) {
         BlockPos onde = new BlockPos(2, 2, 2);
@@ -181,12 +187,32 @@ public class ArcanaInscriptionGameTest {
         mesa.setItem(1, new ItemStack(ArcanaItems.itemOf(Essences.FIRE_DAMAGE)));
 
         if (!mesa.reading().ok()) helper.fail("a frase devia fechar");
+        if (!mesa.getItem(InscriptionTableBlockEntity.RESULT).isEmpty()) {
+            helper.fail("mas sem Livro e Pena nada sai: a mesa não dá mais feitiço de graça");
+        }
+        mesa.setItem(InscriptionTableBlockEntity.BOOK, new ItemStack(Items.WRITABLE_BOOK));
         ItemStack saiu = mesa.getItem(InscriptionTableBlockEntity.RESULT);
         if (saiu.isEmpty()) {
-            helper.fail("e sair um feitiço");
+            helper.fail("e com ele sai a Receita");
             return;
         }
-        Spell feitiço = SpellItem.spellOf(saiu);
+        if (!saiu.is(Items.WRITTEN_BOOK)) helper.fail("um livro escrito");
+        Spell feitiço = SpellRecipeBook.read(saiu);
+        if (feitiço == null) {
+            helper.fail("que guarda o feitiço");
+            return;
+        }
+        if (saiu.get(DataComponents.WRITTEN_BOOK_CONTENT) == null
+                || saiu.get(DataComponents.WRITTEN_BOOK_CONTENT).pages().size() < 2) {
+            helper.fail("e tem páginas: a combinação, os materiais e as afinidades");
+        }
+        // tirar a Receita gasta o livro e assina com o nome de quem tirou
+        net.minecraft.world.entity.player.Player quem = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        mesa.removeItemNoUpdate(InscriptionTableBlockEntity.RESULT);
+        mesa.taken(quem, saiu);
+        if (!mesa.getItem(InscriptionTableBlockEntity.BOOK).isEmpty()) helper.fail("o Livro e Pena vai junto");
+        if (!mesa.getItem(InscriptionTableBlockEntity.RESULT).isEmpty()) helper.fail("e sem outro não sai outra");
+        if (saiu.get(DataComponents.WRITTEN_BOOK_CONTENT).author().isEmpty()) helper.fail("a Receita vem assinada");
         if (feitiço.stages().size() != 1) helper.fail("de uma etapa");
         if (feitiço.first().shape() != Shapes.TOUCH) helper.fail("com a Forma de Toque");
 
@@ -205,6 +231,7 @@ public class ArcanaInscriptionGameTest {
             return;
         }
 
+        mesa.setItem(InscriptionTableBlockEntity.BOOK, new ItemStack(Items.WRITABLE_BOOK));
         // uma Zona sozinha: principum no fim
         mesa.setItem(0, new ItemStack(ArcanaItems.itemOf(Shapes.ZONE)));
         mesa.setItem(1, new ItemStack(ArcanaItems.itemOf(Essences.FIRE_DAMAGE)));
@@ -243,10 +270,11 @@ public class ArcanaInscriptionGameTest {
             return;
         }
 
+        mesa.setItem(InscriptionTableBlockEntity.BOOK, new ItemStack(Items.WRITABLE_BOOK, 2));
         mesa.setItem(0, new ItemStack(ArcanaItems.itemOf(Shapes.SELF)));
         mesa.setItem(1, new ItemStack(ArcanaItems.itemOf(Essences.HEAL)));
 
-        // tirar o feitiço e reler: a frase continua lá e escreve outro igual
+        // tirar a Receita e reler: a frase continua lá e, com outro livro, escreve outra igual
         mesa.removeItemNoUpdate(InscriptionTableBlockEntity.RESULT);
         mesa.reread();
 
@@ -254,7 +282,7 @@ public class ArcanaInscriptionGameTest {
             helper.fail("as peças ficam na mesa");
         }
         if (mesa.getItem(InscriptionTableBlockEntity.RESULT).isEmpty()) {
-            helper.fail("e a mesa escreve outro feitiço igual");
+            helper.fail("e a mesa escreve outra Receita igual");
         }
 
         helper.setBlock(onde, Blocks.AIR.defaultBlockState());
