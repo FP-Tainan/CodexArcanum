@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MMM",
+    "MVM",
+    "MMM"
+  ],
+  "key": {
+    "M": "minecraft:redstone",
+    "V": "thaumcraft:vinteum_dust"
+  },
+  "result": {
+    "id": "thaumcraft:redstone_inlay",
+    "count": 4
+  }
+}

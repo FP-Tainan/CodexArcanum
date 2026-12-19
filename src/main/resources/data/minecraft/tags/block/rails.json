@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "thaumcraft:redstone_inlay",
+    "thaumcraft:iron_inlay",
+    "thaumcraft:gold_inlay"
+  ]
+}

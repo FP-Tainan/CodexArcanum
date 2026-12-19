@@ -38,6 +38,7 @@ public final class ArcanaMobs {
      */
     public static void init() {
         ArcanaMobSounds.init();
+        net.thaumcraft.arcana.boss.GuardianSummons.init();
         var foraCogumelo = BiomeSelectors.foundInOverworld().and(BiomeSelectors.tag(ConventionalBiomeTags.IS_MUSHROOM).negate());
         BiomeModifications.addSpawn(foraCogumelo, MobCategory.MONSTER, ArcanaEntities.MANA_ELEMENTAL, 2, 1, 1);
         BiomeModifications.addSpawn(foraCogumelo, MobCategory.MONSTER, ArcanaEntities.MANA_CREEPER, 3, 1, 1);

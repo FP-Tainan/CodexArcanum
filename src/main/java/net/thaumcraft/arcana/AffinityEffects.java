@@ -342,6 +342,9 @@ public final class AffinityEffects {
     public static float hurt(LivingEntity levou, DamageSource fonte, float dano) {
         if (!(levou.level() instanceof ServerLevel level)) return dano;
 
+        // o soco da Armadura da Terra, que o original punha no mesmo evento
+        dano = net.thaumcraft.arcana.boss.GuardianRelics.hurt(levou, fonte, dano);
+
         // o que quem bateu faz, se bateu de mão vazia
         if (fonte.getEntity() instanceof Player bateu && bateu.getMainHandItem().isEmpty()) {
             AffinityData dele = AffinityData.of(bateu);

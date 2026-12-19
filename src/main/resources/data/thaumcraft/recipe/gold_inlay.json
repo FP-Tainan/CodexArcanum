@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MMM",
+    "MVM",
+    "MMM"
+  ],
+  "key": {
+    "M": "minecraft:gold_ingot",
+    "V": "thaumcraft:purified_vinteum"
+  },
+  "result": {
+    "id": "thaumcraft:gold_inlay",
+    "count": 4
+  }
+}

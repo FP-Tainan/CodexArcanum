@@ -15840,3 +15840,106 @@ O `ArcanaMagesGameTest`, com doze:
 
 E o `ArcanaMagesClientTest`, com duas fotos: os seis bichos em fila à noite, com os ovos e o chifre na barra; e a
 Hécate e a vaca de perto.
+
+## A outra metade do Ars Magica 2 — Fatia 19: os Guardiões da Terra e da Água (2026-12-19)
+
+O começo do ponto 10 do inventário: a base comum dos dez Guardiões, os dois primeiros deles, as incrustações que
+os chamam e as duas relíquias que eles largam.
+
+### O que entrou
+
+**A base dos Guardiões** (`GuardianEntity`, o `AM2Boss` do original). Todo Guardião:
+- tem barra de chefe, com a cor do seu elemento;
+- nunca leva mais de sete de um golpe só, e o que vira dano negativo o cura;
+- não leva dano de flecha nenhuma; se quem atirou está a mais de trinta blocos, o Guardião se teleporta até ele;
+- faz o mesmo com qualquer outra coisa que o acerta de longe, menos o jogador;
+- sufocado numa parede, quebra os blocos em volta em vez de se ferir;
+- não aceita o Silêncio, nunca some e não aceita laço;
+- caça quem joga e o Mago da Luz, e chama os outros quando apanha;
+- age por ações (golpe, pancada, giro, lançamento…), que o desenho acompanha batida a batida.
+
+| Guardião | Vida / armadura | Ataques | Fraquezas |
+|---|---|---|---|
+| Terra | 140 / 23, nível 50 | Arremesso de pedra (dez de dano), Pancada no chão (oito em volta, joga tudo para cima e solta quatro ondas de choque), Golpe de braço (quatro à frente) e Dissipar em si mesmo | Gelo em dobro; raio vale um quarto |
+| Água | 75 / 10, nível 10 | Jato d'água (afoga), Giro (quatro em volta), duas cópias de si e, quando uma cópia apanha, o golpe forte: cem batidas lançando jatos do caos para todo lado | Raio em dobro; gelo e as próprias cópias não ferem; o verdadeiro se esquiva de seis golpes em dez |
+
+**As incrustações de redstone, ferro e ouro.** São trilhos e se fazem de quatro em quatro: oito de redstone, ferro
+ou ouro em volta de pó de vinteum, cinza arcana ou vinteum purificado. No caminho do carrinho de mina, num trecho
+reto:
+- a de redstone acelera um décimo, até dois blocos por batida;
+- a de ferro devolve o carrinho pela metade da rapidez;
+- a de ouro salta o carrinho até a próxima de ouro à frente, a até oito blocos, e espera cinco segundos antes de
+  saltar de novo.
+
+**O chamado** (`GuardianSummons`, o `EntityItemWatcher` e o `BossSpawnHelper` do original). O jogo vigia as
+oferendas: barco, balde d'água, essências, os materiais do Ars Magica, esmeralda e olho do Fim. Quando uma delas
+para no chão (ou pega fogo), ele olha uma vez se ela está no meio de um anel de oito incrustações do mesmo metal.
+- **Guardião da Água**: anel de redstone, chovendo, num bioma de água (oceano, rio, praia, pântano, mangue ou
+  selva), com o céu aberto em volta, e só um barco e um balde d'água dentro.
+- **Guardião da Terra**: anel de ferro em volta de tijolo de pedra cinzelado cercado das oito obsidianas, uma tocha
+  de vinteum a dois blocos em cada rumo, e só uma esmeralda, um topázio azul e uma quimerita dentro. Ao chegar, se
+  os bichos podem mexer no chão, ele quebra tudo num quadrado de vinte e um blocos por cinco de altura.
+
+As oferendas somem e o Guardião aparece um bloco acima, na batida seguinte.
+
+**As relíquias**, que saem três vezes em dez, já com Alma Presa:
+- **Armadura do Guardião da Terra**, no peito: dezesseis de armadura. De mão vazia, o soco fere quatro a mais e
+  joga o alvo longe.
+- **Orbes do Guardião da Água**, nas pernas: debaixo d'água dão a Respiração Aquática do Ars Magica sem parar, e a
+  correnteza não leva quem os veste.
+
+As duas aparecem vestidas, com a pele do seu Guardião, e trazem a frase do original na dica. Sem ícone no original,
+ganharam um: o peitoral do jogo pintado com a pedra do Guardião, e oito contas azuis e roxas em anel.
+
+O saque de cada Guardião:
+- o orbe de infinidade azul, só para quem o matou;
+- de zero a três essências do seu elemento;
+- a relíquia, que não exige jogador nos dois.
+
+Também entraram dois ovos, com as cores do original, e os sons de cada um.
+
+### Desvios declarados
+
+1. **Sem o corpo de várias partes do original.** Cada Guardião é uma entidade só.
+2. **O sufocar quebra os blocos em volta do próprio Guardião.** O original quebrava, por engano, os blocos perto da
+   origem do mundo.
+3. **As esperas das IAs contam no relógio do mundo**, três batidas por pergunta, em vez do contador de perguntas do
+   original.
+4. **O tridente conta como flecha** e também não fere.
+5. **A Perna de Pau não foi portada.** O original tinha o ícone, mas nenhum item com ele.
+6. **Um tipo novo de dano**, `aa_crush`, faz o físico dos Guardiões e atravessa a armadura, como o dano físico do
+   Ars Magica no original.
+7. **O Golpe acerta de fato à frente.** O original tomava graus por radianos e acertava para um lado qualquer.
+8. **O braço do Golpe alterna** entre o esquerdo e o direito, como o desenho do original pedia e nunca acontecia.
+9. **A Pancada não persegue o alvo durante a própria ação.**
+10. **A incrustação de ouro põe o carrinho no meio do bloco de chegada.** O original olhava a forma do trilho no
+    lugar trocado; aqui o salto exige um trecho reto do outro lado.
+11. **As incrustações não soltam partículas.** A condição do original nunca era verdadeira. Também não há a
+    velocidade máxima por trilho.
+12. **A Armadura da Terra não esconde os braços de quem a veste**; o braço de pedra direito só some com algo na
+    mão, como no original.
+13. **Os Orbes usam a Respiração Aquática do Ars Magica**, e a correnteza deixa de levar pelo jeito do jogo novo.
+14. **O Guardião da Água fica mudo ao golpear e ao apanhar.** O original apontava para sons que não existiam.
+15. **O Guardião da Terra quebra tudo o que se pode quebrar** ao chegar; o original só poupava a rocha-mãe.
+
+### Guardas
+
+O `ArcanaGuardiansGameTest`, com dezesseis:
+- vida, armadura e nível dos dois, e que eles não somem nem aceitam laço;
+- o teto de sete, o gelo em dobro e o raio em um quarto na Terra, e o gelo sem efeito na Água;
+- a flecha que não fere, e o Guardião indo até quem atirou de longe;
+- o Silêncio recusado, e o sufocar quebrando os blocos em volta;
+- as cópias da Água: duas, de quem são, sem experiência, e somindo quando uma apanha, o que libera o golpe forte;
+- a esquiva de seis em dez;
+- o anel: oito iguais formam, um de outro metal ou um buraco desfazem;
+- o Guardião da Terra chamado do começo ao fim (as pedras param, o vigia vê, ele entra na fila no lugar certo e as
+  oferendas somem), e nada sem as tochas;
+- o Guardião da Água só com chuva e num bioma de água;
+- a redstone acelerando, o ferro devolvendo, a curva sem efeito, e o ouro saltando e esperando;
+- o soco da Armadura da Terra, e nada com algo na mão;
+- os Orbes contra a correnteza e dando a Respiração Aquática debaixo d'água;
+- o saque dos dois;
+- a aba, com os ovos, as incrustações e as relíquias com Alma Presa.
+
+E o `ArcanaGuardiansClientTest`, com duas fotos: os dois Guardiões parados, um suporte de armadura com as duas
+relíquias, os três anéis no chão e tudo na barra; e depois a Terra na Pancada e a Água girando.

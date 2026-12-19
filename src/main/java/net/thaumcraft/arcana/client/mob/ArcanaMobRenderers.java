@@ -42,6 +42,8 @@ public final class ArcanaMobRenderers {
     public static final ModelLayerLocation ZUMBI = new ModelLayerLocation(Thaumcraft.id("arcana_zombie"), "main");
     public static final ModelLayerLocation MANA_ELEMENTAL = new ModelLayerLocation(Thaumcraft.id("mana_elemental"), "main");
     public static final ModelLayerLocation HELL_COW = new ModelLayerLocation(Thaumcraft.id("hell_cow"), "main");
+    public static final ModelLayerLocation EARTH_GUARDIAN = new ModelLayerLocation(Thaumcraft.id("earth_guardian"), "main");
+    public static final ModelLayerLocation WATER_GUARDIAN = new ModelLayerLocation(Thaumcraft.id("water_guardian"), "main");
 
     private ArcanaMobRenderers() {
     }
@@ -77,6 +79,24 @@ public final class ArcanaMobRenderers {
         ClientRegistries.entity(ArcanaEntities.BATTLE_CHICKEN, BattleChickenRenderer::new);
         ClientRegistries.entity(ArcanaEntities.HELL_COW, HellCowRenderer::new);
         ClientRegistries.entity(ArcanaEntities.MAGE_VILLAGER, MageVillagerRenderer::new);
+
+        // fatia 19: os Guardiões da Terra e da Água, a pedra, a onda de choque e as relíquias vestidas
+        ModelLayerRegistry.registerModelLayer(EARTH_GUARDIAN, net.thaumcraft.arcana.client.boss.EarthGuardianModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(WATER_GUARDIAN, net.thaumcraft.arcana.client.boss.WaterGuardianModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(net.thaumcraft.arcana.client.boss.RelicArmorRenderers.EARTH,
+                net.thaumcraft.arcana.client.boss.RelicArmorRenderers::earthLayer);
+        ModelLayerRegistry.registerModelLayer(net.thaumcraft.arcana.client.boss.RelicArmorRenderers.WATER,
+                net.thaumcraft.arcana.client.boss.RelicArmorRenderers::waterLayer);
+        ClientRegistries.entity(ArcanaEntities.EARTH_GUARDIAN, c -> new net.thaumcraft.arcana.client.boss.GuardianRenderer<>(c,
+                new net.thaumcraft.arcana.client.boss.EarthGuardianModel(c.bakeLayer(EARTH_GUARDIAN)), pele("earth_guardian"), 1.5f));
+        ClientRegistries.entity(ArcanaEntities.WATER_GUARDIAN, c -> new net.thaumcraft.arcana.client.boss.GuardianRenderer<>(c,
+                new net.thaumcraft.arcana.client.boss.WaterGuardianModel(c.bakeLayer(WATER_GUARDIAN)), pele("water_guardian"), 1.0f));
+        ClientRegistries.entity(ArcanaEntities.THROWN_ROCK, net.thaumcraft.arcana.client.boss.ThrownRockRenderer::new);
+        ClientRegistries.entity(ArcanaEntities.SHOCKWAVE, net.minecraft.client.renderer.entity.NoopRenderer::new);
+        net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer.register(net.thaumcraft.arcana.client.boss.RelicArmorRenderers.Renderer::earth,
+                net.thaumcraft.arcana.ArcanaItems.EARTH_GUARDIAN_ARMOR);
+        net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer.register(net.thaumcraft.arcana.client.boss.RelicArmorRenderers.Renderer::water,
+                net.thaumcraft.arcana.ArcanaItems.WATER_GUARDIAN_ORBS);
     }
 
     /** O bípede do 1.7.10, com os braços de zumbi quando é o {@code ModelZombie}. */

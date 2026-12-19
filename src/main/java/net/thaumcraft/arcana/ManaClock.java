@@ -70,6 +70,7 @@ public final class ManaClock {
             boolean relógio = server.getTickCount() % EVERY == 0;
             for (ServerPlayer quem : server.getPlayerList().getPlayers()) {
                 AffinityEffects.tick(quem);
+                net.thaumcraft.arcana.boss.GuardianRelics.tick(quem);
                 if (relógio) tick(quem);
             }
         });

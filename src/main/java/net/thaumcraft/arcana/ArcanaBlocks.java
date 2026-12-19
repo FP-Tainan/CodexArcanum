@@ -585,6 +585,16 @@ public final class ArcanaBlocks {
                     .pushReaction(PushReaction.IMMOVEABLE)
                     .sound(BlockSoundSets.WOOD)));
 
+    /** As três <b>incrustações</b> (fatia 19): dureza 1, sem corpo, e soltam-se se o chão lhes faltar, como trilho. */
+    public static final Block REDSTONE_INLAY = inlay("redstone_inlay", net.thaumcraft.arcana.boss.InlayBlock.Kind.REDSTONE, MapColor.FIRE);
+    public static final Block IRON_INLAY = inlay("iron_inlay", net.thaumcraft.arcana.boss.InlayBlock.Kind.IRON, MapColor.METAL);
+    public static final Block GOLD_INLAY = inlay("gold_inlay", net.thaumcraft.arcana.boss.InlayBlock.Kind.GOLD, MapColor.GOLD);
+
+    private static Block inlay(String nome, net.thaumcraft.arcana.boss.InlayBlock.Kind tipo, MapColor cor) {
+        return register(nome, properties -> new net.thaumcraft.arcana.boss.InlayBlock(tipo, properties
+                .mapColor(cor).noCollision().strength(1.0f).sound(BlockSoundSets.METAL)));
+    }
+
     /**
      * Os <b>cinco minérios</b> do ramo: o {@code BlockAMOre} da 1.4.0.009, que eram cinco metadados de um
      * bloco só.

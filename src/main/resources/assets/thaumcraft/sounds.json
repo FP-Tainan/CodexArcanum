@@ -1,4 +1,60 @@
 {
+  "arcana_earth_armor_punch": {
+    "category": "player",
+    "sounds": [
+      "thaumcraft:arcana/earth_armor/punch"
+    ],
+    "subtitle": "subtitles.thaumcraft.arcana_earth_armor_punch"
+  },
+  "arcana_earth_guardian_attack": {
+    "category": "hostile",
+    "sounds": [
+      "thaumcraft:arcana/earth_guardian/attack"
+    ],
+    "subtitle": "subtitles.thaumcraft.arcana_earth_guardian_attack"
+  },
+  "arcana_earth_guardian_death": {
+    "category": "hostile",
+    "sounds": [
+      "thaumcraft:arcana/earth_guardian/death"
+    ],
+    "subtitle": "subtitles.thaumcraft.arcana_earth_guardian_death"
+  },
+  "arcana_earth_guardian_hit": {
+    "category": "hostile",
+    "sounds": [
+      "thaumcraft:arcana/earth_guardian/hit"
+    ],
+    "subtitle": "subtitles.thaumcraft.arcana_earth_guardian_hit"
+  },
+  "arcana_earth_guardian_idle": {
+    "category": "hostile",
+    "sounds": [
+      "thaumcraft:arcana/earth_guardian/idle"
+    ],
+    "subtitle": "subtitles.thaumcraft.arcana_earth_guardian_idle"
+  },
+  "arcana_nature_guardian_whirl": {
+    "category": "hostile",
+    "sounds": [
+      "thaumcraft:arcana/nature_guardian/whirl"
+    ],
+    "subtitle": "subtitles.thaumcraft.arcana_nature_guardian_whirl"
+  },
+  "arcana_water_guardian_death": {
+    "category": "hostile",
+    "sounds": [
+      "thaumcraft:arcana/water_guardian/death"
+    ],
+    "subtitle": "subtitles.thaumcraft.arcana_water_guardian_death"
+  },
+  "arcana_water_guardian_idle": {
+    "category": "hostile",
+    "sounds": [
+      "thaumcraft:arcana/water_guardian/idle"
+    ],
+    "subtitle": "subtitles.thaumcraft.arcana_water_guardian_idle"
+  },
   "arcana_hecate_death": {
     "category": "hostile",
     "sounds": [

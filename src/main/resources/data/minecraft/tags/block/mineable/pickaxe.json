@@ -82,6 +82,9 @@
     "thaumcraft:magic_wall",
     "thaumcraft:arcane_reconstructor",
     "thaumcraft:arcane_deconstructor",
-    "thaumcraft:imbuement_table"
+    "thaumcraft:imbuement_table",
+    "thaumcraft:redstone_inlay",
+    "thaumcraft:iron_inlay",
+    "thaumcraft:gold_inlay"
   ]
 }

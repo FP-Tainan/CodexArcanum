@@ -14,6 +14,15 @@ public final class ArcanaMobSounds {
     public static final SoundEvent HELL_COW_IDLE = register("arcana_hell_cow_idle");
     public static final SoundEvent HELL_COW_HIT = register("arcana_hell_cow_hit");
     public static final SoundEvent HELL_COW_DEATH = register("arcana_hell_cow_death");
+    // fatia 19: os Guardiões da Terra e da Água, e o rodopio que o da Água pega emprestado do da Natureza
+    public static final SoundEvent EARTH_GUARDIAN_IDLE = register("arcana_earth_guardian_idle");
+    public static final SoundEvent EARTH_GUARDIAN_HIT = register("arcana_earth_guardian_hit");
+    public static final SoundEvent EARTH_GUARDIAN_DEATH = register("arcana_earth_guardian_death");
+    public static final SoundEvent EARTH_GUARDIAN_ATTACK = register("arcana_earth_guardian_attack");
+    public static final SoundEvent WATER_GUARDIAN_IDLE = register("arcana_water_guardian_idle");
+    public static final SoundEvent WATER_GUARDIAN_DEATH = register("arcana_water_guardian_death");
+    public static final SoundEvent NATURE_GUARDIAN_WHIRL = register("arcana_nature_guardian_whirl");
+    public static final SoundEvent EARTH_ARMOR_PUNCH = register("arcana_earth_armor_punch");
 
     private ArcanaMobSounds() {
     }

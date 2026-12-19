@@ -176,6 +176,32 @@ public final class ArcanaEntities {
                             mob -> mob.defaultAttributes(net.thaumcraft.arcana.mob.MageVillagerEntity::attributes))
                     .sized(0.6f, 1.95f).eyeHeight(1.62f).clientTrackingRange(10));
 
+    /** O <b>Guardião da Terra</b>, o colosso de pedra. */
+    public static final EntityType<net.thaumcraft.arcana.boss.EarthGuardianEntity> EARTH_GUARDIAN = register("earth_guardian",
+            net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType.Builder.createMob(
+                            net.thaumcraft.arcana.boss.EarthGuardianEntity::new, MobCategory.MONSTER,
+                            mob -> mob.defaultAttributes(net.thaumcraft.arcana.boss.EarthGuardianEntity::attributes))
+                    .sized(1.5f, 3.5f).clientTrackingRange(10));
+
+    /** O <b>Guardião da Água</b>, e as cópias que ele faz de si. */
+    public static final EntityType<net.thaumcraft.arcana.boss.WaterGuardianEntity> WATER_GUARDIAN = register("water_guardian",
+            net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType.Builder.createMob(
+                            net.thaumcraft.arcana.boss.WaterGuardianEntity::new, MobCategory.MONSTER,
+                            mob -> mob.defaultAttributes(net.thaumcraft.arcana.boss.WaterGuardianEntity::attributes))
+                    .sized(1.0f, 2.0f).clientTrackingRange(10));
+
+    /** A pedra que o Guardião da Terra atira. */
+    public static final EntityType<net.thaumcraft.arcana.boss.ThrownRockEntity> THROWN_ROCK = register("thrown_rock",
+            EntityType.Builder.<net.thaumcraft.arcana.boss.ThrownRockEntity>of(
+                            net.thaumcraft.arcana.boss.ThrownRockEntity::new, MobCategory.MISC)
+                    .sized(0.25f, 0.25f).clientTrackingRange(8).updateInterval(1));
+
+    /** A onda de choque da Pancada. */
+    public static final EntityType<net.thaumcraft.arcana.boss.ShockwaveEntity> SHOCKWAVE = register("shockwave",
+            EntityType.Builder.<net.thaumcraft.arcana.boss.ShockwaveEntity>of(
+                            net.thaumcraft.arcana.boss.ShockwaveEntity::new, MobCategory.MISC)
+                    .sized(3.0f, 0.2f).clientTrackingRange(8).updateInterval(2));
+
     private ArcanaEntities() {
     }
 

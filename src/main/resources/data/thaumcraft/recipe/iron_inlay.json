@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MMM",
+    "MVM",
+    "MMM"
+  ],
+  "key": {
+    "M": "minecraft:iron_ingot",
+    "V": "thaumcraft:arcane_ash"
+  },
+  "result": {
+    "id": "thaumcraft:iron_inlay",
+    "count": 4
+  }
+}

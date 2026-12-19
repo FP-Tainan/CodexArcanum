@@ -39,6 +39,10 @@ public final class ArcanaDamage {
     public static final ResourceKey<DamageType> HOLY =
             ResourceKey.create(Registries.DAMAGE_TYPE, Thaumcraft.id("aa_holy"));
 
+    /** O golpe "que não se apara" dos Guardiões: o {@code causeDamage(PHYSICAL, quem, true)}, que atravessa a armadura. */
+    public static final ResourceKey<DamageType> CRUSH =
+            ResourceKey.create(Registries.DAMAGE_TYPE, Thaumcraft.id("aa_crush"));
+
     /** O afogar de fora d'água: o {@code causeEntityDrownDamage}. */
     public static final ResourceKey<DamageType> DROWN =
             ResourceKey.create(Registries.DAMAGE_TYPE, Thaumcraft.id("aa_drown"));
@@ -73,6 +77,10 @@ public final class ArcanaDamage {
 
     public static DamageSource holy(Level level, LivingEntity quem) {
         return de(level, HOLY, quem);
+    }
+
+    public static DamageSource crush(Level level, LivingEntity quem) {
+        return de(level, CRUSH, quem);
     }
 
     public static DamageSource drown(Level level, LivingEntity quem) {

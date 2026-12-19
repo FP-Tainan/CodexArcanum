@@ -489,6 +489,44 @@ public final class ArcanaItems {
         ORDER.remove(HELL_COW_HORN);
     }
 
+    /** As relíquias dos Guardiões, que entram na aba já com Alma Presa, fora da ORDER. */
+    public static final List<Item> RELICS = new ArrayList<>();
+    public static Item EARTH_GUARDIAN_ARMOR, WATER_GUARDIAN_ORBS;
+
+    private static Item relic(String nome, String frase, Function<Item.Properties, Item.Properties> ajuste) {
+        Item item = register(nome, properties -> new net.thaumcraft.arcana.boss.GuardianRelicItem(frase, ajuste.apply(properties)));
+        ORDER.remove(item);
+        RELICS.add(item);
+        return item;
+    }
+
+    /** Fatia 19: as incrustações, os ovos e as relíquias dos Guardiões. */
+    private static void registerGuardians() {
+        for (net.minecraft.world.level.block.Block bloco : new net.minecraft.world.level.block.Block[]{
+                ArcanaBlocks.REDSTONE_INLAY, ArcanaBlocks.IRON_INLAY, ArcanaBlocks.GOLD_INLAY}) {
+            register(BuiltInRegistries.BLOCK.getKey(bloco).getPath(), properties -> new net.minecraft.world.item.BlockItem(
+                    bloco, properties.useBlockDescriptionPrefix()));
+        }
+        for (net.minecraft.world.entity.EntityType<?> tipo : java.util.List.of(ArcanaEntities.EARTH_GUARDIAN, ArcanaEntities.WATER_GUARDIAN)) {
+            register(BuiltInRegistries.ENTITY_TYPE.getKey(tipo).getPath() + "_spawn_egg",
+                    properties -> new net.minecraft.world.item.SpawnEggItem(properties.spawns(tipo)));
+        }
+        EARTH_GUARDIAN_ARMOR = relic("earth_guardian_armor", "tc.arcana.relic.earth_guardian_armor",
+                properties -> properties.humanoidArmor(net.thaumcraft.arcana.boss.GuardianRelics.EARTH_ARMOR,
+                        net.minecraft.world.item.equipment.ArmorType.CHESTPLATE));
+        WATER_GUARDIAN_ORBS = relic("water_guardian_orbs", "tc.arcana.relic.water_guardian_orbs",
+                properties -> properties.humanoidArmor(net.thaumcraft.arcana.boss.GuardianRelics.WATER_ORBS,
+                        net.minecraft.world.item.equipment.ArmorType.LEGGINGS));
+    }
+
+    /** A relíquia como o {@code soulbindStack} do original: com Alma Presa. */
+    public static ItemStack soulbound(Item qual, net.minecraft.core.HolderLookup.Provider registros) {
+        ItemStack coisa = new ItemStack(qual);
+        registros.lookupOrThrow(Registries.ENCHANTMENT).get(net.thaumcraft.arcana.armor.Imbuements.SOULBOUND_ENCHANTMENT)
+                .ifPresent(e -> coisa.enchant(e, 1));
+        return coisa;
+    }
+
     private ArcanaItems() {
     }
 
@@ -514,6 +552,7 @@ public final class ArcanaItems {
         // o chifre entra na aba encantado, fora da ORDER, mas é da aba do ramo do mesmo jeito
         var todos = new ArrayList<>(ORDER);
         todos.add(HELL_COW_HORN);
+        todos.addAll(RELICS);
         return List.copyOf(todos);
     }
 
@@ -534,6 +573,7 @@ public final class ArcanaItems {
         registerArmor();
         registerKeystones();
         registerUtility();
+        registerGuardians();
 
         CreativeModeTab tab = CreativeModeTab.builder(CreativeModeTab.Row.TOP, 0)
                 .title(Component.translatable("itemGroup.thaumcraft.arcana"))
@@ -541,6 +581,7 @@ public final class ArcanaItems {
                 .displayItems((parameters, output) -> {
                     ORDER.forEach(output::accept);
                     output.accept(hellCowHorn(parameters.holders()));
+                    RELICS.forEach(relíquia -> output.accept(soulbound(relíquia, parameters.holders())));
                     net.thaumcraft.arcana.utility.CrystalPhylacteryItem.creativeFull().forEach(output::accept);
                     output.accept(SpellItem.write(new ItemStack(SPELL),
                             Spell.of(Shapes.SELF, Essences.HEAL)));
