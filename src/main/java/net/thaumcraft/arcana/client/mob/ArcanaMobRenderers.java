@@ -1,0 +1,156 @@
+package net.thaumcraft.arcana.client.mob;
+
+import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
+import net.minecraft.client.model.AnimationUtils;
+import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.model.geom.ModelLayerLocation;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.renderer.entity.CreeperRenderer;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
+import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.client.renderer.entity.state.CreeperRenderState;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.monster.Creeper;
+import net.thaumcraft.Thaumcraft;
+import net.thaumcraft.arcana.ArcanaEntities;
+import net.thaumcraft.arcana.mob.ManaCreeperEntity;
+import net.thaumcraft.arcana.mob.ManaElementalEntity;
+import net.thaumcraft.client.ClientRegistries;
+
+/**
+ * Os desenhistas dos bichos do Ars Magica. A maioria usa o bípede do jogo com a pele do original: a Dríade e o
+ * Elemental de Fogo o bípede de 64 por 32, os Elementais de Terra e de Água o zumbi de 64 por 64, de braços
+ * esticados para a frente. O Creeper de Mana é o creeper do jogo com a pele azul.
+ */
+public final class ArcanaMobRenderers {
+    public static final ModelLayerLocation BÍPEDE = new ModelLayerLocation(Thaumcraft.id("arcana_biped"), "main");
+    public static final ModelLayerLocation ZUMBI = new ModelLayerLocation(Thaumcraft.id("arcana_zombie"), "main");
+    public static final ModelLayerLocation MANA_ELEMENTAL = new ModelLayerLocation(Thaumcraft.id("mana_elemental"), "main");
+
+    private ArcanaMobRenderers() {
+    }
+
+    private static Identifier pele(String nome) {
+        return Thaumcraft.id("textures/entity/" + nome + ".png");
+    }
+
+    public static void init() {
+        ModelLayerRegistry.registerModelLayer(BÍPEDE,
+                () -> LayerDefinition.create(HumanoidModel.createMesh(CubeDeformation.NONE, 0.0f), 64, 32));
+        ModelLayerRegistry.registerModelLayer(ZUMBI,
+                () -> LayerDefinition.create(HumanoidModel.createMesh(CubeDeformation.NONE, 0.0f), 64, 64));
+        ModelLayerRegistry.registerModelLayer(MANA_ELEMENTAL, ManaElementalModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(DarklingRenderer.LAYER, DarklingModel::createBodyLayer);
+
+        ClientRegistries.entity(ArcanaEntities.DRYAD, c -> new Bípede<>(c, BÍPEDE, pele("dryad"), false, false));
+        ClientRegistries.entity(ArcanaEntities.FIRE_ELEMENTAL, c -> new Bípede<>(c, BÍPEDE, pele("fire_elemental"), false, true));
+        ClientRegistries.entity(ArcanaEntities.EARTH_ELEMENTAL, c -> new Bípede<>(c, ZUMBI, pele("earth_elemental"), true, false));
+        ClientRegistries.entity(ArcanaEntities.WATER_ELEMENTAL, c -> new Bípede<>(c, ZUMBI, pele("water_elemental"), true, false));
+        ClientRegistries.entity(ArcanaEntities.DARKLING, DarklingRenderer::new);
+        ClientRegistries.entity(ArcanaEntities.MANA_ELEMENTAL, ManaElementalRenderer::new);
+        ClientRegistries.<Creeper>entity(ArcanaEntities.MANA_CREEPER, ManaCreeperRenderer::new);
+        ClientRegistries.entity(ArcanaEntities.MANA_VORTEX, ManaVortexRenderer::new);
+    }
+
+    /** O bípede do 1.7.10, com os braços de zumbi quando é o {@code ModelZombie}. */
+    public static class Modelo extends HumanoidModel<HumanoidRenderState> {
+        private final boolean zumbi;
+
+        public Modelo(ModelPart raiz, boolean zumbi) {
+            super(raiz);
+            this.zumbi = zumbi;
+        }
+
+        @Override
+        public void setupAnim(HumanoidRenderState estado) {
+            super.setupAnim(estado);
+            if (!this.zumbi) return;
+            // o setRotationAngles do ModelZombie: os dois braços retos para a frente, balançando no golpe
+            float golpe = estado.swingAnimation;
+            float f6 = Mth.sin(golpe * Mth.PI);
+            float f7 = Mth.sin((1.0f - (1.0f - golpe) * (1.0f - golpe)) * Mth.PI);
+            this.rightArm.zRot = 0.0f;
+            this.leftArm.zRot = 0.0f;
+            this.rightArm.yRot = -(0.1f - f6 * 0.6f);
+            this.leftArm.yRot = 0.1f - f6 * 0.6f;
+            this.rightArm.xRot = -Mth.HALF_PI - (f6 * 1.2f - f7 * 0.4f);
+            this.leftArm.xRot = -Mth.HALF_PI - (f6 * 1.2f - f7 * 0.4f);
+            AnimationUtils.bobArms(this.rightArm, this.leftArm, estado.ageInTicks);
+        }
+    }
+
+    /** O {@code RenderBiped} com uma pele só; o de fogo brilha sempre. */
+    public static class Bípede<T extends Mob> extends HumanoidMobRenderer<T, HumanoidRenderState, Modelo> {
+        private final Identifier pele;
+        private final boolean brilha;
+
+        public Bípede(EntityRendererProvider.Context context, ModelLayerLocation camada, Identifier pele, boolean zumbi,
+                      boolean brilha) {
+            super(context, new Modelo(context.bakeLayer(camada), zumbi), 0.5f);
+            this.pele = pele;
+            this.brilha = brilha;
+        }
+
+        @Override
+        public HumanoidRenderState createRenderState() {
+            return new HumanoidRenderState();
+        }
+
+        @Override
+        public Identifier getTextureLocation(HumanoidRenderState estado) {
+            return this.pele;
+        }
+
+        @Override
+        protected int getBlockLightLevel(T bicho, BlockPos onde) {
+            return this.brilha ? 15 : super.getBlockLightLevel(bicho, onde);
+        }
+    }
+
+    /** O {@code RenderManaElemental}. */
+    public static class ManaElementalRenderer extends MobRenderer<ManaElementalEntity, LivingEntityRenderState, ManaElementalModel> {
+        private static final Identifier PELE = pele("mana_elemental");
+
+        public ManaElementalRenderer(EntityRendererProvider.Context context) {
+            super(context, new ManaElementalModel(context.bakeLayer(MANA_ELEMENTAL)), 0.5f);
+        }
+
+        @Override
+        public LivingEntityRenderState createRenderState() {
+            return new LivingEntityRenderState();
+        }
+
+        @Override
+        public Identifier getTextureLocation(LivingEntityRenderState estado) {
+            return PELE;
+        }
+    }
+
+    /** O {@code RenderManaCreeper}: o creeper do jogo, de pele azul, que incha no pavio curto dele. */
+    public static class ManaCreeperRenderer extends CreeperRenderer {
+        private static final Identifier PELE = pele("mana_creeper");
+
+        public ManaCreeperRenderer(EntityRendererProvider.Context context) {
+            super(context);
+        }
+
+        @Override
+        public void extractRenderState(Creeper bicho, CreeperRenderState estado, float parcial) {
+            super.extractRenderState(bicho, estado, parcial);
+            if (bicho instanceof ManaCreeperEntity mana) estado.swelling = mana.inchaço();
+        }
+
+        @Override
+        public Identifier getTextureLocation(CreeperRenderState estado) {
+            return PELE;
+        }
+    }
+}

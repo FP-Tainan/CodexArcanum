@@ -106,7 +106,11 @@ public final class SpellFx {
      * a mesma leitura e não precisa de um desenhista próprio.
      */
     public static void chain(ServerLevel level, Spell feitiço, Vec3 de, Vec3 até) {
-        int cor = color(feitiço);
+        chain(level, color(feitiço), de, até);
+    }
+
+    /** O mesmo facho, numa cor dada: o dos bichos que roubam mana. */
+    public static void chain(ServerLevel level, int cor, Vec3 de, Vec3 até) {
         double comprimento = de.distanceTo(até);
         int passos = Math.max(2, (int) Math.ceil(comprimento * 4.0));
 

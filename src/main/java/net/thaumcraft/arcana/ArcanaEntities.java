@@ -75,6 +75,65 @@ public final class ArcanaEntities {
                     .clientTrackingRange(16)
                     .updateInterval(1));
 
+    // ------------------------------------------------------------------ os bichos do mundo (fatia 17)
+
+    /** A <b>Dríade</b>: a moça da mata, que foge de quem bate. */
+    public static final EntityType<net.thaumcraft.arcana.mob.DryadEntity> DRYAD = register("dryad",
+            net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType.Builder.createMob(
+                            net.thaumcraft.arcana.mob.DryadEntity::new, MobCategory.CREATURE,
+                            mob -> mob.defaultAttributes(net.thaumcraft.arcana.mob.DryadEntity::attributes))
+                    .sized(0.6f, 1.8f).eyeHeight(1.62f).clientTrackingRange(8));
+
+    /** O <b>Darkling</b>: meio bloco de Inferno, em bando. */
+    public static final EntityType<net.thaumcraft.arcana.mob.DarklingEntity> DARKLING = register("darkling",
+            net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType.Builder.createMob(
+                            net.thaumcraft.arcana.mob.DarklingEntity::new, MobCategory.MONSTER,
+                            mob -> mob.defaultAttributes(net.thaumcraft.arcana.mob.DarklingEntity::attributes))
+                    .sized(0.5f, 0.5f).eyeHeight(0.4f).clientTrackingRange(8));
+
+    /** O <b>Elemental de Terra</b>. */
+    public static final EntityType<net.thaumcraft.arcana.mob.EarthElementalEntity> EARTH_ELEMENTAL = register("earth_elemental",
+            net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType.Builder.createMob(
+                            net.thaumcraft.arcana.mob.EarthElementalEntity::new, MobCategory.MONSTER,
+                            mob -> mob.defaultAttributes(net.thaumcraft.arcana.mob.EarthElementalEntity::attributes))
+                    .sized(1.0f, 2.0f).eyeHeight(1.7f).clientTrackingRange(8));
+
+    /** O <b>Elemental de Fogo</b>, que não queima. */
+    public static final EntityType<net.thaumcraft.arcana.mob.FireElementalEntity> FIRE_ELEMENTAL = register("fire_elemental",
+            net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType.Builder.createMob(
+                            net.thaumcraft.arcana.mob.FireElementalEntity::new, MobCategory.MONSTER,
+                            mob -> mob.defaultAttributes(net.thaumcraft.arcana.mob.FireElementalEntity::attributes))
+                    .sized(1.0f, 2.0f).eyeHeight(1.7f).fireImmune().clientTrackingRange(8));
+
+    /** O <b>Elemental de Água</b>. */
+    public static final EntityType<net.thaumcraft.arcana.mob.WaterElementalEntity> WATER_ELEMENTAL = register("water_elemental",
+            net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType.Builder.createMob(
+                            net.thaumcraft.arcana.mob.WaterElementalEntity::new, MobCategory.MONSTER,
+                            mob -> mob.defaultAttributes(net.thaumcraft.arcana.mob.WaterElementalEntity::attributes))
+                    .sized(0.6f, 1.8f).eyeHeight(1.62f).clientTrackingRange(8));
+
+    /** O <b>Elemental de Mana</b>, de dois blocos e meio. */
+    public static final EntityType<net.thaumcraft.arcana.mob.ManaElementalEntity> MANA_ELEMENTAL = register("mana_elemental",
+            net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType.Builder.createMob(
+                            net.thaumcraft.arcana.mob.ManaElementalEntity::new, MobCategory.MONSTER,
+                            mob -> mob.defaultAttributes(net.thaumcraft.arcana.mob.ManaElementalEntity::attributes))
+                    .sized(0.8f, 2.5f).eyeHeight(2.125f).clientTrackingRange(8));
+
+    /** O <b>Creeper de Mana</b>. */
+    public static final EntityType<net.thaumcraft.arcana.mob.ManaCreeperEntity> MANA_CREEPER = register("mana_creeper",
+            net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType.Builder.createMob(
+                            net.thaumcraft.arcana.mob.ManaCreeperEntity::new, MobCategory.MONSTER,
+                            mob -> mob.defaultAttributes(net.minecraft.world.entity.monster.Creeper::createAttributes))
+                    .sized(0.6f, 1.7f).clientTrackingRange(8));
+
+    /** O <b>Vórtice de Mana</b> que o Creeper de Mana deixa. */
+    public static final EntityType<net.thaumcraft.arcana.mob.ManaVortexEntity> MANA_VORTEX = register("mana_vortex",
+            EntityType.Builder.<net.thaumcraft.arcana.mob.ManaVortexEntity>of(
+                            net.thaumcraft.arcana.mob.ManaVortexEntity::new, MobCategory.MISC)
+                    .sized(0.6f, 1.8f)
+                    .clientTrackingRange(8)
+                    .updateInterval(2));
+
     private ArcanaEntities() {
     }
 
@@ -88,5 +147,6 @@ public final class ArcanaEntities {
     public static void init() {
         net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry.register(FLICKER,
                 net.thaumcraft.arcana.flicker.FlickerEntity.attributes());
+        net.thaumcraft.arcana.mob.ArcanaMobs.init();
     }
 }

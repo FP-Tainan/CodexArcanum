@@ -470,6 +470,13 @@ public final class ArcanaItems {
             register(BuiltInRegistries.BLOCK.getKey(bloco).getPath(), properties -> new net.minecraft.world.item.BlockItem(
                     bloco, properties.useBlockDescriptionPrefix()));
         }
+        // os ovos dos bichos do mundo (fatia 17), na ordem do AMSpawnEgg
+        for (net.minecraft.world.entity.EntityType<?> tipo : java.util.List.of(ArcanaEntities.MANA_CREEPER, ArcanaEntities.DRYAD,
+                ArcanaEntities.MANA_ELEMENTAL, ArcanaEntities.WATER_ELEMENTAL, ArcanaEntities.EARTH_ELEMENTAL,
+                ArcanaEntities.FIRE_ELEMENTAL, ArcanaEntities.DARKLING)) {
+            register(BuiltInRegistries.ENTITY_TYPE.getKey(tipo).getPath() + "_spawn_egg",
+                    properties -> new net.minecraft.world.item.SpawnEggItem(properties.spawns(tipo)));
+        }
     }
 
     private ArcanaItems() {

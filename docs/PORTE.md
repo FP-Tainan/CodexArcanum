@@ -15712,3 +15712,63 @@ E o `ArcanaSummonerClientTest`, com duas fotos: os três Invocadores (vermelho, 
 Gerador Inerte e as filactérias na barra; e a tela do Invocador com Foco de Mana, runa e feitiço.
 
 A prova que conta os ritos passou de 24 para 27.
+
+## A outra metade do Ars Magica 2 — Fatia 17: os bichos do mundo (2026-12-19)
+
+A primeira metade do ponto 9 do inventário. Entram os sete bichos que nascem sozinhos no mundo e o Vórtice de
+Mana que o Creeper de Mana deixa. Os magos, o Aldeão Mago, a Hécate, a galinha de batalha e a vaca do inferno
+ficam para a fatia 18.
+
+### O que entrou
+
+| Bicho | Original | Onde nasce | O que faz |
+|---|---|---|---|
+| Dríade | `EntityDryad` | florestas, praias, biomas mágicos, morros, selvas, montanhas e planícies (não neve, gelo, cogumelo, deserto, pântano nem ermo), 5 de peso, 1 a 2 | Passeia e segue quem segura muda. Foge quando apanha e solta umas faíscas verdes. Larga essência de vida 10% das vezes. |
+| Darkling | `EntityDarkling` | Nether, 5 de peso, 4 a 8 | Sete de vida, pula e morde. Com alvo, fica bravo e arreganha o focinho. De noite fica avermelhado e meio transparente, menos visto com a Visão Verdadeira, ferido ou morrendo. O Aurem não o vê. |
+| Elemental de Terra | `EntityEarthElemental` | morros, montanhas e biomas ventosos, 2 de peso, 1 a 2 | Doze de vida, catorze de armadura. Abre portas e as arromba no difícil. Bate forte e não sai do caminho da água. |
+| Elemental de Fogo | `EntityFireElemental` | Nether, 2 de peso, 1 | Quinze de vida, cinco de armadura, não queima. Com alvo, acende e lança um feitiço de fogo (Projétil com Dano de Fogo e Ignição) a cada segundo, de até quinze blocos. Apagado, solta fumaça. A água e a chuva o ferem um ponto por batida. |
+| Elemental de Água | `EntityWaterElemental` | oceanos e rios, 3 de peso, 1 a 3 | Não fere com o golpe: encosta no jogador, o joga para cima e para trás e lhe põe a Cova d'Água por cinco segundos. Raramente larga essência de água. |
+| Elemental de Mana | `EntityManaElemental` | toda a superfície (menos cogumelo), 2 de peso, 1 | Tem a mana de um mago de nível 15 e se desfaz quando ela acaba. De até cinco blocos, a cada 35 batidas, lança um facho que erra 43 vezes em 100 (10 com Velocidade), fere e rouba mana. Roubando mais de cem, cura um ponto e, no difícil, deixa o alvo lento e fica ligeiro. Larga bolo de mana e, raramente, essência arcana. |
+| Creeper de Mana | `EntityManaCreeper` | toda a superfície (menos cogumelo), 3 de peso, 1 | Um creeper azul de pavio curto. Não explode: some e abre um Vórtice de Mana. Morto por gente, larga bolo de mana. |
+| Vórtice de Mana | `EntityManaVortex` | — | Vive de 2,5 a 15 segundos. Gira e cresce, suga a cada batida um centésimo da mana de quem vê e puxa todo mundo para o meio. No fim estoura em dano mágico, maior quanto mais roubou (até cem). |
+
+O **Drenar Mana** passa a pegar também no Elemental de Mana, e quem lança ganha o que tira.
+
+Os sete bichos ganham **ovos de criação** com as cores do original.
+
+### Desvios declarados
+
+1. **A Dríade não larga essência de natureza.** O original sorteava um número de zero a zero, e por isso nunca
+   largava; ficou só a essência de vida.
+2. **Os sons.** Os do Elemental de Terra não tinham o nome do mod e por isso ficavam mudos no original; aqui ele usa
+   os do golem de ferro. O de Fogo usa os do blaze. O de Mana continua mudo, porque os arquivos de som dele não
+   vieram no pacote.
+3. **O Elemental de Fogo não segura o bloco de fogo na mão.**
+4. **O empurrão do Elemental de Água é o que o jogador sentia.** O servidor do original somava oito vezes mais, mas
+   isso nunca chegava ao jogador.
+5. **O Elemental de Água só nasce em chão seco** de oceano e rio. No original ele estava na lista de bichos d'água,
+   mas não sabia nadar e por isso nunca aparecia lá.
+6. **A mana do Elemental de Mana não volta.** Ela só desce, pelo Drenar Mana ou pelo Vórtice.
+7. **O facho do Elemental de Mana é desenhado como uma corrente de faíscas arcanas**, como a Corrente.
+8. **Os bichos viram para o alvo antes de lançar**, porque o feitiço sai para onde eles olham.
+9. **O Creeper de Mana só larga bolo de mana**, nada de pólvora nem disco, e quando vira vórtice não larga nada.
+10. **O Darkling só nasce no Nether.** No original, um efeito ruim também podia chamá-lo, mas esse código nunca
+    rodava.
+
+### Guardas
+
+O `ArcanaMobsGameTest`, com doze:
+- vida e armadura de cada um, e o de Fogo à prova de fogo;
+- o de Fogo se ferindo na água;
+- o golpe do de Água jogando o alvo para cima e para longe, com a Cova d'Água;
+- o de Mana morrendo sem mana;
+- o Drenar Mana tirando do de Mana e dando a quem lança;
+- o feitiço de fogo do de Fogo pegando de graça;
+- o Creeper de Mana sumindo e deixando um vórtice;
+- o vórtice sugando, contando o roubo e estourando no fim;
+- o Darkling ficando bravo com alvo, e fora do Aurem;
+- os sete ovos pondo o bicho certo;
+- o saque de cada um.
+
+E o `ArcanaMobsClientTest`, com duas fotos: os sete bichos em fila de dia, com os ovos na barra; e a noite, com o
+Darkling meio apagado e o Vórtice aceso atrás da fila.

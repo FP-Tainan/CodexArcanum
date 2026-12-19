@@ -858,6 +858,7 @@ public class ThaumcraftClient implements ClientModInitializer {
         ClientRegistries.entity(
                 net.thaumcraft.arcana.ArcanaEntities.FLICKER,
                 net.thaumcraft.arcana.client.flicker.FlickerRenderer::new);
+        net.thaumcraft.arcana.client.mob.ArcanaMobRenderers.init();
         net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(
                 net.thaumcraft.arcana.client.flicker.MoonstoneMeteorRenderer.LAYER,
                 net.thaumcraft.arcana.client.flicker.MoonstoneMeteorRenderer::createLayer);

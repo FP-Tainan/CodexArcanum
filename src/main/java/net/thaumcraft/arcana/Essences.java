@@ -745,15 +745,15 @@ public final class Essences {
 
         @Override
         public boolean onEntity(ServerLevel level, Spell feitiço, LivingEntity quem, Entity alvo) {
-            if (!(alvo instanceof net.minecraft.world.entity.player.Player vítima)) return false;
-            if (!(quem instanceof net.minecraft.world.entity.player.Player gente)) return false;
-
-            Mana dele = Mana.of(vítima);
-            float rouba = Math.min(ROUBA, dele.mana());
+            // quem tem mana: o jogador e, desde a fatia 17, o Elemental de Mana, que se desfaz quando ela acaba
+            if (!(alvo instanceof LivingEntity vítima)) return false;
+            float rouba = Math.min(ROUBA, net.thaumcraft.arcana.mob.ArcanaMobs.mana(vítima));
             if (rouba <= 0.0f) return false;
 
-            Mana.set(vítima, dele.withMana(dele.mana() - rouba));
-            Mana.set(gente, Mana.of(gente).withMana(Mana.of(gente).mana() + rouba));
+            net.thaumcraft.arcana.mob.ArcanaMobs.setMana(vítima, net.thaumcraft.arcana.mob.ArcanaMobs.mana(vítima) - rouba);
+            if (quem instanceof net.minecraft.world.entity.player.Player gente) {
+                Mana.set(gente, Mana.of(gente).withMana(Mana.of(gente).mana() + rouba));
+            }
             return true;
         }
     });
