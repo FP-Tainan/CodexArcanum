@@ -107,6 +107,7 @@ public record Spell(List<Stage> stages) {
         for (SpellPart.Modifier mod : etapa.modifiers()) {
             if (mod.modifies().contains(qual)) valor *= mod.value(qual, mundo);
         }
+        if (Talents.augmented(this)) valor *= Talents.AUGMENT;
         return valor;
     }
 
@@ -123,6 +124,7 @@ public record Spell(List<Stage> stages) {
         for (SpellPart.Modifier mod : etapa.modifiers()) {
             if (mod.modifies().contains(qual)) valor += mod.value(qual, mundo);
         }
+        if (Talents.augmented(this)) valor *= Talents.AUGMENT;
         return valor;
     }
 

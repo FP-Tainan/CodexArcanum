@@ -17,7 +17,7 @@ import java.util.List;
 /**
  * A árvore de perícias vista: a {@code GuiSkillTrees} do Ars Magica 2.
  *
- * <p>Três ramos, um por aba — <b>Ofensa</b>, <b>Defesa</b> e <b>Utilidade</b> —, e em cada um as perícias nos
+ * <p>Quatro ramos, um por aba — <b>Ofensa</b>, <b>Defesa</b>, <b>Utilidade</b> e <b>Talentos</b> —, e em cada um as perícias nos
  * lugares onde o original as desenhou, ligadas por linhas ao que elas pedem.
  *
  * <p>Uma perícia se lê pela cor: <b>acesa</b> é sabida, <b>clara</b> é comprável agora, <b>escura</b> é
@@ -25,7 +25,7 @@ import java.util.List;
  * ela vai estar ao alcance: o azul até o nível vinte, o verde até o quarenta, o vermelho até o cinquenta.
  *
  * <p><b>Desvio declarado:</b> a do original <b>rola livremente</b> e tem seis abas, com as perícias que não são
- * peças de feitiço (talentos, familiares, afinidade). Aqui são três abas e o quadro é <b>encolhido até caber
+ * peças de feitiço (familiares, afinidade). Aqui são quatro abas e o quadro é <b>encolhido até caber
  * inteiro</b> na tela, ramo a ramo — porque as 32 peças deste porte cabem, e as 120 do original não caberiam.
  */
 public class SkillTreeScreen extends AbstractContainerScreen<OcculusMenu> {
@@ -50,6 +50,10 @@ public class SkillTreeScreen extends AbstractContainerScreen<OcculusMenu> {
     private static final int LINHA_TRANCADA = 0xFF4A4A55;
     private static final int ABA_ATIVA = 0xFF3A3A48;
     private static final int ABA_PARADA = 0xFF22222C;
+
+    /** A largura de cada aba, e o passo de uma para a outra: quatro cabem nos 320 do painel. */
+    private static final int ABA = 72;
+    private static final int PASSO_ABA = 76;
 
     private SkillTree.Branch aba = SkillTree.Branch.OFFENSE;
 
@@ -192,10 +196,10 @@ public class SkillTreeScreen extends AbstractContainerScreen<OcculusMenu> {
     private void abas(GuiGraphicsExtractor g, int x, int y) {
         int i = 0;
         for (SkillTree.Branch ramo : SkillTree.Branch.values()) {
-            int ax = x + 8 + i * 84;
-            g.fill(ax, y + 6, ax + 80, y + 22, ramo == this.aba ? ABA_ATIVA : ABA_PARADA);
+            int ax = x + 8 + i * PASSO_ABA;
+            g.fill(ax, y + 6, ax + ABA, y + 22, ramo == this.aba ? ABA_ATIVA : ABA_PARADA);
             Component nome = Component.translatable(ramo.key());
-            g.text(this.font, nome, ax + 40 - this.font.width(nome) / 2, y + 11,
+            g.text(this.font, nome, ax + ABA / 2 - this.font.width(nome) / 2, y + 11,
                     ramo == this.aba ? 0xFFFFFFFF : 0xFF888888, false);
             i++;
         }
@@ -204,7 +208,7 @@ public class SkillTreeScreen extends AbstractContainerScreen<OcculusMenu> {
     /** Os pontos que sobram de cada cor, e o nível de quem olha. */
     private void pontos(GuiGraphicsExtractor g, int x, int y, SkillData sabe, int nível) {
         Component fala = Component.translatable("tc.spell.level", nível);
-        g.text(this.font, fala, x + this.imageWidth - this.font.width(fala) - 8, y + 11, 0xFFAAAAAA, false);
+        g.text(this.font, fala, x + this.imageWidth - this.font.width(fala) - 8, y + this.imageHeight - 16, 0xFFAAAAAA, false);
 
         int px = 8;
         for (SkillTree.Point cor : SkillTree.Point.values()) {
@@ -243,6 +247,10 @@ public class SkillTreeScreen extends AbstractContainerScreen<OcculusMenu> {
             var linhas = new ArrayList<Component>();
             var item = ArcanaItems.itemOf(posta.perícia().part());
             if (item != null) linhas.add(new ItemStack(item).getHoverName());
+            if (posta.perícia().part() instanceof net.thaumcraft.arcana.Talents.Talent talento) {
+                linhas.add(Component.translatable("tc.talent." + talento.name() + ".desc")
+                        .withStyle(net.minecraft.ChatFormatting.GRAY));
+            }
 
             if (sabe.knows(posta.perícia().part())) {
                 linhas.add(Component.translatable("tc.spell.skill.known")
@@ -275,8 +283,8 @@ public class SkillTreeScreen extends AbstractContainerScreen<OcculusMenu> {
         double mouseY = evento.y();
         // as abas
         for (int i = 0; i < SkillTree.Branch.values().length; i++) {
-            int ax = this.leftPos + 8 + i * 84;
-            if (mouseX >= ax && mouseX < ax + 80
+            int ax = this.leftPos + 8 + i * PASSO_ABA;
+            if (mouseX >= ax && mouseX < ax + ABA
                     && mouseY >= this.topPos + 6 && mouseY < this.topPos + 22) {
                 this.aba = SkillTree.Branch.values()[i];
                 return true;

@@ -49,6 +49,7 @@ public final class ArcanaItems {
 
     /** E o item de uma peça, ou nada. */
     public static Item itemOf(SpellPart qual) {
+        if (qual instanceof Talents.Talent) return TALENTS.get(qual);
         return PARTS.get(qual);
     }
 
@@ -273,6 +274,23 @@ public final class ArcanaItems {
         for (SpellPart.Modifier mod : SpellParts.modifiers()) part(mod);
     }
 
+    /**
+     * Os ícones dos <b>Talentos</b>, que só servem para a árvore os desenhar. Não vão para a aba do criativo e
+     * ninguém os recebe: um Talento muda quem o aprende, e não há nada para segurar.
+     */
+    public static final java.util.Map<SpellPart, Item> TALENTS = new java.util.LinkedHashMap<>();
+
+    private static void registerTalents() {
+        for (Talents.Talent qual : Talents.all()) {
+            Identifier id = Thaumcraft.id("talent_" + qual.name());
+            Item item = new Item(new Item.Properties().stacksTo(1)
+                    .setId(ResourceKey.create(Registries.ITEM, id)));
+            Registry.register(BuiltInRegistries.ITEM, id, item);
+            TALENTS.put(qual, item);
+            net.thaumcraft.registry.TCItems.HIDDEN.add(item);
+        }
+    }
+
     private static void part(SpellPart qual) {
         Item item = register("spell_part_" + qual.name(), properties ->
                 new SpellPartItem(properties, qual));
@@ -306,6 +324,7 @@ public final class ArcanaItems {
         registerMaterials();
         registerEssences();
         registerFoci();
+        registerTalents();
 
         CreativeModeTab tab = CreativeModeTab.builder(CreativeModeTab.Row.TOP, 0)
                 .title(Component.translatable("itemGroup.thaumcraft.arcana"))

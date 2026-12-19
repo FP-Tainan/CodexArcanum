@@ -74,7 +74,8 @@
     "MinecraftHowlMixin",
     "LivingEntityRendererVampireMixin",
     "MinecraftVampirePowerMixin",
-    "EffectsInInventoryInsanityMixin"
+    "EffectsInInventoryInsanityMixin",
+    "LocalPlayerSpellMotionMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -9,7 +9,7 @@ import java.util.Locale;
  * <p>É o que dá <b>curva</b> ao ramo. Sem ela um arcanista nasce sabendo tudo; com ela, começa sabendo três
  * Formas e vai comprando o resto com o que aprende lançando.
  *
- * <p>São três ramos — <b>Ofensa</b>, <b>Defesa</b> e <b>Utilidade</b> — e três cores de ponto: o <b>azul</b>,
+ * <p>São quatro ramos — <b>Ofensa</b>, <b>Defesa</b>, <b>Utilidade</b> e <b>Talentos</b> — e três cores de ponto: o <b>azul</b>,
  * que se ganha até o nível vinte; o <b>verde</b>, do vinte ao quarenta; e o <b>vermelho</b>, do quarenta ao
  * cinquenta. Uma perícia vermelha não se compra cedo por mais pontos azuis que se tenha, e é isso que faz o
  * ramo ter começo, meio e fim.
@@ -21,14 +21,16 @@ import java.util.Locale;
  * <p>As posições, os ramos, as cores e a forma do grafo são as do original, lidas do jar.
  */
 public final class SkillTree {
-    /** Os três ramos em que as perícias se arrumam. */
+    /** Os quatro ramos em que as perícias se arrumam. */
     public enum Branch {
         /** <b>Ofensa</b>: o que fere. */
         OFFENSE,
         /** <b>Defesa</b>: o que guarda. */
         DEFENSE,
-        /** E <b>Utilidade</b>: o que faz o resto. */
-        UTILITY;
+        /** <b>Utilidade</b>: o que faz o resto. */
+        UTILITY,
+        /** E os <b>Talentos</b>: o que muda o arcanista e não o feitiço. */
+        TALENTS;
 
         public String key() {
             return "tc.spell.branch." + this.name().toLowerCase(Locale.ROOT);
@@ -129,77 +131,10 @@ public final class SkillTree {
      * <p>Estas linhas <b>não foram escritas à mão</b>: saíram do {@code SkillTreeManager} do Ars Magica 2,
      * lidas uma a uma. Cada perícia fica no ramo, na cor e no lugar em que ele a pôs.
      *
-     * <p>O que muda é o que <b>não está portado</b>. O original tem 120 perícias em quatro ramos; o quarto —
-     * os <b>Talentos</b>, com a regeneração de mana, as faixas de mago e os ganhos de afinidade — não é feito
-     * de peças de feitiço e não é deste ramo. E dos outros três falta o que ainda não foi portado. Quando uma
-     * perícia desaparece assim, os filhos dela passam a pender do <b>antepassado portado mais próximo</b>, que
-     * é a única maneira de o quadro continuar inteiro — sem isso haveria peças penduradas no nada, que ninguém
-     * poderia comprar nunca.
-     */
-    /**
-     * O quadro, tal como o original o escreve.
-     *
-     * <p>Estas linhas <b>não foram escritas à mão</b>: saíram do {@code SkillTreeManager} do Ars Magica 2,
-     * lidas uma a uma. Cada perícia fica no ramo, na cor e no lugar em que ele a pôs.
-     *
-     * <p>O que muda é o que <b>não está portado</b>. O original tem 120 perícias em quatro ramos; o quarto —
-     * os <b>Talentos</b>, com a regeneração de mana, as faixas de mago e os ganhos de afinidade — não é feito
-     * de peças de feitiço e não é deste ramo. E dos outros três falta o que ainda não foi portado. Quando uma
-     * perícia desaparece assim, os filhos dela passam a pender do <b>antepassado portado mais próximo</b>, que
-     * é a única maneira de o quadro continuar inteiro — sem isso haveria peças penduradas no nada, que ninguém
-     * poderia comprar nunca.
-     */
-    /**
-     * O quadro, tal como o original o escreve.
-     *
-     * <p>Estas linhas <b>não foram escritas à mão</b>: saíram do {@code SkillTreeManager} do Ars Magica 2,
-     * lidas uma a uma. Cada perícia fica no ramo, na cor e no lugar em que ele a pôs.
-     *
-     * <p>O que muda é o que <b>não está portado</b>. O original tem 120 perícias em quatro ramos; o quarto —
-     * os <b>Talentos</b>, com a regeneração de mana, as faixas de mago e os ganhos de afinidade — não é feito
-     * de peças de feitiço e não é deste ramo. E dos outros três falta o que ainda não foi portado. Quando uma
-     * perícia desaparece assim, os filhos dela passam a pender do <b>antepassado portado mais próximo</b>, que
-     * é a única maneira de o quadro continuar inteiro — sem isso haveria peças penduradas no nada, que ninguém
-     * poderia comprar nunca.
-     */
-    /**
-     * O quadro, tal como o original o escreve.
-     *
-     * <p>Estas linhas <b>não foram escritas à mão</b>: saíram do {@code SkillTreeManager} do Ars Magica 2,
-     * lidas uma a uma. Cada perícia fica no ramo, na cor e no lugar em que ele a pôs.
-     *
-     * <p>O que muda é o que <b>não está portado</b>. O original tem 120 perícias em quatro ramos; o quarto —
-     * os <b>Talentos</b>, com a regeneração de mana, as faixas de mago e os ganhos de afinidade — não é feito
-     * de peças de feitiço e não é deste ramo. E dos outros três falta o que ainda não foi portado. Quando uma
-     * perícia desaparece assim, os filhos dela passam a pender do <b>antepassado portado mais próximo</b>, que
-     * é a única maneira de o quadro continuar inteiro — sem isso haveria peças penduradas no nada, que ninguém
-     * poderia comprar nunca.
-     */
-    /**
-     * O quadro, tal como o original o escreve.
-     *
-     * <p>Estas linhas <b>não foram escritas à mão</b>: saíram do {@code SkillTreeManager} do Ars Magica 2,
-     * lidas uma a uma. Cada perícia fica no ramo, na cor e no lugar em que ele a pôs.
-     *
-     * <p>O que muda é o que <b>não está portado</b>. O original tem 120 perícias em quatro ramos; o quarto —
-     * os <b>Talentos</b>, com a regeneração de mana, as faixas de mago e os ganhos de afinidade — não é feito
-     * de peças de feitiço e não é deste ramo. E dos outros três falta o que ainda não foi portado. Quando uma
-     * perícia desaparece assim, os filhos dela passam a pender do <b>antepassado portado mais próximo</b>, que
-     * é a única maneira de o quadro continuar inteiro — sem isso haveria peças penduradas no nada, que ninguém
-     * poderia comprar nunca.
-     */
-    /**
-     * O quadro, tal como o original o escreve.
-     *
-     * <p>Estas linhas <b>não foram escritas à mão</b>: saíram do {@code SkillTreeManager} do Ars Magica 2,
-     * lidas uma a uma. Cada perícia fica no ramo, na cor e no lugar em que ele a pôs.
-     *
-     * <p>O que muda é o que <b>não está portado</b>. O original tem 120 perícias em quatro ramos; o quarto —
-     * os <b>Talentos</b>, com a regeneração de mana, as faixas de mago e os ganhos de afinidade — não é feito
-     * de peças de feitiço e não é deste ramo. E dos outros três falta o que ainda não foi portado. Quando uma
-     * perícia desaparece assim, os filhos dela passam a pender do <b>antepassado portado mais próximo</b>, que
-     * é a única maneira de o quadro continuar inteiro — sem isso haveria peças penduradas no nada, que ninguém
-     * poderia comprar nunca.
+     * <p>O que muda é o que <b>não está portado</b>. O original tem 120 perícias em quatro ramos, e falta aqui o
+     * que ainda não foi portado. Quando uma perícia desaparece assim, os filhos dela passam a depender do
+     * <b>antepassado portado mais próximo</b>, que é o único jeito de o quadro continuar inteiro. Sem isso
+     * haveria peças penduradas no nada, que ninguém poderia comprar nunca.
      */
     static {
 
@@ -325,9 +260,18 @@ public final class SkillTree {
         put(Essences.MOONRISE, Branch.UTILITY, Point.SILVER, 75, 90);
         put(Modifiers.PROSPERITY, Branch.UTILITY, Point.SILVER, 75, 135);
 
-        // A Cor mora no quarto ramo do original — o dos Talentos, que não é feito de peças de feitiço e
-        // não está portado. Fica na Utilidade, ao pé do Toque, que é onde um arcanista a acharia cedo.
-        put(Modifiers.COLOUR, Branch.UTILITY, Point.BLUE, 155, 75, Shapes.TOUCH);
+        // ------------------------------------------------------------------ Talentos
+        // A Cor mora aqui no original, ao lado da Regeneração de Mana I, e as duas são raízes.
+        put(Talents.MANA_REGEN_1, Branch.TALENTS, Point.BLUE, 275, 75);
+        put(Modifiers.COLOUR, Branch.TALENTS, Point.BLUE, 230, 75);
+        put(Talents.AFFINITY_GAINS, Branch.TALENTS, Point.BLUE, 365, 120, Talents.MANA_REGEN_1);
+        put(Talents.MANA_REGEN_2, Branch.TALENTS, Point.GREEN, 275, 120, Talents.MANA_REGEN_1);
+        put(Talents.SPELL_MOTION, Branch.TALENTS, Point.GREEN, 230, 120, Talents.MANA_REGEN_2);
+        put(Talents.AUGMENTED_CASTING, Branch.TALENTS, Point.RED, 230, 165, Talents.SPELL_MOTION);
+        put(Talents.MANA_REGEN_3, Branch.TALENTS, Point.RED, 275, 165, Talents.MANA_REGEN_2);
+        put(Talents.EXTRA_SUMMON, Branch.TALENTS, Point.RED, 230, 210, Talents.AUGMENTED_CASTING);
+        put(Talents.MAGE_BAND_1, Branch.TALENTS, Point.GREEN, 320, 120, Talents.MANA_REGEN_1);
+        put(Talents.MAGE_BAND_2, Branch.TALENTS, Point.RED, 320, 165, Talents.MAGE_BAND_1);
 
         // As outras cinco ferramentas vinculadas. No original o Vínculo é UMA perícia que dá
         // a ferramenta conforme o que se estiver segurando; aqui são seis peças, e as outras

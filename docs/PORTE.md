@@ -15027,3 +15027,70 @@ Na mão, ela **gasta**: dezoito mil batidas, um quarto de hora, e acaba (no cria
 
 E o `ArcanaRitualsClientTest`, com quatro fotos: as duas figuras em volta dos Obeliscos, o Aurem Negro
 depois do rito, e a vela na mão, nova e depois vermelha.
+
+## A outra metade do Ars Magica 2 — Fatia 8: os Talentos (2026-12-19)
+
+A árvore de perícias ganhou o **quarto ramo**, o dos **Talentos**. No original eles são classes vazias, com
+um número só, e o efeito de cada um fica no lugar do código que pergunta por ele. Aqui cada Talento é um
+nome na árvore (`Talents.Talent`) e as contas ficam juntas em `arcana/Talents.java`.
+
+| Talento | Cor | Pede | O que faz |
+|---|---|---|---|
+| Regeneração de Mana I | azul | — | a mana enche em 95% do tempo |
+| Ganho de Afinidade | azul | Regeneração I | +10% de Afinidade, −10% de experiência |
+| Regeneração de Mana II | verde | Regeneração I | 85% do tempo |
+| Movimento ao Conjurar | verde | Regeneração II | anda 2,5× mais com feitiço na mão (até a velocidade normal) |
+| Bando de Magos I | verde | Regeneração I | chamar um Mago da Luz para te seguir |
+| Conjuração Aumentada | vermelho | Movimento | todo número dos modificadores sobe 10% |
+| Regeneração de Mana III | vermelho | Regeneração II | 70% do tempo |
+| Invocação Extra | vermelho | Conjuração Aumentada | uma invocação a mais |
+| Bando de Magos II | vermelho | Bando I | o Mago da Luz faz elo de mana com o dono |
+
+As posições e as cores são as do `SkillTreeManager`. A **Cor** voltou para o lugar dela, no ramo dos Talentos,
+ao lado da Regeneração I e sem pedir nada. Antes ela estava na Utilidade, pendurada no Toque, porque o ramo
+não existia.
+
+O Óculus agora tem quatro abas, um pouco mais estreitas, e o nível foi para o rodapé. A dica de um Talento
+mostra uma linha curta dizendo o que ele faz. Comprar um Talento **não entrega item**: os ícones existem só
+para a árvore desenhar, e ficam fora da aba do criativo.
+
+### Como cada um foi ligado
+
+- **Regeneração de Mana:** no `ManaClock.regenTicks`, depois da Regeneração de Mana do efeito. Só vale a mais
+  alta, como no original.
+- **Ganho de Afinidade:** no `SpellCast.shiftAffinity`, multiplicando o quanto a Afinidade anda e o quanto se
+  aprende.
+- **Conjuração Aumentada:** o original pergunta ao lançador em cada conta de modificador. Aqui a conta
+  (`Spell.mul` e `Spell.add`) não conhece o lançador, então o `SpellCast.cast` escreve uma marca
+  (`#augmented`) em todas as etapas do feitiço quando ele sai da mão de quem sabe o Talento. A marca vai junto
+  com o projétil, a runa e a zona, e a conta multiplica por 1,1 quando a vê. Como no original, vale mesmo sem
+  modificador nenhum na frase.
+- **Invocação Extra:** no `Summons.cabeMais`, somando uma vaga. Soma também em cima da Legião.
+- **Movimento ao Conjurar:** um mixin no `LocalPlayer.itemUseSpeedMultiplier`, só com um feitiço sendo usado.
+
+### Fora desta fatia, por dependência
+
+- **Bando de Magos I e II:** os dois mexem no **Mago da Luz**, que vem com os mobs. Os Talentos já estão na
+  árvore e podem ser comprados; o efeito chega junto com o Mago.
+
+### Desvios declarados
+
+1. **A Conjuração Aumentada vai escrita no feitiço**, em vez de ser perguntada a cada conta. A diferença só
+   aparece se alguém aprender o Talento com um projétil ainda no ar: no original ele já sairia mais forte,
+   aqui não.
+2. **As contagens de modificador não sobem.** O original também multiplica as contas inteiras (quantos
+   quiques, quantos alvos), mas o arredondamento para baixo faz os 10% sumirem até nove modificadores
+   iguais. Aqui o `Spell.count` fica como está.
+
+**Guardas:** o `ArcanaTalentsGameTest`, com dez:
+- os nove no ramo, com a III vermelha em 275,165 pedindo a II, e o Bando II pedindo o I;
+- a Cor de volta ao lugar do original;
+- que comprar um Talento não entrega item, e que os ícones ficam fora da aba;
+- os três cortes da Regeneração, valendo só o mais alto;
+- o Ganho de Afinidade, com 10% a mais de Afinidade e 10% a menos de experiência;
+- a marca da Conjuração Aumentada em todas as etapas, sem se repetir, sobrevivendo ao disco, e um golem
+  ferido 10% mais;
+- a vaga a mais da Invocação Extra, e só uma;
+- o Movimento ao Conjurar só com feitiço na mão e nunca acima da velocidade normal.
+
+E o `ArcanaTalentsClientTest`, com a foto da aba dos Talentos com quatro deles sabidos.

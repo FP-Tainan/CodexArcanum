@@ -45,7 +45,8 @@ public class OcculusMenu extends AbstractContainerMenu {
         SkillData.set(quem, agora);
 
         // saber é receber: a peça vai para a mão de quem aprendeu
-        var item = ArcanaItems.itemOf(perícia.part());
+        // (um Talento não é peça: ele muda quem aprendeu, e não há o que segurar)
+        var item = perícia.part() instanceof Talents.Talent ? null : ArcanaItems.itemOf(perícia.part());
         if (item != null && !quem.getInventory().add(new ItemStack(item))) {
             quem.drop(new ItemStack(item), false, net.minecraft.util.Prediction.SERVER_ONLY);
         }

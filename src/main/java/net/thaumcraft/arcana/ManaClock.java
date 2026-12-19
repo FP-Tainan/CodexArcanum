@@ -49,6 +49,7 @@ public final class ManaClock {
     public static int regenTicks(ServerPlayer quem, int level) {
         int quanto = ticksForFullRegen(level);
         if (quem.hasEffect(ArcanaEffects.MANA_REGEN)) quanto = (int) (quanto * (1.0f - MANA_REGEN_CUT));
+        quanto = (int) (quanto * Talents.regenFactor(quem));
         return Math.max(1, quanto);
     }
 

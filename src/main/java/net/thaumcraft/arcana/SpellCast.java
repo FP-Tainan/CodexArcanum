@@ -63,6 +63,8 @@ public final class SpellCast {
     public static Result cast(ServerLevel level, Spell feitiço, LivingEntity quem, @Nullable Entity alvo,
                               Vec3 onde, int batidas) {
         if (feitiço.isEmpty()) return Result.SUCCESS;
+        // a Conjuração Aumentada fica escrita na frase, para as contas de depois a acharem
+        feitiço = Talents.augment(quem, feitiço);
         Spell.Stage etapa = feitiço.first();
         if (etapa == null) return Result.MALFORMED;
 
@@ -178,6 +180,7 @@ public final class SpellCast {
 
         for (SpellPart.Essence essência : etapa.essences()) {
             float puxa = essência.affinityShift() * era.falloff() * AFFINITY_FACTOR;
+            puxa *= Talents.affinityFactor(gente);
             if (canalizado) puxa /= 4.0f;
             if (puxa <= 0.0f) continue;
             for (Affinity qual : essência.affinities()) {
@@ -186,6 +189,7 @@ public final class SpellCast {
 
             // e o mesmo feitiço que puxa a Afinidade ensina alguma coisa a quem o lançou
             float aprende = XP_PER_ESSENCE * era.falloff();
+            aprende *= Talents.xpFactor(gente);
             if (canalizado) aprende /= 4.0f;
             learn(gente, aprende);
         }

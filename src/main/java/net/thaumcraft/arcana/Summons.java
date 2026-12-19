@@ -207,7 +207,7 @@ public record Summons(UUID dono, long acabaEm, boolean montaria) {
      */
     public static boolean cabeMais(ServerLevel level, LivingEntity quem, int teto) {
         if (!(quem instanceof Player gente)) return false;
-        return quantas(level, gente) < teto;
+        return quantas(level, gente) < teto + Talents.extraSummons(gente);
     }
 
     /**

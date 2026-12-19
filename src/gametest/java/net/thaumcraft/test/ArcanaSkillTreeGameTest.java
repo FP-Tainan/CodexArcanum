@@ -43,8 +43,9 @@ public class ArcanaSkillTreeGameTest {
             }
         }
 
-        if (SkillTree.entries().size() != SpellParts.count() - ÓRFÃS.size()) {
-            helper.fail("há " + SpellParts.count() + " peças, " + ÓRFÃS.size() + " órfãs e "
+        int talentos = net.thaumcraft.arcana.Talents.all().size();
+        if (SkillTree.entries().size() != SpellParts.count() - ÓRFÃS.size() + talentos) {
+            helper.fail("há " + SpellParts.count() + " peças, " + talentos + " talentos, " + ÓRFÃS.size() + " órfãs e "
                     + SkillTree.entries().size() + " perícias");
         }
         helper.succeed();
