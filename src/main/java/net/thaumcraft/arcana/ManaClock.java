@@ -74,6 +74,12 @@ public final class ManaClock {
     /** Uma batida do relógio daquela pessoa. */
     public static void tick(ServerPlayer quem) {
         Mana era = Mana.of(quem);
+        // a Mana Máxima mexe no teto, e o teto mora na conta da mana
+        float teto = ArcanaEffects.manaBoost(quem);
+        if (era.boost() != teto) {
+            era = era.withBoost(teto);
+            Mana.set(quem, era);
+        }
         if (quem.hasInfiniteMaterials()) {
             if (era.mana() < era.maxMana() || era.burnout() > 0.0f) {
                 Mana.set(quem, era.withMana(era.maxMana()).withBurnout(0.0f));

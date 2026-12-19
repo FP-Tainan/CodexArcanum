@@ -23,7 +23,12 @@ import net.thaumcraft.Thaumcraft;
  * @param mana    quanto há agora
  * @param burnout e quanto de desgaste há agora
  */
-public record Mana(int level, float mana, float burnout, float xp) {
+public record Mana(int level, float mana, float burnout, float xp, float boost) {
+    /** Sem a Mana Máxima, que é o caso de quase sempre. */
+    public Mana(int level, float mana, float burnout, float xp) {
+        this(level, mana, burnout, xp, 1.0f);
+    }
+
     /** A conta velha, sem experiência: continua valendo, e a experiência começa em zero. */
     public Mana(int level, float mana, float burnout) {
         this(level, mana, burnout, 0.0f);
@@ -38,7 +43,8 @@ public record Mana(int level, float mana, float burnout, float xp) {
             Codec.INT.optionalFieldOf("level", 0).forGetter(Mana::level),
             Codec.FLOAT.optionalFieldOf("mana", 0.0f).forGetter(Mana::mana),
             Codec.FLOAT.optionalFieldOf("burnout", 0.0f).forGetter(Mana::burnout),
-            Codec.FLOAT.optionalFieldOf("xp", 0.0f).forGetter(Mana::xp))
+            Codec.FLOAT.optionalFieldOf("xp", 0.0f).forGetter(Mana::xp),
+            Codec.FLOAT.optionalFieldOf("boost", 1.0f).forGetter(Mana::boost))
             .apply(i, Mana::new));
 
     /** O mesmo, para ir pela rede: o Óculus e a barra desenham do lado de quem joga. */
@@ -89,8 +95,9 @@ public record Mana(int level, float mana, float burnout, float xp) {
         return maxManaFor(level);
     }
 
+    /** Quanta mana cabe agora: a do nível, vezes o que a Mana Máxima soma. */
     public float maxMana() {
-        return maxManaFor(this.level);
+        return maxManaFor(this.level) * this.boost;
     }
 
     public float maxBurnout() {
@@ -109,15 +116,23 @@ public record Mana(int level, float mana, float burnout, float xp) {
 
     public Mana withLevel(int level) {
         int novo = Math.clamp(level, 0, MAX_LEVEL);
-        return new Mana(novo, Math.min(this.mana, maxManaFor(novo)), this.burnout, this.xp);
+        return new Mana(novo, Math.min(this.mana, maxManaFor(novo) * this.boost), this.burnout, this.xp, this.boost);
     }
 
     public Mana withMana(float mana) {
-        return new Mana(this.level, Math.clamp(mana, 0.0f, this.maxMana()), this.burnout, this.xp);
+        return new Mana(this.level, Math.clamp(mana, 0.0f, this.maxMana()), this.burnout, this.xp, this.boost);
+    }
+
+    /**
+     * Com outra Mana Máxima. Quando ela acaba, a mana que passava do teto se perde, como no original.
+     */
+    public Mana withBoost(float boost) {
+        Mana nova = new Mana(this.level, this.mana, this.burnout, this.xp, Math.max(1.0f, boost));
+        return nova.withMana(this.mana);
     }
 
     public Mana withBurnout(float burnout) {
-        return new Mana(this.level, this.mana, Math.clamp(burnout, 0.0f, this.maxBurnout()), this.xp);
+        return new Mana(this.level, this.mana, Math.clamp(burnout, 0.0f, this.maxBurnout()), this.xp, this.boost);
     }
 
     /** Gasta o que o feitiço pede e soma o desgaste que ele deixa. */
@@ -128,7 +143,7 @@ public record Mana(int level, float mana, float burnout, float xp) {
     /** Sobe um nível e enche a mana, como o original faz — e a experiência volta a zero. */
     public Mana levelUp() {
         int novo = Math.min(this.level + 1, MAX_LEVEL);
-        return new Mana(novo, maxManaFor(novo), 0.0f, 0.0f);
+        return new Mana(novo, maxManaFor(novo) * this.boost, 0.0f, 0.0f, this.boost);
     }
 
     /**
@@ -156,7 +171,7 @@ public record Mana(int level, float mana, float burnout, float xp) {
      */
     public Mana addXp(float quanto) {
         if (this.level >= MAX_LEVEL || quanto <= 0.0f) return this;
-        Mana agora = new Mana(this.level, this.mana, this.burnout, this.xp + quanto);
+        Mana agora = new Mana(this.level, this.mana, this.burnout, this.xp + quanto, this.boost);
         return agora.xp() >= agora.xpToNextLevel() ? agora.levelUp() : agora;
     }
 }

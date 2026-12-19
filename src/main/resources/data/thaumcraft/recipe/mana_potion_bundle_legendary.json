@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "thaumcraft:mana_potion_legendary",
+    "thaumcraft:mana_potion_legendary",
+    "thaumcraft:mana_potion_legendary",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "thaumcraft:mana_potion_bundle_legendary",
+    "count": 1
+  }
+}

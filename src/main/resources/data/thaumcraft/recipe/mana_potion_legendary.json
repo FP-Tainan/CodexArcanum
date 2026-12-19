@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "thaumcraft:purified_vinteum",
+    "thaumcraft:mana_potion_epic"
+  ],
+  "result": {
+    "id": "thaumcraft:mana_potion_legendary",
+    "count": 1
+  }
+}

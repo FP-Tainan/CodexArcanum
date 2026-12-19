@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:gunpowder",
+    "thaumcraft:mana_potion_lesser"
+  ],
+  "result": {
+    "id": "thaumcraft:mana_potion_standard",
+    "count": 1
+  }
+}

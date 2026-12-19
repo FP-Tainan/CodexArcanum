@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "thaumcraft:cerublossom",
+    "thaumcraft:desert_nova",
+    "minecraft:sugar",
+    "minecraft:wheat"
+  ],
+  "result": {
+    "id": "thaumcraft:mana_cake",
+    "count": 3
+  }
+}

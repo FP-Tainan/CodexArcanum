@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "thaumcraft:arcane_ash",
+    "thaumcraft:mana_potion_greater"
+  ],
+  "result": {
+    "id": "thaumcraft:mana_potion_epic",
+    "count": 1
+  }
+}

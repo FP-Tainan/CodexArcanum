@@ -431,6 +431,21 @@ public final class AffinityEffects {
         return AffinityData.of(gente).depth(Affinity.ARCANE) > 0.5f ? 0.95f : 1.0f;
     }
 
+    /** Acima de quarenta por cento de Arcano, a chance de ganhar Clareza a cada feitiço que pega. */
+    public static final float CLARITY_DEPTH = 0.4f;
+    public static final int CLARITY_CHANCE = 5;
+    public static final int CLARITY_TICKS = 140;
+
+    /**
+     * A <b>Clareza</b> do Arcano: o {@code onSpellCast} do original. Cinco por cento de chance, por sete segundos.
+     */
+    public static void maybeClarity(LivingEntity quem) {
+        if (!(quem instanceof Player gente) || gente.level().isClientSide()) return;
+        if (AffinityData.of(gente).depth(Affinity.ARCANE) <= CLARITY_DEPTH) return;
+        if (gente.getRandom().nextInt(100) >= CLARITY_CHANCE) return;
+        gente.addEffect(new MobEffectInstance(ArcanaEffects.CLARITY, CLARITY_TICKS, 0));
+    }
+
     /** Um enderman não encara quem chegou ao fim do Ender: o começo do {@code onEntityLivingBase}. */
     public static boolean endermanIgnores(LivingEntity bicho, LivingEntity alvo) {
         if (!(bicho instanceof net.minecraft.world.entity.monster.Enderman)) return false;

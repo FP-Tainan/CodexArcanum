@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "thaumcraft:vinteum_dust",
+    "thaumcraft:mana_potion_standard"
+  ],
+  "result": {
+    "id": "thaumcraft:mana_potion_greater",
+    "count": 1
+  }
+}

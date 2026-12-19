@@ -81,6 +81,12 @@ public final class SpellCast {
         float desconto = AffinityEffects.manaDiscount(quem);
         float custo = feitiço.manaCost(quem, alvo) * desconto;
         float desgaste = feitiço.burnout() * desconto;
+        // a Clareza paga o feitiço inteiro, e vai embora com ele
+        boolean claro = quem.hasEffect(ArcanaEffects.CLARITY);
+        if (claro) {
+            custo = 0.0f;
+            desgaste = 0.0f;
+        }
         if (!affords(quem, custo, desgaste)) {
             return manaOf(quem).canBurn(desgaste) ? Result.NOT_ENOUGH_MANA : Result.BURNED_OUT;
         }
@@ -89,6 +95,8 @@ public final class SpellCast {
         if (saiu.ok()) {
             charge(quem, custo, desgaste);
             shiftAffinity(quem, etapa);
+            if (claro) quem.removeEffect(ArcanaEffects.CLARITY);
+            AffinityEffects.maybeClarity(quem);
         }
         return saiu;
     }
@@ -151,6 +159,8 @@ public final class SpellCast {
     public static void charge(LivingEntity quem, float mana, float burnout) {
         if (!(quem instanceof Player gente) || gente.hasInfiniteMaterials()) return;
 
+        // o Martini de Mana deixa só três quartos do desgaste
+        if (gente.hasEffect(ArcanaEffects.BURNOUT_REDUCTION)) burnout *= ArcanaEffects.BURNOUT_REDUCTION_KEEPS;
         Mana conta = Mana.of(gente);
         float falta = mana - conta.mana();
         Mana.set(gente, conta.spend(mana, burnout));

@@ -351,8 +351,8 @@ public class ArcanaRitualsGameTest {
      */
     @GameTest
     public void everyRiteBelongsToARealEssence(GameTestHelper helper) {
-        if (Rituals.all().size() != 23) {
-            helper.fail("vinte da ampulheta, o Banir Chuva e os dois do Obelisco: deu " + Rituals.all().size());
+        if (Rituals.all().size() != 24) {
+            helper.fail("vinte e uma da ampulheta, o Banir Chuva e os dois do Obelisco: deu " + Rituals.all().size());
             return;
         }
         for (var rito : Rituals.all().entrySet()) {

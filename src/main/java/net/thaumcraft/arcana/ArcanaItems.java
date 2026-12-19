@@ -274,6 +274,54 @@ public final class ArcanaItems {
         for (SpellPart.Modifier mod : SpellParts.modifiers()) part(mod);
     }
 
+    // ------------------------------------------------------------------ a mana de beber e de comer
+
+    /** As cinco <b>Poções de Mana</b>, da menor à lendária. */
+    public static final java.util.Map<ManaPotionItem.Tier, Item> MANA_POTIONS =
+            new java.util.EnumMap<>(ManaPotionItem.Tier.class);
+    /** E os cinco <b>Feixes</b>, de três poções cada. */
+    public static final java.util.Map<ManaPotionItem.Tier, Item> MANA_POTION_BUNDLES =
+            new java.util.EnumMap<>(ManaPotionItem.Tier.class);
+    /** O <b>Bolo de Mana</b>, o <b>Martini de Mana</b> e a <b>Poção de Etherium Infundido</b>. */
+    public static Item MANA_CAKE;
+    public static Item MANA_MARTINI;
+    public static Item INFUSED_ETHERIUM_POTION;
+
+    private static void registerMana() {
+        var bebida = net.minecraft.world.item.component.Consumables.defaultDrink().build();
+        for (ManaPotionItem.Tier qual : ManaPotionItem.Tier.values()) {
+            MANA_POTIONS.put(qual, register("mana_potion_" + qual.name, properties ->
+                    new ManaPotionItem(properties.stacksTo(1)
+                            .component(net.minecraft.core.component.DataComponents.CONSUMABLE, bebida)
+                            .component(net.minecraft.core.component.DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)
+                            .usingConvertsTo(net.minecraft.world.item.Items.GLASS_BOTTLE), qual)));
+        }
+        for (ManaPotionItem.Tier qual : ManaPotionItem.Tier.values()) {
+            MANA_POTION_BUNDLES.put(qual, register("mana_potion_bundle_" + qual.name, properties ->
+                    new ManaPotionBundleItem(properties.durability(ManaPotionBundleItem.USES)
+                            .component(net.minecraft.core.component.DataComponents.CONSUMABLE, bebida), qual)));
+        }
+        MANA_CAKE = register("mana_cake", properties -> new Item(properties.food(
+                new net.minecraft.world.food.FoodProperties.Builder()
+                        .nutrition(3).saturationModifier(0.6f).alwaysEdible().build(),
+                net.minecraft.world.item.component.Consumables.defaultFood().onConsume(
+                        new net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect(
+                                new net.minecraft.world.effect.MobEffectInstance(ArcanaEffects.MANA_REGEN, 600, 0)))
+                        .build())));
+        MANA_MARTINI = register("mana_martini", properties -> new ManaMartiniItem(properties.food(
+                new net.minecraft.world.food.FoodProperties.Builder()
+                        .nutrition(0).saturationModifier(0.0f).alwaysEdible().build(),
+                net.minecraft.world.item.component.Consumables.defaultDrink().onConsume(
+                        new net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect(
+                                new net.minecraft.world.effect.MobEffectInstance(
+                                        ArcanaEffects.BURNOUT_REDUCTION, 300, 0)))
+                        .build())));
+        INFUSED_ETHERIUM_POTION = register("infused_etherium_potion", properties ->
+                new InfusedEtheriumPotionItem(properties.stacksTo(1)
+                        .component(net.minecraft.core.component.DataComponents.CONSUMABLE, bebida)
+                        .usingConvertsTo(net.minecraft.world.item.Items.GLASS_BOTTLE)));
+    }
+
     /**
      * Os ícones dos <b>Talentos</b>, que só servem para a árvore os desenhar. Não vão para a aba do criativo e
      * ninguém os recebe: um Talento muda quem o aprende, e não há nada para segurar.
@@ -325,6 +373,7 @@ public final class ArcanaItems {
         registerEssences();
         registerFoci();
         registerTalents();
+        registerMana();
 
         CreativeModeTab tab = CreativeModeTab.builder(CreativeModeTab.Row.TOP, 0)
                 .title(Component.translatable("itemGroup.thaumcraft.arcana"))

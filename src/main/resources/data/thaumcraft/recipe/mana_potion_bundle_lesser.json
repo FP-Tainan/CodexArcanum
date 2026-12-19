@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "thaumcraft:mana_potion_lesser",
+    "thaumcraft:mana_potion_lesser",
+    "thaumcraft:mana_potion_lesser",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "thaumcraft:mana_potion_bundle_lesser",
+    "count": 1
+  }
+}

@@ -15134,3 +15134,63 @@ longe do que no sul, no leste e em cima. Ficou assim de propósito.
 - o lugar dela na árvore, com o Atrair e a Telecinese pendendo dela.
 
 E o `ArcanaRiftClientTest`, com duas fotos: a Fenda no ar e o depósito de seis fileiras aberto.
+
+## A outra metade do Ars Magica 2 — Fatia 10: a mana de beber e de comer (2026-12-19)
+
+### Os itens
+
+| Item | O que faz | Receita |
+|---|---|---|
+| Poção de Mana Menor | +100 de mana, Regeneração de Mana I por 30 s | sementes, açúcar e uma poção qualquer (vale frasco d'água) |
+| Poção de Mana Comum | +250, Regeneração I por 60 s | pólvora e uma Menor |
+| Poção de Mana Maior | +2000, Regeneração II por 90 s | pó de vinteum e uma Comum |
+| Poção de Mana Épica | +5000, Regeneração II por 120 s | cinza arcana e uma Maior |
+| Poção de Mana Lendária | +10000, Regeneração III por 150 s | vinteum purificado e uma Épica |
+| Feixe (um de cada) | três poções iguais; um frasco por gole, e o barbante no fim | três poções e um barbante |
+| Bolo de Mana | três de fome, Regeneração I por 30 s, come-se sem fome | Cerublossom, Desert Nova, açúcar e trigo, dá três |
+| Martini de Mana | Redução de Esgotamento por 15 s | gelo, batata, açúcar, graveto e uma Poção Comum |
+| Poção de Etherium Infundido | Mana Máxima II por 5 min: o teto da mana sobe metade | quimerita, raiz de Tarma e um balde de Etherium Líquido |
+
+As poções brilham, não empilham, deixam o frasco e **não se bebem com a mana cheia**. A de Etherium não se
+bebe enquanto a outra ainda dura. As texturas animadas são as do original.
+
+### Os efeitos novos
+
+- **Agilidade:** sobe um bloco inteiro sem pular e pula uma vez e meia mais alto. Ninguém dá ainda; no
+  original vem das armaduras.
+- **Clareza:** o próximo feitiço sai sem mana e sem desgaste, e a Clareza vai embora com ele. Vem do
+  **Arcano**: acima de 40%, cada feitiço que pega tem 5% de chance de dar Clareza por 7 s.
+- **Mana Máxima:** o teto da mana sobe um quarto por grau. A conta da mana ganhou o campo `boost`, que o
+  relógio da mana acerta a cada segundo pelo efeito. Quando ele acaba, a mana acima do teto se perde.
+- **Redução de Esgotamento:** o desgaste dos feitiços cai para três quartos.
+- A **Regeneração de Mana** ganhou o ícone que faltava.
+
+O **Escudo de Mana** voltou para a ampulheta, com a essência arcana e um **feixe lendário cheio**. Com ele
+são 21 bênçãos na ampulheta e 24 ritos ao todo.
+
+### Fora desta fatia
+
+- **Mana Instantânea:** o original tem a classe do efeito, mas nunca a registra nem a usa. Ficou de fora.
+- **As poções de mana fermentadas** no suporte de poções: o original tem o efeito, mas nenhuma receita de
+  fermentação o produz. Ficaram de fora também.
+
+### Desvios declarados
+
+1. **A Clareza vale sempre.** No original ela só zerava o preço de quem tinha mais de 50% de Arcano; com
+   40% a 50% o jogador ganhava a Clareza e ela não fazia nada.
+2. **O Martini se bebe sem fome.** No original ele tem zero de fome e só podia ser bebido com fome.
+3. **O feixe mostra os goles na barra de durabilidade** e numa linha da dica. O original guardava os goles
+   no metadado, com uma textura por grau.
+
+**Guardas:** o `ArcanaManaItemsGameTest`, com dez:
+- as cinco poções, com a mana, a Regeneração e o frasco;
+- que com a mana cheia não se bebe;
+- os três goles do feixe, os três frascos e o barbante;
+- o bolo e o martini, com a Redução cortando o desgaste para 75;
+- a Poção de Etherium subindo o teto metade na hora, não deixando beber outra, e o teto voltando quando
+  ela acaba;
+- a Clareza pagando um feitiço só, e vindo do Arcano;
+- a Agilidade no passo e no pulo;
+- o Escudo de Mana de volta à ampulheta.
+
+E o `ArcanaManaItemsClientTest`, com a foto do inventário com os itens e os cinco efeitos ao lado.

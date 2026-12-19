@@ -110,7 +110,7 @@ public final class Rituals {
         for (int[] c : purificação) PURIFICATION.add(c[0], 0, c[1], giz);
         for (int[] c : new int[][]{{-2, 2}, {-2, -2}, {2, 2}, {2, -2}}) PURIFICATION.add(c[0], 0, c[1], vela);
 
-        // as bênçãos da ampulheta: as mesmas vinte do original, menos o Escudo de Mana (veja abaixo)
+        // as bênçãos da ampulheta: as mesmas vinte e uma do original
         ampulheta("blind", item(Items.CARROT), item(Items.POISONOUS_POTATO));
         ampulheta("charm", item(Items.WHEAT), item(Items.WHEAT_SEEDS), item(Items.CARROT));
         ampulheta("entangle", item(Items.SLIME_BALL), item(Items.COBWEB));
@@ -133,7 +133,8 @@ public final class Rituals {
         ampulheta("true_sight", () -> new ItemStack(ArcanaItems.MATERIALS.get("vinteum_dust")));
         ampulheta("water_breathing", item(Items.SUGAR_CANE));
         ampulheta("watery_grave", item(Items.STONE));
-        // o Escudo de Mana pede a essência arcana e um feixe de Poções de Mana, que vêm com a fatia da mana
+        ampulheta("mana_shield", () -> new ItemStack(ArcanaItems.ESSENCES.get("arcane_essence")),
+                () -> new ItemStack(ArcanaItems.MANA_POTION_BUNDLES.get(net.thaumcraft.arcana.ManaPotionItem.Tier.LEGENDARY)));
 
         // o Banir Chuva ao contrário: na ampulheta, com um balde d'água e um bloco de neve, ele chama a chuva
         RITES.put("banish_rain", new Rite(HOURGLASS, List.of(item(Items.WATER_BUCKET), item(Items.SNOW_BLOCK))));

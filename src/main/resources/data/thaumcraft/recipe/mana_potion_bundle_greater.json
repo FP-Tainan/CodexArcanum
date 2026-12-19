@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "thaumcraft:mana_potion_greater",
+    "thaumcraft:mana_potion_greater",
+    "thaumcraft:mana_potion_greater",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "thaumcraft:mana_potion_bundle_greater",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "thaumcraft:chimerite",
+    "thaumcraft:tarma_root",
+    "thaumcraft:bucket_liquid_etherium"
+  ],
+  "result": {
+    "id": "thaumcraft:infused_etherium_potion",
+    "count": 1
+  }
+}

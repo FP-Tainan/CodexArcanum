@@ -133,6 +133,50 @@ public final class ArcanaEffects {
             });
 
     /** <b>Enredado</b>: não se mexe. Nem para cima, nem para o lado. */
+    // ------------------------------------------------------------------ os da mana
+
+    /**
+     * <b>Agilidade</b>: sobe um bloco inteiro sem pular e pula uma vez e meia mais alto. O {@code BuffEffectAgility}
+     * do original, que punha o passo em 1,01 e multiplicava o pulo.
+     */
+    public static final Holder<MobEffect> AGILITY = register("agility",
+            new MobEffect(MobEffectCategory.BENEFICIAL, 0x7FE87F) {
+            }.addAttributeModifier(net.minecraft.world.entity.ai.attributes.Attributes.STEP_HEIGHT,
+                            Thaumcraft.id("effect.agility_step"), 0.41,
+                            net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE)
+                    .addAttributeModifier(net.minecraft.world.entity.ai.attributes.Attributes.JUMP_STRENGTH,
+                            Thaumcraft.id("effect.agility_jump"), 0.5,
+                            net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+
+    /**
+     * <b>Clareza</b>: o próximo feitiço sai de graça, sem mana e sem desgaste, e a Clareza vai embora com ele. Vem da
+     * Afinidade Arcana: acima de quarenta por cento, cada feitiço que pega tem cinco por cento de chance de a dar.
+     */
+    public static final Holder<MobEffect> CLARITY = register("clarity",
+            new MobEffect(MobEffectCategory.BENEFICIAL, 0xE8E8FF) {
+            });
+
+    /** <b>Mana Máxima</b>: o teto da mana sobe um quarto por grau. Vem da Poção de Etherium Infundido. */
+    public static final Holder<MobEffect> MANA_BOOST = register("mana_boost",
+            new MobEffect(MobEffectCategory.BENEFICIAL, 0x2D7FE8) {
+            });
+
+    /** <b>Redução de Esgotamento</b>: o desgaste dos feitiços cai para três quartos. Vem do Martini de Mana. */
+    public static final Holder<MobEffect> BURNOUT_REDUCTION = register("burnout_reduction",
+            new MobEffect(MobEffectCategory.BENEFICIAL, 0xE8A04D) {
+            });
+
+    /** O quanto a Mana Máxima sobe o teto, por grau. */
+    public static final float MANA_BOOST_PER_LEVEL = 0.25f;
+    /** E o quanto a Redução de Esgotamento deixa do desgaste. */
+    public static final float BURNOUT_REDUCTION_KEEPS = 0.75f;
+
+    /** O teto da mana que aquela criatura deveria ter agora, pela Mana Máxima. */
+    public static float manaBoost(LivingEntity quem) {
+        var efeito = quem.getEffect(MANA_BOOST);
+        return efeito == null ? 1.0f : 1.0f + MANA_BOOST_PER_LEVEL * (efeito.getAmplifier() + 1);
+    }
+
     public static final Holder<MobEffect> ENTANGLED = register("entangled",
             new MobEffect(MobEffectCategory.HARMFUL, 0x4E8C3A) {
             });

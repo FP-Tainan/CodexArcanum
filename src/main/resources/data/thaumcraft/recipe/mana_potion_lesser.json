@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:wheat_seeds",
+    "minecraft:sugar",
+    "minecraft:potion"
+  ],
+  "result": {
+    "id": "thaumcraft:mana_potion_lesser",
+    "count": 1
+  }
+}
