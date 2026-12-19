@@ -92,6 +92,16 @@ public final class ArcanaComponents {
                     .networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.STRING_UTF8
                             .apply(net.minecraft.network.codec.ByteBufCodecs.list())));
 
+    /** O dono do Diário, pelo nome que escreveu na primeira página. */
+    public static final DataComponentType<String> JOURNAL_OWNER = register("journal_owner",
+            builder -> builder.persistent(com.mojang.serialization.Codec.STRING)
+                    .networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.STRING_UTF8));
+
+    /** Quanta experiência o Diário guarda, em pontos. */
+    public static final DataComponentType<Integer> JOURNAL_XP = register("journal_xp",
+            builder -> builder.persistent(com.mojang.serialization.Codec.INT)
+                    .networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.VAR_INT));
+
     private static <T> DataComponentType<T> register(String nome,
                                                      UnaryOperator<DataComponentType.Builder<T>> feitio) {
         return Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Thaumcraft.id(nome),

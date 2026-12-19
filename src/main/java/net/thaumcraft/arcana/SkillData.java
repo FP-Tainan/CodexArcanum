@@ -27,13 +27,19 @@ import java.util.Set;
  * @param known as perícias sabidas, pelo nome da peça
  * @param spent quantos pontos de cada cor já se gastaram
  */
-public record SkillData(Set<String> known, Map<SkillTree.Point, Integer> spent, int silver) {
+public record SkillData(Set<String> known, Map<SkillTree.Point, Integer> spent, int silver,
+                        Map<SkillTree.Point, Integer> bonus) {
     /** A conta velha, de quando não havia pontos prateados. */
     public SkillData(Set<String> known, Map<SkillTree.Point, Integer> spent) {
         this(known, spent, 0);
     }
 
-    public static final SkillData NONE = new SkillData(Set.of(), Map.of(), 0);
+    /** A conta de antes dos Orbes do Infinito: sem ponto ganho de presente. */
+    public SkillData(Set<String> known, Map<SkillTree.Point, Integer> spent, int silver) {
+        this(known, spent, silver, Map.of());
+    }
+
+    public static final SkillData NONE = new SkillData(Set.of(), Map.of(), 0, Map.of());
 
     public static final Codec<SkillData> CODEC = RecordCodecBuilder.create(i -> i.group(
             Codec.STRING.listOf().optionalFieldOf("known", List.of())
@@ -45,8 +51,14 @@ public record SkillData(Set<String> known, Map<SkillTree.Point, Integer> spent, 
                                     p -> p.name().toLowerCase(Locale.ROOT)),
                             Codec.INT)
                     .optionalFieldOf("spent", Map.of()).forGetter(SkillData::spent),
-            Codec.INT.optionalFieldOf("silver", 0).forGetter(SkillData::silver))
-            .apply(i, (sabidas, gastos, prata) -> new SkillData(Set.copyOf(sabidas), gastos, prata)));
+            Codec.INT.optionalFieldOf("silver", 0).forGetter(SkillData::silver),
+            Codec.unboundedMap(
+                            Codec.STRING.xmap(
+                                    n -> SkillTree.Point.valueOf(n.toUpperCase(Locale.ROOT)),
+                                    p -> p.name().toLowerCase(Locale.ROOT)),
+                            Codec.INT)
+                    .optionalFieldOf("bonus", Map.of()).forGetter(SkillData::bonus))
+            .apply(i, (sabidas, gastos, prata, presente) -> new SkillData(Set.copyOf(sabidas), gastos, prata, presente)));
 
     /** O mesmo, para ir pela rede: o Óculus e a barra desenham do lado de quem joga. */
     public static final net.minecraft.network.codec.StreamCodec<
@@ -94,7 +106,7 @@ public record SkillData(Set<String> known, Map<SkillTree.Point, Integer> spent, 
         var gastos = new EnumMap<SkillTree.Point, Integer>(SkillTree.Point.class);
         gastos.putAll(this.spent);
         gastos.merge(qual.point(), 1, Integer::sum);
-        return new SkillData(Set.copyOf(sabidas), Map.copyOf(gastos), this.silver);
+        return new SkillData(Set.copyOf(sabidas), Map.copyOf(gastos), this.silver, this.bonus);
     }
 
     /** A mesma prova, sabendo de que nível é quem quer aprender. */
@@ -125,12 +137,24 @@ public record SkillData(Set<String> known, Map<SkillTree.Point, Integer> spent, 
      */
     public int free(SkillTree.Point qual, int level) {
         int ganhos = qual == SkillTree.Point.SILVER ? this.silver : SkillTree.pointsUpTo(qual, level);
-        return ganhos - this.used(qual);
+        return ganhos + this.bonus.getOrDefault(qual, 0) - this.used(qual);
     }
 
     /** Mais um ponto prateado, que é o que um segredo descoberto dá. */
     public SkillData withSilver(int quantos) {
-        return new SkillData(this.known, this.spent, Math.max(0, quantos));
+        return new SkillData(this.known, this.spent, Math.max(0, quantos), this.bonus);
+    }
+
+    /**
+     * Um ponto daquela cor de presente: o {@code incrementSpellPoints} que o Orbe do Infinito chama.
+     *
+     * <p>Ele não depende de nível: soma-se ao que o nível dá, e fica para sempre.
+     */
+    public SkillData withBonus(SkillTree.Point qual) {
+        var presentes = new EnumMap<SkillTree.Point, Integer>(SkillTree.Point.class);
+        presentes.putAll(this.bonus);
+        presentes.merge(qual, 1, Integer::sum);
+        return new SkillData(this.known, this.spent, this.silver, Map.copyOf(presentes));
     }
 
     /** Tudo o que se sabe, como peças. */

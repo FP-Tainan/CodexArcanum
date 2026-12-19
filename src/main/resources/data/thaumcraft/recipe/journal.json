@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "thaumcraft:arcane_essence",
+    "minecraft:writable_book"
+  ],
+  "result": { "id": "thaumcraft:journal", "count": 1 }
+}

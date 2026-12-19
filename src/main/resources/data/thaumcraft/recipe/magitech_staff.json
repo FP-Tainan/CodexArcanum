@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " GT",
+    "G G",
+    "GG "
+  ],
+  "key": {
+    "T": "thaumcraft:blue_topaz",
+    "G": "minecraft:gold_nugget"
+  },
+  "result": { "id": "thaumcraft:magitech_staff", "count": 1 }
+}

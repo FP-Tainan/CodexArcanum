@@ -819,6 +819,12 @@ public class ThaumcraftClient implements ClientModInitializer {
                 net.thaumcraft.arcana.client.RuneLockScreen.Barrier::new);
         ClientRegistries.menu(net.thaumcraft.registry.TCMenus.SEER_STONE,
                 net.thaumcraft.arcana.client.RuneLockScreen.Seer::new);
+        ClientRegistries.menu(net.thaumcraft.registry.TCMenus.RUNE_BAG,
+                net.thaumcraft.arcana.client.ArcanaBagScreen.Runes::new);
+        ClientRegistries.menu(net.thaumcraft.registry.TCMenus.ESSENCE_BAG,
+                net.thaumcraft.arcana.client.ArcanaBagScreen.Essences::new);
+        ClientRegistries.menu(net.thaumcraft.registry.TCMenus.MAGICIANS_WORKBENCH,
+                net.thaumcraft.arcana.client.MagiciansWorkbenchScreen::new);
         ClientRegistries.menu(
                 net.thaumcraft.registry.TCMenus.ESSENCE_REFINER,
                 net.thaumcraft.arcana.client.EssenceRefinerScreen::new);

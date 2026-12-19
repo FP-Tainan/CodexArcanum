@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "thaumcraft:block/magicians_workbench", "y": 180 },
+    "facing=east": { "model": "thaumcraft:block/magicians_workbench", "y": 270 },
+    "facing=south": { "model": "thaumcraft:block/magicians_workbench" },
+    "facing=west": { "model": "thaumcraft:block/magicians_workbench", "y": 90 }
+  }
+}

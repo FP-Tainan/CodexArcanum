@@ -278,6 +278,16 @@ public final class ArcanaBlocks {
             Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Thaumcraft.id("arcane_seer_stone"),
                     new BlockEntityType<>(net.thaumcraft.arcana.keystone.SeerStoneBlockEntity::new, Set.of(SEER_STONE)));
 
+    /** A <b>Bancada do Mago</b>: madeira, dureza 2, e uma fechadura de pedra-chave. */
+    public static final Block MAGICIANS_WORKBENCH = register("magicians_workbench", properties ->
+            new net.thaumcraft.arcana.utility.MagiciansWorkbenchBlock(properties
+                    .mapColor(MapColor.WOOD).strength(2.0f, 2.0f).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD)
+                    .noOcclusion()));
+
+    public static final BlockEntityType<net.thaumcraft.arcana.utility.MagiciansWorkbenchBlockEntity> MAGICIANS_WORKBENCH_ENTITY =
+            Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Thaumcraft.id("magicians_workbench"),
+                    new BlockEntityType<>(net.thaumcraft.arcana.utility.MagiciansWorkbenchBlockEntity::new, Set.of(MAGICIANS_WORKBENCH)));
+
     /** O <b>Aurem Negro</b>: a fonte que come vida e dá Trevas. Sem corpo — atravessa-se. */
     public static final Block BLACK_AUREM = register("black_aurem", properties ->
             new net.thaumcraft.arcana.machine.BlackAuremBlock(properties

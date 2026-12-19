@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "thaumcraft:magicians_workbench",
+    "minecraft:chest",
+    "minecraft:crafting_table",
+    "minecraft:crafting_table",
+    "minecraft:gold_ingot"
+  ],
+  "result": { "id": "thaumcraft:workbench_upgrade", "count": 1 }
+}

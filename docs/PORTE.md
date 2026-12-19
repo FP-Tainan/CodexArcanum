@@ -15488,3 +15488,85 @@ vinteum). O alçapão ganhou uma receita (duas tábuas de bruxa, uma runa em bra
 
 E o `ArcanaKeystoneClientTest`, com quatro fotos: os blocos postos (com o olho aberto), o portal aceso no arco, a
 tela do baú e a tela da Pedra-Chave.
+
+## A outra metade do Ars Magica 2 — Fatia 14: os utensílios e a Bancada do Mago (2026-12-19)
+
+A segunda parte do ponto 8: as coisas de carregar no bolso e a bancada de criar. O código fica em
+`net.thaumcraft.arcana.utility`.
+
+### Os itens
+
+| Item | O que faz |
+|---|---|
+| **Bolsa de Runas** | Dezesseis casas que só aceitam runa (a em branco inclusive). Agachado, o uso abre; o que fica dentro mora na bolsa. A casa da bolsa fica travada enquanto ela está aberta. |
+| **Bolsa de Essências** | O mesmo com doze casas, para as treze essências do Ars Magica (os dois núcleos inclusive). |
+| **Diário** | O primeiro a usar escreve o nome na primeira página. Agachado, tira dez pontos de experiência de quem usa e guarda; de pé, devolve até dez. Para os outros, as páginas são segredo. Brilha como livro encantado. |
+| **Tomos de Afinidade** | Onze: um de cada Afinidade, que dá vinte nela (e tira das vizinhas e da oposta, como um feitiço faria), e o geral, que destranca quem já tinha trancado e tira vinte de todas. Gasta-se um por uso. Como no original, só existem no criativo. |
+| **Orbes do Infinito** | Azul, verde e vermelho: um ponto de perícia de presente da cor deles, que se soma aos que o nível dá. Só funcionam em quem já é mago; quem ainda não é fica vesgo (são as dez falas do original) e o orbe fica na mão. Saem dos baús de masmorra, mina, pirâmide, templo e fortaleza (o azul com peso 3, o verde com 1); na biblioteca da fortaleza, o azul pesa 5, o verde 1 e o vermelho 6. |
+| **Cajado do Magitécnico** | Encostado num nó da rede de Etherium, diz quanto de cada tipo ele tem. |
+| **Melhoria da Bancada do Mago: Criação** | Usada na bancada, faz a segunda grade virar três por três. |
+
+### A Bancada do Mago
+
+Uma mesa com toalha e gaveta, de frente para quem a põe, com uma fechadura de pedra-chave como as da fatia 13.
+A tela tem:
+
+- **duas grades de criação**, cada uma com o seu resultado: a primeira três por três e a segunda dois por dois,
+  até a melhoria. O que fica nas grades **fica** quando a tela fecha;
+- **o depósito**, de vinte e sete casas, que é também por onde os funis entram e saem;
+- **a memória**: cada coisa criada ali é lembrada, até oito, numa fileira de abas. Clicar numa aba monta a
+  receita de novo numa grade vazia, tirando as coisas do depósito. Shift e clique tranca a aba, e a trancada não
+  é esquecida quando chega a nona. A dica diz se a receita já está montada, se falta grade vazia ou se falta
+  ingrediente;
+- um **X** em cima de cada grade, que a esvazia no depósito.
+
+E a coisa que a mesa do jogo não faz: quando criar gastaria **a última** unidade de uma casa da grade e o
+depósito tem mais daquilo, sai do depósito e a grade continua montada. Com o depósito cheio, dá para tirar
+resultado atrás de resultado sem remontar nada.
+
+### Receitas
+
+As do original: a bolsa de runas (couro e lã), a de essências (couro, lã e uma pepita de ouro), o diário
+(essência arcana e livro com pena), o cajado (topázio azul e pepitas de ouro), a bancada (duas mesas de trabalho,
+um tapete, um tronco, lajes, tábuas e um baú) e a melhoria (a bancada, um baú, duas mesas de trabalho e um lingote
+de ouro).
+
+### Fora desta fatia
+
+- **A tocha de vinteum, a Pedra Eterna, os blocos de ilusão, o Gerador de Corrente, o atril e a porta selada por
+  feitiço** vêm na fatia 15; o Invocador, a Filactéria, o Gerador Inerte, a Transposição e a Aura do Outro Mundo,
+  na 16.
+
+### Desvios declarados
+
+1. **Dos cajados de feitiço, só o do Magitécnico.** O de novato, o de aprendiz e o de mestre existem no código do
+   original mas nunca foram registrados, e nada punha feitiço neles. Agachado, o cajado do original desenhava os
+   caminhos de Etherium do nó; aqui ele só lê, agachado ou não.
+2. **As melhorias da Mesa de Inscrição não vieram.** A mesa deste porte não tem os grupos de formas que elas
+   abriam, e no original elas só saíam de quebrar uma mesa que já as tinha.
+3. **A bolsa de runas não encaixa na tela da Pedra-Chave**, como na fatia 13.
+4. **Os pontos de presente ficam guardados à parte** dos que o nível dá, para o Óculus contá-los; o efeito é o
+   mesmo. Os orbes entram no primeiro sorteio de cada baú, como as coisas do Thaumcraft, e por isso a chance não é
+   a mesma de 2014.
+5. **O tomo geral não deixa Afinidade abaixo de zero**: o original punha o número sem conferir.
+6. **A gaveta da bancada não abre**: a bancada é um modelo parado. Os botões de limpar são um X desenhado, no
+   lugar do botão do original.
+7. **A receita lembrada de dois por dois vai certa para a grade pequena.** O original a punha nas casas 0, 1, 3
+   e 4 de uma grade de três, o que passava do fim da grade pequena.
+8. **Quebrada, a bancada derrama tudo**, trancada ou não. A do original só derramava se a fechadura estivesse
+   vazia, e o que estava dentro de uma bancada trancada sumia.
+9. **A tela tem 251 de altura**, como a do original: numa janela pequena, o alto do depósito fica cortado.
+
+**Guardas:** o `ArcanaUtilityGameTest`, com nove:
+- a bolsa de runas aceitando só runa, travando a casa dela e guardando ao fechar;
+- a bolsa de essências aceitando as essências e os núcleos e recusando runa;
+- o diário guardando e devolvendo dez pontos, com o nome do dono, e recusando quem não é;
+- os tomos: vinte de fogo; o geral destrancando e tirando vinte de todas;
+- o orbe: nada para quem não é mago, um ponto verde para quem é, e os quinze lugares dos baús;
+- o cajado lendo um nó e passando na terra;
+- a bancada criando tábuas, gastando o tronco do depósito, lembrando, limpando a grade, remontando e trancando;
+- a melhoria sendo comida e a segunda grade virando três por três;
+- as receitas.
+
+E o `ArcanaUtilityClientTest`, com três fotos: as bancadas postas e os itens novos na barra, a tela da bancada
+melhorada (com duas grades montadas, duas lembranças e uma trancada) e a tela da bolsa de runas.

@@ -160,6 +160,20 @@ public final class TCMenus {
             Registry.register(BuiltInRegistries.MENU, Thaumcraft.id("arcane_seer_stone"),
                     new MenuType<>(net.thaumcraft.arcana.keystone.KeystoneMenus.Seer::new, FeatureFlags.VANILLA_SET));
 
+    public static final MenuType<net.thaumcraft.arcana.utility.ArcanaBagMenu.Runes> RUNE_BAG =
+            Registry.register(BuiltInRegistries.MENU, Thaumcraft.id("rune_bag"),
+                    new MenuType<>(net.thaumcraft.arcana.utility.ArcanaBagMenu.Runes::new, FeatureFlags.VANILLA_SET));
+
+    public static final MenuType<net.thaumcraft.arcana.utility.ArcanaBagMenu.Essences> ESSENCE_BAG =
+            Registry.register(BuiltInRegistries.MENU, Thaumcraft.id("essence_bag"),
+                    new MenuType<>(net.thaumcraft.arcana.utility.ArcanaBagMenu.Essences::new, FeatureFlags.VANILLA_SET));
+
+    /** A Bancada do Mago: a tela abre sabendo de qual é, para ler a memória e a melhoria. */
+    public static final MenuType<net.thaumcraft.arcana.utility.MagiciansWorkbenchMenu> MAGICIANS_WORKBENCH = Registry.register(
+            BuiltInRegistries.MENU, Thaumcraft.id("magicians_workbench"),
+            new net.fabricmc.fabric.api.menu.v1.ExtendedMenuType<>(net.thaumcraft.arcana.utility.MagiciansWorkbenchMenu::new,
+                    net.thaumcraft.arcana.utility.MagiciansWorkbenchBlockEntity.Opening.STREAM_CODEC));
+
     /** As casas do Calefator. */
     public static final MenuType<net.thaumcraft.arcana.machine.CalefactorMenu> CALEFACTOR =
             Registry.register(BuiltInRegistries.MENU, Thaumcraft.id("calefactor"),

@@ -387,6 +387,9 @@ public final class ArcanaItems {
 
     /** A <b>Pedra-Chave</b>, que abre as fechaduras de runas. */
     public static Item KEYSTONE;
+    public static Item RUNE_BAG, ESSENCE_BAG, JOURNAL, MAGITECH_STAFF, WORKBENCH_UPGRADE;
+    public static final java.util.Map<Affinity, Item> AFFINITY_TOMES = new java.util.EnumMap<>(Affinity.class);
+    public static final java.util.Map<SkillTree.Point, Item> INFINITY_ORBS = new java.util.EnumMap<>(SkillTree.Point.class);
 
     private static Item armor(String nome, net.minecraft.world.item.equipment.ArmorMaterial material,
                               net.minecraft.world.item.equipment.ArmorType tipo,
@@ -430,6 +433,30 @@ public final class ArcanaItems {
                 ArcanaBlocks.SEER_STONE, properties.useBlockDescriptionPrefix()));
     }
 
+    private static void registerUtility() {
+        RUNE_BAG = register("rune_bag", properties -> new net.thaumcraft.arcana.utility.ArcanaBagItem(
+                net.thaumcraft.arcana.utility.ArcanaBagItem.Kind.RUNES, properties.stacksTo(1)));
+        ESSENCE_BAG = register("essence_bag", properties -> new net.thaumcraft.arcana.utility.ArcanaBagItem(
+                net.thaumcraft.arcana.utility.ArcanaBagItem.Kind.ESSENCES, properties.stacksTo(1)));
+        JOURNAL = register("journal", properties -> new net.thaumcraft.arcana.utility.JournalItem(properties.stacksTo(1)
+                .component(net.minecraft.core.component.DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)));
+        for (Affinity qual : Affinity.values()) {
+            String nome = qual == Affinity.NONE ? "affinity_tome" : "affinity_tome_" + qual.name().toLowerCase(java.util.Locale.ROOT);
+            AFFINITY_TOMES.put(qual, register(nome, properties -> new net.thaumcraft.arcana.utility.AffinityTomeItem(qual,
+                    properties.stacksTo(16).rarity(net.minecraft.world.item.Rarity.UNCOMMON)
+                            .component(net.minecraft.core.component.DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true))));
+        }
+        for (SkillTree.Point qual : new SkillTree.Point[]{SkillTree.Point.BLUE, SkillTree.Point.GREEN, SkillTree.Point.RED}) {
+            INFINITY_ORBS.put(qual, register("infinity_orb_" + qual.name().toLowerCase(java.util.Locale.ROOT),
+                    properties -> new net.thaumcraft.arcana.utility.InfinityOrbItem(qual, properties)));
+        }
+        MAGITECH_STAFF = register("magitech_staff", properties -> new net.thaumcraft.arcana.utility.MagitechStaffItem(
+                properties.stacksTo(1).component(net.minecraft.core.component.DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)));
+        register("magicians_workbench", properties -> new net.minecraft.world.item.BlockItem(
+                ArcanaBlocks.MAGICIANS_WORKBENCH, properties.useBlockDescriptionPrefix()));
+        WORKBENCH_UPGRADE = register("workbench_upgrade", Item::new);
+    }
+
     private ArcanaItems() {
     }
 
@@ -462,6 +489,7 @@ public final class ArcanaItems {
         registerFlickers();
         registerArmor();
         registerKeystones();
+        registerUtility();
 
         CreativeModeTab tab = CreativeModeTab.builder(CreativeModeTab.Row.TOP, 0)
                 .title(Component.translatable("itemGroup.thaumcraft.arcana"))

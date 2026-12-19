@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "COC",
+    "SWS",
+    "LHL"
+  ],
+  "key": {
+    "C": "minecraft:crafting_table",
+    "O": "#minecraft:wool_carpets",
+    "W": "#minecraft:logs",
+    "S": "#minecraft:wooden_slabs",
+    "L": "#minecraft:planks",
+    "H": "minecraft:chest"
+  },
+  "result": { "id": "thaumcraft:magicians_workbench", "count": 1 }
+}
