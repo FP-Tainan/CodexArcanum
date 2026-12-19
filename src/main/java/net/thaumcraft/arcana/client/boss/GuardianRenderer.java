@@ -44,6 +44,9 @@ public class GuardianRenderer<T extends GuardianEntity, M extends EntityModel<Gu
             estado.braçoE = inverno.hasLeftArm();
             estado.braçoD = inverno.hasRightArm();
         }
+        if (bicho instanceof net.thaumcraft.arcana.boss.FireGuardianEntity fogo) estado.debaixo = fogo.isUnderground();
+        if (bicho instanceof net.thaumcraft.arcana.boss.AirGuardianEntity ar) estado.braçoEsquerdo = ar.useLeftArm();
+        if (bicho instanceof net.thaumcraft.arcana.boss.ArcaneGuardianEntity arcano) estado.runa = arcano.runeRotation();
     }
 
     /** O Guardião da Terra é desenhado uma vez e meia maior, como o {@code glScalef(1.5)} do modelo dele. */

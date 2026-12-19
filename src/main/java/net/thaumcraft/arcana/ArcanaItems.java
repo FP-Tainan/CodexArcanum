@@ -539,6 +539,24 @@ public final class ArcanaItems {
                 "tc.arcana.relic.winter_guardian_arm", true, properties));
         LIGHTNING_CHARM = relic("lightning_charm", properties -> new net.thaumcraft.arcana.boss.LightningCharmItem(
                 "tc.arcana.relic.lightning_charm", properties));
+        registerGuardians3();
+    }
+
+    public static Item FIRE_GUARDIAN_EARS, AIR_SLED, ARCANE_SPELLBOOK;
+
+    /** Fatia 21: os ovos e as relíquias dos Guardiões do Fogo, do Ar e do Arcano. */
+    private static void registerGuardians3() {
+        for (net.minecraft.world.entity.EntityType<?> tipo : java.util.List.of(ArcanaEntities.FIRE_GUARDIAN,
+                ArcanaEntities.AIR_GUARDIAN, ArcanaEntities.ARCANE_GUARDIAN)) {
+            register(BuiltInRegistries.ENTITY_TYPE.getKey(tipo).getPath() + "_spawn_egg",
+                    properties -> new net.minecraft.world.item.SpawnEggItem(properties.spawns(tipo)));
+        }
+        FIRE_GUARDIAN_EARS = relic("fire_guardian_ears", "tc.arcana.relic.fire_guardian_ears",
+                properties -> properties.humanoidArmor(net.thaumcraft.arcana.boss.GuardianRelics.FIRE_EARS,
+                        net.minecraft.world.item.equipment.ArmorType.HELMET));
+        AIR_SLED = relic("air_sled", properties -> new net.thaumcraft.arcana.boss.AirSledItem("tc.arcana.relic.air_sled", properties));
+        ARCANE_SPELLBOOK = relic("arcane_spellbook", "tc.arcana.relic.arcane_spellbook",
+                properties -> properties.stacksTo(1).rarity(net.minecraft.world.item.Rarity.EPIC));
     }
 
     /** A relíquia como o {@code soulbindStack} do original: com Alma Presa. */

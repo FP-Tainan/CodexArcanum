@@ -16038,3 +16038,102 @@ uma prova levava o Guardião chamado por outra.
 E o `ArcanaGuardians2ClientTest`, com quatro fotos: os três Guardiões parados e tudo na barra; o Raio de perto;
 depois a foice e o braço parados no ar (com os donos sem eles), a Natureza no escudo, o Inverno atirando e o Raio
 no Para-raios; e o Raio de perto em ação.
+
+## A outra metade do Ars Magica 2 — Fatia 21: os Guardiões do Fogo, do Ar e do Arcano (2026-12-19)
+
+Mais três dos dez Guardiões, o que os chama e as três relíquias que eles largam.
+
+### O que entrou
+
+| Guardião | Vida / armadura | Ataques | Fraquezas |
+|---|---|---|---|
+| Fogo | 250 / 17 | Chuva de Fogo (dez blocos em volta, quinze segundos), Mergulho (salta, entra na terra e sai numa explosão de cinco de fogo), Derreter Armadura, Lança-chamas (cinco de fogo por batida à frente), Bola de Fogo, o escudo de chamas (dois de fogo em todo jogador a três blocos) e Dissipar | O fogo o cura; afogamento em dobro; o gelo fere só um terço. Debaixo da terra, fora do mergulho, nada o fere |
+| Ar | 220 / 14 | Redemoinho (sai dos olhos dele e caça o jogador mais perto), Furacão (puxa tudo a seis blocos por oito segundos e, no fim, joga longe quem está colado nele com doze de vento e abre um poço até o céu) e Dissipar | Magia pela metade; raio em dobro; dez golpes durante o furacão o fazem parar sem arremessar ninguém |
+| Arcano | 115 / 9 | Cura (só ferido), Piscar, Projétil Arcano e Dissipar | A runa: quem bate nele a três blocos, do lado para onde a runa está virada, é ferido em dois, jogado longe, e o Arcano leva só oito décimos do golpe |
+
+O Fogo e o Ar não se ferem na queda; o Ar e o Arcano caem devagar. O Ar guarda o lugar onde apareceu, num raio
+de dezesseis blocos, e **só vive no alto**: abaixo da altura 145 ele se desfaz. A runa do Arcano vira devagar
+para o alvo e, sem alvo, volta ao meio.
+
+O **redemoinho** voa até o jogador mais perto (a oito blocos; sem ninguém, vagueia) e some em sete segundos. Quem
+ele toca leva dois de vento e é jogado para cima; uma vez em dez, ele arranca uma peça da armadura, que vai para o
+inventário (ou para o chão, se não couber). Cada jogador só é tocado uma vez por segundo. O furacão desfaz os
+redemoinhos que chegam perto.
+
+**O chamado** (`GuardianSummons`):
+- **Guardião do Fogo**: no Nether, um anel de ouro com uma essência da **água** dentro (como no original), em
+  cima de um bloco de carvão cercado de oito obsidianas. Quando ele chega, a lava num quadrado de quarenta e um
+  blocos, um abaixo dos pés dele, vira netherrack.
+- **Guardião do Ar**: um anel de ouro na altura 150 ou mais, com só uma essência do ar dentro.
+- **Guardião Arcano**: um anel de ferro com só uma essência arcana dentro e, a dois blocos, num dos quatro lados,
+  um atril arcano com o Thaumonomicon (o compêndio do original) entre duas colunas de três estantes.
+
+**As relíquias**, que saem três vezes em dez, sempre com jogador, e já com Alma Presa:
+- **Antenas do Guardião do Fogo**: vestem-se na cabeça, não dão armadura e deixam quem as usa imune a todo dano
+  de fogo, até a lava.
+- **Trenó do Ar**: o clique num bloco põe o trenó ali. Quem sobe vai para onde olha, subindo e descendo com o
+  olhar; de lado vai à metade e para trás, a um quarto. Sozinho, ele desce devagar. Agachado, o clique o desfaz e
+  devolve o item. Nada o fere: um golpe só derruba quem está em cima.
+- **Grimório Arcano**: na mão, o feitiço custa três quartos da mana e quatro décimos do desgaste.
+
+O saque de cada Guardião:
+- o orbe de infinidade vermelho (Fogo) ou verde (Ar e Arcano), só para quem o matou;
+- de zero a três essências do seu elemento;
+- a relíquia.
+
+Também entraram três ovos, com as cores do original, e os sons do Fogo e do Arcano.
+
+**O desenho.** O Fogo tem a cauda que afina para baixo, os braços que balançam devagar e, no mergulho, vira de
+cabeça para baixo e afunda; debaixo da terra não se desenha. O Ar é um tronco sobre duas bolas cruzadas que giram
+sem parar, e no furacão roda inteiro com os braços para o alto. O Arcano tem o capuz, o livro, a varinha que
+sobe ao lançar e a runa grande atrás, que gira em volta de si e vira para o alvo. As Antenas aparecem na cabeça
+de quem as veste; o Trenó são as duas bolas do Ar, com a pele dele.
+
+### Desvios declarados
+
+1. **O Grimório Arcano vale em qualquer das mãos.** O original era um livro de feitiços, e o desconto valia com ele
+   na mão; o Codex não tem livro de feitiços.
+2. **Os ícones das três relíquias são novos.** O original não tinha ícone para elas: o Grimório usa as camadas do
+   livro de feitiços (a capa marrom), as Antenas e o Trenó foram desenhados com as cores das peles.
+3. **O braço do Fogo, ao lançar, desce para 80 graus.** O original passava 80 em radianos, por engano. A cabeça
+   dele também segue o olhar na ordem certa; o original trocava a inclinação e o giro.
+4. **Os sons de explosão e de lança-chamas do Fogo tocam.** O original os tinha, mas não os usava.
+5. **O Ar continua mudo.** O original não tinha sons para ele.
+6. **O poço do Furacão só é cavado se o mundo deixa os bichos mexerem no chão.**
+7. **O redemoinho é uma entidade simples, sem vida.** Ele anda em linha reta, um quarto de bloco por batida, até o
+   jogador ou o ponto escolhido; o original usava um caminho de voo.
+8. **Quem monta o Trenó vai sentado.** O jogo não deixa o montador de pé.
+9. **O revide da runa joga longe depois de ferir.** No original, o recuo do golpe cortava o arremesso pela metade.
+
+### Guardas
+
+O `ArcanaGuardians3GameTest`, com vinte e duas:
+- vida, armadura e tamanho dos três, e o Fogo sem arder;
+- as fraquezas: o fogo curando, o afogamento em dobro e o gelo em um terço no Fogo; a magia pela metade e o raio
+  em dobro no Ar;
+- o mergulho: o salto, a entrada na terra sem dano de queda, a conta dos golpes, a explosão na batida trinta e a
+  volta à superfície;
+- o lança-chamas queimando à frente e não atrás;
+- o escudo de chamas queimando sem as Antenas e nada de fogo (nem lava) com elas, mas o resto ainda ferindo;
+- a Chuva de Fogo na batida doze;
+- o Ar se desfazendo embaixo;
+- o furacão puxando, arremessando quem está colado e acabando; e parado por dez golpes sem arremessar;
+- o redemoinho saindo dos olhos do Ar, jogando para cima, ferindo e arrancando a armadura para o inventário;
+- a runa virando devagar para o alvo, devolvendo o golpe do lado dela e segurando parte dele;
+- a cura do Arcano só quando ferido;
+- os chamados: o Arcano só com a biblioteca completa e a essência sozinha; o Ar só no alto; o Fogo só no Nether,
+  no altar certo;
+- a lava virando netherrack quando o Fogo chega;
+- o Grimório em cada mão;
+- o Trenó saindo do item, levando quem sobe, derrubando-o num golpe sem se ferir e voltando a ser item com Alma
+  Presa;
+- as Antenas como capacete sem armadura;
+- o saque dos três;
+- a aba, com os ovos e as relíquias com Alma Presa.
+
+O jogador de mentira das provas não se fere até "avisar" que o cliente carregou; as provas que precisam feri-lo
+mandam esse aviso.
+
+E o `ArcanaGuardians3ClientTest`, com quatro fotos: o Fogo e o Arcano parados, entre eles um suporte de armadura
+com as Antenas e o Trenó no chão, e tudo na barra; o Ar no alto, na altura 170; o Ar girando; e o Fogo cuspindo
+fogo com o Arcano lançando.

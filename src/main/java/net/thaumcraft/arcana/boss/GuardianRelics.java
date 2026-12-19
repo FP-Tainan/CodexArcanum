@@ -53,6 +53,33 @@ public final class GuardianRelics {
     public static final ArmorMaterial WATER_ORBS = new ArmorMaterial(200, Map.of(ArmorType.LEGGINGS, 0), 1,
             SoundEvents.ARMOR_EQUIP_GENERIC, 0.0f, 0.0f, conserto("water_guardian_orbs"), asset("water_guardian_orbs"));
 
+    /**
+     * As <b>Orelhas do Guardião do Fogo</b>: vestem-se na cabeça e não protegem nada, mas quem as usa não leva dano de
+     * fogo nenhum (o {@code onEntityAttacked} do original).
+     */
+    public static final ArmorMaterial FIRE_EARS = new ArmorMaterial(200, Map.of(ArmorType.HELMET, 0), 1,
+            SoundEvents.ARMOR_EQUIP_GOLD, 0.0f, 0.0f, conserto("fire_guardian_ears"), asset("fire_guardian_ears"));
+
+    /** Liga o que as relíquias fazem por evento. */
+    public static void init() {
+        net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DAMAGE.register((quem, fonte, quanto) -> !fireproof(quem, fonte));
+    }
+
+    /** Fogo não pega em quem veste as Orelhas. */
+    public static boolean fireproof(LivingEntity quem, DamageSource fonte) {
+        return quem instanceof Player && ArcanaItems.FIRE_GUARDIAN_EARS != null && wears(quem, ArcanaItems.FIRE_GUARDIAN_EARS, EquipmentSlot.HEAD)
+                && (fonte.is(net.minecraft.tags.DamageTypeTags.IS_FIRE) || fonte.is(net.thaumcraft.arcana.ArcanaDamage.FIRE));
+    }
+
+    /**
+     * O <b>Grimório Arcano</b> na mão: o feitiço custa três quartos da mana e quatro décimos do desgaste (o
+     * {@code onManaCost} do original).
+     */
+    public static boolean holdsSpellbook(LivingEntity quem) {
+        return ArcanaItems.ARCANE_SPELLBOOK != null
+                && (quem.getMainHandItem().is(ArcanaItems.ARCANE_SPELLBOOK) || quem.getOffhandItem().is(ArcanaItems.ARCANE_SPELLBOOK));
+    }
+
     public static boolean wears(LivingEntity quem, Item qual, EquipmentSlot onde) {
         ItemStack coisa = quem.getItemBySlot(onde);
         return !coisa.isEmpty() && coisa.is(qual);

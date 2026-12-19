@@ -235,6 +235,36 @@ public final class ArcanaEntities {
                             net.thaumcraft.arcana.boss.ThrownRelicEntity::new, MobCategory.MISC)
                     .sized(0.25f, 0.25f).clientTrackingRange(8).updateInterval(1));
 
+    // fatia 21: os Guardiões do Fogo, do Ar e do Arcano, o redemoinho e o Trenó do Ar
+    public static final EntityType<net.thaumcraft.arcana.boss.FireGuardianEntity> FIRE_GUARDIAN = register("fire_guardian",
+            net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType.Builder.createMob(
+                            net.thaumcraft.arcana.boss.FireGuardianEntity::new, MobCategory.MONSTER,
+                            mob -> mob.defaultAttributes(net.thaumcraft.arcana.boss.FireGuardianEntity::attributes))
+                    .sized(1.0f, 4.0f).fireImmune().clientTrackingRange(10));
+
+    public static final EntityType<net.thaumcraft.arcana.boss.AirGuardianEntity> AIR_GUARDIAN = register("air_guardian",
+            net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType.Builder.createMob(
+                            net.thaumcraft.arcana.boss.AirGuardianEntity::new, MobCategory.MONSTER,
+                            mob -> mob.defaultAttributes(net.thaumcraft.arcana.boss.AirGuardianEntity::attributes))
+                    .sized(0.6f, 2.5f).clientTrackingRange(10));
+
+    public static final EntityType<net.thaumcraft.arcana.boss.ArcaneGuardianEntity> ARCANE_GUARDIAN = register("arcane_guardian",
+            net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType.Builder.createMob(
+                            net.thaumcraft.arcana.boss.ArcaneGuardianEntity::new, MobCategory.MONSTER,
+                            mob -> mob.defaultAttributes(net.thaumcraft.arcana.boss.ArcaneGuardianEntity::attributes))
+                    .sized(1.0f, 3.0f).clientTrackingRange(10));
+
+    public static final EntityType<net.thaumcraft.arcana.boss.WhirlwindEntity> WHIRLWIND = register("whirlwind",
+            EntityType.Builder.<net.thaumcraft.arcana.boss.WhirlwindEntity>of(
+                            net.thaumcraft.arcana.boss.WhirlwindEntity::new, MobCategory.MISC)
+                    .sized(0.8f, 1.8f).clientTrackingRange(8).updateInterval(2));
+
+    public static final EntityType<net.thaumcraft.arcana.boss.AirSledEntity> AIR_SLED = register("air_sled",
+            net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType.Builder.createMob(
+                            net.thaumcraft.arcana.boss.AirSledEntity::new, MobCategory.MISC,
+                            mob -> mob.defaultAttributes(net.thaumcraft.arcana.boss.AirSledEntity::attributes))
+                    .sized(0.5f, 1.0f).clientTrackingRange(10));
+
     private ArcanaEntities() {
     }
 

@@ -40,6 +40,16 @@ public final class ArcanaMobSounds {
     public static final SoundEvent LIGHTNING_GUARDIAN_STATIC = register("arcana_lightning_guardian_static");
     public static final SoundEvent LIGHTNING_GUARDIAN_ROD = register("arcana_lightning_guardian_rod");
     public static final SoundEvent LIGHTNING_GUARDIAN_ROD_START = register("arcana_lightning_guardian_rod_start");
+    public static final SoundEvent FIRE_GUARDIAN_IDLE = register("arcana_fire_guardian_idle");
+    public static final SoundEvent FIRE_GUARDIAN_HIT = register("arcana_fire_guardian_hit");
+    public static final SoundEvent FIRE_GUARDIAN_DEATH = register("arcana_fire_guardian_death");
+    public static final SoundEvent FIRE_GUARDIAN_ATTACK = register("arcana_fire_guardian_attack");
+    public static final SoundEvent FIRE_GUARDIAN_NOVA = register("arcana_fire_guardian_nova");
+    public static final SoundEvent FIRE_GUARDIAN_FLAMETHROWER = register("arcana_fire_guardian_flamethrower");
+    public static final SoundEvent ARCANE_GUARDIAN_IDLE = register("arcana_arcane_guardian_idle");
+    public static final SoundEvent ARCANE_GUARDIAN_HIT = register("arcana_arcane_guardian_hit");
+    public static final SoundEvent ARCANE_GUARDIAN_DEATH = register("arcana_arcane_guardian_death");
+    public static final SoundEvent ARCANE_GUARDIAN_SPELL = register("arcana_arcane_guardian_spell");
 
     private ArcanaMobSounds() {
     }

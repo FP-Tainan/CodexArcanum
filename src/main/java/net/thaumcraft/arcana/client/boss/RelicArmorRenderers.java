@@ -23,12 +23,16 @@ import net.minecraft.world.item.ItemStack;
 import net.thaumcraft.Thaumcraft;
 
 /**
- * As relíquias vestidas: os {@code ModelEarthGuardianChest} e {@code ModelWaterGuardianOrbs} do original, cada um
- * com a pele do seu Guardião. Não são folha de armadura; são caixas próprias por cima do corpo.
+ * As relíquias vestidas: os {@code ModelEarthGuardianChest}, {@code ModelWaterGuardianOrbs} e {@code ModelFireGuardianEars}
+ * do original, cada um com a pele do seu Guardião. Não são folha de armadura; são caixas próprias por cima do corpo.
  */
 public final class RelicArmorRenderers {
     public static final ModelLayerLocation EARTH = new ModelLayerLocation(Thaumcraft.id("earth_guardian_armor"), "main");
     public static final ModelLayerLocation WATER = new ModelLayerLocation(Thaumcraft.id("water_guardian_orbs"), "main");
+    public static final ModelLayerLocation FIRE = new ModelLayerLocation(Thaumcraft.id("fire_guardian_ears"), "main");
+
+    /** Qual das relíquias. */
+    enum Tipo { EARTH, WATER, FIRE }
 
     private RelicArmorRenderers() {
     }
@@ -93,16 +97,32 @@ public final class RelicArmorRenderers {
         return LayerDefinition.create(malha, 64, 64);
     }
 
+    /**
+     * As Orelhas do Guardião do Fogo: as quatro barbatanas da cabeça dele, presas à cabeça de quem as veste, três
+     * décimos de bloco acima.
+     */
+    public static LayerDefinition fireLayer() {
+        MeshDefinition malha = HumanoidModel.createMesh(CubeDeformation.NONE, 0.0f);
+        PartDefinition cabeça = vazio(malha).getChild("head");
+        PartPose acima = PartPose.offset(0.0f, -4.8f, 0.0f);
+        cabeça.addOrReplaceChild("Head6", CubeListBuilder.create().texOffs(63, 65).addBox(4.0f, -1.5f, -5.0f, 2, 3, 6), acima);
+        cabeça.addOrReplaceChild("Head4", CubeListBuilder.create().texOffs(63, 65).addBox(-6.0f, -1.5f, -5.0f, 2, 3, 6), acima);
+        cabeça.addOrReplaceChild("Head5", CubeListBuilder.create().texOffs(63, 57).addBox(-5.5f, -1.0f, 1.0f, 1, 2, 5), acima);
+        cabeça.addOrReplaceChild("Head7", CubeListBuilder.create().texOffs(63, 57).addBox(4.5f, -1.0f, 1.0f, 1, 2, 5), acima);
+        return LayerDefinition.create(malha, 128, 128);
+    }
+
     /** O modelo de uma relíquia: as peças do bípede que ela não usa ficam escondidas. */
     static class Model extends HumanoidModel<HumanoidRenderState> {
-        private final boolean terra;
+        private final Tipo tipo;
         private final ModelPart[] soltas;
         private final float[] alturas;
 
-        Model(ModelPart raiz, boolean terra) {
+        Model(ModelPart raiz, Tipo tipo) {
             super(raiz);
-            this.terra = terra;
-            this.soltas = terra
+            this.tipo = tipo;
+            boolean terra = tipo == Tipo.EARTH;
+            this.soltas = tipo == Tipo.FIRE ? new ModelPart[0] : terra
                     ? new ModelPart[]{raiz.getChild("LeftShoulder1"), raiz.getChild("Shoulders"), raiz.getChild("LeftShoulder2"),
                     raiz.getChild("RightShoulder2"), raiz.getChild("RightShoulder1")}
                     : new ModelPart[]{raiz.getChild("orbes")};
@@ -113,17 +133,18 @@ public final class RelicArmorRenderers {
         @Override
         public void setupAnim(HumanoidRenderState estado) {
             super.setupAnim(estado);
-            this.head.visible = false;
+            boolean terra = this.tipo == Tipo.EARTH;
+            this.head.visible = this.tipo == Tipo.FIRE;
             this.hat.visible = false;
             this.rightLeg.visible = this.leftLeg.visible = false;
-            this.body.visible = this.terra;
-            this.leftArm.visible = this.terra;
+            this.body.visible = terra;
+            this.leftArm.visible = terra;
             // o braço direito de pedra só aparece com a mão vazia, como no original
-            this.rightArm.visible = this.terra && estado.rightHandItemStack.isEmpty();
+            this.rightArm.visible = terra && estado.rightHandItemStack.isEmpty();
             // as peças soltas não seguem o corpo; descem junto quando se agacha
             float desce = estado.isCrouching ? 3.2f : 0.0f;
             for (int i = 0; i < this.soltas.length; i++) this.soltas[i].y = this.alturas[i] + desce;
-            if (!this.terra) this.soltas[0].yRot = (estado.ageInTicks % 360.0f) * Mth.DEG_TO_RAD;
+            if (this.tipo == Tipo.WATER) this.soltas[0].yRot = (estado.ageInTicks % 360.0f) * Mth.DEG_TO_RAD;
         }
     }
 
@@ -133,19 +154,23 @@ public final class RelicArmorRenderers {
         private final Identifier pele;
         private final EquipmentSlot casa;
 
-        private Renderer(EntityRendererProvider.Context context, ModelLayerLocation camada, boolean terra, String pele,
+        private Renderer(EntityRendererProvider.Context context, ModelLayerLocation camada, Tipo tipo, String pele,
                          EquipmentSlot casa) {
-            this.modelo = new Model(context.bakeLayer(camada), terra);
+            this.modelo = new Model(context.bakeLayer(camada), tipo);
             this.pele = Thaumcraft.id("textures/entity/" + pele + ".png");
             this.casa = casa;
         }
 
         public static Renderer earth(EntityRendererProvider.Context context) {
-            return new Renderer(context, EARTH, true, "earth_guardian", EquipmentSlot.CHEST);
+            return new Renderer(context, EARTH, Tipo.EARTH, "earth_guardian", EquipmentSlot.CHEST);
         }
 
         public static Renderer water(EntityRendererProvider.Context context) {
-            return new Renderer(context, WATER, false, "water_guardian", EquipmentSlot.LEGS);
+            return new Renderer(context, WATER, Tipo.WATER, "water_guardian", EquipmentSlot.LEGS);
+        }
+
+        public static Renderer fire(EntityRendererProvider.Context context) {
+            return new Renderer(context, FIRE, Tipo.FIRE, "fire_guardian", EquipmentSlot.HEAD);
         }
 
         @Override

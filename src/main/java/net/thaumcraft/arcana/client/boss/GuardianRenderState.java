@@ -17,4 +17,8 @@ public class GuardianRenderState extends LivingEntityRenderState {
     public boolean foice = true;
     /** O Guardião do Inverno: os braços que não estão no ar. */
     public boolean braçoE = true, braçoD = true;
+    /** O Guardião do Fogo debaixo da terra. */
+    public boolean debaixo;
+    /** Para onde a runa do Guardião Arcano está virada, em radianos. */
+    public float runa;
 }

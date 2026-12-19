@@ -52,6 +52,7 @@ public final class GuardianSummons {
     }
 
     public static void init() {
+        GuardianRelics.init();
         ServerEntityEvents.ENTITY_LOAD.register((quem, level) -> {
             if (quem instanceof ItemEntity item && vigia(item.getItem())) VIGIADOS.add(item);
         });
@@ -122,7 +123,11 @@ public final class GuardianSummons {
         if (anel == ArcanaBlocks.REDSTONE_INLAY) {
             water(level, onde);
         } else if (anel == ArcanaBlocks.IRON_INLAY) {
+            arcane(level, onde);
             earth(level, onde);
+        } else if (anel == ArcanaBlocks.GOLD_INLAY) {
+            air(level, onde);
+            fire(level, onde);
         }
     }
 
@@ -199,7 +204,14 @@ public final class GuardianSummons {
      * blocos e cinco de altura a partir dos pés dele, se o mundo deixa os bichos mexerem no chão. O original só
      * poupava a rocha-mãe; aqui fica de pé tudo o que não se quebra.
      */
-    static void onSpawn(ServerLevel level, GuardianEntity quem) {
+    public static void onSpawn(ServerLevel level, GuardianEntity quem) {
+        if (quem instanceof FireGuardianEntity) {
+            // a lava em volta, num quadrado de quarenta e um, vira netherrack
+            BlockPos pé = quem.blockPosition().below();
+            for (BlockPos onde : BlockPos.betweenClosed(pé.offset(-20, 0, -20), pé.offset(20, 0, 20))) {
+                if (level.getBlockState(onde).is(Blocks.LAVA)) level.setBlock(onde, Blocks.NETHERRACK.defaultBlockState(), 2);
+            }
+        }
         if (quem instanceof EarthGuardianEntity && level.getGameRules().get(GameRules.MOB_GRIEFING)) {
             BlockPos pé = quem.blockPosition();
             for (BlockPos onde : BlockPos.betweenClosed(pé.offset(-10, 0, -10), pé.offset(10, 4, 10))) {
@@ -229,6 +241,81 @@ public final class GuardianSummons {
         return VIGIADOS.contains(item);
     }
 
+
+    // ── fatia 21: o Fogo, o Ar e o Arcano ──
+
+    /** Só uma oferenda no anel, e ela é aquela essência. */
+    private static @Nullable ItemEntity única(ServerLevel level, BlockPos onde, String essência) {
+        List<ItemEntity> itens = itens(level, onde);
+        if (itens.size() != 1 || !itens.getFirst().getItem().is(ArcanaItems.ESSENCES.get(essência))) return null;
+        return itens.getFirst();
+    }
+
+    /**
+     * O Guardião do Ar: anel de ouro na altura 150 ou mais, e só uma essência do ar dentro.
+     */
+    static void air(ServerLevel level, BlockPos onde) {
+        if (onde.getY() < 150) return;
+        ItemEntity ar = única(level, onde, "air_essence");
+        if (ar == null) return;
+        ar.discard();
+        queue(level, new AirGuardianEntity(ArcanaEntities.AIR_GUARDIAN, level), onde);
+    }
+
+    /**
+     * O Guardião do Fogo: no Nether, anel de ouro com uma essência da <b>água</b> em cima de um bloco de carvão
+     * cercado das oito obsidianas.
+     */
+    static void fire(ServerLevel level, BlockPos onde) {
+        if (level.dimension() != net.minecraft.world.level.Level.NETHER) return;
+        if (!fireAltar(level, onde)) return;
+        ItemEntity água = única(level, onde, "water_essence");
+        if (água == null) return;
+        água.discard();
+        queue(level, new FireGuardianEntity(ArcanaEntities.FIRE_GUARDIAN, level), onde);
+    }
+
+    /** O bloco de carvão debaixo da oferenda, e as oito obsidianas em volta dele. */
+    public static boolean fireAltar(ServerLevel level, BlockPos onde) {
+        BlockPos embaixo = onde.below();
+        if (!level.getBlockState(embaixo).is(Blocks.COAL_BLOCK)) return false;
+        for (int i = -1; i <= 1; i++) {
+            for (int j = -1; j <= 1; j++) {
+                if ((i != 0 || j != 0) && !level.getBlockState(embaixo.offset(i, 0, j)).is(Blocks.OBSIDIAN)) return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * O Guardião Arcano: anel de ferro com só uma essência arcana dentro, e a dois blocos, num dos quatro lados, um
+     * atril arcano com o Thaumonomicon (o compêndio do original) entre duas colunas de três estantes.
+     */
+    static void arcane(ServerLevel level, BlockPos onde) {
+        ItemEntity arcana = única(level, onde, "arcane_essence");
+        if (arcana == null || !arcaneLibrary(level, onde)) return;
+        arcana.discard();
+        queue(level, new ArcaneGuardianEntity(ArcanaEntities.ARCANE_GUARDIAN, level), onde);
+    }
+
+    /** A biblioteca: o atril com o livro e as duas colunas de estantes, em qualquer um dos quatro lados. */
+    public static boolean arcaneLibrary(ServerLevel level, BlockPos onde) {
+        for (net.minecraft.core.Direction lado : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+            BlockPos atril = onde.relative(lado, 2);
+            net.minecraft.core.Direction través = lado.getClockWise();
+            boolean estantes = true;
+            for (int k = 0; k < 3 && estantes; k++) {
+                estantes = level.getBlockState(atril.relative(través).above(k)).is(Blocks.BOOKSHELF)
+                        && level.getBlockState(atril.relative(través.getOpposite()).above(k)).is(Blocks.BOOKSHELF);
+            }
+            if (!estantes || !level.getBlockState(atril).is(ArcanaBlocks.ARCANE_LECTERN)) continue;
+            if (level.getBlockEntity(atril) instanceof net.thaumcraft.arcana.utility.ArcaneLecternBlockEntity livro
+                    && livro.book().is(net.thaumcraft.registry.TCItems.THAUMONOMICON)) {
+                return true;
+            }
+        }
+        return false;
+    }
 
     // ── fatia 20: as Dríades e as efígies ──
 

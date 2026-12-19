@@ -1,4 +1,78 @@
 {
+  "arcana_fire_guardian_attack": {
+    "category": "hostile",
+    "sounds": [
+      "thaumcraft:arcana/fire_guardian/attack"
+    ],
+    "subtitle": "subtitles.thaumcraft.arcana_fire_guardian_attack"
+  },
+  "arcana_fire_guardian_death": {
+    "category": "hostile",
+    "sounds": [
+      "thaumcraft:arcana/fire_guardian/death"
+    ],
+    "subtitle": "subtitles.thaumcraft.arcana_fire_guardian_death"
+  },
+  "arcana_fire_guardian_flamethrower": {
+    "category": "hostile",
+    "sounds": [
+      "thaumcraft:arcana/fire_guardian/flamethrower"
+    ],
+    "subtitle": "subtitles.thaumcraft.arcana_fire_guardian_flamethrower"
+  },
+  "arcana_fire_guardian_hit": {
+    "category": "hostile",
+    "sounds": [
+      "thaumcraft:arcana/fire_guardian/hit"
+    ],
+    "subtitle": "subtitles.thaumcraft.arcana_fire_guardian_hit"
+  },
+  "arcana_fire_guardian_idle": {
+    "category": "hostile",
+    "sounds": [
+      "thaumcraft:arcana/fire_guardian/idle"
+    ],
+    "subtitle": "subtitles.thaumcraft.arcana_fire_guardian_idle"
+  },
+  "arcana_fire_guardian_nova": {
+    "category": "hostile",
+    "sounds": [
+      "thaumcraft:arcana/fire_guardian/nova"
+    ],
+    "subtitle": "subtitles.thaumcraft.arcana_fire_guardian_nova"
+  },
+  "arcana_arcane_guardian_death": {
+    "category": "hostile",
+    "sounds": [
+      "thaumcraft:arcana/arcane_guardian/death"
+    ],
+    "subtitle": "subtitles.thaumcraft.arcana_arcane_guardian_death"
+  },
+  "arcana_arcane_guardian_hit": {
+    "category": "hostile",
+    "sounds": [
+      "thaumcraft:arcana/arcane_guardian/hit"
+    ],
+    "subtitle": "subtitles.thaumcraft.arcana_arcane_guardian_hit"
+  },
+  "arcana_arcane_guardian_idle": {
+    "category": "hostile",
+    "sounds": [
+      "thaumcraft:arcana/arcane_guardian/idle"
+    ],
+    "subtitle": "subtitles.thaumcraft.arcana_arcane_guardian_idle"
+  },
+  "arcana_arcane_guardian_spell": {
+    "category": "hostile",
+    "sounds": [
+      "thaumcraft:arcana/arcane_guardian/spell1",
+      "thaumcraft:arcana/arcane_guardian/spell2",
+      "thaumcraft:arcana/arcane_guardian/spell3",
+      "thaumcraft:arcana/arcane_guardian/spell4",
+      "thaumcraft:arcana/arcane_guardian/spell5"
+    ],
+    "subtitle": "subtitles.thaumcraft.arcana_arcane_guardian_spell"
+  },
   "arcana_lightning_guardian_attack": {
     "category": "hostile",
     "sounds": [

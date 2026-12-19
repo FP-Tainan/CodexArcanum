@@ -81,6 +81,11 @@ public final class SpellCast {
         float desconto = AffinityEffects.manaDiscount(quem);
         float custo = feitiço.manaCost(quem, alvo) * desconto;
         float desgaste = feitiço.burnout() * desconto;
+        // o Grimório Arcano na mão: três quartos da mana e quatro décimos do desgaste
+        if (net.thaumcraft.arcana.boss.GuardianRelics.holdsSpellbook(quem)) {
+            custo *= 0.75f;
+            desgaste *= 0.4f;
+        }
         // a Clareza paga o feitiço inteiro, e vai embora com ele
         boolean claro = quem.hasEffect(ArcanaEffects.CLARITY);
         if (claro) {

@@ -47,6 +47,9 @@ public final class ArcanaMobRenderers {
     public static final ModelLayerLocation NATURE_GUARDIAN = new ModelLayerLocation(Thaumcraft.id("nature_guardian"), "main");
     public static final ModelLayerLocation WINTER_GUARDIAN = new ModelLayerLocation(Thaumcraft.id("winter_guardian"), "main");
     public static final ModelLayerLocation LIGHTNING_GUARDIAN = new ModelLayerLocation(Thaumcraft.id("lightning_guardian"), "main");
+    public static final ModelLayerLocation FIRE_GUARDIAN = new ModelLayerLocation(Thaumcraft.id("fire_guardian"), "main");
+    public static final ModelLayerLocation AIR_GUARDIAN = new ModelLayerLocation(Thaumcraft.id("air_guardian"), "main");
+    public static final ModelLayerLocation ARCANE_GUARDIAN = new ModelLayerLocation(Thaumcraft.id("arcane_guardian"), "main");
 
     private ArcanaMobRenderers() {
     }
@@ -116,6 +119,25 @@ public final class ArcanaMobRenderers {
         ClientRegistries.entity(ArcanaEntities.LIGHTNING_GUARDIAN, c -> new net.thaumcraft.arcana.client.boss.LightningGuardianRenderer(c, LIGHTNING_GUARDIAN));
         ClientRegistries.entity(ArcanaEntities.THROWN_SICKLE, net.thaumcraft.arcana.client.boss.ThrownRelicRenderer::new);
         ClientRegistries.entity(ArcanaEntities.WINTER_ARM, net.thaumcraft.arcana.client.boss.ThrownRelicRenderer::new);
+
+        // fatia 21: os Guardiões do Fogo, do Ar e do Arcano, o redemoinho, o Trenó e as Orelhas vestidas
+        ModelLayerRegistry.registerModelLayer(FIRE_GUARDIAN, net.thaumcraft.arcana.client.boss.FireGuardianModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(AIR_GUARDIAN, net.thaumcraft.arcana.client.boss.AirGuardianModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(ARCANE_GUARDIAN, net.thaumcraft.arcana.client.boss.ArcaneGuardianModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(net.thaumcraft.arcana.client.boss.AirSledRenderer.LAYER,
+                net.thaumcraft.arcana.client.boss.AirSledRenderer::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(net.thaumcraft.arcana.client.boss.RelicArmorRenderers.FIRE,
+                net.thaumcraft.arcana.client.boss.RelicArmorRenderers::fireLayer);
+        ClientRegistries.entity(ArcanaEntities.FIRE_GUARDIAN, c -> new net.thaumcraft.arcana.client.boss.GuardianRenderer<>(c,
+                new net.thaumcraft.arcana.client.boss.FireGuardianModel(c.bakeLayer(FIRE_GUARDIAN)), pele("fire_guardian"), 1.0f));
+        ClientRegistries.entity(ArcanaEntities.AIR_GUARDIAN, c -> new net.thaumcraft.arcana.client.boss.GuardianRenderer<>(c,
+                new net.thaumcraft.arcana.client.boss.AirGuardianModel(c.bakeLayer(AIR_GUARDIAN)), pele("air_guardian"), 0.6f));
+        ClientRegistries.entity(ArcanaEntities.ARCANE_GUARDIAN, c -> new net.thaumcraft.arcana.client.boss.GuardianRenderer<>(c,
+                new net.thaumcraft.arcana.client.boss.ArcaneGuardianModel(c.bakeLayer(ARCANE_GUARDIAN)), pele("arcane_guardian"), 1.0f));
+        ClientRegistries.entity(ArcanaEntities.WHIRLWIND, net.minecraft.client.renderer.entity.NoopRenderer::new);
+        ClientRegistries.entity(ArcanaEntities.AIR_SLED, net.thaumcraft.arcana.client.boss.AirSledRenderer::new);
+        net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer.register(net.thaumcraft.arcana.client.boss.RelicArmorRenderers.Renderer::fire,
+                net.thaumcraft.arcana.ArcanaItems.FIRE_GUARDIAN_EARS);
     }
 
     /** O bípede do 1.7.10, com os braços de zumbi quando é o {@code ModelZombie}. */
