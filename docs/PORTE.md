@@ -14897,3 +14897,133 @@ de classes no `fabric.mod.json` dos testes; um nome que não pega nenhuma classe
 **O combinado:** a cada fatia, os testes de servidor inteiros (um minuto, e os gerais deles conferem textura,
 nome e aba de tudo o que é novo) e só os de cliente novos. A suíte de cliente inteira fica para quando for
 pedida ou para mudanças grandes, como subir a versão do Minecraft.
+
+## A outra metade do Ars Magica 2 — Fatia 7: os Rituais e a Vela de Proteção (2026-12-18)
+
+No original, um **ritual** não é uma máquina nem um bloco: é um feitiço comum lançado **no meio de uma
+figura de giz**, com os **reagentes** jogados no chão em volta. Quem confere é a própria essência, na hora
+em que pega. Se a figura estiver desenhada e no chão estiverem exatamente os itens pedidos, o feitiço faz
+outra coisa, mais forte ou de outro tipo. É o `RitualShapeHelper` com o `IRitualInteraction` da
+1.4.0.009. Aqui virou o `Rituals`, que usa o `Multiblock` que já existia desde o Obelisco.
+
+### As quatro figuras
+
+Todas ficam no mesmo andar do meio e se desenham com o Giz de Mago:
+
+- **Ampulheta:** onze riscos, virada para o norte ou para o leste. É a das bênçãos.
+- **Corrupção:** dezesseis riscos e **quatro Velas de Proteção**, também nas duas direções. É a do Aurem
+  Negro.
+- **Purificação:** vinte e quatro riscos em volta e uma vela em cada canto. É a do Prisma Celeste.
+- **Cruz no anel:** dezesseis riscos. Ela está desenhada no código, mas ainda não tem rito (veja abaixo).
+
+**Como os reagentes contam.** O rito procura num quadrado de sete por sete em volta do meio, no mesmo andar.
+Ele conta **montes**, e não itens: um monte de sessenta e quatro pós de pedra-luminosa vale o mesmo que um
+pó só, e o rito **come o monte inteiro**. E tem de haver exatamente um monte por reagente: qualquer item a
+mais caído na roda, mesmo lixo, e o rito não pega. Tudo isso é do original.
+
+### A ampulheta: uma hora a mais por grau
+
+Uma bênção lançada em alguém que está no meio da ampulheta, com os reagentes no chão, ganha **3600 batidas
+por grau, contando o grau zero**. Com um Poder de Bênção, a Pressa vai de meio minuto para duas horas e
+meio minuto. Os reagentes somem e o giz fica.
+
+| Bênção | Reagentes |
+|---|---|
+| Cegueira | cenoura, batata venenosa |
+| Encantar | trigo, sementes de trigo, cenoura |
+| Enredar | bola de gosma, teia |
+| Voo | pena, Essência de Ar, Raiz de Tarma |
+| Congelar | gelo |
+| Fúria | poção de Velocidade, poção de Força |
+| Poço de Gravidade | pó de blaze |
+| Pressa | pó de pedra-luminosa |
+| Invisibilidade | olho de ender |
+| Salto | olho de aranha fermentado |
+| Levitação | pena, Raiz de Tarma |
+| Visão Noturna | tocha |
+| Escudo | barra de ferro |
+| Encolher | vara de blaze |
+| Lentidão | bola de gosma |
+| Queda Lenta | pena |
+| Nado Rápido | bacalhau cru |
+| Visão Verdadeira | pó de vinteum |
+| Respirar na Água | cana-de-açúcar |
+| Túmulo Aquático | pedra |
+
+Os nomes de 2014 saíram da tabela MCP (`mcp_stable_12-1.7.10`), um por um, e não da memória.
+
+**O Encantar come os reagentes num bicho de criação.** No original, o rito é conferido antes de o feitiço
+ver que o alvo é um animal e pô-lo no cio: os reagentes somem e a hora a mais não serve para nada. Ficou
+igual.
+
+**O Banir Chuva ao contrário.** Lançado no meio da ampulheta, com um balde d'água e um bloco de neve no chão,
+ele **chama a chuva** em vez de afastá-la, e funciona mesmo com céu limpo.
+
+### O Obelisco vira Aurem Negro ou Prisma Celeste
+
+Até aqui as duas fontes de cima da rede só existiam no criativo (veja a seção delas). Agora:
+
+- **Aurem Negro:** **Dano de Fogo** num Obelisco no meio da **corrupção**, com um **Foco de Monstro** e uma
+  **pedra-do-sol** no chão.
+- **Prisma Celeste:** **Luz** num Obelisco no meio da **purificação**, com uma **pedra-da-lua** e um **Foco
+  de Mana** no chão.
+
+Nos dois, o rito come os reagentes, apaga a figura (giz **e velas**) e troca o Obelisco pela fonte nova, que
+entra na rede sozinha. O que estava dentro do Obelisco cai no chão.
+
+### A Vela de Proteção
+
+Barbante em cima, gordura animal no meio e laje de madeira-de-bruxa embaixo. Ela tem dois serviços:
+
+- **Ir para o chão**, nos cantos da corrupção e da purificação. Colocada, tem luz catorze e uma chama na
+  ponta. Quebrada, **devolve uma vela nova**, porque o original não guarda no bloco quanto ela já tinha
+  gastado.
+- **Procurar um bloco.** Agachado, você toca um bloco com uma vela nova; ela **leva o bloco** (ele some do
+  mundo, sem cair nada) e passa a procurar outros iguais num quadrado de vinte e um por vinte e um, um
+  andar acima e um abaixo. A chama na mão diz o resultado: **verde** se não há nenhum, **azul** se há mas
+  longe, **vermelha** se há um a cinco blocos ou menos. O nome diz o que ela procura. Uma vela sintonizada
+  não vai mais para o chão.
+
+Na mão, ela **gasta**: dezoito mil batidas, um quarto de hora, e acaba (no criativo não gasta). E deixa
+**luz por onde se anda**.
+
+### Fora desta fatia, por dependência
+
+- **Escudo de Mana na ampulheta:** pede um feixe de Poções de Mana, que vem com a fatia da mana.
+- **Sangria, Distorção Astral e Fenda num gerador de monstros:** viram o **Gerador Inerte**, que só serve
+  com o **Filactério**. Os dois vêm juntos, para o jogador não trocar um gerador por um bloco sem uso.
+- **Retorno na cruz no anel:** com runas no chão, leva até uma Keystone; vem com o sistema de Keystone.
+- **Transposição na cruz no anel:** com a armadura de mago, faz a **Aura de Outro Mundo**; vem com as
+  armaduras.
+- **Chama preta da vela:** aparece com a imbuição de achar minério no capacete; vem com a Mesa de Imbuir.
+
+### Desvios declarados
+
+1. **O rito só apaga o que é da figura.** O original apaga todos os lugares das duas direções da figura,
+   seja o que for que estiver lá. Aqui só saem giz e velas, e um bloco seu que estivesse num desses lugares
+   fica.
+2. **A luz da vela é a da Iluminação.** O original punha o bloco de luz invisível no pé, e só onde a luz
+   era menor que catorze. Aqui ela usa o mesmo bloco de luz do jogo que a Iluminação já usava, na altura
+   da cabeça. A opção do original para desligar isso não veio; ela vinha ligada.
+3. **A busca segue o relógio de quem segura.** O original procurava quando o gasto da vela era múltiplo de
+   quarenta; no criativo o gasto não anda, e ele procurava a cada batida. Aqui é de quarenta em quarenta
+   batidas sempre.
+4. **A vela procura o bloco, sem o metadado**, como em todo o ramo.
+5. **A chama na mão é uma gota desenhada na cor da busca.** O original desenhava ali o efeito de feitiço
+   de fogo, tingido.
+
+**Guardas:** o `ArcanaRitualsGameTest`, com dezoito:
+- as duas direções da ampulheta, e que falta de um risco a desfaz;
+- que a corrupção e a purificação pedem as velas;
+- a hora a mais por grau, comendo o monte inteiro;
+- que um item a mais estraga o rito, e que sem figura os reagentes ficam;
+- a ampulheta do Encantar e a chuva do Banir Chuva;
+- o Aurem Negro e o Prisma Celeste, com a figura apagada, um bloco alheio preservado e o combustível do
+  Obelisco no chão;
+- que sem reagentes o Obelisco fica;
+- que os vinte e três ritos são de essências que existem;
+- a vela que sintoniza e leva o bloco, as três cores da chama, a vela que vai para o chão e volta nova, a
+  sintonizada que não vai, o gasto na mão, a luz que anda e o bloco guardado.
+
+E o `ArcanaRitualsClientTest`, com quatro fotos: as duas figuras em volta dos Obeliscos, o Aurem Negro
+depois do rito, e a vela na mão, nova e depois vermelha.

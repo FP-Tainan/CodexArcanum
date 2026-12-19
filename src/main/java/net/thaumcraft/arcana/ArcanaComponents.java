@@ -58,6 +58,16 @@ public final class ArcanaComponents {
             builder -> builder.persistent(net.minecraft.util.Unit.CODEC)
                     .networkSynchronized(net.minecraft.network.codec.StreamCodec.unit(net.minecraft.util.Unit.INSTANCE)));
 
+    /**
+     * O bloco que a <b>Vela de Proteção</b> procura: o {@code search_block} do original. O metadado que o
+     * original guardava junto saiu, como em todo o ramo.
+     */
+    public static final DataComponentType<net.minecraft.world.level.block.Block> CANDLE_SEARCH =
+            register("candle_search", builder -> builder
+                    .persistent(net.minecraft.core.registries.BuiltInRegistries.BLOCK.byNameCodec())
+                    .networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.registry(
+                            net.minecraft.core.registries.Registries.BLOCK)));
+
     private ArcanaComponents() {
     }
 

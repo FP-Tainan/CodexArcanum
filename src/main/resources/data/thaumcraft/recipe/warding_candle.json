@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S",
+    "F",
+    "P"
+  ],
+  "key": {
+    "S": "minecraft:string",
+    "F": "thaumcraft:animal_fat",
+    "P": "thaumcraft:witchwood_slab"
+  },
+  "result": { "id": "thaumcraft:warding_candle", "count": 1 }
+}

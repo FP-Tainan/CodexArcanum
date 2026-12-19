@@ -1,0 +1,122 @@
+{
+  "textures": {
+    "candle": "thaumcraft:block/warding_candle",
+    "flame": "thaumcraft:block/warding_candle_flame",
+    "particle": "thaumcraft:block/warding_candle"
+  },
+  "display": {
+    "gui": {"rotation": [30, 225, 0], "translation": [0, 5, 0], "scale": [1.4, 1.4, 1.4]},
+    "ground": {"rotation": [0, 0, 0], "translation": [0, 3, 0], "scale": [0.6, 0.6, 0.6]},
+    "fixed": {"rotation": [0, 0, 0], "translation": [0, 4, 0], "scale": [1.2, 1.2, 1.2]},
+    "thirdperson_righthand": {"rotation": [0, 45, 0], "translation": [0, 3, 1], "scale": [0.8, 0.8, 0.8]},
+    "thirdperson_lefthand": {"rotation": [0, 225, 0], "translation": [0, 3, 1], "scale": [0.8, 0.8, 0.8]},
+    "firstperson_righthand": {"rotation": [0, 45, 0], "translation": [0, 5, 0], "scale": [0.65, 0.65, 0.65]},
+    "firstperson_lefthand": {"rotation": [0, 225, 0], "translation": [0, 5, 0], "scale": [0.65, 0.65, 0.65]}
+  },
+  "elements": [
+    {
+      "from": [5.5, 0, 5.5],
+      "to": [10.5, 1, 10.5],
+      "faces": {
+        "up": {"uv": [1.25, 0, 2.5, 2.5], "texture": "#candle"},
+        "down": {"uv": [2.5, 0, 3.75, 2.5], "texture": "#candle", "cullface": "down"},
+        "west": {"uv": [0, 2.5, 1.25, 3], "texture": "#candle"},
+        "north": {"uv": [1.25, 2.5, 2.5, 3], "texture": "#candle"},
+        "east": {"uv": [2.5, 2.5, 3.75, 3], "texture": "#candle"},
+        "south": {"uv": [3.75, 2.5, 5, 3], "texture": "#candle"}
+      }
+    },
+    {
+      "from": [9.5, 1, 5.5],
+      "to": [10.5, 2, 6.5],
+      "faces": {
+        "up": {"uv": [3.75, 3.5, 4, 4], "texture": "#candle"},
+        "down": {"uv": [4, 3.5, 4.25, 4], "texture": "#candle"},
+        "west": {"uv": [3.5, 4, 3.75, 4.5], "texture": "#candle"},
+        "north": {"uv": [3.75, 4, 4, 4.5], "texture": "#candle"},
+        "east": {"uv": [4, 4, 4.25, 4.5], "texture": "#candle"},
+        "south": {"uv": [4.25, 4, 4.5, 4.5], "texture": "#candle"}
+      }
+    },
+    {
+      "from": [9.5, 1, 9.5],
+      "to": [10.5, 2, 10.5],
+      "faces": {
+        "up": {"uv": [3.75, 3.5, 4, 4], "texture": "#candle"},
+        "down": {"uv": [4, 3.5, 4.25, 4], "texture": "#candle"},
+        "west": {"uv": [3.5, 4, 3.75, 4.5], "texture": "#candle"},
+        "north": {"uv": [3.75, 4, 4, 4.5], "texture": "#candle"},
+        "east": {"uv": [4, 4, 4.25, 4.5], "texture": "#candle"},
+        "south": {"uv": [4.25, 4, 4.5, 4.5], "texture": "#candle"}
+      }
+    },
+    {
+      "from": [5.5, 1, 9.5],
+      "to": [6.5, 2, 10.5],
+      "faces": {
+        "up": {"uv": [3.75, 3.5, 4, 4], "texture": "#candle"},
+        "down": {"uv": [4, 3.5, 4.25, 4], "texture": "#candle"},
+        "west": {"uv": [3.5, 4, 3.75, 4.5], "texture": "#candle"},
+        "north": {"uv": [3.75, 4, 4, 4.5], "texture": "#candle"},
+        "east": {"uv": [4, 4, 4.25, 4.5], "texture": "#candle"},
+        "south": {"uv": [4.25, 4, 4.5, 4.5], "texture": "#candle"}
+      }
+    },
+    {
+      "from": [5.5, 1, 5.5],
+      "to": [6.5, 2, 6.5],
+      "faces": {
+        "up": {"uv": [3.75, 3.5, 4, 4], "texture": "#candle"},
+        "down": {"uv": [4, 3.5, 4.25, 4], "texture": "#candle"},
+        "west": {"uv": [3.5, 4, 3.75, 4.5], "texture": "#candle"},
+        "north": {"uv": [3.75, 4, 4, 4.5], "texture": "#candle"},
+        "east": {"uv": [4, 4, 4.25, 4.5], "texture": "#candle"},
+        "south": {"uv": [4.25, 4, 4.5, 4.5], "texture": "#candle"}
+      }
+    },
+    {
+      "from": [7, 1, 7],
+      "to": [9, 2, 9],
+      "faces": {
+        "up": {"uv": [1.75, 3.5, 2.25, 4.5], "texture": "#candle"},
+        "down": {"uv": [2.25, 3.5, 2.75, 4.5], "texture": "#candle"},
+        "west": {"uv": [1.25, 4.5, 1.75, 5], "texture": "#candle"},
+        "north": {"uv": [1.75, 4.5, 2.25, 5], "texture": "#candle"},
+        "east": {"uv": [2.25, 4.5, 2.75, 5], "texture": "#candle"},
+        "south": {"uv": [2.75, 4.5, 3.25, 5], "texture": "#candle"}
+      }
+    },
+    {
+      "from": [7.5, 2, 7.5],
+      "to": [8.5, 7, 8.5],
+      "faces": {
+        "up": {"uv": [0.25, 3.5, 0.5, 4], "texture": "#candle"},
+        "down": {"uv": [0.5, 3.5, 0.75, 4], "texture": "#candle"},
+        "west": {"uv": [0, 4, 0.25, 6.5], "texture": "#candle"},
+        "north": {"uv": [0.25, 4, 0.5, 6.5], "texture": "#candle"},
+        "east": {"uv": [0.5, 4, 0.75, 6.5], "texture": "#candle"},
+        "south": {"uv": [0.75, 4, 1, 6.5], "texture": "#candle"}
+      }
+    },
+    {
+      "from": [6.5, 7, 8],
+      "to": [9.5, 11, 8],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {"uv": [0, 0, 16, 16], "texture": "#flame", "tintindex": 0},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#flame", "tintindex": 0}
+      }
+    },
+    {
+      "from": [8, 7, 6.5],
+      "to": [8, 11, 9.5],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "east": {"uv": [0, 0, 16, 16], "texture": "#flame", "tintindex": 0},
+        "west": {"uv": [0, 0, 16, 16], "texture": "#flame", "tintindex": 0}
+      }
+    }
+  ]
+}

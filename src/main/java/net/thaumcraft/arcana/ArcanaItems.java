@@ -98,6 +98,14 @@ public final class ArcanaItems {
     public static final Item CRYSTAL_WRENCH = register("crystal_wrench", properties ->
             new net.thaumcraft.arcana.machine.CrystalWrenchItem(properties.stacksTo(1)));
 
+    /**
+     * A <b>Vela de Proteção</b>: vai nos cantos das figuras de corrupção e de purificação, e procura um bloco.
+     * Dura dezoito mil batidas na mão.
+     */
+    public static final Item WARDING_CANDLE = register("warding_candle", properties ->
+            new net.thaumcraft.arcana.machine.WardingCandleItem(properties
+                    .durability(net.thaumcraft.arcana.machine.WardingCandleItem.DURATION)));
+
     /** O <b>Giz de Mago</b>: cinquenta riscos, e cada um deles sorteado entre dezesseis. */
     public static final Item WIZARD_CHALK = register("wizard_chalk", properties ->
             new net.thaumcraft.arcana.machine.ChalkItem(properties
@@ -180,7 +188,7 @@ public final class ArcanaItems {
     public static final java.util.Map<String, Item> ESSENCES = new java.util.LinkedHashMap<>();
 
     /**
-     * O <b>Cristal de Défice</b>: o {@code ItemDeficitCrystal}. Faz-se na bancada — diamante, cinza arcana e
+     * O <b>Cristal do Déficit</b>: o {@code ItemDeficitCrystal}. Faz-se na bancada — diamante, cinza arcana e
      * olho de ender — ou no Refinador; é a peça do meio do Desconstrutor Arcano.
      */
     public static Item DEFICIT_CRYSTAL;

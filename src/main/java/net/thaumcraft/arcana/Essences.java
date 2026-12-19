@@ -158,6 +158,16 @@ public final class Essences {
             }
             return pegou;
         }
+
+        /**
+         * Num bloco, ele só faz uma coisa: o <b>rito da corrupção</b>. No meio da figura, com um Foco de Monstro
+         * e uma pedra-do-sol no chão, o Obelisco vira <b>Aurem Negro</b>.
+         */
+        @Override
+        public boolean onBlock(ServerLevel level, Spell feitiço, LivingEntity quem, BlockPos onde,
+                               Direction face, Vec3 batida) {
+            return net.thaumcraft.arcana.machine.Rituals.obelisk(level, "fire_damage", onde, ArcanaBlocks.BLACK_AUREM);
+        }
     });
 
     /**
@@ -264,6 +274,10 @@ public final class Essences {
         @Override
         public boolean onBlock(ServerLevel level, Spell feitiço, LivingEntity quem, BlockPos onde,
                                Direction face, Vec3 batida) {
+            // o rito da purificação: no Obelisco, com pedra-da-lua e Foco de Mana no chão, ele vira Prisma Celeste
+            if (net.thaumcraft.arcana.machine.Rituals.obelisk(level, "light", onde, ArcanaBlocks.CELESTIAL_PRISM)) {
+                return true;
+            }
             BlockPos casa = onde.relative(face);
             if (!level.getBlockState(casa).canBeReplaced()) return false;
             var tocha = Blocks.TORCH.defaultBlockState();
@@ -862,9 +876,8 @@ public final class Essences {
      * duração, contam quantos <b>Poderes de Bênção</b> há na frase, e põem o efeito com essa duração e esse
      * grau. <b>Seiscentas batidas</b> de base — meio minuto — e a Duração as multiplica.
      *
-     * <p>O original faz aqui mais uma coisa que este porte não faz: se a pessoa estiver dentro de um
-     * <b>círculo de ritual</b> desenhado no chão, a duração salta uma hora por grau. Os rituais são da outra
-     * metade do Ars Magica 2 — a das máquinas e do Obelisco —, e estão declarados fora deste ramo.
+     * <p>E se quem leva estiver no meio de uma <b>ampulheta</b> de giz, com os reagentes dela no chão, a
+     * duração ganha <b>uma hora por grau</b>, contando o grau zero: veja os {@link net.thaumcraft.arcana.machine.Rituals}.
      *
      * @param qual  o efeito que ela põe
      * @param mana  o que ela custa
@@ -899,7 +912,9 @@ public final class Essences {
         @Override
         public boolean onEntity(ServerLevel level, Spell feitiço, LivingEntity quem, Entity alvo) {
             if (!(alvo instanceof LivingEntity vivo)) return false;
-            vivo.addEffect(new MobEffectInstance(this.qual, duração(level, feitiço), grau(feitiço)));
+            // a ampulheta: no meio dela, com os reagentes no chão, uma hora a mais por grau
+            int extra = net.thaumcraft.arcana.machine.Rituals.hourglass(level, this.name, vivo, grau(feitiço));
+            vivo.addEffect(new MobEffectInstance(this.qual, duração(level, feitiço) + extra, grau(feitiço)));
             return true;
         }
 
@@ -1192,13 +1207,16 @@ public final class Essences {
             if (!(alvo instanceof net.minecraft.world.entity.PathfinderMob bicho)) return false;
             if (bicho.hasEffect(ArcanaEffects.CHARMED)) return false;
 
+            // o rito vem antes do cio, como no original: num bicho de criação ele come os reagentes à toa
+            int extra = net.thaumcraft.arcana.machine.Rituals.hourglass(level, "charm", bicho, Bênção.grau(feitiço));
+
             if (bicho instanceof net.minecraft.world.entity.animal.Animal criação) {
                 criação.setInLove(quem instanceof net.minecraft.world.entity.player.Player gente ? gente : null);
                 return true;
             }
 
             bicho.addEffect(new MobEffectInstance(ArcanaEffects.CHARMED,
-                    Bênção.duração(level, feitiço), Bênção.grau(feitiço)));
+                    Bênção.duração(level, feitiço) + extra, Bênção.grau(feitiço)));
             // e deixa de querer mal a quem o encantou
             bicho.setTarget(null);
             bicho.setLastHurtByMob(null);
@@ -2434,6 +2452,16 @@ public final class Essences {
         @Override
         public boolean onBlock(ServerLevel level, Spell feitiço, LivingEntity quem, BlockPos onde,
                                Direction face, Vec3 batida) {
+            // o rito ao contrário: na ampulheta, com um balde d'água e um bloco de neve, ele chama a chuva
+            var rito = net.thaumcraft.arcana.machine.Rituals.of("banish_rain");
+            if (net.thaumcraft.arcana.machine.Rituals.check(level, rito, onde)) {
+                net.thaumcraft.arcana.machine.Rituals.consumeReagents(level, onde);
+                var tempo = level.getWeatherData();
+                tempo.setClearWeatherTime(0);
+                tempo.setRainTime(0);
+                tempo.setRaining(true);
+                return true;
+            }
             return afasta(level);
         }
 

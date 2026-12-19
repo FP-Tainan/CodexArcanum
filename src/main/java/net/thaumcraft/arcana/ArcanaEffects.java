@@ -258,7 +258,8 @@ public final class ArcanaEffects {
     public static void tick(ServerLevel level, LivingEntity quem) {
         if (quem.getActiveEffects().isEmpty()
                 && !COM_ASAS.contains(quem.getUUID())
-                && !LUZES.containsKey(quem.getUUID())) {
+                && !LUZES.containsKey(quem.getUUID())
+                && !holdsCandle(quem)) {
             return;
         }
 
@@ -294,7 +295,7 @@ public final class ArcanaEffects {
             quem.setDeltaMovement(anda.x, anda.y * 0.8, anda.z);
         }
 
-        if (quem.hasEffect(ILLUMINATION)) ilumina(level, quem);
+        if (quem.hasEffect(ILLUMINATION) || holdsCandle(quem)) ilumina(level, quem);
         else if (LUZES.containsKey(quem.getUUID())) apaga(level, quem);
     }
 
@@ -331,6 +332,14 @@ public final class ArcanaEffects {
             gente.fallDistance = 0.0f;
             gente.onUpdateAbilities();
         }
+    }
+
+    /**
+     * Quem segura uma <b>Vela de Proteção</b> na mão também deixa luz por onde passa: a luz andante do
+     * original, que o bloco de luz invisível dele dava a quem estivesse Iluminado ou com a vela na mão.
+     */
+    private static boolean holdsCandle(LivingEntity quem) {
+        return quem instanceof Player gente && gente.getMainHandItem().is(ArcanaItems.WARDING_CANDLE);
     }
 
     /**

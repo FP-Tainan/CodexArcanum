@@ -28,6 +28,7 @@
       "net.thaumcraft.test.ArcanaProjectileGameTest",
       "net.thaumcraft.test.ArcanaPushGameTest",
       "net.thaumcraft.test.ArcanaRefinerGameTest",
+      "net.thaumcraft.test.ArcanaRitualsGameTest",
       "net.thaumcraft.test.ArcanaRepairGameTest",
       "net.thaumcraft.test.ArcanaSecretsGameTest",
       "net.thaumcraft.test.ArcanaSkillTreeGameTest",
@@ -446,7 +447,8 @@
       "net.thaumcraft.test.client.ArcanaSourcesClientTest",
       "net.thaumcraft.test.client.ArcanaCalefactorClientTest",
       "net.thaumcraft.test.client.ArcanaRepairClientTest",
-      "net.thaumcraft.test.client.ArcanaRefinerClientTest"
+      "net.thaumcraft.test.client.ArcanaRefinerClientTest",
+      "net.thaumcraft.test.client.ArcanaRitualsClientTest"
     ],
     "main": [
       "net.thaumcraft.test.addon.TestAddon"

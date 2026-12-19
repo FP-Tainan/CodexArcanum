@@ -345,6 +345,21 @@ public final class ArcanaBlocks {
                     new BlockEntityType<>(net.thaumcraft.arcana.machine.EssenceRefinerBlockEntity::new,
                             Set.of(ESSENCE_REFINER)));
 
+    // ---------------------------------------------------------------- os Rituais
+
+    /**
+     * A <b>Vela de Proteção colocada</b>: madeira, dureza 1, luz catorze. Não tem item próprio — quem a põe
+     * e quem cai dela quando se quebra é a {@link ArcanaItems#WARDING_CANDLE}.
+     */
+    public static final Block WARDING_CANDLE = register("warding_candle", properties ->
+            new net.thaumcraft.arcana.machine.WardingCandleBlock(properties
+                    .mapColor(MapColor.WOOD)
+                    .strength(1.0f, 1.0f)
+                    .lightLevel(feitio -> 14)
+                    .noOcclusion()
+                    .pushReaction(PushReaction.IMMOVEABLE)
+                    .sound(BlockSoundSets.WOOD)));
+
     /**
      * Os <b>cinco minérios</b> do ramo: o {@code BlockAMOre} da 1.4.0.009, que eram cinco metadados de um
      * bloco só.

@@ -74,6 +74,14 @@ public class Multiblock {
         return this;
     }
 
+    /** O grupo com este nome, ou {@code null} se a figura não tiver nenhum. */
+    public Group group(String nome) {
+        for (Group grupo : this.groups) {
+            if (grupo.nome.equals(nome)) return grupo;
+        }
+        return null;
+    }
+
     /** Os grupos daquele número de exclusão que estão montados aqui. */
     public List<Group> matchedGroups(int mutex, LevelAccessor level, BlockPos origem) {
         List<Group> feito = new ArrayList<>();
@@ -102,6 +110,21 @@ public class Multiblock {
     public void removeMutex(int mutex, Level level, BlockPos origem) {
         for (Group grupo : this.groups) {
             if (grupo.mutex == mutex) grupo.erase(level, origem);
+        }
+    }
+
+    /**
+     * Apaga da figura só o que é dela: em cada lugar de cada grupo, o bloco sai se for um dos que aquele
+     * lugar aceita. É o que os Rituais usam, para um rito não levar junto o que mais estiver por ali.
+     */
+    public void eraseOwn(Level level, BlockPos origem) {
+        for (Group grupo : this.groups) {
+            for (var entrada : grupo.allowed.entrySet()) {
+                BlockPos onde = origem.offset(entrada.getKey());
+                if (entrada.getValue().contains(level.getBlockState(onde).getBlock())) {
+                    level.setBlockAndUpdate(onde, Blocks.AIR.defaultBlockState());
+                }
+            }
         }
     }
 
