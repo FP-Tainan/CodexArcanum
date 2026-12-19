@@ -53,6 +53,11 @@ public final class ArcanaComponents {
             builder -> builder.persistent(net.minecraft.util.Unit.CODEC)
                     .networkSynchronized(net.minecraft.network.codec.StreamCodec.unit(net.minecraft.util.Unit.INSTANCE)));
 
+    /** O Habitat de Flicker guardado pela chave, para ligar a ele os Cristais Marcadores: o {@code HAB_PAIRLOC}. */
+    public static final DataComponentType<net.minecraft.core.BlockPos> WRENCH_HABITAT = register("wrench_habitat",
+            builder -> builder.persistent(net.minecraft.core.BlockPos.CODEC)
+                    .networkSynchronized(net.minecraft.core.BlockPos.STREAM_CODEC));
+
     /** Se a chave está no modo de <b>desligar</b> em vez de ligar: o {@code WRENCHMODE}. */
     public static final DataComponentType<net.minecraft.util.Unit> WRENCH_CUT = register("wrench_cut",
             builder -> builder.persistent(net.minecraft.util.Unit.CODEC)

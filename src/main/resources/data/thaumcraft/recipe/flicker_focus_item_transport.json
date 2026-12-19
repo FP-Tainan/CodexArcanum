@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "CAC",
+    " B "
+  ],
+  "key": {
+    "A": "thaumcraft:flicker_jar_air",
+    "C": "thaumcraft:sunstone",
+    "B": "thaumcraft:blue_topaz"
+  },
+  "result": { "id": "thaumcraft:flicker_focus_item_transport", "count": 1 }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BAB",
+    "LNW",
+    "BGB"
+  ],
+  "key": {
+    "B": "minecraft:bone_meal",
+    "A": "thaumcraft:flicker_jar_nature",
+    "L": "thaumcraft:flicker_jar_life",
+    "N": "thaumcraft:nature_essence",
+    "W": "thaumcraft:flicker_jar_water",
+    "G": "thaumcraft:rune_green"
+  },
+  "result": { "id": "thaumcraft:flicker_focus_natures_bounty", "count": 1 }
+}

@@ -1,0 +1,7 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "thaumcraft:item/flicker_jar_filled",
+    "tints": [{"type": "minecraft:constant", "value": -14514408}, {"type": "minecraft:constant", "value": -1}]
+  }
+}

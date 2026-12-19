@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "thaumcraft:rune_blank",
+    "minecraft:white_dye"
+  ],
+  "result": { "id": "thaumcraft:rune_white", "count": 1 }
+}

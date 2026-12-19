@@ -345,6 +345,71 @@ public final class ArcanaBlocks {
                     new BlockEntityType<>(net.thaumcraft.arcana.machine.EssenceRefinerBlockEntity::new,
                             Set.of(ESSENCE_REFINER)));
 
+    // ---------------------------------------------------------------- os Flickers
+
+    /**
+     * A <b>barreira dos Flickers</b>: o {@code BlockInvisibleUtility}. Não se vê, não se pega, ninguém a quebra
+     * com a mão. É a cerca da Contenção e da Interdição, e a luz do operador da Luz.
+     */
+    public static final Block FLICKER_WARD = register("flicker_ward", properties ->
+            new net.thaumcraft.arcana.flicker.FlickerWardBlock(properties
+                    .mapColor(MapColor.NONE)
+                    .strength(-1.0f, 3600000.0f)
+                    .noLootTable()
+                    .noOcclusion()
+                    .replaceable()
+                    .pushReaction(PushReaction.POPPED)
+                    .isValidSpawn((feitio, mundo, onde, tipo) -> false)
+                    .lightLevel(feitio -> feitio.getValue(net.thaumcraft.arcana.flicker.FlickerWardBlock.KIND)
+                            == net.thaumcraft.arcana.flicker.FlickerWardBlock.Kind.LIGHT ? 15 : 0)
+                    .sound(net.thaumcraft.registry.TCSoundSets.SILENT)));
+
+    /** O <b>Habitat de Flicker</b>: dureza 2, som de vidro, e mais nada. */
+    public static final Block FLICKER_HABITAT = register("flicker_habitat", properties ->
+            new net.thaumcraft.arcana.flicker.FlickerHabitatBlock(properties
+                    .mapColor(MapColor.METAL)
+                    .strength(2.0f, 2.0f)
+                    .noOcclusion()
+                    .sound(BlockSoundSets.GLASS)));
+
+    public static final BlockEntityType<net.thaumcraft.arcana.flicker.FlickerHabitatBlockEntity> FLICKER_HABITAT_ENTITY =
+            Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Thaumcraft.id("flicker_habitat"),
+                    new BlockEntityType<>(net.thaumcraft.arcana.flicker.FlickerHabitatBlockEntity::new,
+                            Set.of(FLICKER_HABITAT)));
+
+    /** A <b>Isca de Flicker</b>: dureza 2, som de pedra. */
+    public static final Block FLICKER_LURE = register("flicker_lure", properties ->
+            new net.thaumcraft.arcana.flicker.FlickerLureBlock(properties
+                    .mapColor(MapColor.STONE)
+                    .strength(2.0f, 2.0f)
+                    .sound(BlockSoundSets.STONE)));
+
+    public static final BlockEntityType<net.thaumcraft.arcana.flicker.FlickerLureBlockEntity> FLICKER_LURE_ENTITY =
+            Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Thaumcraft.id("flicker_lure"),
+                    new BlockEntityType<>(net.thaumcraft.arcana.flicker.FlickerLureBlockEntity::new, Set.of(FLICKER_LURE)));
+
+    /** Os oito <b>Cristais Marcadores</b>, na ordem dos metadados do original. Dureza 1, som de vidro. */
+    public static final Map<net.thaumcraft.arcana.flicker.CrystalMarkerType, Block> CRYSTAL_MARKERS =
+            new java.util.EnumMap<>(net.thaumcraft.arcana.flicker.CrystalMarkerType.class);
+
+    static {
+        for (net.thaumcraft.arcana.flicker.CrystalMarkerType qual : net.thaumcraft.arcana.flicker.CrystalMarkerType.values()) {
+            CRYSTAL_MARKERS.put(qual, register("crystal_marker_" + qual.name, properties ->
+                    new net.thaumcraft.arcana.flicker.CrystalMarkerBlock(properties
+                            .mapColor(MapColor.QUARTZ)
+                            .strength(1.0f, 1.0f)
+                            .noOcclusion()
+                            .noCollision()
+                            .lightLevel(feitio -> qual.light())
+                            .sound(BlockSoundSets.GLASS), qual)));
+        }
+    }
+
+    public static final BlockEntityType<net.thaumcraft.arcana.flicker.CrystalMarkerBlockEntity> CRYSTAL_MARKER_ENTITY =
+            Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Thaumcraft.id("crystal_marker"),
+                    new BlockEntityType<>(net.thaumcraft.arcana.flicker.CrystalMarkerBlockEntity::new,
+                            Set.copyOf(CRYSTAL_MARKERS.values())));
+
     // ---------------------------------------------------------------- os Rituais
 
     /**

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "SSS",
+    "SS "
+  ],
+  "key": {
+    "S": "minecraft:cobblestone"
+  },
+  "result": { "id": "thaumcraft:rune_blank", "count": 2 }
+}

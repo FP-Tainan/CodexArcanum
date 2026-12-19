@@ -45,6 +45,13 @@ public class CrystalWrenchItem extends Item {
         BlockEntity bloco = nível.getBlockEntity(onde);
         boolean cortar = chave.has(ArcanaComponents.WRENCH_CUT);
 
+        if (bloco instanceof net.thaumcraft.arcana.flicker.CrystalMarkerBlockEntity marca && !cortar) {
+            BlockPos casa = chave.get(ArcanaComponents.WRENCH_HABITAT);
+            if (casa == null) return InteractionResult.PASS;
+            if (!nível.isClientSide()) marca.linkToHabitat(casa, quem);
+            return InteractionResult.SUCCESS;
+        }
+
         if (bloco != null && !(bloco instanceof PowerNode) && cortar) {
             if (!nível.isClientSide()) quem.sendSystemMessage(Component.translatable("thaumcraft.power.wrongMode"));
             return InteractionResult.SUCCESS;
@@ -59,6 +66,12 @@ public class CrystalWrenchItem extends Item {
                 return InteractionResult.SUCCESS;
             }
             BlockPos guardado = chave.get(ArcanaComponents.WRENCH_PAIR);
+            if (guardado == null && bloco instanceof net.thaumcraft.arcana.flicker.FlickerHabitatBlockEntity) {
+                // um habitat sem fonte guardada: a chave guarda o habitat, para os cristais
+                chave.set(ArcanaComponents.WRENCH_HABITAT, onde);
+                quem.sendSystemMessage(Component.translatable("tc.flicker.habitat_stored"));
+                return InteractionResult.SUCCESS;
+            }
             if (guardado == null) {
                 chave.set(ArcanaComponents.WRENCH_PAIR, onde);
                 if (quem.isShiftKeyDown()) chave.set(ArcanaComponents.WRENCH_KEEP, Unit.INSTANCE);

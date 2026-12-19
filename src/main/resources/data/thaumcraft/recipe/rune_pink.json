@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "thaumcraft:rune_blank",
+    "minecraft:pink_dye"
+  ],
+  "result": { "id": "thaumcraft:rune_pink", "count": 1 }
+}

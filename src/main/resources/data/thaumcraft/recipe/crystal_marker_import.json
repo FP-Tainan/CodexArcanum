@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "GDG",
+    " G "
+  ],
+  "key": {
+    "G": "thaumcraft:blue_topaz",
+    "D": "minecraft:yellow_dye"
+  },
+  "result": { "id": "thaumcraft:crystal_marker_import", "count": 1 }
+}

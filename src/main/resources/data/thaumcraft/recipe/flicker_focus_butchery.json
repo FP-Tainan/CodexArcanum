@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PBC",
+    "FGL",
+    "RER"
+  ],
+  "key": {
+    "P": "minecraft:porkchop",
+    "B": "minecraft:beef",
+    "C": "minecraft:chicken",
+    "F": "thaumcraft:flicker_jar_fire",
+    "G": "minecraft:golden_sword",
+    "L": "thaumcraft:flicker_jar_life",
+    "R": "thaumcraft:rune_red",
+    "E": "minecraft:book"
+  },
+  "result": { "id": "thaumcraft:flicker_focus_butchery", "count": 1 }
+}

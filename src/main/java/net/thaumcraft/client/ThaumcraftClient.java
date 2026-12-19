@@ -827,6 +827,29 @@ public class ThaumcraftClient implements ClientModInitializer {
         ClientRegistries.blockEntity(
                 net.thaumcraft.arcana.ArcanaBlocks.CELESTIAL_PRISM_ENTITY,
                 net.thaumcraft.client.render.CelestialPrismRenderer::new);
+        // o Ars Arcana: os Flickers, o habitat, os cristais e o meteoro de pedra-da-lua
+        net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(
+                net.thaumcraft.arcana.client.flicker.FlickerRenderer.LAYER,
+                net.thaumcraft.arcana.client.flicker.FlickerModel::createBodyLayer);
+        ClientRegistries.entity(
+                net.thaumcraft.arcana.ArcanaEntities.FLICKER,
+                net.thaumcraft.arcana.client.flicker.FlickerRenderer::new);
+        net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(
+                net.thaumcraft.arcana.client.flicker.MoonstoneMeteorRenderer.LAYER,
+                net.thaumcraft.arcana.client.flicker.MoonstoneMeteorRenderer::createLayer);
+        ClientRegistries.entity(
+                net.thaumcraft.arcana.ArcanaEntities.MOONSTONE_METEOR,
+                net.thaumcraft.arcana.client.flicker.MoonstoneMeteorRenderer::new);
+        ClientRegistries.blockEntity(
+                net.thaumcraft.arcana.ArcanaBlocks.FLICKER_HABITAT_ENTITY,
+                net.thaumcraft.arcana.client.flicker.FlickerHabitatRenderer::new);
+        ClientRegistries.blockEntity(
+                net.thaumcraft.arcana.ArcanaBlocks.CRYSTAL_MARKER_ENTITY,
+                net.thaumcraft.arcana.client.flicker.CrystalMarkerRenderer::new);
+        net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE,
+                Thaumcraft.id("flicker_habitat"), net.thaumcraft.arcana.client.flicker.FlickerItemRenderers.Habitat.Unbaked.CODEC);
+        net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE,
+                Thaumcraft.id("crystal_marker"), net.thaumcraft.arcana.client.flicker.FlickerItemRenderers.Marker.Unbaked.CODEC);
         ClientRegistries.blockEntity(
                 net.thaumcraft.arcana.ArcanaBlocks.CALEFACTOR_ENTITY,
                 net.thaumcraft.client.render.CalefactorRenderer::new);

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "facing=down": { "model": "thaumcraft:block/crystal_marker" },
+    "facing=up": { "model": "thaumcraft:block/crystal_marker" },
+    "facing=north": { "model": "thaumcraft:block/crystal_marker" },
+    "facing=south": { "model": "thaumcraft:block/crystal_marker" },
+    "facing=west": { "model": "thaumcraft:block/crystal_marker" },
+    "facing=east": { "model": "thaumcraft:block/crystal_marker" }
+  }
+}

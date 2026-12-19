@@ -15194,3 +15194,111 @@ são 21 bênçãos na ampulheta e 24 ritos ao todo.
 - o Escudo de Mana de volta à ampulheta.
 
 E o `ArcanaManaItemsClientTest`, com a foto do inventário com os itens e os cinco efeitos ao lado.
+
+## A outra metade do Ars Magica 2 — Fatia 11: os Flickers (2026-12-19)
+
+### O bicho
+
+O **Flicker** é um bichinho de uma afinidade só, do tamanho de meio bloco, tingido com a cor dela. Ele voa à
+toa perto de onde nasceu, cada afinidade no seu andar: o do Ar bem alto, o da Terra rente ao chão, o da Água
+procurando água. Some ao menor susto: quem chega a cinco blocos faz ele piscar e sumir (a não ser que ele
+esteja sob dois efeitos; com um só, ainda escapa em 10% das vezes), e bater nele também o espanta. Some
+sozinho no meio da noite e não fica salvo no mundo.
+
+No original ele **não nasce sozinho**: a entrada de nascimento existe e nunca é usada. Ele vem:
+- da **Isca de Flicker**, ligada à redstone e com cem de Etherium: meio por cento de chance por batida;
+- de um **Enderman** que se teletransporta: uma vez em cem fica para trás um Flicker do Ender.
+
+A afinidade que a isca chama vem do lugar: o bioma (Fim, floresta, frio, mágico, Nether, oceano, pântano,
+rio), Terra abaixo da altura 55, Ar debaixo do céu, Raio na chuva (metade das vezes), e Vida em 10%.
+
+### O jarro, o habitat e os focos
+
+- **Jarro de Flicker:** vazio, clicando no bicho, pega-o e vira o jarro da afinidade dele. Um cheio só o
+  espanta.
+- **Habitat de Flicker:** guarda uma coisa só. O **principal** guarda um **Foco de Flicker**, que diz o que
+  ele faz. Um habitat encostado a um principal vira **reforço**: guarda um jarro cheio, e a afinidade do
+  Flicker muda o trabalho do principal (a não ser que o reforço receba redstone). Encostado a dois
+  principais, ou a um reforço, ele quebra; quebrando o principal, os reforços vão junto. Redstone no
+  principal o põe para dormir. Recebe Etherium pela rede: quinhentos de capacidade, cem por pedido.
+
+Os treze focos:
+
+| Foco | Afinidades | Etherium | O que faz |
+|---|---|---|---|
+| Transporte de Itens | Ar | não precisa, 10 | leva itens dos baús de entrada para os de saída; Raio acelera, Arcano leva 32 por vez |
+| Açougue | Fogo, Vida | precisa, 500 | a cada 30 s, onde há mais de dois adultos da mesma espécie, mata um |
+| Contenção | Ar, Ender | precisa, 5 | cerca invisível de raio 6 (+1 por Gelo) que deixa entrar e não sair; com Arcano vira parede |
+| Carvalho Tombado | Natureza, Raio | não precisa, 100 | derruba as árvores na altura do habitat; com Natureza e Etherium, replanta do baú encostado |
+| Terra Rasa | Terra, Gelo | não precisa, 10 | arranca os blocos acima do habitat, num quadrado de 13 e seis de altura |
+| Chuva Mansa | Água | não | molha a terra arada num raio de 6 |
+| Interdição | Ar, Arcano | precisa, 5 | a mesma cerca, parede dos dois lados: nenhum bicho entra nem sai |
+| Luz | Fogo, Raio | não | acende o que estiver escuro num cubo de 33 por 9 por 33 |
+| Marés Lunares | Raio, Arcano, Terra | precisa, 10 | puxa os meteoros de pedra-da-lua que cairiam a menos de 128 blocos |
+| Fartura da Natureza | Natureza, Água, Vida | não precisa, 5 | faz as plantas crescerem; com Água e Etherium também chove |
+| Terra Batida | Terra | não precisa, 10 | tapa os buracos abaixo do habitat com os blocos do baú debaixo dele |
+| Prole | Vida | precisa, 500 | apaixona dois bichos adultos da mesma espécie; Raio acelera |
+| Pesca | Água, Natureza | precisa, 500 | pesca num tanque de 3 por 3 e dois de fundo debaixo do habitat |
+
+A dica do foco conta se precisa de Etherium, quanto gasta e de quanto em quanto tempo trabalha.
+
+### Os Cristais Marcadores
+
+Oito cristais que grudam na face de um baú (ou de qualquer depósito) e dizem ao Transporte de onde tirar e
+para onde levar: **Entrada**, **Saída**, **Saída Imitadora** (só o que o baú já tem), **Saída Definida** (só o
+que está no filtro), **Saída Regulada** (enche só até a quantidade do filtro), **Regulador Bidirecional**
+(enche até o filtro e entrega o que passar dele), **Entrada Definida** (só tira o que está no filtro) e
+**Saída Final** (sempre por último). Os de filtro abrem uma fileira de nove casas.
+
+Liga-se com a **Chave de Cristal**: primeiro o habitat (sem fonte guardada), depois o cristal, a até vinte
+blocos. As saídas têm prioridade de 0 a 9; a final é sempre 11.
+
+### As runas e os meteoros
+
+- As **dezessete runas** (a em branco e as dezesseis coloridas) vieram para cá porque os focos pedem.
+- Os **meteoros de pedra-da-lua** caem de noite (entre as horas 14500 e 21500) perto de um jogador de nível
+  mágico 10 ou mais: uma chance em 2500 por batida na lua cheia, mil a menos a cada fase, e dois dias de
+  descanso depois de um. Explodem pequeno e deixam de uma a seis pedras, a primeira sempre minério de
+  pedra-da-lua. Com isso o minério de pedra-da-lua, que estava sem fonte, passa a aparecer.
+
+### Fora desta fatia
+
+- **O Cristal de Exportação de Feitiço** (o nono): depende do Altar de Criação, que não foi portado.
+
+### Desvios declarados
+
+1. **Sem tela no habitat nem no foco de prioridade.** Põe-se a coisa no habitat clicando com ela na mão e
+   tira-se com a mão vazia. A prioridade do cristal se troca agachado e de mão vazia (no original era com
+   o cajado Magitech).
+2. **O habitat desfaz o que deixou ao quebrar.** No original a cerca e as luzes ficavam para sempre se o
+   habitat quebrasse; aqui o foco recolhe tudo, como já fazia ao ser trocado.
+3. **A Chuva Mansa molha.** A busca do original começa um bloco abaixo do chão e nunca acha terra arada;
+   aqui ela faz o que o nome diz.
+4. **A Pesca funciona.** No original ela pedia redstone e a redstone desliga o habitat, então nunca
+   pescava.
+5. **A isca nunca chama um Flicker sem afinidade.** No original o sorteio podia dar NENHUMA; aqui, se o
+   lugar não diz nenhuma, sorteia entre as nove primeiras, como o construtor do original.
+6. **Receitas trocadas:** o Carvalho Tombado tem a receita quebrada no original (letras repetidas e sem
+   item); aqui é toras de madeira-de-bruxa, runas verde e laranja, os jarros da Natureza e do Raio e um
+   machado de ferro. O Açougue pedia o Livro Maligno, que não existe aqui: vai um livro comum.
+7. **A árvore tem teto:** o Carvalho Tombado derruba no máximo 1024 toras de uma vez (a recursão do
+   original não tinha fim).
+8. **O Flicker brilha no escuro** no desenho, como o bicho de luz que ele é.
+
+**Guardas:** o `ArcanaFlickersGameTest`, com treze:
+- o jarro pegando o Flicker e o jarro cheio espantando;
+- bater nele, e NENHUMA virando Arcano;
+- o reforço seguindo o principal, e quebrando sem ele;
+- o que cada habitat aceita, e o principal vendo o Gelo do reforço;
+- a Contenção fazendo a cerca, mudando de raio com o Gelo e se desfazendo;
+- as barreiras de mão única opostas virando uma de mão dupla;
+- a Chuva Mansa molhando a terra;
+- o Transporte levando e o regulado enchendo só até o filtro;
+- a Prole e o Açougue;
+- a Luz se apagando ao sair;
+- a Isca chamando com Etherium e gastando cem;
+- o meteoro caindo e deixando pedra-da-lua;
+- as receitas.
+
+E o `ArcanaFlickersClientTest`, com três fotos: o mundo (os Flickers, o habitat com reforço, a isca e os
+cristais num baú), os jarros, focos e runas no inventário, e os blocos como itens.

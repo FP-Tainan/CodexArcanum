@@ -60,6 +60,21 @@ public final class ArcanaEntities {
                     .clientTrackingRange(8)
                     .updateInterval(20));
 
+    /** O <b>Flicker</b>: meio bloco, uma criatura do ar à toa, como o morcego. */
+    public static final EntityType<net.thaumcraft.arcana.flicker.FlickerEntity> FLICKER = register("flicker",
+            EntityType.Builder.<net.thaumcraft.arcana.flicker.FlickerEntity>of(
+                            net.thaumcraft.arcana.flicker.FlickerEntity::new, MobCategory.AMBIENT)
+                    .sized(0.5f, 0.5f)
+                    .clientTrackingRange(8));
+
+    /** O <b>meteoro de pedra-da-lua</b>: precisa de alcance largo, quem está longe tem de o ver cair. */
+    public static final EntityType<net.thaumcraft.arcana.flicker.MoonstoneMeteorEntity> MOONSTONE_METEOR = register("moonstone_meteor",
+            EntityType.Builder.<net.thaumcraft.arcana.flicker.MoonstoneMeteorEntity>of(
+                            net.thaumcraft.arcana.flicker.MoonstoneMeteorEntity::new, MobCategory.MISC)
+                    .sized(1.0f, 1.0f)
+                    .clientTrackingRange(16)
+                    .updateInterval(1));
+
     private ArcanaEntities() {
     }
 
@@ -71,5 +86,7 @@ public final class ArcanaEntities {
 
     /** Sem uso fora do porte: obriga a classe a ser carregada, e com ela o Projétil a se registrar. */
     public static void init() {
+        net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry.register(FLICKER,
+                net.thaumcraft.arcana.flicker.FlickerEntity.attributes());
     }
 }

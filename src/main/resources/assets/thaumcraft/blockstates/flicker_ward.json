@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "kind=from_east": { "model": "thaumcraft:block/flicker_ward" },
+    "kind=from_west": { "model": "thaumcraft:block/flicker_ward" },
+    "kind=from_south": { "model": "thaumcraft:block/flicker_ward" },
+    "kind=from_north": { "model": "thaumcraft:block/flicker_ward" },
+    "kind=both_x": { "model": "thaumcraft:block/flicker_ward" },
+    "kind=both_z": { "model": "thaumcraft:block/flicker_ward" },
+    "kind=wall": { "model": "thaumcraft:block/flicker_ward" },
+    "kind=light": { "model": "thaumcraft:block/flicker_ward" }
+  }
+}

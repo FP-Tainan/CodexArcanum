@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ISI",
+    "F L",
+    "ISI"
+  ],
+  "key": {
+    "I": "thaumcraft:infused_etherium_potion",
+    "S": "thaumcraft:sunstone",
+    "F": "thaumcraft:flicker_jar_fire",
+    "L": "thaumcraft:flicker_jar_lightning"
+  },
+  "result": { "id": "thaumcraft:flicker_focus_light", "count": 1 }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DDD",
+    "RFR",
+    " E "
+  ],
+  "key": {
+    "D": "minecraft:dirt",
+    "R": "thaumcraft:rune_black",
+    "F": "thaumcraft:flicker_jar_earth",
+    "E": "thaumcraft:earth_essence"
+  },
+  "result": { "id": "thaumcraft:flicker_focus_packed_earth", "count": 1 }
+}

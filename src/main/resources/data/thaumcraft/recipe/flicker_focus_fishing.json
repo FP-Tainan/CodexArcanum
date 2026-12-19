@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " F ",
+    "N W",
+    " R "
+  ],
+  "key": {
+    "F": "minecraft:cod",
+    "N": "thaumcraft:flicker_jar_nature",
+    "W": "thaumcraft:flicker_jar_water",
+    "R": "minecraft:fishing_rod"
+  },
+  "result": { "id": "thaumcraft:flicker_focus_fishing", "count": 1 }
+}

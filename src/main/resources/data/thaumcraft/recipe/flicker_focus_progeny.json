@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ELE",
+    "EFE",
+    "EWE"
+  ],
+  "key": {
+    "E": "minecraft:egg",
+    "L": "thaumcraft:life_essence",
+    "F": "thaumcraft:flicker_jar_life",
+    "W": "thaumcraft:rune_white"
+  },
+  "result": { "id": "thaumcraft:flicker_focus_progeny", "count": 1 }
+}

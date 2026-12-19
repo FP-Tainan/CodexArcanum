@@ -322,6 +322,41 @@ public final class ArcanaItems {
                         .usingConvertsTo(net.minecraft.world.item.Items.GLASS_BOTTLE)));
     }
 
+    /** O <b>Jarro de Flicker</b> vazio, e um cheio para cada afinidade. */
+    public static Item FLICKER_JAR;
+    public static final java.util.Map<Affinity, Item> FLICKER_JARS = new java.util.EnumMap<>(Affinity.class);
+    /** Os treze <b>Focos de Flicker</b>, pelo nome do operador. */
+    public static final java.util.Map<String, Item> FLICKER_FOCI = new java.util.LinkedHashMap<>();
+    /** A <b>Runa em branco</b> e as dezesseis <b>Runas</b> coloridas, que são de muitas receitas. */
+    public static Item RUNE_BLANK;
+    public static final java.util.Map<net.minecraft.world.item.DyeColor, Item> RUNES =
+            new java.util.EnumMap<>(net.minecraft.world.item.DyeColor.class);
+
+    private static void registerFlickers() {
+        FLICKER_JAR = register("flicker_jar", Item::new);
+        for (Affinity qual : Affinity.values()) {
+            if (qual == Affinity.NONE) continue;
+            FLICKER_JARS.put(qual, register("flicker_jar_" + qual.name().toLowerCase(java.util.Locale.ROOT),
+                    properties -> new Item(properties.stacksTo(1))));
+        }
+        for (String qual : net.thaumcraft.arcana.flicker.FlickerOperators.names()) {
+            FLICKER_FOCI.put(qual, register("flicker_focus_" + qual, properties ->
+                    new net.thaumcraft.arcana.flicker.FlickerFocusItem(properties.stacksTo(1), qual)));
+        }
+        RUNE_BLANK = register("rune_blank", Item::new);
+        for (net.minecraft.world.item.DyeColor cor : net.minecraft.world.item.DyeColor.values()) {
+            RUNES.put(cor, register("rune_" + cor.getSerializedName(), Item::new));
+        }
+        register("flicker_habitat", properties -> new net.minecraft.world.item.BlockItem(
+                ArcanaBlocks.FLICKER_HABITAT, properties.useBlockDescriptionPrefix()));
+        register("flicker_lure", properties -> new net.minecraft.world.item.BlockItem(
+                ArcanaBlocks.FLICKER_LURE, properties.useBlockDescriptionPrefix()));
+        for (var entrada : ArcanaBlocks.CRYSTAL_MARKERS.entrySet()) {
+            register("crystal_marker_" + entrada.getKey().name, properties -> new net.minecraft.world.item.BlockItem(
+                    entrada.getValue(), properties.useBlockDescriptionPrefix()));
+        }
+    }
+
     /**
      * Os ícones dos <b>Talentos</b>, que só servem para a árvore os desenhar. Não vão para a aba do criativo e
      * ninguém os recebe: um Talento muda quem o aprende, e não há nada para segurar.
@@ -374,6 +409,7 @@ public final class ArcanaItems {
         registerFoci();
         registerTalents();
         registerMana();
+        registerFlickers();
 
         CreativeModeTab tab = CreativeModeTab.builder(CreativeModeTab.Row.TOP, 0)
                 .title(Component.translatable("itemGroup.thaumcraft.arcana"))

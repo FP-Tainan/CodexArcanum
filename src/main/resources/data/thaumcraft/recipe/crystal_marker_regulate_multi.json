@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DSD",
+    "GEG",
+    "DSD"
+  ],
+  "key": {
+    "S": "thaumcraft:sunstone",
+    "G": "thaumcraft:blue_topaz",
+    "D": "minecraft:orange_dye",
+    "E": "thaumcraft:crystal_marker_regulate_export"
+  },
+  "result": { "id": "thaumcraft:crystal_marker_regulate_multi", "count": 1 }
+}

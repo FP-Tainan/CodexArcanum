@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GDG",
+    "DED",
+    "GDG"
+  ],
+  "key": {
+    "G": "thaumcraft:blue_topaz",
+    "D": "minecraft:light_blue_dye",
+    "E": "thaumcraft:crystal_marker_export"
+  },
+  "result": { "id": "thaumcraft:crystal_marker_set_export", "count": 1 }
+}

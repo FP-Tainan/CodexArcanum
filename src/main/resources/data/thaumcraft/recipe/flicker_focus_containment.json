@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FWF",
+    "ARN",
+    "IWI"
+  ],
+  "key": {
+    "F": "minecraft:oak_fence",
+    "W": "minecraft:cobblestone_wall",
+    "A": "thaumcraft:flicker_jar_air",
+    "R": "thaumcraft:rune_blue",
+    "N": "thaumcraft:flicker_jar_ender",
+    "I": "minecraft:iron_bars"
+  },
+  "result": { "id": "thaumcraft:flicker_focus_containment", "count": 1 }
+}

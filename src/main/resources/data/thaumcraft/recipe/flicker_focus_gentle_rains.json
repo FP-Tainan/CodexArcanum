@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "CWT",
+    " B "
+  ],
+  "key": {
+    "C": "thaumcraft:essence_conduit",
+    "T": "thaumcraft:tarma_root",
+    "W": "thaumcraft:flicker_jar_water",
+    "B": "thaumcraft:rune_blue"
+  },
+  "result": { "id": "thaumcraft:flicker_focus_gentle_rains", "count": 1 }
+}

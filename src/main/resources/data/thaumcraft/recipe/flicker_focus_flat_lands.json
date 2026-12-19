@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S P",
+    "ENI",
+    " R "
+  ],
+  "key": {
+    "S": "minecraft:stone_shovel",
+    "P": "minecraft:stone_pickaxe",
+    "E": "thaumcraft:flicker_jar_earth",
+    "N": "thaumcraft:earth_essence",
+    "I": "thaumcraft:flicker_jar_ice",
+    "R": "thaumcraft:rune_black"
+  },
+  "result": { "id": "thaumcraft:flicker_focus_flat_lands", "count": 1 }
+}

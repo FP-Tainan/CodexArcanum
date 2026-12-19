@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CIV",
+    "SSS"
+  ],
+  "key": {
+    "C": "thaumcraft:chimerite",
+    "I": "minecraft:iron_ingot",
+    "V": "thaumcraft:vinteum_dust",
+    "S": "minecraft:stone_bricks"
+  },
+  "result": { "id": "thaumcraft:flicker_lure", "count": 1 }
+}

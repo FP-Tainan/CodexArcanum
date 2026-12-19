@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WG ",
+    "NCL",
+    " OW"
+  ],
+  "key": {
+    "W": "thaumcraft:witchwood_log",
+    "G": "thaumcraft:rune_green",
+    "N": "thaumcraft:flicker_jar_nature",
+    "C": "thaumcraft:rune_orange",
+    "L": "thaumcraft:flicker_jar_lightning",
+    "O": "minecraft:iron_axe"
+  },
+  "result": { "id": "thaumcraft:flicker_focus_felled_oak", "count": 1 }
+}

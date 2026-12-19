@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "thaumcraft:crystal_marker_like_export",
+    "minecraft:purple_dye"
+  ],
+  "result": { "id": "thaumcraft:crystal_marker_regulate_export", "count": 1 }
+}

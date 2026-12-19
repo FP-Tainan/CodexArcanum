@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RLR",
+    "AME",
+    "I T"
+  ],
+  "key": {
+    "R": "thaumcraft:rune_orange",
+    "L": "thaumcraft:flicker_jar_lightning",
+    "A": "thaumcraft:flicker_jar_arcane",
+    "E": "thaumcraft:flicker_jar_earth",
+    "M": "thaumcraft:moonstone_block",
+    "I": "thaumcraft:air_essence",
+    "T": "thaumcraft:earth_essence"
+  },
+  "result": { "id": "thaumcraft:flicker_focus_moonstone_attractor", "count": 1 }
+}

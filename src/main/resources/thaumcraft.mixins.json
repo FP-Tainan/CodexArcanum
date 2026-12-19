@@ -4,6 +4,7 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "EnderManAffinityMixin",
+    "EnderManFlickerMixin",
     "LivingEntityAffinityMixin",
     "LivingEntityContingencyMixin",
     "PlayerAffinityMixin",
