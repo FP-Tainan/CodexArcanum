@@ -2942,9 +2942,10 @@ public final class Essences {
         @Override
         public boolean onEntity(ServerLevel level, Spell feitiço, LivingEntity quem, Entity alvo) {
             if (!(alvo instanceof net.minecraft.world.entity.player.Player levou)) return false;
-            if (!(quem instanceof net.minecraft.world.entity.player.Player lançou)) return false;
+            // quem empresta a mana: outra pessoa ou, desde a fatia 18, o Mago da Luz do bando
+            if (!(quem instanceof net.minecraft.world.entity.player.Player) && !(quem instanceof net.thaumcraft.arcana.mob.ManaHolder)) return false;
 
-            ManaLinks.set(levou, ManaLinks.of(levou).alterna(lançou.getUUID()));
+            ManaLinks.set(levou, ManaLinks.of(levou).alterna(quem.getUUID()));
             return true;
         }
     });
@@ -3231,6 +3232,9 @@ public final class Essences {
         private boolean chama(ServerLevel level, Spell feitiço, LivingEntity quem, Vec3 onde) {
             // a Filactéria posta ao lado da Invocação na Mesa escolhe outro bicho
             var doFrasco = net.thaumcraft.arcana.utility.CrystalPhylacteryItem.resolve(feitiço.data("summon"));
+            // o checkForSpecialSpawns: galinha com Dano e Pressa vira galinha de batalha; vaca com Dano e
+            // Distorção Astral, vaca do inferno
+            doFrasco = Essences.especial(feitiço, doFrasco);
             if (doFrasco != null && doFrasco != net.minecraft.world.entity.EntityTypes.SKELETON) {
                 return Essences.invocaOutro(level, feitiço, quem, onde, doFrasco);
             }
@@ -3334,6 +3338,24 @@ public final class Essences {
         return true;
     }
 
+
+    /**
+     * O {@code checkForSpecialSpawns} do original: a etapa da Invocação com o modificador Dano e a Pressa troca a
+     * galinha pela galinha de batalha; com Dano e a Distorção Astral, troca a vaca pela vaca do inferno.
+     */
+    public static net.minecraft.world.entity.EntityType<?> especial(Spell feitiço, net.minecraft.world.entity.EntityType<?> tipo) {
+        if (tipo == null) return null;
+        for (Spell.Stage etapa : feitiço.stages()) {
+            if (!etapa.essences().contains(SUMMON) || !etapa.modifiers().contains(Modifiers.DAMAGE)) continue;
+            if (tipo == net.minecraft.world.entity.EntityTypes.CHICKEN && etapa.essences().contains(HASTE)) {
+                return net.thaumcraft.arcana.ArcanaEntities.BATTLE_CHICKEN;
+            }
+            if (tipo == net.minecraft.world.entity.EntityTypes.COW && etapa.essences().contains(ASTRAL_DISTORTION)) {
+                return net.thaumcraft.arcana.ArcanaEntities.HELL_COW;
+            }
+        }
+        return tipo;
+    }
 
     /**
      * A Invocação com o bicho da Filactéria: o mesmo teto, prazo e apego, mas o bicho vem como é, sem arma nem

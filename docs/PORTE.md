@@ -15772,3 +15772,71 @@ O `ArcanaMobsGameTest`, com doze:
 
 E o `ArcanaMobsClientTest`, com duas fotos: os sete bichos em fila de dia, com os ovos na barra; e a noite, com o
 Darkling meio apagado e o Vórtice aceso atrás da fila.
+
+## A outra metade do Ars Magica 2 — Fatia 18: os magos, a Hécate e os bichos da Invocação (2026-12-19)
+
+A segunda metade do ponto 9 do inventário. Entram os dois magos, a Hécate, o Aldeão Mago e os dois bichos que só
+a Invocação chama: a galinha de batalha e a vaca do inferno, com o chifre dela.
+
+### O que entrou
+
+| Bicho | Original | Onde nasce | O que faz |
+|---|---|---|---|
+| Mago da Luz | `EntityLightMage` | toda a superfície (menos cogumelo), 1 de peso, 1 a 3, no escuro, só se a média de nível de quem joga perto for 8 ou mais | Vinte e dois de vida. Lança feitiços pelo livro que tem na mão: Água (projétil de dano físico), Gelo (dano de gelo e lentidão) ou Ar (dano mágico, cegueira e Dano). Caça mortos-vivos, gosmas e o Mago das Trevas, e foge do Vórtice de Mana. Quem sabe o **Bando de Magos I** e tem pelo menos cinco níveis a mais o chama para o bando; com o **II**, ele faz elo de mana com o dono. |
+| Mago das Trevas | `EntityDarkMage` | igual ao da Luz, mas pelas regras de monstro | Vinte de vida e cinco de armadura. Livros de Raio (dano mágico), Fogo (o feitiço de fogo) ou neutro (raio, empurrão e Dano). Caça quem joga, o Mago da Luz e todo bicho vivo que não seja morto-vivo. |
+| Hécate | `EntityHecate` | superfície (2 de peso, 1) e Nether (4 de peso, 1 a 2), só se a média de nível perto for 20 ou mais | Doze de vida, cinco de golpe e de armadura, nível 7 e seiscentos de mana. Paira, cai devagar e arromba portas no difícil. Bate em quem joga, nos aldeões e nos golens. No difícil, ao achar um alvo, fica invisível por três segundos a cada meio minuto. Queima ao sol e, às vezes, o sol a desfaz de vez. Larga, rara, essência do Fim. |
+| Galinha de Batalha | `EntityBattleChicken` | não nasce; é a Invocação de galinha com o modificador Dano e a Pressa | Quarenta de vida, vinte de armadura, seis de bicada. Bate as asas, cai devagar e não se fere na queda. |
+| Vaca do Inferno | `EntityHellCow` | não nasce; é a Invocação de vaca com o modificador Dano e a Distorção Astral (e o ovo) | Cinquenta de vida, quinze de armadura, dez de golpe. Nenhum golpe tira mais de dez dela. Além da pancada, lança o facho que rouba mana. Larga, rara, um diamante ou uma esmeralda e, uma vez em cem, o chifre. |
+| Aldeão Mago | `EntityMageVillager` | só pelo ovo | Nível 37. Defende-se dos monstros com cinco feitiços, abre portas e vende, por esmeraldas, o que a tabela do `MageVillagerTrade` sorteia: cinza arcana e essências, focos, peças de armadura de mago e de mago de batalha, e a Pedra-Vidente. |
+
+O **Chifre da Vaca do Inferno** é um item comum que já sai com Alma Presa e Aspecto Flamejante III, e por isso
+queima o que acerta. Na aba do criativo ele também vem encantado.
+
+O **Elo de Mana** passa a aceitar um bicho com mana do lado de quem empresta: é assim que o Mago da Luz do bando
+empresta a dele ao dono. Os bichos com mana (os magos, a Hécate, o Aldeão e o Elemental de Mana) dividem agora a
+mesma interface, e o Drenar Mana e o Vórtice pegam neles todos.
+
+Cinco ovos novos, com as cores do original: os dois magos, a Hécate, o Aldeão Mago e a vaca do inferno.
+
+### Desvios declarados
+
+1. **Os magos largam livro e papel**, no lugar do livro de feitiços e do pergaminho, que o Codex não tem. As
+   chances são as do original: um quinto de 0 a 2 runas de uma cor sorteada, um quinto de papel e um vigésimo de
+   livro, tudo só para quem os mata.
+2. **O mago do bando deixa o bando quando o dono some** ou vai a mais de trinta blocos, em vez de se desfazer como
+   uma invocação. Ele volta a ser um mago solto, com os alvos de antes, e o elo de mana se desfaz.
+3. **O Mago das Trevas não tem a afinidade do Fim forçada** que o original lhe dava; o livro e o feitiço são os
+   do original.
+4. **A Hécate não usa o gorro de Natal** que o original lhe punha de 23 a 27 de dezembro.
+5. **O Aldeão Mago fica sem os objetivos de entrar em casa, de fechar a porta e de seguir o golem.** No 26.4 eles
+   são do cérebro dos aldeões, que este aldeão não tem.
+6. **As trocas do Aldeão Mago valem.** O original escreveu a tabela mas nunca a registrou, e o aldeão não vendia
+   nada. Aqui ele nasce com de uma a quatro ofertas da tabela. O livro de feitiços sai dela (o sorteio que caía nele
+   cai de novo), e a última faixa, que no original quebrava o sorteio, vende a Pedra-Vidente por uma esmeralda.
+7. **O Aldeão Mago usa o modelo da bruxa** com a pele de chapéu azul do original.
+8. **A galinha de batalha usa os sons da galinha de sempre**, como o original.
+9. **A cabeça da galinha de batalha olha ao contrário** (para cima quando a galinha olha para baixo), e **os chifres
+   da vaca giram iguais à cabeça**, sem a inclinação de cada um. As duas coisas são do desenho do original e
+   ficaram iguais.
+10. **Os magos têm o tamanho do original**, um bloco de largura por dois de altura.
+
+### Guardas
+
+O `ArcanaMagesGameTest`, com doze:
+- vida, armadura, golpe, nível e mana de cada um, e a Hécate na lista de quem queima ao sol;
+- o livro escolhendo o tomo na mão dos dois magos, e as peles de 1 a 12 e de 1 a 10;
+- o Bando de Magos: sem o Talento ele não entra, fraco demais ele recusa, forte ele entra, e falando de novo ele sai
+  vivo;
+- o Bando II: o mago faz o elo sozinho, o elo põe a mana dele ao alcance e paga com ela, e ao sair do bando o elo
+  se desfaz;
+- só quem tem mana faz elo;
+- a Invocação trocando a galinha e a vaca, e chamando a galinha de batalha de verdade;
+- o teto de dez na vaca do inferno;
+- a galinha de batalha sem dano de queda;
+- seiscentas ofertas do Aldeão Mago, todas da tabela e no preço dela, e ele nascendo com de uma a quatro;
+- o chifre encantado;
+- os cinco ovos, e a galinha sem ovo;
+- o saque de cada um, e os magos sem nada quando ninguém os matou.
+
+E o `ArcanaMagesClientTest`, com duas fotos: os seis bichos em fila à noite, com os ovos e o chifre na barra; e a
+Hécate e a vaca de perto.

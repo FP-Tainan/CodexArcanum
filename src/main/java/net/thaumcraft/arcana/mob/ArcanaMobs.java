@@ -26,7 +26,7 @@ import java.util.List;
 
 /**
  * O que os bichos do Ars Magica dividem: os feitiços prontos que eles lançam (o {@code NPCSpells}) e a mana de
- * quem tem mana — o jogador e o Elemental de Mana.
+ * quem tem mana — o jogador e os bichos que são {@link ManaHolder}.
  */
 public final class ArcanaMobs {
     private ArcanaMobs() {
@@ -37,6 +37,7 @@ public final class ArcanaMobs {
      * Forge viram as etiquetas comuns do Fabric.
      */
     public static void init() {
+        ArcanaMobSounds.init();
         var foraCogumelo = BiomeSelectors.foundInOverworld().and(BiomeSelectors.tag(ConventionalBiomeTags.IS_MUSHROOM).negate());
         BiomeModifications.addSpawn(foraCogumelo, MobCategory.MONSTER, ArcanaEntities.MANA_ELEMENTAL, 2, 1, 1);
         BiomeModifications.addSpawn(foraCogumelo, MobCategory.MONSTER, ArcanaEntities.MANA_CREEPER, 3, 1, 1);
@@ -75,6 +76,20 @@ public final class ArcanaMobs {
         noChão(ArcanaEntities.WATER_ELEMENTAL, Monster::checkMonsterSpawnRules);
         noChão(ArcanaEntities.MANA_ELEMENTAL, Monster::checkMonsterSpawnRules);
         noChão(ArcanaEntities.MANA_CREEPER, Monster::checkMonsterSpawnRules);
+
+        // fatia 18: os magos e a Hécate, que só aparecem a quem já tem nível (8 e 20 de média por perto)
+        BiomeModifications.addSpawn(foraCogumelo, MobCategory.MONSTER, ArcanaEntities.LIGHT_MAGE, 1, 1, 3);
+        BiomeModifications.addSpawn(foraCogumelo, MobCategory.MONSTER, ArcanaEntities.DARK_MAGE, 1, 1, 3);
+        BiomeModifications.addSpawn(foraCogumelo, MobCategory.MONSTER, ArcanaEntities.HECATE, 2, 1, 1);
+        BiomeModifications.addSpawn(BiomeSelectors.foundInTheNether(), MobCategory.MONSTER, ArcanaEntities.HECATE, 4, 1, 2);
+        noChão(ArcanaEntities.LIGHT_MAGE, (tipo, level, razão, onde, sorte) -> averageNearbyLevel(level, onde) >= 8
+                && Monster.isDarkEnoughToSpawn(level, onde, sorte) && Mob.checkMobSpawnRules(tipo, level, razão, onde, sorte));
+        noChão(ArcanaEntities.DARK_MAGE, (tipo, level, razão, onde, sorte) -> averageNearbyLevel(level, onde) >= 8
+                && Monster.checkMonsterSpawnRules(tipo, level, razão, onde, sorte));
+        noChão(ArcanaEntities.HECATE, (tipo, level, razão, onde, sorte) -> averageNearbyLevel(level, onde) >= 20
+                && Monster.checkMonsterSpawnRules(tipo, level, razão, onde, sorte));
+        noChão(ArcanaEntities.HELL_COW, Monster::checkMonsterSpawnRules);
+        noChão(ArcanaEntities.BATTLE_CHICKEN, Monster::checkMonsterSpawnRules);
     }
 
     private static <T extends Mob> void noChão(EntityType<T> tipo, SpawnPlacements.SpawnPredicate<T> regra) {
@@ -91,6 +106,65 @@ public final class ArcanaMobs {
         return spell(Shapes.PROJECTILE, Essences.FIRE_DAMAGE, Essences.IGNITION);
     }
 
+    /** Uma etapa com modificadores. */
+    public static Spell spell(SpellPart.Shape forma, List<SpellPart.Essence> essências, List<SpellPart.Modifier> modificadores) {
+        return new Spell(List.of(new Spell.Stage(forma, essências, modificadores)));
+    }
+
+    /** Os seis ataques dos magos, do {@code NPCSpells}: o fraco, o normal e o forte de cada lado. */
+    public enum MageSpell {
+        /** Projétil com Dano Físico. */
+        LIGHT_DIMINISHED,
+        /** Projétil com Dano de Gelo e Lentidão. */
+        LIGHT_NORMAL,
+        /** Projétil com Dano Mágico e Cegueira, com Dano. */
+        LIGHT_AUGMENTED,
+        /** Projétil com Dano Mágico. */
+        DARK_DIMINISHED,
+        /** Projétil com Dano de Fogo e Ignição. */
+        DARK_NORMAL,
+        /** Projétil com Dano de Raio e Repulsão, com Dano. */
+        DARK_AUGMENTED;
+
+        public Spell spell() {
+            return switch (this) {
+                case LIGHT_DIMINISHED -> ArcanaMobs.spell(Shapes.PROJECTILE, Essences.PHYSICAL_DAMAGE);
+                case LIGHT_NORMAL -> ArcanaMobs.spell(Shapes.PROJECTILE, Essences.FROST_DAMAGE, Essences.SLOW);
+                case LIGHT_AUGMENTED -> ArcanaMobs.spell(Shapes.PROJECTILE, List.of(Essences.MAGIC_DAMAGE, Essences.BLIND),
+                        List.of(net.thaumcraft.arcana.Modifiers.DAMAGE));
+                case DARK_DIMINISHED -> ArcanaMobs.spell(Shapes.PROJECTILE, Essences.MAGIC_DAMAGE);
+                case DARK_NORMAL -> fireBolt();
+                case DARK_AUGMENTED -> ArcanaMobs.spell(Shapes.PROJECTILE, List.of(Essences.LIGHTNING_DAMAGE, Essences.KNOCKBACK),
+                        List.of(net.thaumcraft.arcana.Modifiers.DAMAGE));
+            };
+        }
+    }
+
+    /** O {@code healSelf}: Si Mesmo com Cura. */
+    public static Spell healSelf() {
+        return spell(Shapes.SELF, Essences.HEAL);
+    }
+
+    /** O {@code arcaneBolt}: Projétil com Dano Mágico. */
+    public static Spell arcaneBolt() {
+        return spell(Shapes.PROJECTILE, Essences.MAGIC_DAMAGE);
+    }
+
+    /**
+     * O {@code getAverageNearbyPlayerMagicLevel}: a média dos níveis de magia de quem joga a até 250 blocos, na
+     * conta inteira do original (que arredonda para baixo). Sem ninguém, zero.
+     */
+    public static int averageNearbyLevel(net.minecraft.world.level.LevelAccessor level, net.minecraft.core.BlockPos onde) {
+        int soma = 0, quantos = 0;
+        for (Player gente : level.players()) {
+            if (Math.abs(gente.getX() - onde.getX()) > 250.0 || Math.abs(gente.getY() - onde.getY()) > 250.0
+                    || Math.abs(gente.getZ() - onde.getZ()) > 250.0) continue;
+            soma += magicLevel(gente);
+            quantos++;
+        }
+        return quantos == 0 ? 0 : soma / quantos;
+    }
+
     /**
      * Lança o feitiço de dentro do bicho, virado para o alvo. O original lançava para onde o corpo apontava,
      * e o corpo acompanhava a cabeça; aqui o bicho se vira de vez antes de lançar.
@@ -104,26 +178,26 @@ public final class ArcanaMobs {
     /** A mana máxima de quem tem mana; zero para o resto. */
     public static float maxMana(LivingEntity quem) {
         if (quem instanceof Player gente) return Mana.of(gente).maxMana();
-        if (quem instanceof ManaElementalEntity elemental) return elemental.maxMana();
+        if (quem instanceof ManaHolder bicho) return bicho.maxMana();
         return 0.0f;
     }
 
     public static float mana(LivingEntity quem) {
         if (quem instanceof Player gente) return Mana.of(gente).mana();
-        if (quem instanceof ManaElementalEntity elemental) return elemental.mana();
+        if (quem instanceof ManaHolder bicho) return bicho.mana();
         return 0.0f;
     }
 
     public static void setMana(LivingEntity quem, float quanto) {
         quanto = Math.max(0.0f, quanto);
         if (quem instanceof Player gente) Mana.set(gente, Mana.of(gente).withMana(quanto));
-        else if (quem instanceof ManaElementalEntity elemental) elemental.setMana(quanto);
+        else if (quem instanceof ManaHolder bicho) bicho.setMana(quanto);
     }
 
-    /** O nível de magia de quem tem: o do jogador, os 15 do Elemental de Mana, zero para o resto. */
+    /** O nível de magia de quem tem: o do jogador, o de cada bicho com mana, zero para o resto. */
     public static int magicLevel(LivingEntity quem) {
         if (quem instanceof Player gente) return Mana.of(gente).level();
-        if (quem instanceof ManaElementalEntity) return ManaElementalEntity.LEVEL;
+        if (quem instanceof ManaHolder bicho) return bicho.magicLevel();
         return 0;
     }
 

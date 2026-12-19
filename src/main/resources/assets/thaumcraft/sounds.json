@@ -1,4 +1,59 @@
 {
+  "arcana_hecate_death": {
+    "category": "hostile",
+    "sounds": [
+      "thaumcraft:arcana/hecate/death"
+    ],
+    "subtitle": "subtitles.thaumcraft.arcana_hecate_death"
+  },
+  "arcana_hecate_hit": {
+    "category": "hostile",
+    "sounds": [
+      "thaumcraft:arcana/hecate/hit"
+    ],
+    "subtitle": "subtitles.thaumcraft.arcana_hecate_hit"
+  },
+  "arcana_hecate_idle": {
+    "category": "hostile",
+    "sounds": [
+      "thaumcraft:arcana/hecate/idle1",
+      "thaumcraft:arcana/hecate/idle2",
+      "thaumcraft:arcana/hecate/idle3"
+    ],
+    "subtitle": "subtitles.thaumcraft.arcana_hecate_idle"
+  },
+  "arcana_hell_cow_death": {
+    "category": "hostile",
+    "sounds": [
+      "thaumcraft:arcana/hell_cow/death1",
+      "thaumcraft:arcana/hell_cow/death2",
+      "thaumcraft:arcana/hell_cow/death3",
+      "thaumcraft:arcana/hell_cow/death4",
+      "thaumcraft:arcana/hell_cow/death5"
+    ],
+    "subtitle": "subtitles.thaumcraft.arcana_hell_cow_death"
+  },
+  "arcana_hell_cow_hit": {
+    "category": "hostile",
+    "sounds": [
+      "thaumcraft:arcana/hell_cow/hit1",
+      "thaumcraft:arcana/hell_cow/hit2",
+      "thaumcraft:arcana/hell_cow/hit3",
+      "thaumcraft:arcana/hell_cow/hit4"
+    ],
+    "subtitle": "subtitles.thaumcraft.arcana_hell_cow_hit"
+  },
+  "arcana_hell_cow_idle": {
+    "category": "hostile",
+    "sounds": [
+      "thaumcraft:arcana/hell_cow/idle1",
+      "thaumcraft:arcana/hell_cow/idle2",
+      "thaumcraft:arcana/hell_cow/idle3",
+      "thaumcraft:arcana/hell_cow/idle4",
+      "thaumcraft:arcana/hell_cow/idle5"
+    ],
+    "subtitle": "subtitles.thaumcraft.arcana_hell_cow_idle"
+  },
   "alembic_knock": {
     "category": "player",
     "sounds": [

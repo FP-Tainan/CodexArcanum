@@ -39,6 +39,7 @@
       "net.thaumcraft.test.ArcanaFixturesGameTest",
       "net.thaumcraft.test.ArcanaSummonerGameTest",
       "net.thaumcraft.test.ArcanaMobsGameTest",
+      "net.thaumcraft.test.ArcanaMagesGameTest",
       "net.thaumcraft.test.ArcanaRepairGameTest",
       "net.thaumcraft.test.ArcanaSecretsGameTest",
       "net.thaumcraft.test.ArcanaSkillTreeGameTest",
@@ -468,7 +469,8 @@
       "net.thaumcraft.test.client.ArcanaUtilityClientTest",
       "net.thaumcraft.test.client.ArcanaFixturesClientTest",
       "net.thaumcraft.test.client.ArcanaSummonerClientTest",
-      "net.thaumcraft.test.client.ArcanaMobsClientTest"
+      "net.thaumcraft.test.client.ArcanaMobsClientTest",
+      "net.thaumcraft.test.client.ArcanaMagesClientTest"
     ],
     "main": [
       "net.thaumcraft.test.addon.TestAddon"

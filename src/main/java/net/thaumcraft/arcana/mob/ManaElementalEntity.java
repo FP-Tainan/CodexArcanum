@@ -35,7 +35,7 @@ import java.util.EnumSet;
  * Mana a puxam. De até cinco blocos, vendo o alvo, solta um facho a cada 35 batidas que erra quatro vezes em
  * dez; quando acerta, fere um ponto e rouba dez de mana por nível de quem levou.
  */
-public class ManaElementalEntity extends Monster {
+public class ManaElementalEntity extends Monster implements ManaHolder {
     /** O nível de magia do original. */
     public static final int LEVEL = 15;
     private float mana = Mana.maxManaFor(LEVEL);
@@ -59,14 +59,22 @@ public class ManaElementalEntity extends Monster {
         this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Player.class, true));
     }
 
+    @Override
+    public int magicLevel() {
+        return LEVEL;
+    }
+
+    @Override
     public float maxMana() {
         return Mana.maxManaFor(LEVEL);
     }
 
+    @Override
     public float mana() {
         return this.mana;
     }
 
+    @Override
     public void setMana(float quanto) {
         this.mana = Math.max(0.0f, Math.min(quanto, this.maxMana()));
     }

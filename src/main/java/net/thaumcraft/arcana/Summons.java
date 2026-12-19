@@ -245,7 +245,9 @@ public record Summons(UUID dono, long acabaEm, boolean montaria) {
 
         LivingEntity quem = level.getPlayerByUUID(dado.dono());
         if (quem == null || !quem.isAlive() || quem.distanceToSqr(bicho) > LONGE_DEMAIS) {
-            if (bicho.hasCustomName()) solta(bicho);
+            // o Mago da Luz do bando não morre por isso: deixa o bando, que é o que ele faria a pé (fatia 18)
+            if (bicho instanceof net.thaumcraft.arcana.mob.LightMageEntity mago) mago.leaveParty();
+            else if (bicho.hasCustomName()) solta(bicho);
             else desfaz(level, bicho);
         }
     }

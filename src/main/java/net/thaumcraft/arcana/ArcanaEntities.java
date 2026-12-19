@@ -134,6 +134,48 @@ public final class ArcanaEntities {
                     .clientTrackingRange(8)
                     .updateInterval(2));
 
+    /** O <b>Mago da Luz</b>, que entra no bando de quem sabe o Bando de Magos. */
+    public static final EntityType<net.thaumcraft.arcana.mob.LightMageEntity> LIGHT_MAGE = register("light_mage",
+            net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType.Builder.createMob(
+                            net.thaumcraft.arcana.mob.LightMageEntity::new, MobCategory.MONSTER,
+                            mob -> mob.defaultAttributes(net.thaumcraft.arcana.mob.LightMageEntity::attributes))
+                    .sized(1.0f, 2.0f).eyeHeight(1.7f).clientTrackingRange(8));
+
+    /** O <b>Mago das Trevas</b>. */
+    public static final EntityType<net.thaumcraft.arcana.mob.DarkMageEntity> DARK_MAGE = register("dark_mage",
+            net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType.Builder.createMob(
+                            net.thaumcraft.arcana.mob.DarkMageEntity::new, MobCategory.MONSTER,
+                            mob -> mob.defaultAttributes(net.thaumcraft.arcana.mob.DarkMageEntity::attributes))
+                    .sized(1.0f, 2.0f).eyeHeight(1.7f).clientTrackingRange(8));
+
+    /** A <b>Hécate</b>. */
+    public static final EntityType<net.thaumcraft.arcana.mob.HecateEntity> HECATE = register("hecate",
+            net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType.Builder.createMob(
+                            net.thaumcraft.arcana.mob.HecateEntity::new, MobCategory.MONSTER,
+                            mob -> mob.defaultAttributes(net.thaumcraft.arcana.mob.HecateEntity::attributes))
+                    .sized(1.0f, 1.5f).clientTrackingRange(8));
+
+    /** A <b>galinha de batalha</b>, que a Invocação chama. */
+    public static final EntityType<net.thaumcraft.arcana.mob.BattleChickenEntity> BATTLE_CHICKEN = register("battle_chicken",
+            net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType.Builder.createMob(
+                            net.thaumcraft.arcana.mob.BattleChickenEntity::new, MobCategory.MONSTER,
+                            mob -> mob.defaultAttributes(net.thaumcraft.arcana.mob.BattleChickenEntity::attributes))
+                    .sized(0.6f, 0.7f).clientTrackingRange(10));
+
+    /** A <b>vaca do inferno</b>, que a Invocação chama. */
+    public static final EntityType<net.thaumcraft.arcana.mob.HellCowEntity> HELL_COW = register("hell_cow",
+            net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType.Builder.createMob(
+                            net.thaumcraft.arcana.mob.HellCowEntity::new, MobCategory.MONSTER,
+                            mob -> mob.defaultAttributes(net.thaumcraft.arcana.mob.HellCowEntity::attributes))
+                    .sized(1.0f, 2.5f).eyeHeight(2.125f).clientTrackingRange(10));
+
+    /** O <b>Aldeão Mago</b>. */
+    public static final EntityType<net.thaumcraft.arcana.mob.MageVillagerEntity> MAGE_VILLAGER = register("mage_villager",
+            net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType.Builder.createMob(
+                            net.thaumcraft.arcana.mob.MageVillagerEntity::new, MobCategory.CREATURE,
+                            mob -> mob.defaultAttributes(net.thaumcraft.arcana.mob.MageVillagerEntity::attributes))
+                    .sized(0.6f, 1.95f).eyeHeight(1.62f).clientTrackingRange(10));
+
     private ArcanaEntities() {
     }
 

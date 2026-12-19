@@ -388,6 +388,8 @@ public final class ArcanaItems {
     /** A <b>Pedra-Chave</b>, que abre as fechaduras de runas. */
     public static Item KEYSTONE;
     public static Item RUNE_BAG, ESSENCE_BAG, JOURNAL, MAGITECH_STAFF, WORKBENCH_UPGRADE, CRYSTAL_PHYLACTERY;
+    /** O chifre da vaca do inferno: sai com Alma Presa e Aspecto Flamejante III. */
+    public static Item HELL_COW_HORN;
     public static final java.util.Map<Affinity, Item> AFFINITY_TOMES = new java.util.EnumMap<>(Affinity.class);
     public static final java.util.Map<SkillTree.Point, Item> INFINITY_ORBS = new java.util.EnumMap<>(SkillTree.Point.class);
 
@@ -477,6 +479,14 @@ public final class ArcanaItems {
             register(BuiltInRegistries.ENTITY_TYPE.getKey(tipo).getPath() + "_spawn_egg",
                     properties -> new net.minecraft.world.item.SpawnEggItem(properties.spawns(tipo)));
         }
+        // fatia 18: os magos, a Hécate, o Aldeão Mago e a vaca do inferno (a galinha de batalha não tinha ovo)
+        for (net.minecraft.world.entity.EntityType<?> tipo : java.util.List.of(ArcanaEntities.HECATE, ArcanaEntities.MAGE_VILLAGER,
+                ArcanaEntities.LIGHT_MAGE, ArcanaEntities.DARK_MAGE, ArcanaEntities.HELL_COW)) {
+            register(BuiltInRegistries.ENTITY_TYPE.getKey(tipo).getPath() + "_spawn_egg",
+                    properties -> new net.minecraft.world.item.SpawnEggItem(properties.spawns(tipo)));
+        }
+        HELL_COW_HORN = register("hell_cow_horn", Item::new);
+        ORDER.remove(HELL_COW_HORN);
     }
 
     private ArcanaItems() {
@@ -490,9 +500,21 @@ public final class ArcanaItems {
         return item;
     }
 
+    /** O chifre como o {@code createItemStack} do original: com Alma Presa e Aspecto Flamejante III. */
+    public static ItemStack hellCowHorn(net.minecraft.core.HolderLookup.Provider registros) {
+        ItemStack chifre = new ItemStack(HELL_COW_HORN);
+        var encantos = registros.lookupOrThrow(Registries.ENCHANTMENT);
+        encantos.get(net.thaumcraft.arcana.armor.Imbuements.SOULBOUND_ENCHANTMENT).ifPresent(e -> chifre.enchant(e, 1));
+        encantos.get(net.minecraft.world.item.enchantment.Enchantments.FIRE_ASPECT).ifPresent(e -> chifre.enchant(e, 3));
+        return chifre;
+    }
+
     /** O que a aba do ramo mostra, para a prova da aba do mod saber que eles não são dela. */
     public static List<Item> shown() {
-        return List.copyOf(ORDER);
+        // o chifre entra na aba encantado, fora da ORDER, mas é da aba do ramo do mesmo jeito
+        var todos = new ArrayList<>(ORDER);
+        todos.add(HELL_COW_HORN);
+        return List.copyOf(todos);
     }
 
     public static int count() {
@@ -518,6 +540,7 @@ public final class ArcanaItems {
                 .icon(() -> new ItemStack(SPELL))
                 .displayItems((parameters, output) -> {
                     ORDER.forEach(output::accept);
+                    output.accept(hellCowHorn(parameters.holders()));
                     net.thaumcraft.arcana.utility.CrystalPhylacteryItem.creativeFull().forEach(output::accept);
                     output.accept(SpellItem.write(new ItemStack(SPELL),
                             Spell.of(Shapes.SELF, Essences.HEAL)));

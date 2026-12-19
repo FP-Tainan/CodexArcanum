@@ -23,6 +23,13 @@ import net.thaumcraft.Thaumcraft;
 import net.thaumcraft.arcana.ArcanaEntities;
 import net.thaumcraft.arcana.mob.ManaCreeperEntity;
 import net.thaumcraft.arcana.mob.ManaElementalEntity;
+import net.thaumcraft.arcana.mob.DarkMageEntity;
+import net.thaumcraft.arcana.mob.HellCowEntity;
+import net.thaumcraft.arcana.mob.LightMageEntity;
+import net.thaumcraft.arcana.mob.MageVillagerEntity;
+import net.minecraft.client.model.geom.ModelLayers;
+import net.minecraft.client.model.monster.witch.WitchModel;
+import net.minecraft.client.renderer.entity.state.WitchRenderState;
 import net.thaumcraft.client.ClientRegistries;
 
 /**
@@ -34,6 +41,7 @@ public final class ArcanaMobRenderers {
     public static final ModelLayerLocation BÍPEDE = new ModelLayerLocation(Thaumcraft.id("arcana_biped"), "main");
     public static final ModelLayerLocation ZUMBI = new ModelLayerLocation(Thaumcraft.id("arcana_zombie"), "main");
     public static final ModelLayerLocation MANA_ELEMENTAL = new ModelLayerLocation(Thaumcraft.id("mana_elemental"), "main");
+    public static final ModelLayerLocation HELL_COW = new ModelLayerLocation(Thaumcraft.id("hell_cow"), "main");
 
     private ArcanaMobRenderers() {
     }
@@ -58,6 +66,17 @@ public final class ArcanaMobRenderers {
         ClientRegistries.entity(ArcanaEntities.MANA_ELEMENTAL, ManaElementalRenderer::new);
         ClientRegistries.<Creeper>entity(ArcanaEntities.MANA_CREEPER, ManaCreeperRenderer::new);
         ClientRegistries.entity(ArcanaEntities.MANA_VORTEX, ManaVortexRenderer::new);
+
+        // fatia 18
+        ModelLayerRegistry.registerModelLayer(HecateRenderer.LAYER, HecateModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(BattleChickenRenderer.LAYER, BattleChickenModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(HELL_COW, HellCowModel::createBodyLayer);
+        ClientRegistries.entity(ArcanaEntities.LIGHT_MAGE, c -> new Mago<>(c, "light_mage", LightMageEntity::pele));
+        ClientRegistries.entity(ArcanaEntities.DARK_MAGE, c -> new Mago<>(c, "dark_mage", DarkMageEntity::pele));
+        ClientRegistries.entity(ArcanaEntities.HECATE, HecateRenderer::new);
+        ClientRegistries.entity(ArcanaEntities.BATTLE_CHICKEN, BattleChickenRenderer::new);
+        ClientRegistries.entity(ArcanaEntities.HELL_COW, HellCowRenderer::new);
+        ClientRegistries.entity(ArcanaEntities.MAGE_VILLAGER, MageVillagerRenderer::new);
     }
 
     /** O bípede do 1.7.10, com os braços de zumbi quando é o {@code ModelZombie}. */
@@ -150,6 +169,85 @@ public final class ArcanaMobRenderers {
 
         @Override
         public Identifier getTextureLocation(CreeperRenderState estado) {
+            return PELE;
+        }
+    }
+
+    /**
+     * O {@code RenderLightMage} e o {@code RenderDarkMage}: o bípede de 64 por 32, com uma das peles do original
+     * pelo número que o mago sorteou ao nascer, e o tomo de afinidade na mão.
+     */
+    public static class Mago<T extends Mob> extends HumanoidMobRenderer<T, Mago.State, HumanoidModel<Mago.State>> {
+        public static class State extends HumanoidRenderState {
+            int pele = 1;
+        }
+
+        private final String nome;
+        private final java.util.function.ToIntFunction<T> pele;
+
+        public Mago(EntityRendererProvider.Context context, String nome, java.util.function.ToIntFunction<T> pele) {
+            super(context, new HumanoidModel<>(context.bakeLayer(BÍPEDE)), 0.5f);
+            this.nome = nome;
+            this.pele = pele;
+        }
+
+        @Override
+        public State createRenderState() {
+            return new State();
+        }
+
+        @Override
+        public void extractRenderState(T bicho, State estado, float parcial) {
+            super.extractRenderState(bicho, estado, parcial);
+            estado.pele = this.pele.applyAsInt(bicho);
+        }
+
+        @Override
+        public Identifier getTextureLocation(State estado) {
+            return pele(this.nome + "/" + this.nome + "_" + estado.pele);
+        }
+    }
+
+    /** O {@code RenderHellCow}: o bípede com o modelo da vaca. */
+    public static class HellCowRenderer extends MobRenderer<HellCowEntity, LivingEntityRenderState, HellCowModel> {
+        private static final Identifier PELE = pele("hell_cow");
+
+        public HellCowRenderer(EntityRendererProvider.Context context) {
+            super(context, new HellCowModel(context.bakeLayer(HELL_COW)), 0.5f);
+        }
+
+        @Override
+        public LivingEntityRenderState createRenderState() {
+            return new LivingEntityRenderState();
+        }
+
+        @Override
+        public Identifier getTextureLocation(LivingEntityRenderState estado) {
+            return PELE;
+        }
+    }
+
+    /** O Aldeão Mago: o modelo da bruxa, com a pele de chapéu azul do original. */
+    public static class MageVillagerRenderer extends MobRenderer<MageVillagerEntity, WitchRenderState, WitchModel> {
+        private static final Identifier PELE = pele("mage_villager");
+
+        public MageVillagerRenderer(EntityRendererProvider.Context context) {
+            super(context, new WitchModel(context.bakeLayer(ModelLayers.WITCH)), 0.5f);
+        }
+
+        @Override
+        public WitchRenderState createRenderState() {
+            return new WitchRenderState();
+        }
+
+        @Override
+        public void extractRenderState(MageVillagerEntity bicho, WitchRenderState estado, float parcial) {
+            super.extractRenderState(bicho, estado, parcial);
+            estado.entityId = bicho.getId();
+        }
+
+        @Override
+        public Identifier getTextureLocation(WitchRenderState estado) {
             return PELE;
         }
     }

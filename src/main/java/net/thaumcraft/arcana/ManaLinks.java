@@ -79,7 +79,9 @@ public record ManaLinks(List<UUID> quem) {
     /** A mana que os elos põem ao alcance desta pessoa, agora: o {@code getBonusCurrentMana}. */
     public static float extra(ServerLevel level, Player dono) {
         float soma = 0.0f;
-        for (Player outro : perto(level, dono)) soma += Mana.of(outro).mana();
+        for (net.minecraft.world.entity.LivingEntity outro : perto(level, dono)) {
+            soma += net.thaumcraft.arcana.mob.ArcanaMobs.mana(outro);
+        }
         return soma;
     }
 
@@ -92,25 +94,32 @@ public record ManaLinks(List<UUID> quem) {
      * @return o que ficou por pagar, se nem com os elos chegou
      */
     public static float paga(ServerLevel level, Player dono, float falta) {
-        for (Player outro : perto(level, dono)) {
+        for (net.minecraft.world.entity.LivingEntity outro : perto(level, dono)) {
             if (falta <= 0.0f) break;
-            Mana dele = Mana.of(outro);
-            float tira = Math.min(dele.mana(), falta);
+            float tem = net.thaumcraft.arcana.mob.ArcanaMobs.mana(outro);
+            float tira = Math.min(tem, falta);
             if (tira <= 0.0f) continue;
-            Mana.set(outro, dele.withMana(dele.mana() - tira));
+            net.thaumcraft.arcana.mob.ArcanaMobs.setMana(outro, tem - tira);
             falta -= tira;
         }
         return falta;
     }
 
-    /** Os donos de mana com elo a esta pessoa e dentro do alcance. */
-    private static List<Player> perto(ServerLevel level, Player dono) {
+    /**
+     * Os donos de mana com elo a esta pessoa e dentro do alcance: outras pessoas e, desde a fatia 18, o Mago da
+     * Luz do bando, que é um bicho com mana.
+     */
+    private static List<net.minecraft.world.entity.LivingEntity> perto(ServerLevel level, Player dono) {
         ManaLinks elos = of(dono);
         if (elos.quem().isEmpty()) return List.of();
 
-        var achados = new ArrayList<Player>();
+        var achados = new ArrayList<net.minecraft.world.entity.LivingEntity>();
         for (UUID id : elos.quem()) {
-            var outro = level.getPlayerByUUID(id);
+            net.minecraft.world.entity.LivingEntity outro = level.getPlayerByUUID(id);
+            if (outro == null && level.getEntity(id) instanceof net.thaumcraft.arcana.mob.ManaHolder bicho
+                    && bicho instanceof net.minecraft.world.entity.LivingEntity vivo && vivo.isAlive()) {
+                outro = vivo;
+            }
             if (outro == null) continue;
             if (outro.distanceToSqr(dono) > ALCANCE_AO_QUADRADO) continue;
             achados.add(outro);
