@@ -20,11 +20,11 @@ import net.thaumcraft.arcana.power.PowerType;
  * fontes ao mesmo tempo.
  */
 public class ArcanaCalefactorGameTest {
-    /** <b>Os oito focos estão lá</b>, e os de grau têm os graus do original. */
+    /** <b>Os nove focos estão lá</b> — o de Gente entrou com o Refinador —, e os de grau têm os graus do original. */
     @GameTest(maxTicks = 20)
     public void theFociAreRegistered(GameTestHelper helper) {
-        if (ArcanaItems.FOCI.size() != 8) {
-            helper.fail("entraram oito focos nesta fatia: contei " + ArcanaItems.FOCI.size());
+        if (ArcanaItems.FOCI.size() != 9) {
+            helper.fail("são nove focos: contei " + ArcanaItems.FOCI.size());
             return;
         }
         var menor = (FocusItem) ArcanaItems.FOCI.get("focus_lesser");

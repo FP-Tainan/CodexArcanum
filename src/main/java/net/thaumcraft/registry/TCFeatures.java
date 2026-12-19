@@ -62,10 +62,27 @@ public final class TCFeatures {
     public static final ResourceKey<PlacedFeature> ARCANA_ORES_NETHER_PLACED =
             ResourceKey.create(Registries.PLACED_FEATURE, Thaumcraft.id("arcana_ores_nether"));
 
-    /** As flores do Ars Arcana: a Cerublossom e a Nova do Deserto, em moitas de oito. */
+    /** As flores do Ars Arcana: a Cerublossom, a Nova do Deserto, a Raiz de Tarma e a Wakebloom, em moitas de oito. */
     public static final net.thaumcraft.world.ArcanaFlowersFeature ARCANA_FLOWERS = feature("arcana_flowers", new net.thaumcraft.world.ArcanaFlowersFeature());
     public static final ResourceKey<PlacedFeature> ARCANA_FLOWERS_PLACED =
             ResourceKey.create(Registries.PLACED_FEATURE, Thaumcraft.id("arcana_flowers"));
+
+    /** A madeira-de-bruxa: a árvore grande e solitária, e as dez de cada pedaço da floresta dela. */
+    public static final net.thaumcraft.world.WitchwoodTreeFeature WITCHWOOD_TREE = feature("witchwood_tree", new net.thaumcraft.world.WitchwoodTreeFeature(false));
+    public static final ResourceKey<PlacedFeature> WITCHWOOD_TREE_PLACED =
+            ResourceKey.create(Registries.PLACED_FEATURE, Thaumcraft.id("witchwood_tree"));
+    public static final net.thaumcraft.world.WitchwoodTreeFeature WITCHWOOD_FOREST_TREES = feature("witchwood_forest_trees", new net.thaumcraft.world.WitchwoodTreeFeature(true));
+
+    /** As poças e os lagos de Etherium Líquido. */
+    public static final net.thaumcraft.world.EtheriumPoolFeature ETHERIUM_POOL = feature("etherium_pool", new net.thaumcraft.world.EtheriumPoolFeature());
+    public static final ResourceKey<PlacedFeature> ETHERIUM_POOL_PLACED =
+            ResourceKey.create(Registries.PLACED_FEATURE, Thaumcraft.id("etherium_pool"));
+    public static final net.thaumcraft.world.EtheriumLakeFeature ETHERIUM_LAKE = feature("etherium_lake", new net.thaumcraft.world.EtheriumLakeFeature());
+    public static final ResourceKey<PlacedFeature> ETHERIUM_LAKE_PLACED =
+            ResourceKey.create(Registries.PLACED_FEATURE, Thaumcraft.id("etherium_lake"));
+    /** Onde os lagos nascem: as florestas e os biomas mágicos do original. */
+    public static final net.minecraft.tags.TagKey<net.minecraft.world.level.biome.Biome> HAS_ETHERIUM_LAKES =
+            net.minecraft.tags.TagKey.create(Registries.BIOME, Thaumcraft.id("has_etherium_lakes"));
 
     /** As ruínas do mundo de cima: túmulos, anéis eldritch, pedras do topo e totens de obsidiana. */
     public static final net.thaumcraft.world.RuinsFeature RUINS = feature("ruins", new net.thaumcraft.world.RuinsFeature());
@@ -167,5 +184,25 @@ public final class TCFeatures {
                 net.fabricmc.fabric.api.biome.v1.BiomeSelectors.foundInOverworld(),
                 net.minecraft.world.level.levelgen.GenerationStep.Decoration.VEGETAL_DECORATION,
                 CINDERPEARL_PLACED);
+        // a madeira-de-bruxa grande, uma em cada trinta e cinco pedaços, com Aum à volta
+        net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(
+                net.fabricmc.fabric.api.biome.v1.BiomeSelectors.foundInOverworld(),
+                net.minecraft.world.level.levelgen.GenerationStep.Decoration.VEGETAL_DECORATION,
+                WITCHWOOD_TREE_PLACED);
+        // as poças de Etherium Líquido, uma em cada vinte e cinco, fora da água e dos cogumelos
+        net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(
+                net.fabricmc.fabric.api.biome.v1.BiomeSelectors.foundInOverworld()
+                        .and(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_OCEAN).negate())
+                        .and(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_RIVER).negate())
+                        .and(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.includeByKey(
+                                net.minecraft.world.level.biome.Biomes.MUSHROOM_FIELDS).negate()),
+                net.minecraft.world.level.levelgen.GenerationStep.Decoration.LAKES,
+                ETHERIUM_POOL_PLACED);
+        // e os lagos, uma vez em quatro, nas florestas e nos biomas mágicos
+        net.fabricmc.fabric.api.biome.v1.BiomeModifications.addFeature(
+                net.fabricmc.fabric.api.biome.v1.BiomeSelectors.foundInOverworld()
+                        .and(net.fabricmc.fabric.api.biome.v1.BiomeSelectors.tag(HAS_ETHERIUM_LAKES)),
+                net.minecraft.world.level.levelgen.GenerationStep.Decoration.LAKES,
+                ETHERIUM_LAKE_PLACED);
     }
 }

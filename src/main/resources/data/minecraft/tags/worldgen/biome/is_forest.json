@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "thaumcraft:magical_forest"
+    "thaumcraft:magical_forest",
+    "thaumcraft:witchwood_forest"
   ]
 }

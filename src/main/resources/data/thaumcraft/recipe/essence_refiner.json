@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PDP",
+    "OAO",
+    "PPP"
+  ],
+  "key": {
+    "P": "#minecraft:planks",
+    "D": "minecraft:diamond",
+    "O": "minecraft:obsidian",
+    "A": "thaumcraft:arcane_ash"
+  },
+  "result": { "id": "thaumcraft:essence_refiner", "count": 1 }
+}

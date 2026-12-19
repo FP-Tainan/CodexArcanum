@@ -35,6 +35,8 @@ public class OccultaFootwearClientTest implements FabricClientGameTest {
                 context.waitTicks(20);
                 context.takeScreenshot("calcado_" + par);
             }
+            // e a câmera volta ao normal, para não fotografar de frente os testes que vêm depois
+            context.runOnClient(c -> c.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
         }
     }
 }

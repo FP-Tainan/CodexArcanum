@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "wooden_stairs",
+  "pattern": [
+    "  W",
+    " WW",
+    "WWW"
+  ],
+  "key": {
+    "W": "thaumcraft:witchwood_planks"
+  },
+  "result": {
+    "id": "thaumcraft:witchwood_stairs",
+    "count": 4
+  }
+}

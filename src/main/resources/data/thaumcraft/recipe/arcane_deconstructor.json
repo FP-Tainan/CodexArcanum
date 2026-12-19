@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IGR",
+    "WDW",
+    "WWW"
+  ],
+  "key": {
+    "I": "thaumcraft:focus_item",
+    "G": "minecraft:glass",
+    "R": "thaumcraft:pure_essence",
+    "W": "thaumcraft:witchwood_planks",
+    "D": "thaumcraft:deficit_crystal"
+  },
+  "result": { "id": "thaumcraft:arcane_deconstructor", "count": 1 }
+}

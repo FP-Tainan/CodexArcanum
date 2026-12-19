@@ -14,6 +14,8 @@ public final class TCBiomes {
     public static final ResourceKey<Biome> MAGICAL_FOREST = key("magical_forest");
     public static final ResourceKey<Biome> TAINTED_LAND = key("tainted_land");
     public static final ResourceKey<Biome> EERIE = key("eerie");
+    /** A Floresta de Madeira-de-Bruxa do Ars Arcana: o {@code BiomeWitchwoodForest} da 1.4.0.009. */
+    public static final ResourceKey<Biome> WITCHWOOD_FOREST = key("witchwood_forest");
 
     private TCBiomes() {
     }

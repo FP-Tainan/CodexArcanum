@@ -33,6 +33,7 @@ public final class Arcana {
 
     public static void init() {
         ArcanaComponents.init();
+        ArcanaFluids.init();
         ArcanaBlocks.init();
         ArcanaEntities.init();
         ArcanaEffects.init();
@@ -54,6 +55,7 @@ public final class Arcana {
         ArcanaItems.init();
         ArcanaDrops.init();
         net.thaumcraft.arcana.machine.ObeliskFuel.init();
+        net.thaumcraft.arcana.machine.EssenceRefinerRecipes.init();
         ManaClock.init();
 
         // a aba do ramo no livro: sem ela o ramo existia e ninguém dava por ele

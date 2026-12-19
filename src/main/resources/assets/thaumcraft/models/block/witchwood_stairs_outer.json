@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "thaumcraft:block/witchwood_planks",
+    "side": "thaumcraft:block/witchwood_planks",
+    "top": "thaumcraft:block/witchwood_planks"
+  }
+}

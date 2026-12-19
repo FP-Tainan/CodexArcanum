@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "bottom": "thaumcraft:block/essence_refiner_side",
+    "front": "thaumcraft:block/essence_refiner_front_active",
+    "side": "thaumcraft:block/essence_refiner_side",
+    "top": "thaumcraft:block/essence_refiner_top"
+  }
+}

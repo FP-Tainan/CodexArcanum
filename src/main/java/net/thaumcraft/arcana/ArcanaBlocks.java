@@ -235,6 +235,116 @@ public final class ArcanaBlocks {
             Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Thaumcraft.id("celestial_prism"),
                     new BlockEntityType<>(net.thaumcraft.arcana.machine.CelestialPrismBlockEntity::new, Set.of(CELESTIAL_PRISM)));
 
+    // ---------------------------------------------------------------- a madeira-de-bruxa
+
+    /**
+     * A <b>tora de madeira-de-bruxa</b>: o {@code WitchwoodLog} da 1.4.0.009.
+     *
+     * <p>Dureza <b>3</b> e resistência <b>3</b>. O original dizia que a tora pedia machado de <b>ferro</b>, mas o
+     * machado de 2014 cortava qualquer coisa de madeira depressa, fosse de que nível fosse — e a tora cai com a
+     * mão. Fica assim. <b>Não arde</b>: o original nunca a registou no fogo, e a madeira das bruxas fica de pé
+     * num incêndio.
+     */
+    public static final Block WITCHWOOD_LOG = register("witchwood_log", properties ->
+            new net.minecraft.world.level.block.RotatedPillarBlock(properties
+                    .mapColor(MapColor.WOOD)
+                    .instrument(net.minecraft.world.level.block.state.properties.NoteBlockInstrument.BASS)
+                    .strength(3.0f, 3.0f)
+                    .sound(BlockSoundSets.WOOD)));
+
+    /**
+     * As <b>folhas de madeira-de-bruxa</b>: o {@code WitchwoodLeaves}.
+     *
+     * <p>Não tomam a cor do bioma — o verde-azulado é delas. De vez em quando largam uma folha que cai a
+     * rodopiar. Partidas sem tesoura, dão uma muda <b>uma vez em trezentas</b> e nunca um pau.
+     */
+    public static final Block WITCHWOOD_LEAVES = register("witchwood_leaves", properties ->
+            new net.thaumcraft.arcana.machine.WitchwoodLeavesBlock(properties
+                    .mapColor(MapColor.PLANT)
+                    .strength(0.2f)
+                    .randomTicks()
+                    .sound(BlockSoundSets.GRASS)
+                    .noOcclusion()
+                    .isValidSpawn(net.minecraft.world.level.block.Blocks::ocelotOrParrot)
+                    .isSuffocating((s, l, p) -> false)
+                    .isViewBlocking((s, l, p, caixa) -> false)
+                    .pushReaction(PushReaction.POPPED)
+                    .isRedstoneConductor((s, l, p) -> false)));
+
+    /**
+     * As <b>tábuas de madeira-de-bruxa</b>: o {@code WitchwoodPlanks}.
+     *
+     * <p>Dureza e resistência <b>2</b>, e <b>som de pedra</b>: as tábuas, a laje e a escada do original nunca
+     * diziam que eram madeira, e o jogo de 2014 dava-lhes o som que um bloco tinha por omissão. Não ardem.
+     */
+    public static final Block WITCHWOOD_PLANKS = register("witchwood_planks", properties ->
+            new Block(witchwoodProperties(properties)));
+
+    /** A <b>laje</b>: a dupla, partida, dá <b>uma</b> laje só — o {@code getDrops} do original esquece a outra. */
+    public static final Block WITCHWOOD_SLAB = register("witchwood_slab", properties ->
+            new net.minecraft.world.level.block.SlabBlock(witchwoodProperties(properties)));
+
+    public static final Block WITCHWOOD_STAIRS = register("witchwood_stairs", properties ->
+            new net.minecraft.world.level.block.StairBlock(WITCHWOOD_PLANKS.defaultBlockState(),
+                    witchwoodProperties(properties)));
+
+    /**
+     * A <b>muda de madeira-de-bruxa</b>: o {@code WitchwoodSapling}. Só cresce com <b>Etherium Líquido</b> por
+     * baixo, à volta do pé, e não aceita farinha de osso.
+     */
+    public static final Block WITCHWOOD_SAPLING = register("witchwood_sapling", properties ->
+            new net.thaumcraft.arcana.machine.WitchwoodSaplingBlock(properties
+                    .mapColor(MapColor.PLANT)
+                    .noCollision()
+                    .randomTicks()
+                    .instabreak()
+                    .sound(BlockSoundSets.GRASS)
+                    .pushReaction(PushReaction.POPPED)));
+
+    // ---------------------------------------------------------------- as outras flores
+
+    /** O <b>Aum</b>: a flor que nasce à volta da madeira-de-bruxa grande, e só aí. */
+    public static final Block AUM = register("aum", properties ->
+            new net.thaumcraft.arcana.machine.ArcanaFlowerBlock(flowerProperties(properties, MapColor.COLOR_PURPLE)));
+
+    /** A <b>Wakebloom</b>: o nenúfar que floresce, e só cresce em água parada. */
+    public static final Block WAKEBLOOM = register("wakebloom", properties ->
+            new net.thaumcraft.arcana.machine.WakebloomBlock(flowerProperties(properties, MapColor.COLOR_PINK)));
+
+    /** A <b>Raiz de Tarma</b>: cresce na pedra das grutas, longe do céu. */
+    public static final Block TARMA_ROOT = register("tarma_root", properties ->
+            new net.thaumcraft.arcana.machine.TarmaRootBlock(flowerProperties(properties, MapColor.COLOR_LIGHT_GRAY)));
+
+    // ---------------------------------------------------------------- o Etherium Líquido e o Refinador
+
+    /**
+     * O <b>Etherium Líquido</b> no chão: frio, azul e com <b>luz nove</b>. Corre devagar — uma vez em cada
+     * quinze batidas — e não forma fontes novas: o que se tira de uma poça não volta.
+     */
+    public static final Block LIQUID_ETHERIUM = register("liquid_etherium", properties ->
+            new net.thaumcraft.fluid.ThaumFluid.LiquidBlock(ArcanaFluids.LIQUID_ETHERIUM, properties
+                    .mapColor(MapColor.ICE)
+                    .replaceable()
+                    .noCollision()
+                    .strength(100.0f)
+                    .pushReaction(PushReaction.POPPED)
+                    .noLootTable()
+                    .liquid()
+                    .lightLevel(estado -> 9)
+                    .sound(net.thaumcraft.registry.TCSoundSets.SILENT)));
+
+    /** O <b>Refinador de Essência</b>: a caixa de madeira que faz as essências. Dureza 2 e som de pedra. */
+    public static final Block ESSENCE_REFINER = register("essence_refiner", properties ->
+            new net.thaumcraft.arcana.machine.EssenceRefinerBlock(properties
+                    .mapColor(MapColor.WOOD)
+                    .strength(2.0f, 2.0f)
+                    .sound(BlockSoundSets.STONE)));
+
+    public static final BlockEntityType<net.thaumcraft.arcana.machine.EssenceRefinerBlockEntity> ESSENCE_REFINER_ENTITY =
+            Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Thaumcraft.id("essence_refiner"),
+                    new BlockEntityType<>(net.thaumcraft.arcana.machine.EssenceRefinerBlockEntity::new,
+                            Set.of(ESSENCE_REFINER)));
+
     /**
      * Os <b>cinco minérios</b> do ramo: o {@code BlockAMOre} da 1.4.0.009, que eram cinco metadados de um
      * bloco só.
@@ -272,6 +382,24 @@ public final class ArcanaBlocks {
     }
 
     private ArcanaBlocks() {
+    }
+
+    /** As tábuas, a laje e a escada do original: dureza 2, resistência 2, som de pedra, e não ardem. */
+    private static BlockBehaviour.Properties witchwoodProperties(BlockBehaviour.Properties properties) {
+        return properties.mapColor(MapColor.WOOD)
+                .instrument(net.minecraft.world.level.block.state.properties.NoteBlockInstrument.BASS)
+                .strength(2.0f, 2.0f)
+                .sound(BlockSoundSets.STONE);
+    }
+
+    /** O {@code AMFlower}: sem corpo, parte-se com a mão, e solta-se se o chão lhe faltar. */
+    private static BlockBehaviour.Properties flowerProperties(BlockBehaviour.Properties properties, MapColor cor) {
+        return properties.mapColor(cor)
+                .noCollision()
+                .noOcclusion()
+                .instabreak()
+                .pushReaction(PushReaction.POPPED)
+                .sound(BlockSoundSets.GRASS);
     }
 
     private static Block register(String name, Function<BlockBehaviour.Properties, Block> factory) {

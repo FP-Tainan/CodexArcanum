@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "L",
+    "F"
+  ],
+  "key": {
+    "L": "thaumcraft:life_essence",
+    "F": "thaumcraft:focus_standard"
+  },
+  "result": { "id": "thaumcraft:focus_player", "count": 1 }
+}

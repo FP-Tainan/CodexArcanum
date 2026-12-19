@@ -17,8 +17,8 @@ import java.util.Map;
  * <p>A conta importa: duzentas batidas de pó, a cinco por batida, dão <b>mil</b> de Etherium — um quinto
  * do que o Obelisco aguenta. Encher um obelisco pelado leva cinco punhados de pó.
  *
- * <p>O balde ainda não entrou neste porte, porque a Essência Líquida vem com o Refinador. A lista
- * aceita-o assim que ele existir.
+ * <p>A Essência Líquida do original é o mesmo líquido que o porte chama de <b>Etherium Líquido</b> — o
+ * nome que o jogo de 2014 lhe mostrava. Um balde dele queima duas mil batidas e devolve o balde vazio.
  */
 public final class ObeliskFuel {
     /** Quanto queima um Pó de Vinteum. */
@@ -49,5 +49,6 @@ public final class ObeliskFuel {
 
     public static void init() {
         register(ArcanaItems.MATERIALS.get("vinteum_dust"), VINTEUM_DUST);
+        register(ArcanaItems.BUCKET_LIQUID_ETHERIUM, ESSENCE_BUCKET);
     }
 }

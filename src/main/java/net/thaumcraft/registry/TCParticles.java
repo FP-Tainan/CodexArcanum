@@ -39,6 +39,13 @@ public final class TCParticles {
             BuiltInRegistries.PARTICLE_TYPE, Thaumcraft.id("spell"),
             FabricParticleTypes.complex(ColorParticleOption::codec, ColorParticleOption::streamCodec));
 
+    /**
+     * A <b>folha de madeira-de-bruxa</b> que cai da folhagem: a partícula {@code leaf} do Ars Magica 2, que
+     * desce balançando como um pêndulo. A queda é a das folhas do próprio jogo; a figura é a do original.
+     */
+    public static final net.minecraft.core.particles.SimpleParticleType WITCHWOOD_LEAF = Registry.register(
+            BuiltInRegistries.PARTICLE_TYPE, Thaumcraft.id("witchwood_leaf"), FabricParticleTypes.simple());
+
     private TCParticles() {
     }
 

@@ -1,13 +1,17 @@
 package net.thaumcraft.world;
 
-import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
+import net.thaumcraft.Thaumcraft;
 import net.thaumcraft.arcana.ArcanaBlocks;
+import net.thaumcraft.arcana.machine.ArcanaFlowerBlock;
 
 /**
  * As flores do Ars Magica 2: o {@code generateFlowers} e o {@code AM2FlowerGen} da 1.4.0.009.
@@ -19,9 +23,10 @@ import net.thaumcraft.arcana.ArcanaBlocks;
  * <p>É por isso que estas flores aparecem em <b>grupos pequenos</b> e em qualquer altura — numa caverna,
  * numa encosta, no meio de um campo. O original nunca as leva à superfície de propósito.
  *
- * <p>Nesta fatia entram duas: a <b>Cerublossom</b> e a <b>Nova do Deserto</b>, que são as duas que a Chave
- * de Cristal pede. A Flor-de-despertar e a Raiz de Tarma vêm com o Refinador de Essência, que é quem as
- * usa.
+ * <p>São quatro, na ordem do original: a <b>Cerublossom</b>, a <b>Nova do Deserto</b> e a <b>Raiz de
+ * Tarma</b> em todo pedaço de mundo, e a <b>Wakebloom</b> só nos biomas de água rasa — praia, pântano,
+ * selva, planície, rio e mar —, sete vezes em dez, e nunca no gelo nem no mar comum. A quinta flor, a
+ * <b>Aum</b>, não nasce aqui: ela vem com a madeira-de-bruxa, à volta de cada árvore grande.
  */
 public class ArcanaFlowersFeature implements Feature {
 
@@ -38,33 +43,51 @@ public class ArcanaFlowersFeature implements Feature {
     public static final int SPREAD_Y = 4;
     /** Até que altura o original sorteia o ponto de partida. */
     public static final int MAX_Y = 128;
+    /** Sete vezes em dez a Wakebloom tenta, onde o bioma deixa. */
+    public static final int WAKEBLOOM_CHANCE = 7;
+
+    /** Onde a Wakebloom nasce: o {@code BEACH}, {@code SWAMP}, {@code JUNGLE}, {@code PLAINS} e {@code WATER} do original. */
+    public static final TagKey<Biome> HAS_WAKEBLOOM = TagKey.create(Registries.BIOME, Thaumcraft.id("has_wakebloom"));
 
     public ArcanaFlowersFeature() {
     }
 
     @Override
-    public boolean place(net.minecraft.world.level.WorldGenLevel level, net.minecraft.world.level.chunk.ChunkGenerator generator, net.minecraft.util.RandomSource random, net.minecraft.core.BlockPos origin) {
-        moita(level, generator, random, origin, ArcanaBlocks.CERUBLOSSOM);
-        moita(level, generator, random, origin, ArcanaBlocks.DESERT_NOVA);
+    public boolean place(net.minecraft.world.level.WorldGenLevel level, net.minecraft.world.level.chunk.ChunkGenerator generator, RandomSource random, BlockPos origin) {
+        moita(level, random, origin, ArcanaBlocks.CERUBLOSSOM);
+        moita(level, random, origin, ArcanaBlocks.DESERT_NOVA);
+        moita(level, random, origin, ArcanaBlocks.TARMA_ROOT);
+        BlockPos canto = new BlockPos(origin.getX() & ~15, generator.getSeaLevel(), origin.getZ() & ~15);
+        if (level.getBiome(canto).is(HAS_WAKEBLOOM) && random.nextInt(10) < WAKEBLOOM_CHANCE) {
+            moita(level, random, origin, ArcanaBlocks.WAKEBLOOM);
+        }
         return true;
     }
 
-    private static void moita(net.minecraft.world.level.WorldGenLevel level, net.minecraft.world.level.chunk.ChunkGenerator generator, net.minecraft.util.RandomSource random, net.minecraft.core.BlockPos origin, Block qual) {
-        RandomSource sorte = random;
-        BlockPos origem = origin;
+    /** Uma moita sorteada dentro do pedaço de mundo. */
+    private static void moita(LevelAccessor level, RandomSource sorte, BlockPos origem, Block qual) {
         int x = (origem.getX() & ~15) + sorte.nextInt(16) + 8;
         int y = sorte.nextInt(MAX_Y);
         int z = (origem.getZ() & ~15) + sorte.nextInt(16) + 8;
-        BlockState flor = qual.defaultBlockState();
+        clump(level, sorte, new BlockPos(x, y, z), qual);
+    }
 
+    /**
+     * O {@code AM2FlowerGen.generate}: oito tentativas à volta de um ponto dado.
+     *
+     * <p>É também o que a madeira-de-bruxa chama ao nascer, para pôr Aum à volta do tronco.
+     */
+    public static void clump(LevelAccessor level, RandomSource sorte, BlockPos centro, Block qual) {
+        BlockState flor = qual.defaultBlockState();
         for (int volta = 0; volta < TRIES; volta++) {
             BlockPos onde = new BlockPos(
-                    x + sorte.nextInt(SPREAD_XZ) - sorte.nextInt(SPREAD_XZ),
-                    y + sorte.nextInt(SPREAD_Y) - sorte.nextInt(SPREAD_Y),
-                    z + sorte.nextInt(SPREAD_XZ) - sorte.nextInt(SPREAD_XZ));
+                    centro.getX() + sorte.nextInt(SPREAD_XZ) - sorte.nextInt(SPREAD_XZ),
+                    centro.getY() + sorte.nextInt(SPREAD_Y) - sorte.nextInt(SPREAD_Y),
+                    centro.getZ() + sorte.nextInt(SPREAD_XZ) - sorte.nextInt(SPREAD_XZ));
             if (level.isOutsideBuildHeight(onde)) continue;
             if (!level.getBlockState(onde).isAir()) continue;
-            if (!flor.canSurvive(level, onde)) continue;
+            boolean serve = qual instanceof ArcanaFlowerBlock arcana ? arcana.growsAt(level, onde) : flor.canSurvive(level, onde);
+            if (!serve) continue;
             level.setBlock(onde, flor, 2);
         }
     }

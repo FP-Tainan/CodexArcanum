@@ -69,6 +69,8 @@ public class OccultaLouseClientTest implements FabricClientGameTest {
                 context.waitTicks(20);
                 context.takeScreenshot("cinto_" + cinto);
             }
+            // e a câmera volta ao normal, para não fotografar de frente os testes que vêm depois
+            context.runOnClient(c -> c.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
         }
     }
 }

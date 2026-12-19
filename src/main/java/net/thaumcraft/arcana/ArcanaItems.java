@@ -64,10 +64,10 @@ public final class ArcanaItems {
      * Os <b>Focos</b>: as lentes que mudam o que uma máquina faz.
      *
      * <p>Três de <b>grau</b> — Menor (1), Foco (1) e Maior (2) —, dois de <b>máquina</b> — de Mana e de
-     * Carga — e três de <b>mira</b> — de Monstro, de Criatura e de Item.
+     * Carga — e quatro de <b>mira</b> — de Monstro, de Criatura, de Item e de <b>Gente</b>.
      *
-     * <p><b>Faltam dois, e é por dependência:</b> o <b>Foco de Gente</b> pede uma Essência, que vem com o
-     * Refinador, e o <b>Foco de Flicker</b> pede os Flickers. Entram com eles.
+     * <p><b>Falta um, e é por dependência:</b> o <b>Foco de Flicker</b> pede os Flickers, e entra com eles. O
+     * de Gente entrou com o Refinador, que faz a Essência de Vida que ele pede.
      */
     public static final java.util.Map<String, Item> FOCI = new java.util.LinkedHashMap<>();
 
@@ -81,6 +81,7 @@ public final class ArcanaItems {
         foco("focus_monster", 0, quem -> quem instanceof net.minecraft.world.entity.monster.Enemy);
         foco("focus_creature", 0, quem -> quem instanceof net.minecraft.world.entity.PathfinderMob);
         foco("focus_item", 0, quem -> quem instanceof net.minecraft.world.entity.item.ItemEntity);
+        foco("focus_player", 0, quem -> quem instanceof net.minecraft.world.entity.player.Player);
     }
 
     private static void foco(String nome, int grau,
@@ -168,6 +169,50 @@ public final class ArcanaItems {
     }
 
     /**
+     * As <b>treze Essências</b>: o {@code ItemEssence} da 1.4.0.009, que eram treze metadados de um item só,
+     * na ordem em que ele os numera.
+     *
+     * <p>Saem todas do <b>Refinador</b>. Dez são de um elemento — arcana, terra, ar, fogo, água, natureza,
+     * gelo, relâmpago, vida e ender —, e as três de cima juntam-nas: o <b>Núcleo Base</b> junta as quatro
+     * dos elementos antigos, o <b>Núcleo Superior</b> outras quatro, e a <b>Essência Pura</b> junta os dois
+     * núcleos com vida, ender e um diamante.
+     */
+    public static final java.util.Map<String, Item> ESSENCES = new java.util.LinkedHashMap<>();
+
+    /**
+     * O <b>Cristal de Défice</b>: o {@code ItemDeficitCrystal}. Faz-se na bancada — diamante, cinza arcana e
+     * olho de ender — ou no Refinador; é a peça do meio do Desconstrutor Arcano.
+     */
+    public static Item DEFICIT_CRYSTAL;
+
+    /** O <b>balde de Etherium Líquido</b>: devolve o balde e é combustível do Obelisco. */
+    public static Item BUCKET_LIQUID_ETHERIUM;
+
+    private static void registerEssences() {
+        for (String qual : new String[]{"arcane_essence", "earth_essence", "air_essence", "fire_essence",
+                "water_essence", "nature_essence", "ice_essence", "lightning_essence", "life_essence",
+                "ender_essence", "pure_essence", "high_essence_core", "base_essence_core"}) {
+            ESSENCES.put(qual, register(qual, Item::new));
+        }
+        DEFICIT_CRYSTAL = register("deficit_crystal", Item::new);
+        BUCKET_LIQUID_ETHERIUM = register("bucket_liquid_etherium", properties ->
+                new net.minecraft.world.item.BucketItem(ArcanaFluids.LIQUID_ETHERIUM, properties
+                        .craftRemainder(net.minecraft.world.item.Items.BUCKET).stacksTo(1)));
+
+        // a madeira-de-bruxa e as flores
+        for (net.minecraft.world.level.block.Block bloco : new net.minecraft.world.level.block.Block[]{
+                ArcanaBlocks.WITCHWOOD_LOG, ArcanaBlocks.WITCHWOOD_LEAVES, ArcanaBlocks.WITCHWOOD_PLANKS,
+                ArcanaBlocks.WITCHWOOD_SLAB, ArcanaBlocks.WITCHWOOD_STAIRS, ArcanaBlocks.WITCHWOOD_SAPLING,
+                ArcanaBlocks.AUM, ArcanaBlocks.TARMA_ROOT, ArcanaBlocks.ESSENCE_REFINER}) {
+            register(BuiltInRegistries.BLOCK.getKey(bloco).getPath(), properties ->
+                    new net.minecraft.world.item.BlockItem(bloco, properties.useBlockDescriptionPrefix()));
+        }
+        // a Wakebloom põe-se em cima da água, como o nenúfar
+        register("wakebloom", properties -> new net.minecraft.world.item.PlaceOnFluidBlockItem(
+                ArcanaBlocks.WAKEBLOOM, properties.useBlockDescriptionPrefix()));
+    }
+
+    /**
      * As <b>ferramentas vinculadas</b>: um feitiço que virou ferramenta.
      *
      * <p>Elas não se fabricam — quem as faz é a Forma do Vínculo, e quem as desfaz é a mana acabar. Não
@@ -251,6 +296,7 @@ public final class ArcanaItems {
         registerBound();
         registerParts();
         registerMaterials();
+        registerEssences();
         registerFoci();
 
         CreativeModeTab tab = CreativeModeTab.builder(CreativeModeTab.Row.TOP, 0)

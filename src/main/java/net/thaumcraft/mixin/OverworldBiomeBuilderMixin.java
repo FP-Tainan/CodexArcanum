@@ -18,6 +18,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * (a que o jogo usa para as variantes, como a floresta florida) de climas em que o jogo não tem variante: a floresta
  * fria e a temperada viram, metade das vezes, Floresta Mágica; a planície fria, metade das vezes, Terra Maculada. A
  * proporção fica perto da do original — a mágica duas vezes e meia mais comum que a maculada.
+ *
+ * <p>A Floresta de Madeira-de-Bruxa do Ars Arcana entrou depois, do mesmo jeito: o original a punha só entre os biomas
+ * quentes, com peso seis. Ela fica com a metade estranha da floresta escura temperada, que também não tem variante — é
+ * a mais densa das florestas temperadas, e a de madeira-de-bruxa tem dez árvores por pedaço.
  */
 @Mixin(OverworldBiomeBuilder.class)
 public abstract class OverworldBiomeBuilderMixin {
@@ -27,5 +31,6 @@ public abstract class OverworldBiomeBuilderMixin {
         if (weirdness.max() < 0L) return;
         if (humidity == 2 && (temperature == 1 || temperature == 2)) result.setReturnValue(TCBiomes.MAGICAL_FOREST);
         else if (humidity == 1 && temperature == 1) result.setReturnValue(TCBiomes.TAINTED_LAND);
+        else if (humidity == 4 && temperature == 2) result.setReturnValue(TCBiomes.WITCHWOOD_FOREST);
     }
 }

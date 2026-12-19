@@ -29,6 +29,11 @@
     "thaumcraft:hawthorn_stairs",
     "thaumcraft:rowan_slab",
     "thaumcraft:alder_slab",
-    "thaumcraft:hawthorn_slab"
+    "thaumcraft:hawthorn_slab",
+    "thaumcraft:witchwood_log",
+    "thaumcraft:witchwood_planks",
+    "thaumcraft:witchwood_slab",
+    "thaumcraft:witchwood_stairs",
+    "thaumcraft:essence_refiner"
   ]
 }

@@ -160,10 +160,11 @@ public class ThaumcraftClient implements ClientModInitializer {
                 net.thaumcraft.occulta.OccultaEntities.KETTLE_BREW,
                 net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
 
-        // os dois líquidos do outro lado, com as figuras do próprio Witchery
+        // os dois líquidos do outro lado, com as figuras do próprio Witchery, e o Etherium Líquido do Ars Magica
         for (var par : new Object[][]{
                 {net.thaumcraft.occulta.spirit.SpiritFluids.FLOWING_SPIRIT, "flowing_spirit"},
-                {net.thaumcraft.occulta.spirit.SpiritFluids.HOLLOW_TEARS, "hollow_tears"}}) {
+                {net.thaumcraft.occulta.spirit.SpiritFluids.HOLLOW_TEARS, "hollow_tears"},
+                {net.thaumcraft.arcana.ArcanaFluids.LIQUID_ETHERIUM, "liquid_etherium"}}) {
             net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry.register(
                     (net.minecraft.world.level.material.Fluid) par[0],
                     new net.minecraft.client.renderer.block.FluidModel.Unbaked(
@@ -801,6 +802,9 @@ public class ThaumcraftClient implements ClientModInitializer {
                 net.thaumcraft.registry.TCMenus.CALEFACTOR,
                 net.thaumcraft.arcana.client.CalefactorScreen::new);
         ClientRegistries.menu(
+                net.thaumcraft.registry.TCMenus.ESSENCE_REFINER,
+                net.thaumcraft.arcana.client.EssenceRefinerScreen::new);
+        ClientRegistries.menu(
                 net.thaumcraft.registry.TCMenus.ARCANE_RECONSTRUCTOR,
                 net.thaumcraft.arcana.client.ArcaneReconstructorScreen::new);
         ClientRegistries.menu(
@@ -1319,6 +1323,10 @@ net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltI
                 net.thaumcraft.client.particle.SpellParticle.Provider::new);
         net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry.getInstance().register(
                 net.thaumcraft.registry.TCParticles.VENT_LARGE, sprites -> new net.thaumcraft.client.particle.VentParticle.Provider(sprites, 2.0f));
+        // a folha que cai da madeira-de-bruxa: a figura do Ars Magica, com o rodopio da folha do carvalho-pálido
+        net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry.getInstance().register(
+                net.thaumcraft.registry.TCParticles.WITCHWOOD_LEAF,
+                net.minecraft.client.particle.FallingLeavesParticle.PaleOakProvider::new);
 
         // o jarro mostra o que guarda: a névoa na cor do aspecto e, com rótulo, o símbolo dele na frente
         ClientRegistries.blockEntity(

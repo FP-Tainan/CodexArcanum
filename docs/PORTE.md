@@ -14737,3 +14737,146 @@ o Cristal de Défice, que vêm com o Refinador. Até lá existe no criativo. O R
 inteira; que os focos mudam o passo e o preço, com a conta do desconto que diminui; que ele não mexe em
 pedra nem em diamante; que o Desconstrutor desfaz um bloco de ferro e entrega ao baú do lado; que ele só
 bebe Trevas; e que a Parede Mágica não deixa nada. E o `ArcanaRepairClientTest`, com três fotos.
+
+## A outra metade do Ars Magica 2 — Fatia 6: a madeira-de-bruxa e o Refinador (2026-12-18)
+
+Até aqui o ramo tinha rede, fontes e máquinas, e nenhuma delas fazia as **Essências** — o material de que
+quase tudo o que falta é feito. Esta fatia traz quem as faz, o que ele pede, e a árvore de onde vem a
+madeira que as máquinas seguintes vão usar.
+
+### A madeira-de-bruxa
+
+**Seis blocos:** a tora, as folhas, as tábuas, a laje, a escada e a muda. Tudo com os números do
+original, e com três esquisitices dele que ficam:
+
+- **As tábuas, a laje e a escada soam a pedra.** Os construtores de 2014 nunca diziam ao jogo que eram
+  madeira, e o jogo dava-lhes o som que um bloco tinha por omissão.
+- **A laje dupla, partida, dá uma laje só.** O `getDrops` do original esquece a outra.
+- **Nada disto arde.** O original nunca registou a madeira-de-bruxa no fogo: uma floresta dela fica de
+  pé num incêndio. A tora está nos `logs` do jogo — é por eles que as folhas sabem que têm tronco —, mas
+  não nos `logs_that_burn`.
+
+O original dizia que a tora, as tábuas e a escada pediam machado de **ferro**. Não entrou: o machado de
+2014 cortava qualquer coisa de madeira depressa, fosse de que nível fosse, e uma tora partida à mão caía
+na mesma — o nível não mudava nada que se visse.
+
+**As folhas** não tomam a cor do bioma — o verde-azulado é delas — e soltam, uma vez em trezentas, uma
+folha que cai a rodopiar. Partidas sem tesoura dão uma muda **uma vez em trezentas** e nunca um pau.
+
+**A muda só cresce com Etherium Líquido.** É a regra mais estranha da madeira-de-bruxa, e é a do original:
+de vez em quando — uma vez em sete das batidas ao acaso — ela conta as **fontes de Etherium** nas nove
+casas à volta do pé, um bloco abaixo, e soma-as. Passando de **quinze**, vira a árvore grande, com **Aum**
+a nascer à volta. Sem Etherium por perto não cresce nunca, e farinha de osso não lhe faz nada. Com oito
+poças à volta, cresce em duas voltas.
+
+**As árvores** são duas, portadas linha a linha: a **grande** é o `WitchwoodTreeHuge`, que é o carvalho
+grande do jogo de 2014 com outra madeira — galhos, nós de folhas, a conta toda —, e a **pequena** é o
+`WitchwoodTreeSmall`. As folhas que ficam longe demais do tronco para as contas de hoje ficam presas, como
+as das árvores do Thaumcraft: no original, uma folha nascida da árvore só apodrecia quando algo mudava
+perto dela.
+
+**Um desvio declarado:** a floresta do original guardava **uma** árvore grande para todas — um objeto só,
+partilhado —, e esse objeto só sorteava a altura **na primeira vez**. Numa sessão inteira de jogo, todas
+as árvores grandes da Floresta de Madeira-de-Bruxa tinham a altura da primeira, e cada uma que não coubesse
+encurtava as seguintes. Aqui cada árvore sorteia a sua. A muda e a árvore solitária já faziam isso no
+original.
+
+### Onde ela nasce
+
+**Sozinha, pelo mundo:** uma árvore grande em cada **trinta e cinco** pedaços de mundo, em qualquer bioma
+de cima onde uma muda pegue, com Aum ao pé.
+
+**E num bioma dela**, a **Floresta de Madeira-de-Bruxa**: relva e folhagem quase brancas (`#dbe6e5`), água
+azul-escura, dez árvores por pedaço — onze, uma vez em dez — e, de cada dez, uma grande e nove pequenas.
+Lobos, além dos bichos de sempre.
+
+**Onde fica, que o mundo de hoje não sorteia por peso:** o original punha-a entre os biomas quentes, com
+peso seis. Ela fica com a metade "estranha" da **floresta escura temperada**, que é um clima em que o jogo
+não tem variante — do mesmo jeito que a Floresta Mágica ficou com a da floresta. É a mais densa das
+florestas temperadas, e a de madeira-de-bruxa é a mais densa do mod.
+
+**A Dríade não veio.** O original a punha a nascer neste bioma; ela é um bicho do ramo, e entra com os
+bichos.
+
+### O Etherium Líquido
+
+**O líquido azul e frio** de que a muda precisa: corre devagar — uma vez em cada **quinze** batidas —,
+alumia com **luz nove** e **não forma fontes novas**, de modo que o que se tira de uma poça não volta. Não
+se nada nele: o jogo de hoje, como o de 2014, só deixa nadar em água.
+
+**O balde** devolve o balde vazio e é o segundo combustível do Obelisco: **duas mil batidas**, dez vezes um
+punhado de pó de vinteum. O original chamava-lhe por dentro "Essência Líquida"; o jogo mostrava "Etherium
+Líquido", e é o nome que fica.
+
+**No mundo**, de dois jeitos:
+
+- **As poças:** quatro fontes num quadrado de dois por dois, cavadas no chão, uma em cada **vinte e
+  cinco** pedaços de mundo. Fora do mar, dos rios e dos cogumelos. **Desvio declarado:** o original
+  perguntava ao bioma qual era o bloco de cima e o de enchimento dele; os biomas de hoje não têm isso, e a
+  pergunta virou "é terra ou areia?".
+- **Os lagos:** o lago do jogo de 2014 cheio de Etherium, tentado uma vez em **quatro** pedaços de mundo
+  das florestas e dos biomas mágicos, a uma altura sorteada entre zero e 128. A maioria nasce debaixo da
+  terra — e muitos desistem, porque o lago não cabe onde não há rocha à volta.
+
+### As três flores
+
+- O **Aum** nasce à volta da madeira-de-bruxa grande, e só aí.
+- A **Wakebloom** é um nenúfar que floresce: só cresce em água parada, e põe-se como o nenúfar — o
+  original tinha um item só para isso, o `ItemWakebloom`. Nasce nas praias, nos pântanos, nas selvas, nas
+  planícies e na água que não gela, sete vezes em dez.
+- A **Raiz de Tarma** cresce na pedra, longe do céu. **Desvio declarado:** o original pedia **escuro** —
+  luz abaixo de quatro — na hora de gerar o mundo, quando a luz ainda não está calculada; aqui pede-se que
+  esteja **debaixo da superfície**, que é o que o escuro queria dizer.
+
+### As Essências e o Cristal de Défice
+
+**Treze Essências**, na ordem do `ItemEssence`: dez de um elemento — arcana, terra, ar, fogo, água,
+natureza, gelo, relâmpago, vida e ender —, os **dois núcleos**, que juntam quatro cada, e a **Essência
+Pura**, que junta os dois núcleos com vida, ender e um diamante.
+
+O **Cristal de Défice** faz-se na bancada — diamante, cinza arcana e olho de ender — ou no Refinador. É a
+peça do meio do Desconstrutor Arcano.
+
+### O Refinador de Essência
+
+**Uma caixa de madeira com uma cruz de cinco casas.** Põe-se uma coisa em cima, uma de cada lado, uma no
+meio e uma em baixo; se a cruz for uma das receitas, ele leva **quatrocentas batidas** a refiná-la, a
+**12,5** de Etherium por batida — cinco mil por essência. Sai uma peça e gasta-se uma de cada casa; o balde
+de água deixa o balde.
+
+**A posição conta.** A mesma coisa noutra casa não serve — é por isso que quase todas as essências têm duas
+receitas, uma a espelhar a outra. São **vinte e cinco**, e no meio vai quase sempre Cinza Arcana.
+
+**Ele só bebe Neutro e Trevas**, e puxa depressa: quinhentos de cada vez para um depósito de mil. Sem
+Etherium a refinação **para onde está** e espera; tirando uma peça da cruz, volta ao início. A frente
+**acende** enquanto há refinação, com ou sem Etherium.
+
+**Nada entra por fora**, nem por funil: a cruz monta-se à mão, casa a casa, e o shift-clique também não a
+enche — é o que o original faz. Por fora só se tira a saída.
+
+**A tela** é a do original: a cruz no meio, a saída no canto, e por cima um **anel** meio transparente que
+**gira** — um vigésimo de grau por quadro — enquanto refina com Etherium, e **muda de cor** com o
+progresso, de ciano a violeta. Parado por falta de Etherium, **pisca a vermelho**.
+
+**A tranca de chave-mestra ainda não entrou**, como no Calefator: as três casas de runa existem no
+inventário e ficam à espera dela.
+
+### O que isto destrava
+
+- O **Desconstrutor Arcano** já se fabrica: foco de item, vidro, Essência Pura, o Cristal de Défice e
+  tábuas de madeira-de-bruxa.
+- O **Foco de Gente**: Essência de Vida por cima de um foco. Com ele são **nove** focos; falta só o de
+  Flicker, que vem com os Flickers.
+
+**Guardas:** o `ArcanaRefinerGameTest`, com onze — que as treze essências, o cristal, o balde e as
+vinte e cinco receitas estão lá; que a cruz é posicional e a espelhada vale; que o Refinador refina com
+Etherium e gasta uma de cada casa; que sem Etherium espera, e que sem receita volta ao início; que o balde
+de água deixa o balde; que ele só bebe Neutro e Trevas e nada entra por fora; que o balde de Etherium queima
+duas mil no Obelisco; que a muda não anda sem Etherium e cresce com oito poças; que a árvore grande e a
+pequena ficam de pé sem folhas soltas; e que cada flor vive no chão dela. O `ArcanaCalefactorGameTest`
+conta agora nove focos. E o `ArcanaRefinerClientTest`, com quatro fotos.
+
+**E uma correção nas provas de cliente.** O `OccultaFootwearClientTest` e o `OccultaLouseClientTest`
+punham a câmera em terceira pessoa, de frente, para se ver o calçado e o cinto, e não a devolviam: todas as
+fotos de mundo das provas que vinham depois — as do Ars Magica inteiras — saíam com o jogador de frente a
+tapar tudo. Os dois voltam agora à primeira pessoa no fim, como os outros já faziam.

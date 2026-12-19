@@ -135,6 +135,11 @@ public final class TCMenus {
                     new MenuType<>(net.thaumcraft.arcana.machine.CalefactorMenu::new,
                             FeatureFlags.VANILLA_SET));
 
+    public static final MenuType<net.thaumcraft.arcana.machine.EssenceRefinerMenu> ESSENCE_REFINER =
+            Registry.register(BuiltInRegistries.MENU, Thaumcraft.id("essence_refiner"),
+                    new MenuType<>(net.thaumcraft.arcana.machine.EssenceRefinerMenu::new,
+                            FeatureFlags.VANILLA_SET));
+
     /** A casa do combustível do Obelisco. */
     public static final MenuType<net.thaumcraft.arcana.machine.ObeliskMenu> OBELISK =
             Registry.register(BuiltInRegistries.MENU, Thaumcraft.id("obelisk"),
