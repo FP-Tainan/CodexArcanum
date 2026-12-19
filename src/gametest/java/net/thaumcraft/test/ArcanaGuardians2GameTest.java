@@ -185,6 +185,12 @@ public class ArcanaGuardians2GameTest {
     public void theScytheReturnsToThePlayer(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         ServerPlayer quem = noMeio(helper);
+        // atira para o meio do pedaço de mundo em que se está: a foice vai uns sete blocos antes de voltar, e se
+        // passasse para um pedaço vizinho sem bichos andando ela parava no ar e nunca voltava
+        double cx = ((quem.getBlockX() >> 4) * 16 + 8) - quem.getX();
+        double cz = ((quem.getBlockZ() >> 4) * 16 + 8) - quem.getZ();
+        quem.setYRot((float) Math.toDegrees(Math.atan2(-cx, cz)));
+        quem.setXRot(0.0f);
         ItemStack foice = ArcanaItems.soulbound(ArcanaItems.NATURE_GUARDIAN_SCYTHE, level.registryAccess());
         ThrownRelicEntity voa = ThrownRelicEntity.sickle(level, quem, 0.2).carrying(foice);
         level.addFreshEntity(voa);

@@ -78,15 +78,25 @@ public class ArcanaGuardians3GameTest {
     private static <T extends Mob> T noAlto(GameTestHelper helper, EntityType<T> tipo, double dx, double dz) {
         ServerLevel level = helper.getLevel();
         T bicho = tipo.create(level, EntitySpawnReason.TRIGGERED);
-        BlockPos meio = helper.absolutePos(MEIO);
+        BlockPos meio = céu(helper);
         bicho.snapTo(meio.getX() + 0.5 + dx, 200.0, meio.getZ() + 0.5 + dz, 0.0f, 0.0f);
         bicho.setNoAi(true);
         level.addFreshEntity(bicho);
         return bicho;
     }
 
-    private static AABB alto(GameTestHelper helper) {
+    /**
+     * O meio do pedaço de mundo da prova, lá no alto: os bichos do céu ficam todos no mesmo pedaço (a até sete
+     * blocos do meio dele). Perto da borda, um bicho caía no pedaço vizinho, que pode não estar carregado para
+     * bichos, e aí ninguém o acha.
+     */
+    private static BlockPos céu(GameTestHelper helper) {
         BlockPos meio = helper.absolutePos(MEIO);
+        return new BlockPos((meio.getX() >> 4) * 16 + 8, meio.getY(), (meio.getZ() >> 4) * 16 + 8);
+    }
+
+    private static AABB alto(GameTestHelper helper) {
+        BlockPos meio = céu(helper);
         return new AABB(meio.getX() - 12, 190, meio.getZ() - 12, meio.getX() + 12, 215, meio.getZ() + 12);
     }
 
