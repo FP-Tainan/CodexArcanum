@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "thaumcraft:battlemage"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "thaumcraft:battlemage"
+      }
+    ]
+  }
+}

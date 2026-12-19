@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "thaumcraft:block/imbuement_table_top",
+    "bottom": "thaumcraft:block/imbuement_table_bottom",
+    "side": "thaumcraft:block/imbuement_table_side"
+  }
+}

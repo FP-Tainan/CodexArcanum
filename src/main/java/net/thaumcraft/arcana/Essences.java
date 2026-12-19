@@ -57,6 +57,8 @@ public final class Essences {
         // chamada e só dentro do attackTargetSpecial é que soma os quatro
         float dano = (float) feitiço.add(level, SpellModifierKind.DAMAGE, base) * fatorDoNível(quem)
                 + ArcanaEffects.extraDamage(quem);
+        // e o conjunto inteiro de mago fere mais: cinco por cento, ou dois e meio o de mago guerreiro
+        dano *= net.thaumcraft.arcana.armor.MageArmor.damageFactor(quem);
         boolean pegou = vivo.hurtServer(level, fonte, dano);
         if (pegou) desmembra(level, feitiço, quem, vivo);
         return pegou;
@@ -266,7 +268,8 @@ public final class Essences {
         @Override
         public boolean onEntity(ServerLevel level, Spell feitiço, LivingEntity quem, Entity alvo) {
             if (!(alvo instanceof LivingEntity vivo)) return false;
-            int tempo = (int) feitiço.mul(level, SpellModifierKind.DURATION, BASE_TICKS);
+            int tempo = net.thaumcraft.arcana.armor.MageArmor.duration(quem,
+                    (int) feitiço.mul(level, SpellModifierKind.DURATION, BASE_TICKS));
             vivo.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, tempo, 0));
             return true;
         }
@@ -786,7 +789,8 @@ public final class Essences {
         @Override
         public boolean onEntity(ServerLevel level, Spell feitiço, LivingEntity quem, Entity alvo) {
             if (alvo.isOnFire()) return false;
-            alvo.igniteForSeconds((float) feitiço.mul(level, SpellModifierKind.DURATION, BASE_SECONDS));
+            alvo.igniteForSeconds((float) (feitiço.mul(level, SpellModifierKind.DURATION, BASE_SECONDS)
+                    * net.thaumcraft.arcana.armor.MageArmor.durationFactor(quem)));
             return true;
         }
 
@@ -914,13 +918,14 @@ public final class Essences {
             if (!(alvo instanceof LivingEntity vivo)) return false;
             // a ampulheta: no meio dela, com os reagentes no chão, uma hora a mais por grau
             int extra = net.thaumcraft.arcana.machine.Rituals.hourglass(level, this.name, vivo, grau(feitiço));
-            vivo.addEffect(new MobEffectInstance(this.qual, duração(level, feitiço) + extra, grau(feitiço)));
+            vivo.addEffect(new MobEffectInstance(this.qual, duração(level, feitiço, quem) + extra, grau(feitiço)));
             return true;
         }
 
         /** Quanto tempo ele dura: as seiscentas batidas multiplicadas pela Duração. */
-        static int duração(ServerLevel level, Spell feitiço) {
-            return (int) feitiço.mul(level, SpellModifierKind.DURATION, BASE);
+        static int duração(ServerLevel level, Spell feitiço, LivingEntity quem) {
+            return net.thaumcraft.arcana.armor.MageArmor.duration(quem,
+                    (int) feitiço.mul(level, SpellModifierKind.DURATION, BASE));
         }
 
         /** E com que força: um grau por Poder de Bênção posto na frase. */
@@ -1216,7 +1221,7 @@ public final class Essences {
             }
 
             bicho.addEffect(new MobEffectInstance(ArcanaEffects.CHARMED,
-                    Bênção.duração(level, feitiço) + extra, Bênção.grau(feitiço)));
+                    Bênção.duração(level, feitiço, quem) + extra, Bênção.grau(feitiço)));
             // e deixa de querer mal a quem o encantou
             bicho.setTarget(null);
             bicho.setLastHurtByMob(null);

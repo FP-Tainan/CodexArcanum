@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
+    "thaumcraft:magic_resist",
+    "thaumcraft:soulbound",
     "thaumcraft:haste",
     "thaumcraft:repair"
   ]

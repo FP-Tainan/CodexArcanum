@@ -1,0 +1,13 @@
+{
+  "values": [
+    "minecraft:magic",
+    "minecraft:indirect_magic",
+    "thaumcraft:aa_fire",
+    "thaumcraft:aa_frost",
+    "thaumcraft:aa_lightning",
+    "thaumcraft:aa_wind",
+    "thaumcraft:aa_holy",
+    "thaumcraft:aa_drown",
+    "thaumcraft:aa_dark_nexus"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "LLL",
+    "CGC",
+    "TLT"
+  ],
+  "key": {
+    "L": "minecraft:leather",
+    "C": "thaumcraft:chimerite",
+    "T": "thaumcraft:blue_topaz",
+    "G": "minecraft:gold_nugget"
+  },
+  "result": { "id": "thaumcraft:magitech_goggles", "count": 1 }
+}

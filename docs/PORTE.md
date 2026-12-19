@@ -15302,3 +15302,110 @@ blocos. As saídas têm prioridade de 0 a 9; a final é sempre 11.
 
 E o `ArcanaFlickersClientTest`, com três fotos: o mundo (os Flickers, o habitat com reforço, a isca e os
 cristais num baú), os jarros, focos e runas no inventário, e os blocos como itens.
+
+## A outra metade do Ars Magica 2 — Fatia 12: as armaduras e a Mesa de Imbuir (2026-12-19)
+
+### As armaduras
+
+| Conjunto | Proteção (elmo, peito, calças, botas) | Durabilidade | Encantabilidade | Conserta com |
+|---|---|---|---|---|
+| **Mago** (capuz, manto, calças, botas) | 2, 6, 4, 2 | 33× | 15 | ouro |
+| **Mago Guerreiro** (diadema, armadura, perneiras, botas) | 3, 8, 6, 3 | 48× | 10 | ferro |
+| **Óculos Magitécnicos** (elmo só) | 2 | 200× | 1 | couro |
+
+- **O conjunto inteiro** (as quatro peças do mesmo) rende: a mana enche em 80% do tempo (95% o de guerreiro),
+  os feitiços ferem 5% a mais (2,5%) e as bênçãos, a visão noturna e a ignição duram 25% a mais (10%).
+- **Mana conserta**: uma peça de mago ou de guerreiro gasta se remenda sozinha com a mana de quem a veste, um
+  pouco por vez; com o conjunto inteiro, o conserto sai 25% mais barato.
+- **Os Óculos Magitécnicos** mostram, na linha de cima da barra, a energia (Luz, Neutra, Trevas) do bloco para
+  onde se olha, e a prioridade dos Cristais Marcadores de saída.
+
+### A experiência das peças
+
+Toda peça de vestir, do Ars Magica ou não, junta experiência: um pouco cada vez que quem a veste apanha
+(mais quanto maior o golpe, até cinco), e muito quando ele mata (até vinte, pela vida de quem morreu). O que
+entra é dividido entre as peças vestidas. O nível segue a régua do jogo daquela época (17 por nível até o 15,
+depois 3 a mais por nível, e 7 a mais do 30 em diante). Com o Shift, a dica da peça mostra a experiência, o
+nível e as imbuições.
+
+### A Mesa de Imbuir
+
+Um bloco de ferro com os lados correndo. A tela tem a casa da peça no meio e, embaixo, as quatro casas do
+corpo de quem a usa; o Shift leva a peça da mesa para o corpo e de volta. Por cima, quatro linhas, uma por
+nível. Cada peça ganha **uma imbuição por nível**, e o nível só abre depois do de baixo. Custa 30, 42, 54 e 66
+níveis da peça — e no criativo, nada.
+
+As trinta e duas imbuições:
+
+| Nível | Elmo | Peito | Calças | Botas |
+|---|---|---|---|---|
+| I (em todas) | Regeneração de Mana (mana 15% mais depressa por peça), Menos Desgaste (o desgaste baixa mais depressa), Presa à Alma | | | |
+| I | Achar Minério (a vela fica preta a dois passos), Óculos Magitécnicos embutidos | Isca de Flicker (eles não se assustam com quem a veste) | Passo Alto (sobe um bloco inteiro) | Corrida Ligeira (20% mais veloz) |
+| II (em todas) | Resistência Física, ao Afogamento, à Queda e a Explosões: cada peça corta 15% do dano | | | |
+| III (em todas) | Resistência ao Fogo, ao Gelo, à Magia e ao Raio | | | |
+| IV | Fôlego (respira na água; descansa 200 s), Mineração (50% mais rápido), Fome Saciada, Visão Táumica (vê como com os óculos de revelação) | Cura (abaixo de 25% de vida, regeneração; descansa 320 s), Salva-Vidas (em vez de morrer, fica com dez de vida; descansa 400 s), Contragolpe (empurra quem bate), Experiência Mágica (25% a mais) | Purificação (tira os efeitos ruins; descansa 30 s), Proteção contra Lava (endurece a lava em volta; descansa 45 s), Pulo Alto (pula um bloco a mais, e vinte de queda não ferem), Nado Ligeiro | Proteção contra Queda (perto do chão, cai devagar e a bota paga; descansa 45 s), Liberdade (nada deixa mais lento), Passo de Luz (no escuro, deixa uma tocha), Andar sobre a Água |
+
+### Os encantamentos
+
+- **Resistência Mágica** (armaduras, até V): cada nível tira 15% do dano de magia — a das essências e a do
+  jogo.
+- **Presa à Alma** (qualquer item, I): o item não cai quando se morre e volta com quem acorda. Na mesa de
+  encantamento só aparece em livro, como no original; no resto se põe pela bigorna.
+
+### Receitas
+
+O conjunto de mago e o de guerreiro como o original (lã, couro, runas e o que cada peça pede; o de guerreiro
+com obsidiana e as essências), os Óculos com couro, quimerita, topázio-azul e pepitas de ouro, e a mesa com
+obsidiana, uma mesa de encantamento e um tapete.
+
+### Fora desta fatia
+
+- **O ritual da Transposição** e a **Aura do Outro Mundo**: dependem do Gerador Inerte, do Ajudante de Sombra
+  e do Altar de Criação; ficam para o ponto 8.
+- **O Arquimago**: o original declara o material e não tem peça, figura nem receita.
+
+### Desvios declarados
+
+1. **Sem Altar de Criação nem Incrustação de Ouro.** A receita da mesa usa a Mesa de Inscrição no lugar do
+   altar, e a do mago guerreiro usa barra de ouro no lugar da incrustação. A garrafa de água das receitas
+   aceita qualquer poção, como no resto do Codex.
+2. **O conserto pela mana é feito de segundo em segundo**, com vinte vezes a conta de cada batida do original.
+3. **A mesa não é nó de Etherium**: no original ela tem capacidade e nada nela gasta energia.
+4. **A tela tem cinco colunas**: o elmo tem cinco imbuições no primeiro nível e o original desenhava a quinta
+   fora da folha. O ícone da Presa à Alma foi desenhado aqui (o original não tinha), e o do Nado Ligeiro
+   aponta para o certo (o original usava o da queda).
+5. **A Resistência Física pega os golpes** (a etiqueta `thaumcraft:is_physical`). No original ela só
+   comparava com "generic", que golpe nenhum usava.
+6. **A Resistência Mágica funciona**: o original registrava o encantamento e nunca o lia.
+7. **A Experiência Mágica funciona** (25% a mais): o original a declarava e nunca a lia.
+8. **A Visão Táumica vale em qualquer elmo**, e não só nos capuzes do original.
+9. **O Passo de Luz deixa uma tocha comum aos pés**, como a essência da Luz, em vez da tocha mágica na
+   altura da cabeça.
+10. **Os Óculos escrevem na barra**, e não flutuando sobre o bloco.
+11. **A chama preta vem antes de tudo**: no original um bloco achado depois a pintava de vermelho de novo.
+12. **A Proteção contra Queda mede o ar até o chão.** A conta do original media os blocos cheios e dava
+    sempre zero; aqui são os de ar, até vinte, e a queda lenta dura pelo menos um segundo.
+13. **O Passo Alto, a Corrida e a Mineração** mexem nos números do corpo e somem quando a peça sai.
+14. **A Presa à Alma não age** com a regra de guardar o inventário ligada, porque aí nada cai.
+15. **Só as peças do Ars Magica brilham** quando imbuídas, e a dica da experiência só aparece nas peças que
+    já juntaram alguma coisa e com o Shift apertado.
+16. **Sem a sombra de descanso** desenhada sobre a peça.
+
+**Guardas:** o `ArcanaArmorGameTest`, com catorze:
+- os números das peças (proteção e durabilidade);
+- o conjunto inteiro contando, enchendo a mana e ferindo mais, e misturado não contando;
+- a régua de níveis e os custos;
+- a ordem dos níveis, a casa certa, os níveis pagos e o criativo;
+- a mesa imbuindo pelo botão, recusando o que não pode, e o Shift calçando a bota;
+- as resistências cortando só o seu dano, e apanhar dando experiência;
+- o Salva-Vidas salvando uma vez só;
+- o Passo Alto e a Mineração indo e voltando;
+- o Pulo Alto e o Andar sobre a Água;
+- o conserto pela mana;
+- a Presa à Alma guardando só o que é dela;
+- os dois encantamentos;
+- a chama preta;
+- a Isca de Flicker e a Experiência Mágica.
+
+E o `ArcanaArmorClientTest`, com quatro fotos: o conjunto de mago vestido, o de guerreiro com os óculos, a
+mesa no chão, e a tela dela com um manto já imbuído.

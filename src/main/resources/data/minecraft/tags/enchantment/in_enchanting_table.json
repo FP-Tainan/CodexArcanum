@@ -3,6 +3,8 @@
   "values": [
     "thaumcraft:haste",
     "thaumcraft:repair",
-    "thaumcraft:wrath"
+    "thaumcraft:wrath",
+    "thaumcraft:magic_resist",
+    "thaumcraft:soulbound"
   ]
 }

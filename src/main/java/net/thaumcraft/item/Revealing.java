@@ -29,6 +29,8 @@ public final class Revealing {
         // o elmo de fortaleza com os óculos embutidos também revela (o showNodes do ItemFortressArmor)
         // e o capuz do manto do vazio (o showNodes do ItemVoidRobeArmor)
         return head.is(TCItems.GOGGLES) || head.is(TCItems.VOID_ROBE_HELMET) || head.is(REVEALING)
-                || Boolean.TRUE.equals(head.get(net.thaumcraft.registry.TCComponents.FORTRESS_GOGGLES));
+                || Boolean.TRUE.equals(head.get(net.thaumcraft.registry.TCComponents.FORTRESS_GOGGLES))
+                // e o elmo com a Visão Táumica do Ars Magica
+                || net.thaumcraft.arcana.armor.Imbuements.has(head, net.thaumcraft.arcana.armor.Imbuement.THAUMIC_VISION);
     }
 }

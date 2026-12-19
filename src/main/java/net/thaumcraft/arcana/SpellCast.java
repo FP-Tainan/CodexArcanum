@@ -227,7 +227,7 @@ public final class SpellCast {
     public static void learn(Player quem, float quanto) {
         if (quem.hasInfiniteMaterials() || quanto <= 0.0f) return;
         Mana era = Mana.of(quem);
-        Mana agora = era.addXp(quanto);
+        Mana agora = era.addXp(quanto * net.thaumcraft.arcana.armor.Imbuements.magicXpFactor(quem));
         if (agora.equals(era)) return;
         Mana.set(quem, agora);
 

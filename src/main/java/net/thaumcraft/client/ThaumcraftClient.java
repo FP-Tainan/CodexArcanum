@@ -806,6 +806,10 @@ public class ThaumcraftClient implements ClientModInitializer {
                 net.thaumcraft.registry.TCMenus.CALEFACTOR,
                 net.thaumcraft.arcana.client.CalefactorScreen::new);
         ClientRegistries.menu(
+                net.thaumcraft.registry.TCMenus.IMBUEMENT_TABLE,
+                net.thaumcraft.arcana.client.ImbuementTableScreen::new);
+        net.thaumcraft.arcana.client.ImbuementTooltip.init();
+        ClientRegistries.menu(
                 net.thaumcraft.registry.TCMenus.ESSENCE_REFINER,
                 net.thaumcraft.arcana.client.EssenceRefinerScreen::new);
         ClientRegistries.menu(

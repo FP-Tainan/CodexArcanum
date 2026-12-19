@@ -169,7 +169,11 @@ public class FlickerEntity extends AmbientCreature {
     /** Alguém a cinco blocos, no original o primeiro jogador que estiver perto. */
     private boolean playerClose(ServerLevel level) {
         for (Player quem : level.players()) {
-            if (quem.distanceToSqr(this) < SCARE_DISTANCE_SQ && !quem.isSpectator()) return true;
+            if (quem.distanceToSqr(this) < SCARE_DISTANCE_SQ && !quem.isSpectator()) {
+                // o primeiro que estiver perto decide; com a Isca de Flicker no peito, ele não assusta
+                return !net.thaumcraft.arcana.armor.Imbuements.wears(quem, net.minecraft.world.entity.EquipmentSlot.CHEST,
+                        net.thaumcraft.arcana.armor.Imbuement.FLICKER_LURE);
+            }
         }
         return false;
     }

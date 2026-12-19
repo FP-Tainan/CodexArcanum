@@ -54,6 +54,10 @@ public class WardingCandleItem extends Item {
     public static final int GREEN = 0x00FF00;
     public static final int BLUE = 0x0080FF;
     public static final int RED = 0xFF0000;
+    /** A chama preta: com a imbuição de achar minério no elmo, o bloco está a dois passos. */
+    public static final int BLACK = 0x000000;
+    /** Até onde a chama fica preta. */
+    public static final int PINPOINT = 2;
 
     public WardingCandleItem(Properties properties) {
         super(properties);
@@ -128,7 +132,9 @@ public class WardingCandleItem extends Item {
             // o original arredonda a posição, e não a corta
             BlockPos meio = new BlockPos((int) Math.round(gente.getX()), (int) Math.round(gente.getY()),
                     (int) Math.round(gente.getZ()));
-            search(nível, vela, meio, procura);
+            search(nível, vela, meio, procura, net.thaumcraft.arcana.armor.Imbuements.has(
+                    gente.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD),
+                    net.thaumcraft.arcana.armor.Imbuement.PINPOINT_ORES));
         }
 
         if (gente.hasInfiniteMaterials()) return;
@@ -142,8 +148,30 @@ public class WardingCandleItem extends Item {
      * chama fica vermelha e a busca para; achando só longe, azul; não achando, verde.
      */
     public static void search(Level nível, ItemStack vela, BlockPos meio, Block procura) {
+        search(nível, vela, meio, procura, false);
+    }
+
+    /**
+     * A busca, com ou sem o elmo de achar minério. Com ele, um bloco a dois passos ou menos deixa a chama
+     * <b>preta</b>.
+     *
+     * <p><b>Desvio declarado.</b> No original a chama preta não para a busca, e um bloco achado depois a
+     * pinta de vermelho de novo; aqui a preta vem antes de tudo, porque é a notícia mais perto que há.
+     */
+    public static void search(Level nível, ItemStack vela, BlockPos meio, Block procura, boolean acha) {
         boolean achou = false;
         BlockPos.MutableBlockPos onde = new BlockPos.MutableBlockPos();
+        if (acha) {
+            for (int i = -PINPOINT; i <= PINPOINT; i++) {
+                for (int j = -1; j <= 1; j++) {
+                    for (int k = -PINPOINT; k <= PINPOINT; k++) {
+                        if (!nível.getBlockState(onde.setWithOffset(meio, i, j, k)).is(procura)) continue;
+                        setFlame(vela, BLACK);
+                        return;
+                    }
+                }
+            }
+        }
         for (int i = -FAR; i <= FAR; i++) {
             for (int j = -1; j <= 1; j++) {
                 for (int k = -FAR; k <= FAR; k++) {

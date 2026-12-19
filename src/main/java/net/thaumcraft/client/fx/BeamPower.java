@@ -100,7 +100,9 @@ public final class BeamPower implements ThaumFx.Effect {
         // no original só o que vai na cabeça (o IRevealer) acende o fio; o taumômetro na mão não
         var head = minecraft.player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD);
         boolean revealing = head.is(net.thaumcraft.registry.TCItems.GOGGLES) || head.is(net.thaumcraft.registry.TCItems.VOID_ROBE_HELMET) || head.is(net.thaumcraft.item.Revealing.REVEALING)
-                || Boolean.TRUE.equals(head.get(net.thaumcraft.registry.TCComponents.FORTRESS_GOGGLES));
+                || Boolean.TRUE.equals(head.get(net.thaumcraft.registry.TCComponents.FORTRESS_GOGGLES))
+                // e o elmo com a Visão Táumica do Ars Magica
+                || net.thaumcraft.arcana.armor.Imbuements.has(head, net.thaumcraft.arcana.armor.Imbuement.THAUMIC_VISION);
         float slide = minecraft.player.tickCount + partial;
         float var12 = -slide * 0.2f - Mth.floor(-slide * 0.1f);
         float size = 0.7f;

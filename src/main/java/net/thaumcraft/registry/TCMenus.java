@@ -129,6 +129,12 @@ public final class TCMenus {
             Registry.register(BuiltInRegistries.MENU, Thaumcraft.id("arcane_deconstructor"),
                     new MenuType<>(net.thaumcraft.arcana.machine.ArcaneDeconstructorMenu::new, FeatureFlags.VANILLA_SET));
 
+    /** As casas da Mesa de Imbuir. */
+    public static final MenuType<net.thaumcraft.arcana.armor.ImbuementTableMenu> IMBUEMENT_TABLE =
+            Registry.register(BuiltInRegistries.MENU, Thaumcraft.id("imbuement_table"),
+                    new MenuType<>(net.thaumcraft.arcana.armor.ImbuementTableMenu::new,
+                            FeatureFlags.VANILLA_SET));
+
     /** As casas do Calefator. */
     public static final MenuType<net.thaumcraft.arcana.machine.CalefactorMenu> CALEFACTOR =
             Registry.register(BuiltInRegistries.MENU, Thaumcraft.id("calefactor"),

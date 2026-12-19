@@ -49,7 +49,11 @@ public final class ManaClock {
     public static int regenTicks(ServerPlayer quem, int level) {
         int quanto = ticksForFullRegen(level);
         if (quem.hasEffect(ArcanaEffects.MANA_REGEN)) quanto = (int) (quanto * (1.0f - MANA_REGEN_CUT));
+        // o conjunto inteiro de mago enche mais depressa, e cada peça com a imbuição corta mais quinze por cento
+        quanto = (int) (quanto * net.thaumcraft.arcana.armor.MageArmor.regenFactor(quem));
         quanto = (int) (quanto * Talents.regenFactor(quem));
+        int imbuídas = net.thaumcraft.arcana.armor.Imbuements.count(quem, net.thaumcraft.arcana.armor.Imbuement.MANA_REGEN);
+        if (imbuídas > 0) quanto = (int) (quanto * (1.0f - 0.15f * imbuídas));
         return Math.max(1, quanto);
     }
 
@@ -93,7 +97,9 @@ public final class ManaClock {
             agora = agora.withMana(agora.mana() + sobe);
         }
         if (era.burnout() > 0.0f) {
-            float desce = BURNOUT_DROP * era.level() * EVERY;
+            // cada peça com Menos Desgaste soma 0,015 ao que se perde por nível
+            float desce = (BURNOUT_DROP + 0.015f * net.thaumcraft.arcana.armor.Imbuements.count(quem,
+                    net.thaumcraft.arcana.armor.Imbuement.BURNOUT_REDUCTION)) * era.level() * EVERY;
             agora = agora.withBurnout(agora.burnout() - desce);
         }
         if (!agora.equals(era)) Mana.set(quem, agora);

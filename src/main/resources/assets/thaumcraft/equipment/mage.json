@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "thaumcraft:mage"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "thaumcraft:mage"
+      }
+    ]
+  }
+}

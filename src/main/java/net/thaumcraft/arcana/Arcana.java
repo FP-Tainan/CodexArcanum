@@ -59,6 +59,7 @@ public final class Arcana {
         net.thaumcraft.arcana.machine.EssenceRefinerRecipes.init();
         ManaClock.init();
         net.thaumcraft.arcana.flicker.MoonstoneMeteors.init();
+        net.thaumcraft.arcana.armor.Imbuements.init();
 
         // a aba do ramo no livro: sem ela o ramo existia e ninguém dava por ele
         net.thaumcraft.api.ThaumcraftApi.category(CATEGORY,

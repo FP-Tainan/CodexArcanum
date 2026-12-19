@@ -380,6 +380,37 @@ public final class ArcanaItems {
         PARTS.put(qual, item);
     }
 
+    /** As peças do <b>mago</b> e do <b>mago guerreiro</b>, e os <b>Óculos Magitécnicos</b>. */
+    public static Item MAGE_HOOD, MAGE_ROBES, MAGE_LEGGINGS, MAGE_BOOTS;
+    public static Item BATTLEMAGE_HOOD, BATTLEMAGE_ARMOR, BATTLEMAGE_LEGGINGS, BATTLEMAGE_BOOTS;
+    public static Item MAGITECH_GOGGLES;
+
+    private static Item armor(String nome, net.minecraft.world.item.equipment.ArmorMaterial material,
+                              net.minecraft.world.item.equipment.ArmorType tipo,
+                              net.thaumcraft.arcana.armor.MageArmor.Set conjunto) {
+        return net.thaumcraft.arcana.armor.MageArmor.mark(
+                register(nome, properties -> new Item(properties.humanoidArmor(material, tipo))), conjunto);
+    }
+
+    private static void registerArmor() {
+        var M = net.thaumcraft.arcana.armor.MageArmor.Set.MAGE;
+        var B = net.thaumcraft.arcana.armor.MageArmor.Set.BATTLEMAGE;
+        var mago = net.thaumcraft.arcana.armor.MageArmor.MAGE;
+        var guerreiro = net.thaumcraft.arcana.armor.MageArmor.BATTLEMAGE;
+        MAGE_HOOD = armor("mage_hood", mago, net.minecraft.world.item.equipment.ArmorType.HELMET, M);
+        MAGE_ROBES = armor("mage_robes", mago, net.minecraft.world.item.equipment.ArmorType.CHESTPLATE, M);
+        MAGE_LEGGINGS = armor("mage_leggings", mago, net.minecraft.world.item.equipment.ArmorType.LEGGINGS, M);
+        MAGE_BOOTS = armor("mage_boots", mago, net.minecraft.world.item.equipment.ArmorType.BOOTS, M);
+        BATTLEMAGE_HOOD = armor("battlemage_hood", guerreiro, net.minecraft.world.item.equipment.ArmorType.HELMET, B);
+        BATTLEMAGE_ARMOR = armor("battlemage_armor", guerreiro, net.minecraft.world.item.equipment.ArmorType.CHESTPLATE, B);
+        BATTLEMAGE_LEGGINGS = armor("battlemage_leggings", guerreiro, net.minecraft.world.item.equipment.ArmorType.LEGGINGS, B);
+        BATTLEMAGE_BOOTS = armor("battlemage_boots", guerreiro, net.minecraft.world.item.equipment.ArmorType.BOOTS, B);
+        MAGITECH_GOGGLES = armor("magitech_goggles", net.thaumcraft.arcana.armor.MageArmor.MAGITECH,
+                net.minecraft.world.item.equipment.ArmorType.HELMET, net.thaumcraft.arcana.armor.MageArmor.Set.UNIQUE);
+        register("imbuement_table", properties -> new net.minecraft.world.item.BlockItem(
+                ArcanaBlocks.IMBUEMENT_TABLE, properties.useBlockDescriptionPrefix()));
+    }
+
     private ArcanaItems() {
     }
 
@@ -410,6 +441,7 @@ public final class ArcanaItems {
         registerTalents();
         registerMana();
         registerFlickers();
+        registerArmor();
 
         CreativeModeTab tab = CreativeModeTab.builder(CreativeModeTab.Row.TOP, 0)
                 .title(Component.translatable("itemGroup.thaumcraft.arcana"))

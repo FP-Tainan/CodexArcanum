@@ -76,6 +76,22 @@ public final class ArcanaComponents {
     private ArcanaComponents() {
     }
 
+    /**
+     * A experiência que uma peça de armadura juntou: o {@code infusedXP} do {@code AMArmorProperties}.
+     *
+     * <p>Vale para <b>qualquer</b> peça de vestir, como no original, e não só para as do Ars Magica. O nível
+     * dela não se guarda: conta-se desta soma, com a régua de experiência do jogo de 2014.
+     */
+    public static final DataComponentType<Float> ARMOR_XP = register("armor_xp",
+            builder -> builder.persistent(com.mojang.serialization.Codec.FLOAT)
+                    .networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.FLOAT));
+
+    /** As imbuições de uma peça, pela ordem em que entraram: o {@code armorEffects} do original. */
+    public static final DataComponentType<java.util.List<String>> IMBUEMENTS = register("imbuements",
+            builder -> builder.persistent(com.mojang.serialization.Codec.STRING.listOf())
+                    .networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.STRING_UTF8
+                            .apply(net.minecraft.network.codec.ByteBufCodecs.list())));
+
     private static <T> DataComponentType<T> register(String nome,
                                                      UnaryOperator<DataComponentType.Builder<T>> feitio) {
         return Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Thaumcraft.id(nome),

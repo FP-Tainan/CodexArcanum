@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "ACA",
+    "OPO",
+    "OOO"
+  ],
+  "key": {
+    "A": "thaumcraft:inscription_table",
+    "C": "#minecraft:wool_carpets",
+    "O": "minecraft:obsidian",
+    "P": "minecraft:enchanting_table"
+  },
+  "result": { "id": "thaumcraft:imbuement_table", "count": 1 }
+}

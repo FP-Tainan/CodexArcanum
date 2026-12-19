@@ -208,6 +208,18 @@ public final class ArcanaBlocks {
             Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Thaumcraft.id("calefactor"),
                     new BlockEntityType<>(net.thaumcraft.arcana.machine.CalefactorBlockEntity::new, Set.of(CALEFACTOR)));
 
+    /** A <b>Mesa de Imbuir Armaduras</b>: um bloco de ferro, duro como ele. */
+    public static final Block IMBUEMENT_TABLE = register("imbuement_table", properties ->
+            new net.thaumcraft.arcana.armor.ImbuementTableBlock(properties
+                    .mapColor(MapColor.METAL)
+                    .strength(4.0f)
+                    .requiresCorrectToolForDrops()
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.METAL)));
+
+    public static final BlockEntityType<net.thaumcraft.arcana.armor.ImbuementTableBlockEntity> IMBUEMENT_TABLE_ENTITY =
+            Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Thaumcraft.id("imbuement_table"),
+                    new BlockEntityType<>(net.thaumcraft.arcana.armor.ImbuementTableBlockEntity::new, Set.of(IMBUEMENT_TABLE)));
+
     /** O <b>Aurem Negro</b>: a fonte que come vida e dá Trevas. Sem corpo — atravessa-se. */
     public static final Block BLACK_AUREM = register("black_aurem", properties ->
             new net.thaumcraft.arcana.machine.BlackAuremBlock(properties
