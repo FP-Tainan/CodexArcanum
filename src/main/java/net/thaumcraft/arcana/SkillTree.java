@@ -244,8 +244,9 @@ public final class SkillTree {
         put(Shapes.CHAIN, Branch.UTILITY, Point.RED, 455, 210, Essences.GROW);
         put(Essences.INVISIBILITY, Branch.UTILITY, Point.GREEN, 185, 255, Essences.TRUE_SIGHT);
         put(Essences.RANDOM_TELEPORT, Branch.UTILITY, Point.BLUE, 185, 300, Essences.INVISIBILITY);
-        put(Essences.ATTRACT, Branch.UTILITY, Point.GREEN, 245, 300, Shapes.BINDING_PICKAXE);
-        put(Essences.TELEKINESIS, Branch.UTILITY, Point.GREEN, 305, 300, Shapes.BINDING_PICKAXE);
+        put(Essences.RIFT, Branch.UTILITY, Point.GREEN, 275, 255, Shapes.BINDING_PICKAXE);
+        put(Essences.ATTRACT, Branch.UTILITY, Point.GREEN, 245, 300, Essences.RIFT);
+        put(Essences.TELEKINESIS, Branch.UTILITY, Point.GREEN, 305, 300, Essences.RIFT);
         put(Essences.BLINK, Branch.UTILITY, Point.GREEN, 185, 345, Essences.RANDOM_TELEPORT);
         put(Modifiers.RANGE, Branch.UTILITY, Point.RED, 140, 345, Essences.BLINK);
         put(Shapes.CHANNEL, Branch.UTILITY, Point.GREEN, 275, 345, Essences.ATTRACT, Essences.TELEKINESIS);

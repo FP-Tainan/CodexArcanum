@@ -782,6 +782,10 @@ public class ThaumcraftClient implements ClientModInitializer {
         ClientRegistries.entity(
                 net.thaumcraft.arcana.ArcanaEntities.SPELL_PROJECTILE,
                 net.thaumcraft.arcana.client.SpellProjectileRenderer::new);
+        // o Ars Arcana: a Fenda, o depósito aberto no ar
+        ClientRegistries.entity(
+                net.thaumcraft.arcana.ArcanaEntities.RIFT_STORAGE,
+                net.thaumcraft.arcana.client.RiftStorageRenderer::new);
         // o Ars Occulta: o Caldeirão da Bruxa
         ClientRegistries.blockEntity(
                 net.thaumcraft.occulta.OccultaBlocks.WITCHES_CAULDRON_ENTITY,

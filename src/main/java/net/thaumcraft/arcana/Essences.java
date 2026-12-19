@@ -1376,6 +1376,48 @@ public final class Essences {
     });
 
     /**
+     * <b>Fenda</b>: o {@code Rift}. Abre no bloco atingido um redemoinho que dá acesso ao depósito de quem clica.
+     *
+     * <p>Cada Força soma um nível, até três: uma, três ou seis fileiras. Ela só pega em bloco; em bicho não faz
+     * nada. A posição em cada face é a do original, que fica um bloco mais longe no norte, no oeste e embaixo.
+     */
+    public static final SpellPart.Essence RIFT = SpellParts.essence(new SpellPart.Essence() {
+        public static final float MANA = 90.0f;
+
+        @Override
+        public String name() {
+            return "rift";
+        }
+
+        @Override
+        public float manaCost() {
+            return MANA;
+        }
+
+        @Override
+        public float burnout() {
+            return burnoutFromMana(MANA);
+        }
+
+        @Override
+        public boolean onBlock(ServerLevel level, Spell feitiço, LivingEntity quem, BlockPos onde,
+                               Direction face, Vec3 batida) {
+            int nível = Math.min(1 + feitiço.count(SpellModifierKind.BUFF_POWER), 3);
+            double x = onde.getX() + 0.5, y = onde.getY() + 0.5, z = onde.getZ() + 0.5;
+            switch (face) {
+                case UP -> y = onde.getY() + 1.5;
+                case NORTH -> z = onde.getZ() - 1.5;
+                case SOUTH -> z = onde.getZ() + 1.5;
+                case WEST -> x = onde.getX() - 1.5;
+                case EAST -> x = onde.getX() + 1.5;
+                case DOWN -> y = onde.getY() - 1.5;
+            }
+            RiftStorageEntity.open(level, new Vec3(x, y, z), nível);
+            return true;
+        }
+    });
+
+    /**
      * <b>Telecinese</b>: chama a si o que está caído no chão.
      *
      * <p>Itens e bolas de experiência a <b>dezesseis blocos</b> de distância e <b>três</b> de altura vêm ter

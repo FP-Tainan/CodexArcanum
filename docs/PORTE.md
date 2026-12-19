@@ -15094,3 +15094,43 @@ para a árvore desenhar, e ficam fora da aba do criativo.
 - o Movimento ao Conjurar só com feitiço na mão e nunca acima da velocidade normal.
 
 E o `ArcanaTalentsClientTest`, com a foto da aba dos Talentos com quatro deles sabidos.
+
+## A outra metade do Ars Magica 2 — Fatia 9: a Fenda (2026-12-19)
+
+A **Fenda** (`Rift`) era a única peça de feitiço do original que faltava. Ela só pega em **bloco**: abre ali
+um redemoinho parado no ar, que dura **um minuto**. Clicar nele abre o **depósito do jogador**; clicar
+agachado fecha a Fenda em um segundo. Ela não se fere e não se empurra.
+
+- **O depósito é do jogador, não da Fenda.** São 54 casas guardadas no jogador, que vão junto quando ele
+  morre. Toda Fenda que ele abrir mostra o mesmo depósito.
+- **A Força decide o tamanho:** sem Força, uma fileira; com uma, três; com duas ou mais, seis. O que está
+  nas fileiras de baixo fica guardado mesmo quando uma Fenda fraca não as mostra.
+- **Só vale de perto:** a menos de oito blocos da Fenda, e enquanto ela estiver aberta.
+- Custa noventa de mana. Na árvore, fica em 275,255 na Utilidade, verde, pedindo o Vínculo. O **Atrair** e a
+  **Telecinese** voltaram a pender dela, como no original. Antes pendiam do Vínculo, porque ela não existia.
+- O desenho é o do original: as duas figuras dele viradas para a câmera, uma girando para cada lado,
+  crescendo ao abrir e encolhendo no último segundo.
+
+A posição em cada face é a do original, que é torta: no norte, no oeste e embaixo ela fica um bloco mais
+longe do que no sul, no leste e em cima. Ficou assim de propósito.
+
+### Fora desta fatia, por dependência
+
+- **Fenda num gerador de monstros**, com o rito da corrupção: vira o **Gerador Inerte**, que vem junto com
+  o Filactério.
+
+### Desvios declarados
+
+1. **O depósito usa a tela de baú do jogo**, com o título "Depósito do Vazio". O original tinha uma tela
+   própria, com o mesmo desenho de casas.
+
+**Guardas:** o `ArcanaRiftGameTest`, com sete:
+- a posição em cima e no norte, o nível um e o minuto de vida;
+- a Força subindo o nível até três, e as fileiras;
+- que em bicho ela não faz nada;
+- o depósito do jogador visto por duas Fendas, com a última fileira guardada;
+- que ele só vale de perto e com a Fenda aberta;
+- que agachado fecha em um segundo, e que ela não se fere;
+- o lugar dela na árvore, com o Atrair e a Telecinese pendendo dela.
+
+E o `ArcanaRiftClientTest`, com duas fotos: a Fenda no ar e o depósito de seis fileiras aberto.

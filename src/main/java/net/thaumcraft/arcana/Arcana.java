@@ -46,6 +46,7 @@ public final class Arcana {
         MarkData.init();
         ManaLinks.init();
         SkillData.init();
+        RiftStorage.init();
         SkillTree.init();
         Summons.init();
         // a ordem importa: as peças se registram ao carregar a classe, e os feitiços leem-nas pelo nome

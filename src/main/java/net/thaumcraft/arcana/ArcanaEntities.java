@@ -53,6 +53,13 @@ public final class ArcanaEntities {
                     .clientTrackingRange(16)
                     .updateInterval(1));
 
+    /** A Fenda aberta: o depósito do jogador, por um minuto. */
+    public static final EntityType<RiftStorageEntity> RIFT_STORAGE = register("rift_storage",
+            EntityType.Builder.<RiftStorageEntity>of(RiftStorageEntity::new, MobCategory.MISC)
+                    .sized(1.5f, 1.5f)
+                    .clientTrackingRange(8)
+                    .updateInterval(20));
+
     private ArcanaEntities() {
     }
 
