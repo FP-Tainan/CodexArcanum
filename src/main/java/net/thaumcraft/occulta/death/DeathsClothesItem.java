@@ -76,6 +76,7 @@ public class DeathsClothesItem extends Item {
     /** O que o capuz faz, de dez em dez batidas. */
     @Override
     public void inventoryTick(ItemStack peça, ServerLevel level, Entity quem, EquipmentSlot casa) {
+        if (peça.is(net.thaumcraft.occulta.OccultaItems.DEATHS_BOOTS)) põeOGelo(peça, level);
         if (casa != EquipmentSlot.HEAD || !(quem instanceof Player gente)) return;
         long instante = level.getGameTime() % COMPASSO;
         if (instante == O_OLHAR && gente instanceof net.minecraft.server.level.ServerPlayer deVerdade) {
@@ -83,6 +84,26 @@ public class DeathsClothesItem extends Item {
         } else if (instante == O_ESCURO) {
             acende(level, gente);
         }
+    }
+
+    /** O grau do Passo Gelado que as botas trazem escondido. */
+    public static final int PASSO_GELADO = 2;
+
+    /**
+     * <b>As botas andam sobre a água</b>, que é o que a dica delas promete: o frio da Morte congela a água debaixo
+     * dos pés. É o Passo Gelado do jogo, posto na bota sem brilho e sem linha na dica, porque não é um
+     * encantamento que alguém pôs: é dela.
+     */
+    public static void põeOGelo(ItemStack botas, ServerLevel level) {
+        var gelo = level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT)
+                .getOrThrow(net.minecraft.world.item.enchantment.Enchantments.FROST_WALKER);
+        if (net.minecraft.world.item.enchantment.EnchantmentHelper.getItemEnchantmentLevel(gelo, botas) >= PASSO_GELADO) return;
+        botas.enchant(gelo, PASSO_GELADO);
+        botas.set(net.minecraft.core.component.DataComponents.ENCHANTMENT_GLINT_OVERRIDE, false);
+        var mostra = botas.getOrDefault(net.minecraft.core.component.DataComponents.TOOLTIP_DISPLAY,
+                net.minecraft.world.item.component.TooltipDisplay.DEFAULT);
+        botas.set(net.minecraft.core.component.DataComponents.TOOLTIP_DISPLAY,
+                mostra.withHidden(net.minecraft.core.component.DataComponents.ENCHANTMENTS, true));
     }
 
     /** <b>Congela quem ele olha</b>, se aquele o puder ver de volta. */

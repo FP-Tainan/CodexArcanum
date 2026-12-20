@@ -16534,3 +16534,45 @@ trancada não abre nem parte; com a pedra no bolso abre e parte; e o funil tamb�
 Com isto, nada do que o documento prometia para o Ars Magica 2 fica por fazer. O que continua "de fora" está
 declarado, com a razão, na seção de cada coisa: dependências de outros mods, código morto ou quebrado no original,
 e o que só existia no modo criativo.
+
+## Ajustes depois do teste do Tainan no jogo (2026-12-20)
+
+Tudo o que o Tainan achou jogando o jar, um por um:
+
+- **Catanas viradas.** O modelo do SlashBlade tem o fio no `+y` do arquivo; depois de pôr a lâmina de pé ele ia
+  para cima. Agora ela gira 180° no próprio eixo e o fio fica para baixo. Em primeira pessoa a lâmina era vista de
+  quina (uma risca); o ângulo passou para 120°.
+- **Bainha.** Agora fica pendurada na cintura esquerda, boca para cima, ponta para baixo e para trás, menor (0,55).
+- **O "fundo" da catana.** Os três `.obj` do SlashBlade trazem uma placa quadrada atrás da lâmina para o ícone. O
+  desenho agora tira as faces com os quatro cantos em |z| ≤ 4.
+- **Óculo.** Ganhou `FACING`: fica de frente para quem o põe, como a fornalha.
+- **Mesa de Inscrição.** Virou uma mesa inteira de 2 blocos, como era no AM2 (`HALF` esquerda/direita; só a esquerda
+  tem o bloco-entidade; quebrar qualquer metade derruba uma mesa só; precisa de espaço para as duas; não é
+  empurrável).
+- **Pote de Sangue.** Vampiro bebe: 100 de sangue por gole, até um quarto do teto (o mesmo limite de beber de bicho);
+  devolve o frasco.
+- **Mudar de forma.** Tecla nova (R, em Controles > Diversos): lobisomem vira lobo, e agachado vira lobisomem;
+  na forma de fera, volta a gente; vampiro de grau 7 vira morcego, e sai dele com a mesma tecla.
+- **Itens caindo no chão.** O `vira()` rodava a cada 2 s na forma de fera e jogava fora o que estivesse vestido. Agora
+  o tique só mantém a visão noturna; a troca de forma guarda armadura (e, no lobo, a mão) na mochila, nunca no chão;
+  sem lugar, fica vestido.
+- **Inventário travado.** Dois motivos. (1) Os anexos de dados salvos (`AttachmentType`) só eram registrados quando a
+  classe deles carregava, às vezes depois do mundo; agora `TCAttachments.init()` carrega as 49 classes no início. (2)
+  No criativo, as 4 casas de amuleto caíam em cima das casas 2–5 da barra, e o servidor recusava pacotes de casa acima
+  de 45. Agora elas ficam à direita do boneco, com moldura, e o servidor aceita as casas de amuleto.
+- **Foice da Natureza.** Segura pelo cabo, como uma ferramenta.
+- **Obelisco transparente.** O shader do céu aplicava a neblina; quando ela chegava cheia, o céu de dentro virava a
+  cor do céu de fora e o obelisco parecia oco. Tirei a neblina, como era no portal antigo. E as placas sólidas ficam
+  sempre por baixo.
+- **Pé da Morte.** Ganhou Passos Gelados II escondidos (sem brilho e sem a linha do encantamento): anda sobre a água
+  congelando-a.
+- **Livro dos biomas.** As abas crescem com o nome mais largo ("Terras Devastadas").
+- **Mão da Morte.** Modelo próprio: fechada, uma mão de dedos curvos; aberta, uma foice no desenho da Foice da
+  Natureza. As duas translúcidas, de cinza a branco, com uma névoa que corre devagar e um brilho fraco que a faz luzir
+  de noite. A mão do Mutant Creatures que o Tainan mostrou serviu só de referência: o mod é "todos os direitos
+  reservados", então nada dele foi copiado.
+
+### Guardas
+
+- `AjustesJogoGameTest` (8 provas de servidor) e `AjustesJogoClientTest` (18 fotos).
+- `OccultaWerewolfPlayerGameTest.turningStoresEverythingHeWears` trocou a prova antiga que esperava os itens no chão.

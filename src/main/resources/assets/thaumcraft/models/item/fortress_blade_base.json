@@ -58,7 +58,7 @@
     "firstperson_righthand": {
       "rotation": [
         0,
-        -90,
+        -120,
         25
       ],
       "translation": [
@@ -75,7 +75,7 @@
     "firstperson_lefthand": {
       "rotation": [
         0,
-        90,
+        120,
         -25
       ],
       "translation": [

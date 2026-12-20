@@ -466,6 +466,24 @@ public final class VampirePowers {
         chiado(level, quem);
     }
 
+    /**
+     * Vira morcego sem passar pelo poder escolhido: a tecla de mudar de forma. As mesmas regras do
+     * {@code oMorcego} — grau, nada de lobo ao mesmo tempo, e o sangue de entrar.
+     *
+     * @return se virou
+     */
+    public static boolean viraMorcego(Player quem) {
+        if (emMorcego(quem)) return true;
+        if (Vampire.grauDe(quem) < Poder.MORCEGO.grau
+                || net.thaumcraft.occulta.wolf.Werewolf.emBicho(quem)
+                || !Vampire.gasta(quem, Poder.MORCEGO.custa, true)) {
+            return false;
+        }
+        quem.setAttached(MORCEGO, true);
+        arruma(quem);
+        return true;
+    }
+
     /** Tira a forma de morcego, que é também o que a falta de sangue faz. */
     public static void tiraOMorcego(Player quem) {
         if (!quem.getAttachedOrCreate(MORCEGO)) return;

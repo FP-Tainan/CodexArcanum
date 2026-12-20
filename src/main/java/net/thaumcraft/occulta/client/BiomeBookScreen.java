@@ -130,7 +130,7 @@ public class BiomeBookScreen extends Screen {
         }
         for (int i = 0; i < this.marcadores.size(); i++) {
             int topo = MARCADOR_ALTO * i + MARCADOR_Y;
-            if (rx < MARCADOR_X || rx > MARCADOR_X + ABA_LARGA) continue;
+            if (rx < MARCADOR_X || rx > MARCADOR_X + this.abaLarga()) continue;
             if (ry < topo || ry > topo + ABA_ALTA) continue;
             this.vira(this.marcadores.get(i));
             return true;
@@ -188,10 +188,10 @@ public class BiomeBookScreen extends Screen {
             var qual = this.páginas.get(this.marcadores.get(i)).seção();
             int aba = x + MARCADOR_X;
             int topo = y + MARCADOR_ALTO * i + MARCADOR_Y;
-            boolean noRato = rato >= aba && rato <= aba + ABA_LARGA
+            int larga = this.abaLarga();
+            boolean noRato = rato >= aba && rato <= aba + larga
                     && ratoY >= topo && ratoY <= topo + ABA_ALTA;
-            graphics.blit(GuiPipeline.TEXTURED, ABA, aba, topo,
-                    0.0f, noRato ? ABA_ALTA : 0.0f, ABA_LARGA, ABA_ALTA, ABA_LARGA, ABA_ALTA * 2);
+            this.aba(graphics, aba, topo, larga, noRato);
             graphics.text(this.font, qual.rótuloEscrito(), aba + 2, topo + 2,
                     qual.equals(página.seção()) ? TINTA : APAGADO, SEM_SOMBRA);
         }
@@ -201,6 +201,38 @@ public class BiomeBookScreen extends Screen {
                 this.folha > 0 ? TINTA : APAGADO, SEM_SOMBRA);
         graphics.text(this.font, Component.literal(">"), x + 120, y + 154,
                 this.folha < this.páginas.size() - 1 ? TINTA : APAGADO, SEM_SOMBRA);
+    }
+
+    /**
+     * <b>A largura das abas</b>: a do original, sessenta, ou a do nome mais comprido mais as margens. Em
+     * português «Terras Devastadas» e «Assombrados» passam dos sessenta, e o nome escrito saía para fora da aba.
+     */
+    private int abaLarga() {
+        int larga = ABA_LARGA;
+        for (int i = 0; i < this.marcadores.size(); i++) {
+            var qual = this.páginas.get(this.marcadores.get(i)).seção();
+            larga = Math.max(larga, this.font.width(qual.rótuloEscrito()) + 6);
+        }
+        return larga;
+    }
+
+    /**
+     * Uma aba da largura pedida, em três pedaços do desenho: a ponta esquerda, o meio repetido quantas vezes
+     * precisar, e a ponta direita. Repetir o desenho inteiro deixava a borda esquerda dele no meio da aba, como uma
+     * risca.
+     */
+    private void aba(GuiGraphicsExtractor graphics, int x, int y, int larga, boolean acesa) {
+        float v = acesa ? ABA_ALTA : 0.0f;
+        int ponta = 6;
+        int meio = ABA_LARGA - ponta * 2;
+        graphics.blit(GuiPipeline.TEXTURED, ABA, x, y, 0.0f, v, ponta, ABA_ALTA, ABA_LARGA, ABA_ALTA * 2);
+        for (int feito = ponta; feito < larga - ponta; feito += meio) {
+            int pedaço = Math.min(meio, larga - ponta - feito);
+            graphics.blit(GuiPipeline.TEXTURED, ABA, x + feito, y, (float) ponta, v, pedaço, ABA_ALTA, ABA_LARGA,
+                    ABA_ALTA * 2);
+        }
+        graphics.blit(GuiPipeline.TEXTURED, ABA, x + larga - ponta, y, (float) (ABA_LARGA - ponta), v, ponta, ABA_ALTA,
+                ABA_LARGA, ABA_ALTA * 2);
     }
 
     /**

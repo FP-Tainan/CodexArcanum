@@ -51,6 +51,7 @@ public final class ArcanaBlocks {
                     .mapColor(MapColor.WOOD)
                     .strength(2.5f)
                     .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD)
+                    .pushReaction(PushReaction.IMMOVEABLE)
                     .noOcclusion()));
 
     public static final BlockEntityType<InscriptionTableBlockEntity> INSCRIPTION_TABLE_ENTITY =

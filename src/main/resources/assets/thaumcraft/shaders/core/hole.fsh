@@ -62,5 +62,7 @@ void main() {
     for (int i = 1; i < 16; i++) {
         color += textureProj(Sampler1, texProj0 * hole_layer(float(i))).rgb * COLORS[i];
     }
-    fragColor = apply_fog(vec4(color, 1.0), sphericalVertexDistance, cylindricalVertexDistance, FogEnvironmentalStart, FogEnvironmentalEnd, FogRenderDistanceStart, FogRenderDistanceEnd, FogColor);
+    // sem neblina, como o portal antigo: a neblina que chega a este desenho nem sempre e a do mundo, e quando
+    // vinha cheia o ceu inteiro virava a cor do ceu de fora, e o obelisco parecia oco, de se ver atraves
+    fragColor = vec4(color, 1.0);
 }

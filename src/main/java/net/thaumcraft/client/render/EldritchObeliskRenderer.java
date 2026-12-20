@@ -83,10 +83,12 @@ public class EldritchObeliskRenderer implements BlockEntityRenderer<EldritchObel
         float y0 = 1.0f + state.bob;
         // o céu, por dentro de cada lado
         pose.pushPose();
+        // o campo parado vai sempre, um pouco mais para dentro: de longe é ele que se vê, e de perto ele fica atrás do
+        // céu. Sem ele, onde o shader do céu não desenha nada, o meio do obelisco ficava vazio, vendo-se através
+        collector.submitCustomGeometry(pose, RenderTypes.entitySolid(FIELD_FAR),
+                (m, v) -> planes(m.pose(), v, y0, true, LightCoordsUtil.pack(11, 0), 0.03f));
         if (state.near) {
-            collector.submitCustomGeometry(pose, HoleRenderer.HOLE, (m, v) -> planes(m.pose(), v, y0, false, 0));
-        } else {
-            collector.submitCustomGeometry(pose, RenderTypes.entitySolid(FIELD_FAR), (m, v) -> planes(m.pose(), v, y0, true, LightCoordsUtil.pack(11, 0)));
+            collector.submitCustomGeometry(pose, HoleRenderer.HOLE, (m, v) -> planes(m.pose(), v, y0, false, 0, 0.01f));
         }
         pose.popPose();
 
@@ -131,11 +133,11 @@ public class EldritchObeliskRenderer implements BlockEntityRenderer<EldritchObel
     }
 
     /**
-     * Os quatro planos do céu ({@code drawPlaneZNeg/ZPos/XNeg/XPos}), a um centésimo das faces, três blocos de altura.
+     * Os quatro planos do céu ({@code drawPlaneZNeg/ZPos/XNeg/XPos}), a {@code dentro} das faces, três blocos de altura.
      * De perto, só a posição (o shader faz o resto); de longe, a figura parada com metade do brilho.
      */
-    private static void planes(Matrix4f m, VertexConsumer v, float y0, boolean far, int light) {
-        float lo = 0.01f, hi = 0.99f, y1 = y0 + HEIGHT;
+    private static void planes(Matrix4f m, VertexConsumer v, float y0, boolean far, int light, float dentro) {
+        float lo = dentro, hi = 1.0f - dentro, y1 = y0 + HEIGHT;
         float[][][] quads = {
                 {{0, y1, lo}, {1, y1, lo}, {1, y0, lo}, {0, y0, lo}},
                 {{0, y1, hi}, {0, y0, hi}, {1, y0, hi}, {1, y1, hi}},

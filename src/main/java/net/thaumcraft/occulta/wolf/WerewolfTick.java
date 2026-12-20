@@ -51,13 +51,13 @@ public final class WerewolfTick {
         boolean cheia = Moon.cheia(level) && !level.isBrightOutside();
         if (Werewolf.aLuaNãoLhePega(quem)) {
             // o amuleto segura a forma onde ela estiver — e o que ela dá continua a valer
-            if (oQueÉ.forma().éBicho()) Werewolf.vira(level, quem, oQueÉ.forma());
+            if (oQueÉ.forma().éBicho()) Werewolf.mantém(level, quem);
             return;
         }
 
         if (oQueÉ.forma().éBicho()) {
             if (cheia) {
-                Werewolf.vira(level, quem, oQueÉ.forma());
+                Werewolf.mantém(level, quem);
                 return;
             }
             // a lua passou: ele volta a ser gente, queira ou não

@@ -479,6 +479,7 @@ public class ThaumcraftClient implements ClientModInitializer {
 
         // e o painel de comando de um vampiro: a barra de sangue e a tecla do poder
         net.thaumcraft.occulta.client.VampireClient.init();
+        net.thaumcraft.occulta.client.ShapeShiftClient.init();
 
         // o Ars Occulta: as três visões da Loucura
         ClientRegistries.entity(
@@ -1489,6 +1490,8 @@ net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltI
         net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, Thaumcraft.id("special_jar"), net.thaumcraft.client.render.SpecialJarRenderers.Unbaked.CODEC);
         net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, Thaumcraft.id("research_table"), net.thaumcraft.client.render.ResearchTableRenderer.Unbaked.CODEC);
         net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, Thaumcraft.id("fortress_blade"), net.thaumcraft.client.render.FortressBladeRenderer.Unbaked.CODEC);
+        // a Mão da Morte de névoa, fechada em garra ou aberta em foice
+        net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, Thaumcraft.id("deaths_hand"), net.thaumcraft.occulta.client.DeathsHandRenderer.Unbaked.CODEC);
         net.thaumcraft.block.NodeJarBlock.clientEffects = pos -> {
             for (int yy = -1; yy < 3; yy++) for (int xx = -1; xx < 2; xx++) for (int zz = -1; zz < 2; zz++) {
                 net.thaumcraft.client.fx.GenericFx.blockSparkle(pos.getX() + xx, pos.getY() + yy, pos.getZ() + zz, -9999, 5);

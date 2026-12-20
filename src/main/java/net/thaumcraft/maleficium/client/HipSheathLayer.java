@@ -43,12 +43,16 @@ public class HipSheathLayer extends RenderLayer<AvatarRenderState, PlayerModel> 
         boolean inHand = player.getMainHandItem() == carried || player.getOffhandItem() == carried;
         pose.pushPose();
         this.getParentModel().body.translateAndRotate(pose);
-        // na cintura, do lado esquerdo, com a ponta para trás — o mesmo jeito do original
-        pose.translate(0.22f, 0.55f, 0.1f);
-        pose.rotateDegrees(Axis.XP, 70.0f);
-        pose.rotateDegrees(Axis.ZP, 20.0f);
+        // pendurada na cintura, do lado esquerdo: a boca da bainha no quadril, o punho para cima e para a frente, e a
+        // ponta para baixo e para trás, um pouco para fora da perna. Antes ela ia presa pelo meio e do tamanho de quem
+        // a carrega, e o punho chegava ao ombro do outro lado: parecia atravessada no corpo
+        pose.translate(0.24f, 0.68f, -0.04f);
+        pose.rotateDegrees(Axis.XP, 35.0f);
+        pose.rotateDegrees(Axis.ZP, -8.0f);
         pose.rotateDegrees(Axis.YP, 180.0f);
-        pose.scale(0.75f, 0.75f, 0.75f);
+        pose.scale(0.55f, 0.55f, 0.55f);
+        // a guarda, onde a bainha começa, fica a meio bloco do meio do arquivo: é ela que vai no quadril
+        pose.translate(0.0f, FortressBladeRenderer.SHEATH_MOUTH, 0.0f);
         FortressBladeRenderer.sheath(pose, collector, carried, light, inHand);
         pose.popPose();
     }

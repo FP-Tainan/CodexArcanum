@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
+    "facing=north": {
       "model": "thaumcraft:block/occulus"
+    },
+    "facing=east": {
+      "model": "thaumcraft:block/occulus",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "thaumcraft:block/occulus",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "thaumcraft:block/occulus",
+      "y": 270
     }
   }
 }

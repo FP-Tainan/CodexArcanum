@@ -93,14 +93,15 @@ public class OccultaWerewolfPlayerGameTest {
         helper.succeed();
     }
 
-    /** <b>Virar bicho custa tudo o que ele veste</b> — menos o amuleto. */
+    /** <b>Virar bicho guarda na mochila tudo o que ele veste</b> — e nada cai no chão. */
     @GameTest(maxTicks = 40)
-    public void turningCostsEverythingHeWears(GameTestHelper helper) {
+    public void turningStoresEverythingHeWears(GameTestHelper helper) {
         piso(helper);
         ServerLevel level = helper.getLevel();
         var quem = helper.makeMockServerPlayerInLevel();
         quem.setGameMode(GameType.SURVIVAL);
         quem.snapTo(helper.absoluteVec(new net.minecraft.world.phys.Vec3(3.5, 2, 3.5)));
+        quem.getInventory().clearContent();
         Werewolf.grau(quem, 3);
 
         quem.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
@@ -108,23 +109,59 @@ public class OccultaWerewolfPlayerGameTest {
         quem.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.DIAMOND_SWORD));
 
         Werewolf.vira(level, quem, Werewolf.Forma.LOBO);
-        if (!quem.getItemBySlot(EquipmentSlot.HEAD).isEmpty()) helper.fail("a armadura cai");
+        if (!quem.getItemBySlot(EquipmentSlot.HEAD).isEmpty()) helper.fail("a armadura sai do corpo");
         if (!quem.getItemBySlot(EquipmentSlot.CHEST).isEmpty()) helper.fail("toda ela");
         if (!quem.getItemBySlot(EquipmentSlot.MAINHAND).isEmpty()) {
-            helper.fail("e o lobo não tem mãos: o que estava nelas cai também");
+            helper.fail("e o lobo não tem mãos: o que estava nelas sai também");
         }
+        var mochila = quem.getInventory();
+        for (var coisa : new net.minecraft.world.item.Item[]{Items.IRON_HELMET, Items.IRON_CHESTPLATE, Items.DIAMOND_SWORD}) {
+            if (mochila.countItem(coisa) != 1) helper.fail("mas vai para a mochila, não para o chão: " + coisa);
+        }
+        int naBarra = 0;
+        for (int casa = 0; casa < net.minecraft.world.entity.player.Inventory.getSelectionSize(); casa++) {
+            if (!mochila.getItem(casa).isEmpty()) naBarra++;
+        }
+        if (naBarra != 0) helper.fail("e não para a barra, onde voltaria para a mão do lobo");
+        var noChão = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                quem.getBoundingBox().inflate(4.0));
+        if (!noChão.isEmpty()) helper.fail("nada cai no chão");
         if (!quem.hasEffect(MobEffects.NIGHT_VISION)) helper.fail("mas ele passa a ver no escuro");
 
         // e o lobisomem guarda as mãos
+        mochila.clearContent();
         quem.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.DIAMOND_SWORD));
         quem.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
         Werewolf.vira(level, quem, Werewolf.Forma.LOBISOMEM);
         if (quem.getItemBySlot(EquipmentSlot.MAINHAND).isEmpty()) {
             helper.fail("o lobisomem tem mãos, e guarda o que está nelas");
         }
-        if (!quem.getItemBySlot(EquipmentSlot.HEAD).isEmpty()) helper.fail("mas a armadura cai na mesma");
+        if (!quem.getItemBySlot(EquipmentSlot.HEAD).isEmpty()) helper.fail("mas a armadura sai na mesma");
 
+        // com a mochila cheia, a armadura fica onde está: nunca vai para o chão
+        mochila.clearContent();
+        for (int casa = 0; casa < net.minecraft.world.entity.player.Inventory.INVENTORY_SIZE; casa++) {
+            mochila.setItem(casa, new ItemStack(Items.DIRT, 64));
+        }
+        quem.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
+        Werewolf.vira(level, quem, Werewolf.Forma.LOBO);
+        if (!quem.getItemBySlot(EquipmentSlot.HEAD).is(Items.IRON_HELMET)) {
+            helper.fail("sem lugar na mochila, a armadura fica no corpo");
+        }
+
+        // e enquanto ele é bicho, o relógio da lua não mexe mais no que ele pega
+        mochila.clearContent();
+        quem.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
+        net.thaumcraft.occulta.wolf.Werewolf.forma(quem, Werewolf.Forma.LOBO);
+        net.thaumcraft.occulta.wolf.WerewolfTick.olha(level, quem);
+        if (!quem.getItemBySlot(EquipmentSlot.HEAD).is(Items.IRON_HELMET)) {
+            helper.fail("o relógio da lua só renova a visão; não tira nada a cada dois segundos");
+        }
+
+        mochila.clearContent();
+        quem.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
         quem.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+        Werewolf.forma(quem, Werewolf.Forma.GENTE);
         Werewolf.grau(quem, 0);
         helper.succeed();
     }

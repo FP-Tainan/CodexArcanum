@@ -218,29 +218,52 @@ public record Werewolf(int grau, Forma forma) {
     // ------------------------------------------------------------------ o preço
 
     /**
-     * <b>O que ele larga ao virar bicho</b>: o {@code updateWerewolfEffects} do original.
+     * <b>O que ele guarda ao virar bicho</b>: o {@code updateWerewolfEffects} do original, sem o chão.
      *
-     * <p>Cai tudo o que ele veste — e, sendo <b>lobo</b>, também o que ele tem na mão, porque um lobo não tem
-     * mãos. O <b>Amuleto da Lua</b> é a única coisa que fica, e é de propósito: sem isso, transformar-se
-     * largava no chão a única coisa que podia desfazer a transformação.
+     * <p>No original cai tudo o que ele veste — e, sendo <b>lobo</b>, também o que ele tem na mão, porque um lobo
+     * não tem mãos. Aqui nada cai: a armadura e o que está na mão do lobo vão para a <b>mochila</b>, e o que não
+     * couber lá fica onde está. O <b>Amuleto da Lua</b> nunca sai da mão.
      *
-     * <p>E vem com <b>visão noturna</b> e com o veneno limpo, que são as duas coisas boas de ser bicho.
+     * <p>Isto acontece <b>só na hora da troca</b>. Antes acontecia a cada dois segundos enquanto ele fosse bicho, o
+     * que largava no chão tudo o que ele pegasse e desarrumava o inventário aberto.
      */
     public static void vira(ServerLevel level, Player quem, Forma qual) {
-        quem.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0, true, false));
-        quem.removeEffect(MobEffects.POISON);
+        mantém(level, quem);
 
         // o lobisomem guarda as mãos; o lobo não
-        boolean caiAMão = qual == Forma.LOBO;
+        boolean guardaAMão = qual == Forma.LOBO;
         for (EquipmentSlot casa : EquipmentSlot.values()) {
             boolean armadura = casa.getType() == EquipmentSlot.Type.HUMANOID_ARMOR;
             boolean naMão = casa == EquipmentSlot.MAINHAND;
-            if (!armadura && !(naMão && caiAMão)) continue;
+            if (!armadura && !(naMão && guardaAMão)) continue;
 
             ItemStack tinha = quem.getItemBySlot(casa);
             if (tinha.isEmpty() || tinha.is(OccultaItems.MOON_CHARM)) continue;
+            int livre = casaLivreNaMochila(quem);
+            if (livre < 0) continue;
+            quem.getInventory().setItem(livre, tinha);
             quem.setItemSlot(casa, ItemStack.EMPTY);
-            quem.drop(tinha, false, net.minecraft.util.Prediction.SERVER_ONLY);
         }
+        quem.inventoryMenu.broadcastChanges();
     }
+
+    /**
+     * <b>O que ser bicho dá</b>, renovado de dois em dois segundos enquanto ele for bicho: a <b>visão noturna</b> e o
+     * veneno limpo, que são as duas coisas boas de ser bicho.
+     */
+    public static void mantém(ServerLevel level, Player quem) {
+        quem.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0, true, false));
+        quem.removeEffect(MobEffects.POISON);
+    }
+
+    /** Uma casa vazia da mochila, fora da barra de baixo: a mão do lobo não pode voltar para a barra. */
+    private static int casaLivreNaMochila(Player quem) {
+        var mochila = quem.getInventory();
+        for (int casa = net.minecraft.world.entity.player.Inventory.getSelectionSize();
+             casa < net.minecraft.world.entity.player.Inventory.INVENTORY_SIZE; casa++) {
+            if (mochila.getItem(casa).isEmpty()) return casa;
+        }
+        return -1;
+    }
+
 }

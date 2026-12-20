@@ -51,6 +51,8 @@ public class Thaumcraft implements ModInitializer {
         TCFeatures.init();
         TCMenus.init();
         TCNetwork.init();
+        // os dados presos ao jogador: carregados antes de qualquer mundo abrir, senão o jogo os joga fora
+        net.thaumcraft.registry.TCAttachments.init();
         // o ouvido arcano: as notas de cada tique somem no fim dele
         net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_LEVEL_TICK.register(
                 net.thaumcraft.block.entity.ArcaneEarBlockEntity::endTick);

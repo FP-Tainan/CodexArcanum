@@ -1,19 +1,34 @@
 {
-  "variants": {
-    "facing=north": {
-      "model": "thaumcraft:block/inscription_table"
-    },
-    "facing=east": {
-      "model": "thaumcraft:block/inscription_table",
-      "y": 90
-    },
-    "facing=south": {
-      "model": "thaumcraft:block/inscription_table",
-      "y": 180
-    },
-    "facing=west": {
-      "model": "thaumcraft:block/inscription_table",
-      "y": 270
-    }
-  }
+   "variants" : {
+      "facing=east,half=left" : {
+         "model" : "thaumcraft:block/inscription_table",
+         "y" : 90
+      },
+      "facing=east,half=right" : {
+         "model" : "thaumcraft:block/inscription_table_right",
+         "y" : 90
+      },
+      "facing=north,half=left" : {
+         "model" : "thaumcraft:block/inscription_table"
+      },
+      "facing=north,half=right" : {
+         "model" : "thaumcraft:block/inscription_table_right"
+      },
+      "facing=south,half=left" : {
+         "model" : "thaumcraft:block/inscription_table",
+         "y" : 180
+      },
+      "facing=south,half=right" : {
+         "model" : "thaumcraft:block/inscription_table_right",
+         "y" : 180
+      },
+      "facing=west,half=left" : {
+         "model" : "thaumcraft:block/inscription_table",
+         "y" : 270
+      },
+      "facing=west,half=right" : {
+         "model" : "thaumcraft:block/inscription_table_right",
+         "y" : 270
+      }
+   }
 }

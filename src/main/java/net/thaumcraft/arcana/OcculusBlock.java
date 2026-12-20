@@ -22,9 +22,33 @@ import net.minecraft.world.phys.BlockHitResult;
  * constrói depois da Mesa de Inscrição. Aqui é o mesmo, e pela mesma razão: sem ele, os pontos ficam parados.
  */
 public class OcculusBlock extends Block {
+    /** Para onde o olho olha: para quem o pôs, como a fornalha e o baú. */
+    public static final net.minecraft.world.level.block.state.properties.EnumProperty<net.minecraft.core.Direction> FACING =
+            net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING;
 
     public OcculusBlock(Properties properties) {
         super(properties);
+        this.registerDefaultState(this.stateDefinition.any().setValue(FACING, net.minecraft.core.Direction.NORTH));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(FACING);
+    }
+
+    @Override
+    public BlockState getStateForPlacement(net.minecraft.world.item.context.BlockPlaceContext contexto) {
+        return this.defaultBlockState().setValue(FACING, contexto.getHorizontalDirection().getOpposite());
+    }
+
+    @Override
+    protected BlockState rotate(BlockState state, net.minecraft.world.level.block.Rotation giro) {
+        return state.setValue(FACING, giro.rotate(state.getValue(FACING)));
+    }
+
+    @Override
+    protected BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror espelho) {
+        return state.rotate(espelho.getRotation(state.getValue(FACING)));
     }
 
 

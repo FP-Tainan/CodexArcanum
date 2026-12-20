@@ -244,10 +244,15 @@ public record Vampire(int grau, int sangue, int teto, int conta) {
      * sangue cheio.
      */
     public static void bebeDeBicho(Player quem, int quanto) {
-        int limite = (int) Math.ceil(tetoDoSangue(quem) * 0.25f);
+        int limite = limiteDeBicho(quem);
         Vampire era = de(quem);
         if (era.sangue() >= limite) return;
         sangue(quem, Math.min(era.sangue() + quanto, limite));
+    }
+
+    /** Até onde o sangue de bicho o enche: um quarto do teto. */
+    public static int limiteDeBicho(@Nullable LivingEntity quem) {
+        return (int) Math.ceil(tetoDoSangue(quem) * 0.25f);
     }
 
     /**

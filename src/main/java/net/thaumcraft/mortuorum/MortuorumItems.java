@@ -37,7 +37,7 @@ public final class MortuorumItems {
     /** Os quatro avulsos do {@code ItemGeneric}. */
     public static final Item BONE_NEEDLE = register("bone_needle", properties -> new Item(properties));
     public static final Item SOUL_IN_A_JAR = register("soul_in_a_jar", properties -> new Item(properties));
-    public static final Item JAR_OF_BLOOD = register("jar_of_blood", properties -> new Item(properties));
+    public static final Item JAR_OF_BLOOD = register("jar_of_blood", JarOfBloodItem::new);
     public static final Item BRAIN_ON_A_STICK = register("brain_on_a_stick", properties -> new Item(properties));
 
     /**

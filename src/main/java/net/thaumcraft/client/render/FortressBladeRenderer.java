@@ -44,6 +44,8 @@ public class FortressBladeRenderer {
     private static final float HAND_SCALE = 2.15f / 334.0f, HAND_LIFT = -0.116f;
     /** A mesma conta para a bainha na cintura, com o tamanho da bainha de antes. */
     private static final float SHEATH_SCALE = 2.30f / 334.0f, SHEATH_LIFT = -0.80f;
+    /** Onde fica a boca da bainha, na conta da bainha: a guarda, a 42 do meio do punho no arquivo. */
+    public static final float SHEATH_MOUTH = -(SHEATH_LIFT + 42.0f * SHEATH_SCALE);
     /** O ícone na casa do inventário: a escala do {@code SlashBladeTEISR}. */
     private static final float ICON_SCALE = 0.008f;
 
@@ -53,6 +55,9 @@ public class FortressBladeRenderer {
     private static final int RUNES = 14;
     /** De onde a primeira runa sai, perto da guarda, até onde a última chega, antes da ponta (no arquivo). */
     private static final float RUNES_FROM = -62.0f, RUNES_TO = -232.0f;
+
+    /** O ícone de cada modelo sem a placa de fundo: ver {@link #semFundo}. */
+    private static final Map<String, float[]> ICON_SEM_FUNDO = new ConcurrentHashMap<>();
 
     /** Onde cada runa cai em cada modelo: medida uma vez, na primeira vez em que a lâmina é desenhada. */
     private static final Map<String, float[][]> RUNE_SPOTS = new ConcurrentHashMap<>();
@@ -123,6 +128,28 @@ public class FortressBladeRenderer {
         pose.popPose();
     }
 
+    /**
+     * <b>O ícone sem a placa de fundo</b>. O {@code item_blade} dos três modelos do SlashBlade traz, atrás da lâmina
+     * embainhada, uma placa quadrada e chata (de −71 a 71, com oito de grossura, no meio do arquivo), que lá serve
+     * de moldura. Aqui ela aparecia na casa do inventário como um quadrado colorido por trás da bainha. Tudo o que
+     * é a lâmina fica à frente dela (z de 4,3 para cima); a placa é o que cabe inteiro entre −4 e 4.
+     */
+    static float[] semFundo(float[] mesh) {
+        int face = 4 * ObjMesh.STRIDE;
+        float[] fica = new float[mesh.length];
+        int n = 0;
+        for (int at = 0; at + face <= mesh.length; at += face) {
+            boolean placa = true;
+            for (int i = 0; i < 4 && placa; i++) {
+                if (Math.abs(mesh[at + i * ObjMesh.STRIDE + 2]) > 4.01f) placa = false;
+            }
+            if (placa) continue;
+            System.arraycopy(mesh, at, fica, n, face);
+            n += face;
+        }
+        return java.util.Arrays.copyOf(fica, n);
+    }
+
     /** O que o arquivo do item diz: de que metal a lâmina é, e se ali vai o ícone ou a lâmina. */
     public record Unbaked(String metal, boolean icon) implements SpecialModelRenderer.Unbaked<Boolean> {
         public static final MapCodec<Unbaked> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
@@ -150,7 +177,10 @@ public class FortressBladeRenderer {
             pose.pushPose();
             pose.translate(0.5f, 0.5f, 0.5f);
             pose.scale(ICON_SCALE, ICON_SCALE, ICON_SCALE);
-            draw(pose, collector, this.look, "item_blade", light, overlay);
+            float[] semFundo = ICON_SEM_FUNDO.computeIfAbsent(this.look.model(),
+                    modelo -> semFundo(ObjModel.part(modelo, "item_blade")));
+            collector.submitCustomGeometry(pose, RenderTypes.entityCutout(this.look.texture()),
+                    (matrix, consumer) -> ObjMesh.draw(semFundo, matrix, consumer, light, overlay, 0xFFFFFFFF));
             pose.popPose();
         }
 
@@ -176,6 +206,9 @@ public class FortressBladeRenderer {
             // a mão segura pelo punho, não pelo meio da lâmina
             pose.translate(0.0f, HAND_LIFT, 0.0f);
             stand(pose, HAND_SCALE);
+            // o fio do modelo fica do lado +y do arquivo: virada de meia volta no comprimento, a lâmina segura-se
+            // com o fio para baixo, e a ponta curva para cima, como uma catana de verdade
+            pose.rotateDegrees(Axis.XP, 180.0f);
             naked(pose, collector, this.look, light, overlay);
             if (Boolean.TRUE.equals(inscribed)) runes(pose, collector, this.look, light, overlay);
             pose.popPose();

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "thaumcraft:block/inscription_table"
+    "model": "thaumcraft:item/inscription_table"
   }
 }
