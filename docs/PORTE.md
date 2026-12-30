@@ -6380,9 +6380,9 @@ Quem quiser matar um vampiro com uma espada tem de o prender ao sol. É a coisa 
    não pega, sem uma linha de código.
 2. **Não há etiqueta de chefe** no jogo de hoje. Os dois que há — o dragão e o Wither — ficam escritos à mão, e
    isso está dito no código.
-3. **A roupa dele não veio.** O original tem um `ModelVampire` que é o corpo de gente com um conjunto de
-   armadura de vampiro por cima; o conjunto é um ramo próprio e não está portado. Fica o corpo de gente com a
-   pele do original, que é o que dele se vê de qualquer maneira.
+3. **A roupa dele não veio.** O original veste nele um conjunto de armadura de vampiro, que é um ramo próprio e
+   não está portado. O `ModelVampire` veio: corpo de gente com a cabeça de aldeão, que a pele guarda noutro
+   canto. Com o corpo de gente do jogo, como estava antes, ele aparecia sem cabeça.
 
 **Guardas:** `OccultaVampireGameTest`, com seis — os números; o gole que cura e conta; o crisol que ele enche;
 **a espada que não o mata**; o fogo, a parede e o vazio que matam; e o outro vampiro, que é a única mão viva
@@ -6419,13 +6419,14 @@ oito blocos, **larga no chão** os ingredientes do ofício — e **some ao fim d
 É a Baba da bola de cristal do original: uma **visita**, não uma conquista. Quem a chama não ganha um chefe
 morto; ganha cinco minutos de uma velha de mau humor largando pó espectral no quintal.
 
-### Duas traduções declaradas
+### Uma tradução declarada
 
-1. **O modelo é o da bruxa do jogo.** O `ModelBabaYaga` do original é o modelo da bruxa com o chapéu trocado e
-   a verruga tirada; o que dela se vê, de perto e de longe, é a **pele** — e essa é a dele.
-2. **Os cozimentos que ela atira** são os que este porte tem. O original atira sete, e três deles — o do Sapo,
-   o do Hitchcock e o do Definhar — ainda não existem aqui; os outros cinco ficam, com os pesos ajustados para
-   a lista ficar do mesmo tamanho.
+O `ModelBabaYaga` veio inteiro: a aba larga do chapéu, o pilão em que ela anda e a mão do pilão que balança.
+A pele é de 128 por 128, e no modelo da bruxa do jogo saía toda fora do lugar.
+
+**Os cozimentos que ela atira** são os que este porte tem. O original atira sete, e três deles — o do Sapo,
+o do Hitchcock e o do Definhar — ainda não existem aqui; os outros cinco ficam, com os pesos ajustados para
+a lista ficar do mesmo tamanho.
 
 **Guardas:** `OccultaBabaYagaGameTest`, com sete — os números; **mil de dano que tiram quinze**; a magia que
 dói menos; o salto que sai do lugar; o presente que é sempre do ofício; a visita que acaba; a lentidão de quem

@@ -237,11 +237,17 @@ public class ThaumcraftClient implements ClientModInitializer {
                 net.thaumcraft.occulta.client.WingedMonkeyRenderer.Macaco::new);
 
         // o Ars Occulta: a Baba Yaga
+        net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(
+                net.thaumcraft.occulta.client.BabaYagaRenderer.LAYER,
+                net.thaumcraft.occulta.client.BabaYagaRenderer::createLayer);
         ClientRegistries.entity(
                 net.thaumcraft.occulta.OccultaEntities.BABA_YAGA,
                 net.thaumcraft.occulta.client.BabaYagaRenderer::new);
 
         // o Ars Occulta: o vampiro
+        net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(
+                net.thaumcraft.occulta.client.VampireRenderer.LAYER,
+                net.thaumcraft.occulta.client.VampireRenderer::createLayer);
         ClientRegistries.entity(
                 net.thaumcraft.occulta.OccultaEntities.VAMPIRE,
                 net.thaumcraft.occulta.client.VampireRenderer::new);
