@@ -6,7 +6,7 @@
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "thaumcraft:swamp_coven",
-        "processors": "minecraft:empty",
+        "processors": "thaumcraft:keep_terrain",
         "projection": "rigid"
       }
     }

@@ -129,4 +129,39 @@ public class OccultaVillagePiecesGameTest {
         }
         helper.succeed();
     }
+
+    /**
+     * Montada pelo próprio jogo, peça nenhuma deste mod deixa structure_void no mundo: o marcador do molde é
+     * "deixe o terreno como está", e virava um bloco invisível espalhado pela aldeia.
+     */
+    @GameTest(maxTicks = 20)
+    public void noPieceLeavesInvisibleBlocks(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var templates = level.getServer().getStructureTemplateManager();
+        var pools = level.registryAccess().lookupOrThrow(Registries.TEMPLATE_POOL);
+        net.minecraft.core.BlockPos at = helper.absolutePos(new net.minecraft.core.BlockPos(0, 60, 0));
+        int placed = 0;
+        for (String variant : java.util.List.of("plains", "desert", "savanna", "snowy", "taiga")) {
+            StructureTemplatePool pool = pools.getValue(Identifier.withDefaultNamespace("village/" + variant + "/houses"));
+            var pieces = new java.util.LinkedHashSet<>(((net.thaumcraft.mixin.StructureTemplatePoolAccessor) pool).thaumcraft$templates());
+            for (var piece : pieces) {
+                if (!piece.toString().contains("thaumcraft:village/")) continue;
+                var box = piece.getBoundingBox(templates, at, net.minecraft.world.level.block.Rotation.NONE);
+                helper.assertTrue(piece.place(templates, level, level.structureManager(), level.getChunkSource().getGenerator(), at, at,
+                        net.minecraft.world.level.block.Rotation.NONE, box, level.getRandom(),
+                        net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings.IGNORE_WATERLOGGING, false), "montar " + piece);
+                int voids = 0;
+                for (var pos : net.minecraft.core.BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ())) {
+                    if (level.getBlockState(pos).is(net.minecraft.world.level.block.Blocks.STRUCTURE_VOID)) voids++;
+                    level.setBlock(pos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2 | 16 | 256);
+                }
+                level.getEntitiesOfClass(net.minecraft.world.entity.Entity.class, net.minecraft.world.phys.AABB.of(box).inflate(1.0),
+                        entity -> !(entity instanceof net.minecraft.world.entity.player.Player)).forEach(net.minecraft.world.entity.Entity::discard);
+                helper.assertValueEqual(voids, 0, "blocos invisíveis de " + piece);
+                placed++;
+            }
+        }
+        helper.assertTrue(placed >= 15, "deveria montar as peças do mod, montou " + placed);
+        helper.succeed();
+    }
 }

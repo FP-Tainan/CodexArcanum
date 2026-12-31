@@ -5,7 +5,6 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.worldgen.ProcessorLists;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
@@ -70,17 +69,18 @@ public final class VillagePieces {
     private static void junta(MinecraftServer servidor) {
         var registros = servidor.registryAccess();
         var piscinas = registros.lookupOrThrow(Registries.TEMPLATE_POOL);
-        Holder<StructureProcessorList> semRetoque =
-                registros.lookupOrThrow(Registries.PROCESSOR_LIST).getOrThrow(ProcessorLists.EMPTY);
+        // os moldes marcam com structure_void o que é para ficar como está: sem isto o jogo põe o bloco invisível na aldeia
+        Holder<StructureProcessorList> guardaTerreno = registros.lookupOrThrow(Registries.PROCESSOR_LIST)
+                .getOrThrow(ResourceKey.create(Registries.PROCESSOR_LIST, Thaumcraft.id("keep_terrain")));
 
         // um molde por variante: o material muda no deserto, e o encaixe aponta à rua da sua aldeia
         for (String variante : VARIANTES) {
             acrescenta(piscinas, variante, Thaumcraft.id("village/apothecary_" + variante),
-                    PESO_BOTICARIO, semRetoque);
+                    PESO_BOTICARIO, guardaTerreno);
             acrescenta(piscinas, variante, Thaumcraft.id("village/bookshop_" + variante),
-                    PESO_LIVRARIA, semRetoque);
+                    PESO_LIVRARIA, guardaTerreno);
             acrescenta(piscinas, variante, Thaumcraft.id("village/witch_hut_" + variante),
-                    PESO_CABANA, semRetoque);
+                    PESO_CABANA, guardaTerreno);
         }
     }
 
