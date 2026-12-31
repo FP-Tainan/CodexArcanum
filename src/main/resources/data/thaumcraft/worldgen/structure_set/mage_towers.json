@@ -1,0 +1,26 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "exclusion_zone": {
+      "chunk_count": 10,
+      "other_set": "minecraft:villages"
+    },
+    "salt": 30122026,
+    "separation": 16,
+    "spacing": 44
+  },
+  "structures": [
+    {
+      "structure": "thaumcraft:mage_tower_mountain",
+      "weight": 1
+    },
+    {
+      "structure": "thaumcraft:mage_tower_forest",
+      "weight": 1
+    },
+    {
+      "structure": "thaumcraft:mage_tower_plains",
+      "weight": 1
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "type": "thaumcraft:mage_tower",
+  "biomes": "#thaumcraft:has_structure/mage_tower_magical_forest",
+  "site": "forest_heart",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin"
+}

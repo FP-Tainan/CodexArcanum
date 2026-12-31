@@ -78,15 +78,10 @@ public final class ArcanaMobs {
         noChão(ArcanaEntities.MANA_ELEMENTAL, Monster::checkMonsterSpawnRules);
         noChão(ArcanaEntities.MANA_CREEPER, Monster::checkMonsterSpawnRules);
 
-        // fatia 18: os magos e a Hécate, que só aparecem a quem já tem nível (8 e 20 de média por perto)
-        BiomeModifications.addSpawn(foraCogumelo, MobCategory.MONSTER, ArcanaEntities.LIGHT_MAGE, 1, 1, 3);
-        BiomeModifications.addSpawn(foraCogumelo, MobCategory.MONSTER, ArcanaEntities.DARK_MAGE, 1, 1, 3);
+        // fatia 18: a Hécate, que só aparece a quem já tem nível (20 de média por perto). Os magos não nascem mais soltos:
+        // moram nas torres (net.thaumcraft.arcana.tower)
         BiomeModifications.addSpawn(foraCogumelo, MobCategory.MONSTER, ArcanaEntities.HECATE, 2, 1, 1);
         BiomeModifications.addSpawn(BiomeSelectors.foundInTheNether(), MobCategory.MONSTER, ArcanaEntities.HECATE, 4, 1, 2);
-        noChão(ArcanaEntities.LIGHT_MAGE, (tipo, level, razão, onde, sorte) -> averageNearbyLevel(level, onde) >= 8
-                && Monster.isDarkEnoughToSpawn(level, onde, sorte) && Mob.checkMobSpawnRules(tipo, level, razão, onde, sorte));
-        noChão(ArcanaEntities.DARK_MAGE, (tipo, level, razão, onde, sorte) -> averageNearbyLevel(level, onde) >= 8
-                && Monster.checkMonsterSpawnRules(tipo, level, razão, onde, sorte));
         noChão(ArcanaEntities.HECATE, (tipo, level, razão, onde, sorte) -> averageNearbyLevel(level, onde) >= 20
                 && Monster.checkMonsterSpawnRules(tipo, level, razão, onde, sorte));
         noChão(ArcanaEntities.HELL_COW, Monster::checkMonsterSpawnRules);

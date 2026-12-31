@@ -78,6 +78,17 @@ public class WispEntity extends Monster {
         this.entityData.set(TYPE, aspect == null ? "" : aspect.tag());
     }
 
+    /** Os que guardam uma torre de mago: já saem atrás de alguém, e chegam perto o bastante para o choque. */
+    public void defend(LivingEntity who) {
+        this.targeted = who;
+        this.aggroCooldown = 200;
+        if (this.distanceToSqr(who) > 10.0 * 10.0) {
+            this.waypointX = who.getX() + (this.random.nextFloat() * 2.0f - 1.0f) * 6.0f;
+            this.waypointY = who.getEyeY() + 1.0 + this.random.nextFloat() * 3.0f;
+            this.waypointZ = who.getZ() + (this.random.nextFloat() * 2.0f - 1.0f) * 6.0f;
+        }
+    }
+
     /** Quem o fere vira alvo por duzentos tiques. */
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
@@ -141,6 +152,12 @@ public class WispEntity extends Monster {
             this.waypointX = this.getX() + (this.random.nextFloat() * 2.0f - 1.0f) * 16.0f;
             this.waypointY = this.getY() + (this.random.nextFloat() * 2.0f - 1.0f) * 16.0f;
             this.waypointZ = this.getZ() + (this.random.nextFloat() * 2.0f - 1.0f) * 16.0f;
+            // o original seguia com a distância do ponto velho. Quem acaba de nascer tem o ponto em 0,0,0, e o caminho
+            // era conferido em tantos passos quantos blocos havia até o centro do mundo: longe dele, o servidor travava
+            dx = this.waypointX - this.getX();
+            dy = this.waypointY - this.getY();
+            dz = this.waypointZ - this.getZ();
+            d3 = dx * dx + dy * dy + dz * dz;
         }
         if (this.courseChangeCooldown-- <= 0) {
             this.courseChangeCooldown += this.random.nextInt(5) + 2;

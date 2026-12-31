@@ -273,6 +273,11 @@ public final class Focuses {
         }
         if (!WandItem.consumeFocus(wand, focus.cost(fs), true, player)) return false;
         level.playSound(null, player.getX(), player.getY(), player.getZ(), TCSounds.SHOCK.value(), SoundSource.PLAYERS, 0.25f, 1.0f);
+        // o raio não é projétil: a barreira de uma torre de mago o sente pela mira
+        if (level.clip(new ClipContext(player.getEyePosition(), player.getEyePosition().add(player.getViewVector(1.0f).scale(20.0)),
+                ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player)) instanceof BlockHitResult wall) {
+            net.thaumcraft.arcana.tower.Towers.magic(level, wall.getBlockPos(), player);
+        }
         Entity pointed = pointedEntity(level, player, 20.0);
         if (!(pointed instanceof LivingEntity) || !mayHurt(level, pointed)) return true;
         int cl = FocusItem.level(fs, FocusUpgradeTable.CHAINLIGHTNING) * 2;

@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 30122027,
+    "separation": 0,
+    "spacing": 1
+  },
+  "structures": [
+    {
+      "structure": "thaumcraft:mage_tower_magical_forest",
+      "weight": 1
+    }
+  ]
+}

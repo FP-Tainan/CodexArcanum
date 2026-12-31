@@ -115,7 +115,7 @@ public class DarkMageEntity extends Monster implements ManaHolder {
     @Override
     public @Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance dificuldade, EntitySpawnReason razão,
                                                   @Nullable SpawnGroupData grupo) {
-        if (razão == EntitySpawnReason.NATURAL || razão == EntitySpawnReason.CHUNK_GENERATION) {
+        if (razão == EntitySpawnReason.NATURAL || razão == EntitySpawnReason.CHUNK_GENERATION || razão == EntitySpawnReason.STRUCTURE) {
             this.setMagicLevel(5);
             this.setLivro(Mages.livro(this.random, ArcanaMobs.averageNearbyLevel(level, this.blockPosition())));
         }

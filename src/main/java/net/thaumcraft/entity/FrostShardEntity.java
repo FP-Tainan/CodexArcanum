@@ -151,6 +151,7 @@ public class FrostShardEntity extends ThrowableProjectile {
             if (face.getStepX() != 0) mx *= -1.0;
             if (face.getStepY() != 0) my *= -0.9;
             BlockState state = level.getBlockState(blockHit.getBlockPos());
+            net.thaumcraft.arcana.tower.Towers.projectile(this, hit);
             if (!level.isClientSide()) {
                 level.playSound(null, this.getX(), this.getY(), this.getZ(), net.thaumcraft.registry.TCSoundSets.quebra(state, level),
                         SoundSource.NEUTRAL, 0.3f, 1.2f / (this.random.nextFloat() * 0.2f + 0.9f));

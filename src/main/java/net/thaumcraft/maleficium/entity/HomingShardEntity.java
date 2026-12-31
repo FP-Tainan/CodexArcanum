@@ -115,6 +115,7 @@ public class HomingShardEntity extends ThrowableProjectile {
 
     @Override
     protected void onHitBlock(BlockHitResult hit) {
+        net.thaumcraft.arcana.tower.Towers.projectile(this, hit);
         // nas folhas e nas plantas ela passa; no resto, quica
         var state = this.level().getBlockState(hit.getBlockPos());
         if (state.is(net.minecraft.tags.BlockTags.LEAVES) || state.is(net.minecraft.tags.BlockTags.REPLACEABLE)) return;

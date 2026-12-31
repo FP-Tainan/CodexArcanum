@@ -16577,3 +16577,31 @@ Tudo o que o Tainan achou jogando o jar, um por um:
 
 - `AjustesJogoGameTest` (8 provas de servidor) e `AjustesJogoClientTest` (18 fotos).
 - `OccultaWerewolfPlayerGameTest.turningStoresEverythingHeWears` trocou a prova antiga que esperava os itens no chão.
+
+## As Torres dos Magos (2026-12-30)
+
+**Isto não é porte.** No Ars Magica os Magos da Luz e das Trevas nascem soltos à noite. Por decisão do Tainan, eles são
+poucos e moram só em torres com defesa mágica. O pacote é `net.thaumcraft.arcana.tower`.
+
+- **Nascimento solto:** saiu de `ArcanaMobs`. A Hécate continua como era.
+- **Os lugares:** em cima das montanhas, nas florestas fechadas e em planície vazia (`structure_set/mage_towers`, longe das
+  vilas). Nada no pântano, que é das bruxas.
+- **A Floresta Mágica:** cada uma tem sempre uma torre, e só uma, do tamanho que for. `ForestHearts` percorre a floresta
+  inteira pelo mapa de biomas e escolhe o miolo mais fundo, plano e seco.
+- **Os feitios** (`TowerShape.Style`), tirados das referências do Tainan: chapéu roxo na Floresta Mágica, chapéu azul nas
+  florestas e planícies, quadrada de ardósia nas montanhas. Lampião comum é de Mago da Luz; de alma, de Mago das Trevas.
+- **A clareira:** na primeira batida, o Coração tira as árvores em volta, que nascem depois da torre.
+- **A defesa** (`TowerHeartBlockEntity`): quem chega a 19 blocos faz a barreira subir, e quem estiver dentro é posto para
+  fora. Vinte ataques de magia a derrubam (dois por segundo, no máximo, por pessoa). Saem então 6, 8 ou 10 fogos-fátuos,
+  conforme a dificuldade, e mais dois por pessoa extra. Vencidos, os selos das portas se desfazem.
+- **Ataque de magia** é feitiço do Ars Magica, o raio de choque da varinha e todo projétil do rótulo
+  `thaumcraft:tower_ward_breakers`. Um nome errado nesse rótulo derruba a lista inteira: a prova atira cada um deles.
+- **Desistir:** meio minuto sem ninguém a 48 blocos, e a defesa volta ao começo.
+- **O fogo-fátuo recém-nascido** media o caminho pela distância até o centro do mundo, como no original, e travava o
+  servidor longe dele. Agora usa a do ponto novo.
+- **O mago:** se ele se for, outro ocupa a torre depois de três dias. Quebrar o Coração, só com a defesa vencida, acaba com isso.
+
+### Guardas
+
+- `ArcanaTowerGameTest` (6 provas de servidor) e `ArcanaTowerClientTest` (as quatro torres geradas num mundo comum, a
+  contagem de uma torre só na floresta e a defesa do começo ao fim, com 10 fotos).

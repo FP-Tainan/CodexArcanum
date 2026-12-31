@@ -35,6 +35,7 @@ public final class Arcana {
         ArcanaComponents.init();
         ArcanaFluids.init();
         ArcanaBlocks.init();
+        net.thaumcraft.arcana.tower.Towers.init();
         ArcanaEntities.init();
         ArcanaEffects.init();
         AffinityPools.init();

@@ -47,7 +47,8 @@ public final class Swapper {
     /** O {@code addSwapper}: põe uma troca na fila, se ela fizer sentido. */
     public static void add(ServerLevel level, BlockPos pos, BlockState source, Item target, int lifespan, Player player,
                            int slot) {
-        if (source.isAir() || source.getDestroySpeed(level, pos) < 0.0f || source.getBlock().asItem() == target) return;
+        if (source.isAir() || source.getDestroySpeed(level, pos) < 0.0f || !player.isCreative() && net.thaumcraft.arcana.tower.Towers.guarded(level, pos)
+                || source.getBlock().asItem() == target) return;
         QUEUES.computeIfAbsent(level, l -> new ArrayDeque<>()).add(new Task(pos, source, target, lifespan, player, slot));
         level.playSound(null, player, TCSounds.WAND.value(), SoundSource.PLAYERS, 0.25f, 1.0f);
     }

@@ -43,8 +43,8 @@ import org.jspecify.annotations.Nullable;
 import java.util.EnumSet;
 
 /**
- * O <b>Mago da Luz</b>: o {@code EntityLightMage}. Anda à noite pelo mundo quando quem joga por perto já tem nível
- * oito, briga com os Magos das Trevas, as gosmas e os monstros (menos creeper), e foge do Vórtice de Mana.
+ * O <b>Mago da Luz</b>: o {@code EntityLightMage}. Mora numa torre de mago, com o nível e o livro pela média de quem
+ * joga por perto; briga com os Magos das Trevas, as gosmas e os monstros (menos creeper), e foge do Vórtice de Mana.
  *
  * <p>O livro na mão diz o ataque: o tomo de Água lança o fraco (Dano Físico), o de Gelo o normal (Gelo e
  * Lentidão), o de Ar o forte (Dano Mágico e Cegueira). Quem sabe o <b>Bando de Magos I</b> e tem cinco níveis a
@@ -138,7 +138,7 @@ public class LightMageEntity extends PathfinderMob implements ManaHolder {
     @Override
     public @Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance dificuldade, EntitySpawnReason razão,
                                                   @Nullable SpawnGroupData grupo) {
-        if (razão == EntitySpawnReason.NATURAL || razão == EntitySpawnReason.CHUNK_GENERATION) {
+        if (razão == EntitySpawnReason.NATURAL || razão == EntitySpawnReason.CHUNK_GENERATION || razão == EntitySpawnReason.STRUCTURE) {
             int média = ArcanaMobs.averageNearbyLevel(level, this.blockPosition());
             this.setMagicLevel(média == 0 ? 10 : 10 + this.random.nextInt(média));
             this.setLivro(Mages.livro(this.random, média));

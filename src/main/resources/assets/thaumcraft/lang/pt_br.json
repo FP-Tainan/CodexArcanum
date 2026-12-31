@@ -1,4 +1,13 @@
 {
+  "block.thaumcraft.tower_heart": "Coração da Torre",
+  "block.thaumcraft.tower_ward": "Barreira Mágica",
+  "bossbar.thaumcraft.tower_barrier": "Barreira da Torre",
+  "bossbar.thaumcraft.tower_wisps": "Guardiões da Torre",
+  "message.thaumcraft.tower.raised": "Uma barreira mágica se ergue em volta da torre!",
+  "message.thaumcraft.tower.only_magic": "Só ataques mágicos ferem esta barreira",
+  "message.thaumcraft.tower.pushed": "A magia da torre empurra você para fora",
+  "message.thaumcraft.tower.wisps": "A barreira caiu! Os guardiões da torre despertam",
+  "message.thaumcraft.tower.open": "O selo se desfez. A torre está aberta",
   "biome.thaumcraft.eerie": "Sinistro",
   "biome.thaumcraft.eldritch": "Terras de Fora",
   "biome.thaumcraft.magical_forest": "Floresta Mágica",

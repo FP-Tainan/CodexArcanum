@@ -60,6 +60,7 @@ public class PechBlastEntity extends ThrowableProjectile {
             return;
         }
         if (!(this.level() instanceof ServerLevel level)) return;
+        net.thaumcraft.arcana.tower.Towers.projectile(this, hit);
         Entity owner = this.getOwner();
         for (Entity entity : level.getEntities(owner, this.getBoundingBox().inflate(2.0))) {
             if (entity instanceof PechEntity || !(entity instanceof LivingEntity living)) continue;

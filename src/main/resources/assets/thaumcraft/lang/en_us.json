@@ -1,4 +1,13 @@
 {
+  "block.thaumcraft.tower_heart": "Tower Heart",
+  "block.thaumcraft.tower_ward": "Magic Barrier",
+  "bossbar.thaumcraft.tower_barrier": "Tower Barrier",
+  "bossbar.thaumcraft.tower_wisps": "Tower Guardians",
+  "message.thaumcraft.tower.raised": "A magic barrier rises around the tower!",
+  "message.thaumcraft.tower.only_magic": "Only magic attacks can harm this barrier",
+  "message.thaumcraft.tower.pushed": "The magic of the tower pushes you out",
+  "message.thaumcraft.tower.wisps": "The barrier has fallen! The tower guardians awaken",
+  "message.thaumcraft.tower.open": "The seal is gone. The tower is open",
   "biome.thaumcraft.eerie": "Eerie",
   "biome.thaumcraft.eldritch": "Eldritch",
   "biome.thaumcraft.magical_forest": "Magical Forest",

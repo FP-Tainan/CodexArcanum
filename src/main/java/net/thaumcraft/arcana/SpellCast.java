@@ -132,6 +132,9 @@ public final class SpellCast {
         var porta = net.thaumcraft.arcana.keystone.SpellSealedDoorBlockEntity.at(level, onde);
         if (porta != null) porta.hear(etapa.essences());
 
+        // e a barreira de uma torre de mago sente qualquer feitiço
+        net.thaumcraft.arcana.tower.Towers.magic(level, onde, quem);
+
         boolean pegou = false;
         for (SpellPart.Essence essência : etapa.essences()) {
             if (essência.onBlock(level, feitiço, quem, onde, face, batida)) pegou = true;

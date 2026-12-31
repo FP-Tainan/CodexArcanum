@@ -40,6 +40,33 @@ public final class ArcanaBlocks {
             Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Thaumcraft.id("spell_rune"),
                     new BlockEntityType<>(SpellRuneBlockEntity::new, Set.of(SPELL_RUNE)));
 
+    /** A <b>Barreira Mágica</b> das torres dos magos: não se quebra, e quem a põe e tira é o Coração da Torre. */
+    public static final Block TOWER_WARD = register("tower_ward", properties ->
+            new net.thaumcraft.arcana.tower.TowerWardBlock(properties
+                    .mapColor(MapColor.NONE)
+                    .strength(-1.0f, 3600000.0f)
+                    .noLootTable()
+                    .noOcclusion()
+                    .isValidSpawn((state, level, pos, type) -> false)
+                    .isSuffocating((state, level, pos) -> false)
+                    .isViewBlocking((state, level, pos, box) -> false)
+                    .pushReaction(PushReaction.IMMOVEABLE)
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.GLASS)));
+
+    /** O <b>Coração da Torre</b>: de onde sai a defesa da torre de um mago. */
+    public static final Block TOWER_HEART = register("tower_heart", properties ->
+            new net.thaumcraft.arcana.tower.TowerHeartBlock(properties
+                    .mapColor(MapColor.COLOR_LIGHT_BLUE)
+                    .strength(5.0f, 3600000.0f)
+                    .noLootTable()
+                    .lightLevel(estado -> 15)
+                    .pushReaction(PushReaction.IMMOVEABLE)
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.AMETHYST_BLOCK)));
+
+    public static final BlockEntityType<net.thaumcraft.arcana.tower.TowerHeartBlockEntity> TOWER_HEART_ENTITY =
+            Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Thaumcraft.id("tower_heart"),
+                    new BlockEntityType<>(net.thaumcraft.arcana.tower.TowerHeartBlockEntity::new, Set.of(TOWER_HEART)));
+
     /**
      * A <b>Mesa de Inscrição</b>: a bancada do arcanista, onde as peças viram frase.
      *
