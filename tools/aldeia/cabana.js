@@ -15,13 +15,15 @@
 const path = require('path');
 const nbt = require(path.join(__dirname, 'nbt.js'));
 const materiais = require(path.join(__dirname, 'materiais.js'));
+const { acabamento } = require(path.join(__dirname, 'acabamento.js'));
 const { marca } = nbt;
 
 const LARGURA = 5, ALTURA = 7, FUNDO = 7;   // o (0,0,0 .. 4,6,5) do original, mais um em z
 const DZ = 1;
 const VERSAO = 4903;
 
-const ESCADA_POR_META = ['east', 'west', 'south', 'north'];
+// Na orientação base, o getMetadataWithOffset do original troca o norte com o sul das escadas: a 3 sobe para o sul.
+const ESCADA_POR_META = ['east', 'west', 'north', 'south'];
 
 function constrói(mat, variante) {
   const paleta = [];
@@ -49,9 +51,9 @@ function constrói(mat, variante) {
   const VASO = bloco('minecraft:flower_pot');
   const ENCAIXE = bloco('minecraft:jigsaw', { orientation: 'north_up' });
   const PORTA_BAIXO = bloco('minecraft:oak_door', {
-    facing: 'north', half: 'lower', hinge: 'left', open: 'false', powered: 'false' });
+    facing: 'south', half: 'lower', hinge: 'left', open: 'false', powered: 'false' });
   const PORTA_CIMA = bloco('minecraft:oak_door', {
-    facing: 'north', half: 'upper', hinge: 'left', open: 'false', powered: 'false' });
+    facing: 'south', half: 'upper', hinge: 'left', open: 'false', powered: 'false' });
   const escada_pedra = meta => bloco(mat.escadaPedra, {
     facing: ESCADA_POR_META[meta], half: 'bottom', shape: 'straight', waterlogged: 'false' });
 
@@ -114,7 +116,7 @@ function constrói(mat, variante) {
     target: 'minecraft:building_entrance',
     pool: 'minecraft:village/' + variante + '/streets',
     joint: 'aligned',
-    final_state: mat.escadaPedra + '[facing=north,half=bottom,shape=straight,waterlogged=false]',
+    final_state: mat.escadaPedra + '[facing=south,half=bottom,shape=straight,waterlogged=false]',
   });
 
   // ---------------------------------------------------------------- quem mora nela
@@ -124,6 +126,8 @@ function constrói(mat, variante) {
     blockPos: marca.lista(3, [1, 1, 2 + DZ]),
     nbt: { id: 'thaumcraft:coven_witch', PersistenceRequired: marca.byte(1) },
   }];
+
+  acabamento({ paleta, bloco, pano, ind, LARGURA, ALTURA, FUNDO });
 
   const blocos = [];
   for (let y = 0; y < ALTURA; y++)

@@ -272,6 +272,7 @@
       "net.thaumcraft.test.WildPocketGameTest"
     ],
     "fabric-client-gametest": [
+      "net.thaumcraft.test.client.VillageBuildingsClientTest",
       "net.thaumcraft.test.client.MortuorumClientTest",
       "net.thaumcraft.test.client.MortuorumBookClientTest",
       "net.thaumcraft.test.client.CrimsonClientTest",

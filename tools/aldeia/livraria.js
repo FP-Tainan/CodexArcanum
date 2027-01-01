@@ -8,12 +8,14 @@
 const path = require('path');
 const nbt = require(path.join(__dirname, 'nbt.js'));
 const materiais = require(path.join(__dirname, 'materiais.js'));
+const { acabamento } = require(path.join(__dirname, 'acabamento.js'));
 const { marca } = nbt;
 
 const LARGURA = 11, ALTURA = 9, FUNDO = 10;   // o (0,0,0 .. 10,8,9) do original
 const VERSAO = 4903;
 
-const ESCADA_POR_META = ['east', 'west', 'south', 'north'];
+// Na orientação base, o getMetadataWithOffset do original troca o norte com o sul das escadas: a 3 sobe para o sul.
+const ESCADA_POR_META = ['east', 'west', 'north', 'south'];
 
 function constrói(mat, variante) {
   const paleta = [];
@@ -102,7 +104,7 @@ function constrói(mat, variante) {
     target: 'minecraft:building_entrance',
     pool: 'minecraft:village/' + variante + '/streets',
     joint: 'aligned',
-    final_state: mat.escadaPedra + '[facing=north,half=bottom,shape=straight,waterlogged=false]',
+    final_state: mat.escadaPedra + '[facing=south,half=bottom,shape=straight,waterlogged=false]',
   });
 
   // ---------------------------------------------------------------- os quatro quadros
@@ -134,6 +136,8 @@ function constrói(mat, variante) {
       },
     });
   }
+
+  acabamento({ paleta, bloco, pano, ind, LARGURA, ALTURA, FUNDO });
 
   const blocos = [];
   for (let y = 0; y < ALTURA; y++)

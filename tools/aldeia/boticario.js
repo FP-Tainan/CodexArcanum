@@ -13,13 +13,15 @@
 const path = require('path');
 const nbt = require(path.join(__dirname, 'nbt.js'));
 const materiais = require(path.join(__dirname, 'materiais.js'));
+const { acabamento } = require(path.join(__dirname, 'acabamento.js'));
 const { marca } = nbt;
 
 const LARGURA = 10, ALTURA = 10, FUNDO = 8;   // o (0,0,0 .. 9,9,6) do original, mais um em z
 const DZ = 1;                                  // e o deslocamento que põe o z = -1 dele no zero daqui
 const VERSAO = 4903;
 
-const ESCADA_POR_META = ['east', 'west', 'south', 'north'];
+// Na orientação base, o getMetadataWithOffset do original troca o norte com o sul das escadas: a 3 sobe para o sul.
+const ESCADA_POR_META = ['east', 'west', 'north', 'south'];
 
 function constrói(mat, variante) {
   const paleta = [];
@@ -36,7 +38,8 @@ function constrói(mat, variante) {
   const AR = bloco('minecraft:air');
   const PEDRA = bloco(...mat.pedra);
   const TABUA = bloco(...mat.tabua);
-  const LAJE = bloco(...mat.laje);
+  // a laje do balcão é a metadata 10: bétula, e a de cima
+  const LAJE = bloco('minecraft:birch_slab', { type: 'top', waterlogged: 'false' });
   const TOCHA = bloco('minecraft:torch');
   const VASO = bloco('minecraft:flower_pot');
   const CALDEIRAO = bloco('minecraft:cauldron');
@@ -132,20 +135,20 @@ function constrói(mat, variante) {
   ponha(AR, 1, 2, 0);
   ponha(escada_pedra(3), 1, 0, -1);
 
-  // a porta: o original põe-na em 1,1,0 com a metadata 1, que é o virado ao norte
+  // a porta: o original põe-na em 1,1,0 com a metadata 1, que na orientação base é quem entra virado ao sul
   const PORTA_BAIXO = bloco('minecraft:oak_door', {
-    facing: 'north', half: 'lower', hinge: 'left', open: 'false', powered: 'false' });
+    facing: 'south', half: 'lower', hinge: 'left', open: 'false', powered: 'false' });
   const PORTA_CIMA = bloco('minecraft:oak_door', {
-    facing: 'north', half: 'upper', hinge: 'left', open: 'false', powered: 'false' });
+    facing: 'south', half: 'upper', hinge: 'left', open: 'false', powered: 'false' });
   ponha(PORTA_BAIXO, 1, 1, 0);
   ponha(PORTA_CIMA, 1, 2, 0);
 
   // a placa com o nome da casa, do lado de fora
   ponha(PLACA, 1, 3, -1, { id: 'minecraft:sign', is_waxed: marca.byte(0),
-    front_text: { messages: marca.lista(8, ['""', '{"translate":"structure.thaumcraft.apothecary"}',
-                                            '""', '""']),
+    front_text: { messages: marca.lista(10, [{ text: '' }, { translate: 'structure.thaumcraft.apothecary' },
+                                             { text: '' }, { text: '' }]),
                   color: 'black', has_glowing_text: marca.byte(0) },
-    back_text: { messages: marca.lista(8, ['""', '""', '""', '""']),
+    back_text: { messages: marca.lista(10, [{ text: '' }, { text: '' }, { text: '' }, { text: '' }]),
                  color: 'black', has_glowing_text: marca.byte(0) } });
 
   // o baú do original, em 7,0,1
@@ -159,7 +162,7 @@ function constrói(mat, variante) {
     target: 'minecraft:building_entrance',
     pool: 'minecraft:village/' + variante + '/streets',
     joint: 'aligned',
-    final_state: mat.escadaPedra + '[facing=north,half=bottom,shape=straight,waterlogged=false]',
+    final_state: mat.escadaPedra + '[facing=south,half=bottom,shape=straight,waterlogged=false]',
   });
 
   // ---------------------------------------------------------------- quem mora nela
@@ -173,6 +176,8 @@ function constrói(mat, variante) {
            VillagerData: { profession: 'minecraft:cleric', level: marca.int(1),
                            type: 'minecraft:plains' } },
   }];
+
+  acabamento({ paleta, bloco, pano, ind, LARGURA, ALTURA, FUNDO });
 
   const blocos = [];
   for (let y = 0; y < ALTURA; y++)

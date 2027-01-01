@@ -130,6 +130,27 @@ public class OccultaVillagePiecesGameTest {
         helper.succeed();
     }
 
+    /** O que não se segura na parede ou no chão, a vidraça que não se liga aos vizinhos e a escada de costas para a parede. */
+    private static java.util.List<String> loose(net.minecraft.server.level.ServerLevel level, net.minecraft.world.level.levelgen.structure.BoundingBox box) {
+        java.util.List<String> wrong = new java.util.ArrayList<>();
+        for (var at : net.minecraft.core.BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ())) {
+            var pos = at.immutable();
+            var state = level.getBlockState(pos);
+            var block = state.getBlock();
+            String where = state + " em " + pos.subtract(new net.minecraft.core.BlockPos(box.minX(), box.minY(), box.minZ())).toShortString();
+            if (!state.canSurvive(level, pos)) wrong.add("solto: " + where);
+            if ((block instanceof net.minecraft.world.level.block.CrossCollisionBlock) && net.minecraft.world.level.block.Block.updateFromNeighbourShapes(state, level, pos) != state) wrong.add("sem ligar: " + where);
+            if (block instanceof net.minecraft.world.level.block.StairBlock) {
+                var up = state.getValue(net.minecraft.world.level.block.StairBlock.FACING);
+                if (level.getBlockState(pos.relative(up)).isAir() && level.getBlockState(pos.relative(up.getOpposite())).isSolidRender()) wrong.add("ao contrário: " + where);
+            }
+            if (level.getBlockEntity(pos) instanceof net.minecraft.world.level.block.entity.SignBlockEntity sign) {
+                for (var line : sign.getText(net.minecraft.world.level.block.entity.SignTextSlot.FRONT).getMessages(false)) if (line.getString().contains("{")) wrong.add("placa: " + line.getString());
+            }
+        }
+        return wrong;
+    }
+
     /**
      * Montada pelo próprio jogo, peça nenhuma deste mod deixa structure_void no mundo: o marcador do molde é
      * "deixe o terreno como está", e virava um bloco invisível espalhado pela aldeia.
@@ -150,6 +171,7 @@ public class OccultaVillagePiecesGameTest {
                 helper.assertTrue(piece.place(templates, level, level.structureManager(), level.getChunkSource().getGenerator(), at, at,
                         net.minecraft.world.level.block.Rotation.NONE, box, level.getRandom(),
                         net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings.IGNORE_WATERLOGGING, false), "montar " + piece);
+                helper.assertValueEqual(loose(level, box), java.util.List.of(), "o que está solto ou virado em " + piece);
                 int voids = 0;
                 for (var pos : net.minecraft.core.BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ())) {
                     if (level.getBlockState(pos).is(net.minecraft.world.level.block.Blocks.STRUCTURE_VOID)) voids++;

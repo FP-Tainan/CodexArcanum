@@ -14,6 +14,7 @@
 
 const path = require('path');
 const nbt = require(path.join(__dirname, 'nbt.js'));
+const { acabamento } = require(path.join(__dirname, 'acabamento.js'));
 const { marca } = nbt;
 
 const LARGURA = 29, ALTURA = 10, FUNDO = 29;
@@ -107,7 +108,7 @@ function constrói() {
     ponha(AR, x0 + 2, 3, z0 + (z0 < MEIO ? 4 : 0));
     ponha(CALDEIRAO, x0 + 1, 2, z0 + 1);
     ponha(TORA, x0 + 3, 2, z0 + 3);
-    ponha(TOCHA, x0 + 2, 3, z0 + 2);
+    ponha(TOCHA, x0 + 2, 2, z0 + 2);
   }
 
   const CANTOS = [[3, 3], [21, 3], [3, 21], [21, 21]];
@@ -121,6 +122,8 @@ function constrói() {
     blockPos: marca.lista(3, [x0 + 2, 2, z0 + 2]),
     nbt: { id: 'thaumcraft:coven_witch', PersistenceRequired: marca.byte(1) },
   }));
+
+  acabamento({ paleta, bloco, pano, ind, LARGURA, ALTURA, FUNDO });
 
   const blocos = [];
   for (let y = 0; y < ALTURA; y++)
